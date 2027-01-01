@@ -3,6 +3,7 @@
 #define GFX_TEXPAL_H
 
 #include <windows.h>
+#undef GetClassName	// it would rename the virtual functions of the classes that follow
 
 struct datResource;
 

@@ -8,6 +8,7 @@
 #include "mcgame/netmgr.h"
 #include "net/netaddress.h"
 #include <winsock2.h>
+#undef GetClassName	// it would rename the virtual functions of the classes that follow
 
 
 // #line gives an allocation its original line number, which the exe holds.

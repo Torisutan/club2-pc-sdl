@@ -21,8 +21,6 @@
 #include "gfx/sprites.h"
 
 
-#undef GetClassName                                      // a macro of Windows
-
 mcGlow *GLOWS;                                           // 0x006C2640
 
 float mcGlow::DrawDistance = 180.0f;                     // 0x00662E68

@@ -4,6 +4,7 @@
 #define GFX_D3D9_H
 
 #include <windows.h>
+#undef GetClassName	// it would rename the virtual functions of the classes that follow
 
 #define D3D_OK S_OK
 #define D3DERR_DEVICELOST ((HRESULT)0x88760868)

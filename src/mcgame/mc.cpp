@@ -26,6 +26,7 @@
 #include <math.h>
 #include <stdlib.h>
 #include <windows.h>
+#undef GetClassName	// it would rename the virtual functions of the classes that follow
 
 
 int ExceptMain();

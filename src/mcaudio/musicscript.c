@@ -3,6 +3,7 @@
 #include "data/unicode.h"
 
 #include <windows.h>
+#undef GetClassName	// it would rename the virtual functions of the classes that follow
 #include <dmusici.h>
 
 

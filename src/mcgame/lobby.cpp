@@ -3,6 +3,7 @@
 
 #include <string.h>
 #include <winsock.h>
+#undef GetClassName	// it would rename the virtual functions of the classes that follow
 #include "core/new.h"
 #include "core/output.h"
 #include "data/random.h"

@@ -7,6 +7,7 @@
 #define _WIN32_WINNT 0x0500	// for the messages of the mouse wheel and the fourth and fifth button
 #endif
 #include <windows.h>
+#undef GetClassName	// it would rename the virtual functions of the classes that follow
 
 #define DIRECTINPUT_VERSION 0x0800
 #define DI_OK S_OK

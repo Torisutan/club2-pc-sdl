@@ -6,6 +6,7 @@
 #include "agesnd/agesnd.h"
 #include "agesnd/miles.h"
 #include <windows.h>
+#undef GetClassName	// it would rename the virtual functions of the classes that follow
 #include <mmreg.h>
 #include <math.h>
 
