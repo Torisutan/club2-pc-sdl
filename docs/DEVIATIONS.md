@@ -1,0 +1,10 @@
+# Departures from retail
+
+What the engine does differently on purpose. Repaired bugs of the original stand in `docs/BUGS.md`.
+
+| Where | Retail | Here | Effect |
+|---|---|---|---|
+| `Timer` (0x00611C60, 0x00611C90) | counts the cycles of the processor (`rdtsc`) in 32 bits, after measuring its speed for 100 ms at the start | the performance counter of the system, whose frequency is known | the count starts again after minutes, not after 1.4 s at 3 GHz; longer waits measure the right time |
+| `memMemoryAllocator` (0x00575F00, 0x005772A0) | a lock count and a list of watched blocks that nothing ever sets | removed | none |
+| `memMemoryAllocator::SanityCheck` (0x00576240), only with `-checkalloc` | names the function that allocated a damaged block by its address | names the file and the line | messages for developers |
+| `DefaultPrinter` (0x006184D0) | saves and restores the control word of the x87 unit | does not | none, nothing in between changes it |

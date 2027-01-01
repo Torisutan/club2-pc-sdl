@@ -8,9 +8,9 @@ public:
 	void Reset() { StartTime = Ticks(); }
 	float Time() const { return (Ticks() - StartTime) * TicksToSeconds; }
 
-	float GetMilliseconds() const { return (Ticks() - StartTime) * QuickTicksToMilliseconds; }
+	float GetMilliseconds() const { return (Ticks() - StartTime) * TicksToMilliseconds; }
 
-	static float ToMilliseconds(unsigned int ticks) { return ticks * QuickTicksToMilliseconds; }	// our name
+	static float ToMilliseconds(unsigned int ticks) { return ticks * TicksToMilliseconds; }	// our name
 
 	static unsigned int QuickTicks();
 	static unsigned int Ticks();
@@ -19,10 +19,7 @@ public:
 	static float TicksToSeconds;
 
 private:
-	static float CpuSpeed;                               // in MHz
 	static float TicksToMilliseconds;
-	static float QuickTicksToMilliseconds;
-	static float QuickTicksToMicroseconds;               // our name
 
 	unsigned int StartTime;
 };

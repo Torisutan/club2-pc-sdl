@@ -116,17 +116,13 @@ void datOutput::SetOutputMask(unsigned int mask)
 	sOutputMask = mask;
 }
 
-// The state of the floating point unit is saved around the output with fnstcw and fldcw. The compiler has no intrinsics for
-// them and never writes them by itself, so the original must have had inline asm here.
 // 0x006184D0
 static void DefaultPrinter(int level, const char *format, va_list args)
 {
 	char message[4096];
 	char line[4096];
-	unsigned short controlWord;
 
 	vsprintf(message, format, args);
-	__asm fnstcw controlWord
 	if (((ShowPopupErrors && level == LEVEL_ERROR) || (ShowPopupQuits && level == LEVEL_FATAL)) && !datRegress::IsActive()) {
 		datOutput::CallBeforeMsgBoxFunction();
 		MessageBox(0, message, Prefixes[level] + ColorLength, MB_ICONHAND);
@@ -137,7 +133,6 @@ static void DefaultPrinter(int level, const char *format, va_list args)
 	OutputDebugString(line);
 	sprintf(line, "%s%s%s", Prefixes[level], message, Suffixes[level]);
 	PrintString(line);
-	__asm fldcw controlWord
 	if (LogFile) {
 		fprintf(LogFile, "%s%s%s", Prefixes[level], message, Suffixes[level]);
 		LogFile->Flush();

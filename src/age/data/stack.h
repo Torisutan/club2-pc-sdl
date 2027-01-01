@@ -23,7 +23,6 @@ class datStack {
 public:
 	static void LookupAddress(char *buffer, int address);
 	static void DoTraceback(int length, StackFrame *frame, FILE *file, const char *separator);
-	static void Traceback(int length, FILE *file);
 	static int ExceptionFilter(_EXCEPTION_POINTERS *exception);
 
 private:

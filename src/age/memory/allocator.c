@@ -3,7 +3,6 @@
 #include "core/output.h"
 #include "data/args.h"
 #include "data/memory.h"
-#include "data/stack.h"
 #include "data/stream.h"
 #include <stdio.h>
 #include <string.h>
@@ -15,8 +14,7 @@ static const unsigned int UpperGuard = 0xAAAAAAAA;
 memMemoryAllocator *memMemoryAllocator::First;
 memMemoryAllocator *memMemoryAllocator::Current;
 
-// The original has these breakpoints.
-#define DEBUG_BREAK() __asm int 3
+extern "C" void __debugbreak();                         // of the compiler
 
 extern int CurrentHeap;
 
@@ -26,7 +24,6 @@ static int BreakAllocId;
 int SourceLine;
 static bool UseAllocIds;
 static int AllocCountWraps;
-static void *WatchList[32];
 static bool ShowLeaks = true;
 
 // 0x00575B10
@@ -102,12 +99,10 @@ void memMemoryAllocator::Kill()
 
 // Writes the memory around a block to the log if something is wrong with it.
 // 0x00575CC0
-static int HeapAssert(int condition, const unsigned char *block, const char *what, unsigned int caller)
+static int HeapAssert(int condition, const unsigned char *block, const char *what, const char *file, int line)
 {
 	if (!condition) {
-		char name[128];
-		datStack::LookupAddress(name, caller);
-		Errorf("Heap node @ 0x%08x: %s (allocated by %s).", block, what, name);
+		Errorf("Heap node @ 0x%08x: %s (allocated by %s, line %d).", block, what, file, line);
 
 		const unsigned char *data = block - 64;
 		int left = 144;
@@ -153,17 +148,6 @@ void memMemoryAllocator::Link(freenode *n)
 		Buckets[bucket]->PrevFree = n;
 	Buckets[bucket] = n;
 }
-
-// 0x00575F00
-void memMemoryAllocator::BlockError()
-{
-	int lockCount = LockCount;
-	LockCount = 0;
-	Warningf("Memory allocated or freed while locked!");
-	datStack::Traceback(16, 0);
-	LockCount = lockCount;
-}
-
 
 // 0x00575F30
 void memMemoryAllocator::GetStats(memMemStats *stats, bool display)
@@ -250,15 +234,15 @@ void memMemoryAllocator::SanityCheck()
 	node *prev = 0;
 	for (; block < GetEnd(); block = GetNextBlock(block)) {
 		node *n = GetNode(block);
+		const char *file = UseAllocIds || !n->File ? "unknown" : n->File;
+		int line = n->Line & ~node::Flags;
 		if (CheckAlloc && !n->IsFree()) {
 			unsigned int *guard = (unsigned int *)block;
-			unsigned int caller = guard[0];
-			unsigned int lower = guard[1];
 			unsigned int size = GetNode(block)->Size;
-			errors |= HeapAssert(lower == LowerGuard, (unsigned char *)guard, "Lower guard word", caller);
-			errors |= HeapAssert(!memcmp(block + size - 4, &UpperGuard, sizeof(UpperGuard)), (unsigned char *)guard, "Upper guard word", guard[0]);
+			errors |= HeapAssert(guard[1] == LowerGuard, (unsigned char *)guard, "Lower guard word", file, line);
+			errors |= HeapAssert(!memcmp(block + size - 4, &UpperGuard, sizeof(UpperGuard)), (unsigned char *)guard, "Upper guard word", file, line);
 		}
-		errors |= HeapAssert(n->GetPrev() == prev, (unsigned char *)n, "Linked list", 0);
+		errors |= HeapAssert(n->GetPrev() == prev, (unsigned char *)n, "Linked list", file, line);
 		prev = n;
 		if (n->IsFree())
 			n->IsChecked = true;
@@ -466,7 +450,7 @@ void memMemoryAllocator::ReportCurrentLeaks()
 }
 
 // 0x00576A10
-memMemoryAllocator::memMemoryAllocator() : Heap(0), HeapSize(0), LockCount(0), LowWater(0),
+memMemoryAllocator::memMemoryAllocator() : Heap(0), HeapSize(0), LowWater(0),
 	Small8(8), Small12(12), Small16(16), Small32(32), Small48(48), Small64(64)
 {
 	Next = First;
@@ -485,12 +469,9 @@ memMemoryAllocator::memMemoryAllocator() : Heap(0), HeapSize(0), LockCount(0), L
 // 0x00576B40
 void *memMemoryAllocator::Allocate(unsigned int size, bool isArray, const char *file, int line)
 {
-	if (LockCount)
-		BlockError();
-
 	if (++AllocCount == BreakAllocId) {
 		Displayf("Break on -allocid=%d", AllocCount);
-		DEBUG_BREAK();
+		__debugbreak();
 	}
 	if (!AllocCount)
 		Warningf("Wow, just did about four billion allocations... (wrapped %d time(s))", ++AllocCountWraps);
@@ -575,10 +556,7 @@ void *memMemoryAllocator::Allocate(unsigned int size, bool isArray, const char *
 
 	if (CheckAlloc) {
 		unsigned int *guard = (unsigned int *)block;
-		unsigned int **frame;
-		__asm mov frame, ebp
 		block += sizeof(node);
-		guard[0] = (*frame)[1];
 		guard[1] = LowerGuard;
 		*(unsigned int *)((char *)guard + size - 4) = UpperGuard;
 	}
@@ -589,8 +567,6 @@ void *memMemoryAllocator::Allocate(unsigned int size, bool isArray, const char *
 // 0x00576E90
 void memMemoryAllocator::Free(void *block, bool isArray)
 {
-	if (LockCount)
-		BlockError();
 	if (!block)
 		return;
 	if (Small8.Free(block, this) || Small12.Free(block, this) || Small16.Free(block, this)
@@ -716,19 +692,6 @@ void *memSmallocator::Allocate(memMemoryAllocator *heap)
 	return chunk2->GetBlocks();
 }
 
-// 0x005772A0
-static void *CheckWatchList(void *block)
-{
-	for (unsigned int i = 0; i < 32 && WatchList[i]; i++) {
-		if (WatchList[i] == block) {
-			Displayf("Allocation on watch list hit - 0x%08X  ", block);
-			DEBUG_BREAK();
-			break;
-		}
-	}
-	return block;
-}
-
 // AddressSanitizer has to see each block, so a build with it does without the heap of the game.
 #ifdef __SANITIZE_ADDRESS__
 #include <stdlib.h>
@@ -743,7 +706,7 @@ void *operator new(unsigned int size)
 {
 	if (AllocateHook)
 		return AllocateHook(size, 16);
-	return CheckWatchList(memMemoryAllocator::GetCurrent()->Allocate(size, false, "stlunknown", -1));
+	return memMemoryAllocator::GetCurrent()->Allocate(size, false, "stlunknown", -1);
 }
 
 // 0x00577310
@@ -751,7 +714,7 @@ void *operator new(unsigned int size, const char *file, int line)
 {
 	if (AllocateHook)
 		return AllocateHook(size, 16);
-	return CheckWatchList(memMemoryAllocator::GetCurrent()->Allocate(size, false, file, line));
+	return memMemoryAllocator::GetCurrent()->Allocate(size, false, file, line);
 }
 
 // 0x00577350

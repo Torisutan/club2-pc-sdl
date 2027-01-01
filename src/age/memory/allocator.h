@@ -42,7 +42,6 @@ class memMemoryAllocator {
 public:
 	memMemoryAllocator();
 	virtual ~memMemoryAllocator();
-	virtual void BlockError();
 
 	void Init(void *heap, unsigned int size, bool useNodes, bool checkAlloc);
 	void Kill();
@@ -138,7 +137,6 @@ private:
 	unsigned int HeapSize;                               // +0x0C
 	unsigned int HeapOffset;                             // +0x10
 	int Unknown14;                                       // +0x14
-	int LockCount;                                       // +0x18
 	void *LowWater;                                      // +0x1C, blocks below it are not used again
 	bool UseNodes;                                       // +0x20, without them no block can be freed
 	bool Initialized;                                    // +0x21

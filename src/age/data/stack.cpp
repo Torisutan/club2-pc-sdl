@@ -117,15 +117,6 @@ void datStack::DoTraceback(int length, StackFrame *frame, FILE *file, const char
 	}
 }
 
-// Only assembler can read ebp.
-// 0x006178E0
-void datStack::Traceback(int length, FILE *file)
-{
-	StackFrame *frame;
-	__asm mov frame, ebp
-	DoTraceback(length, frame, file, "\n");
-}
-
 // 0x00617910
 int datStack::ExceptionFilter(_EXCEPTION_POINTERS *exception)
 {
