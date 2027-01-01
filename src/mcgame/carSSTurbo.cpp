@@ -211,7 +211,7 @@ void carSSTurbo::Update()
 {
 	gfxViewport *viewport = 0;
 	camViewCS *view = 0;
-	if (Player != -1 && CurrentRace.Players[Player].View != -1) {
+	if (Player != -1 && CurrentRace.Players[Player].Unknown20 != -1) {
 		view = GetPlayer(Player)->GetCamera()->View;
 		viewport = GetPlayer(Player)->GetCamera()->Viewport;
 	}
@@ -232,8 +232,8 @@ void carSSTurbo::Update()
 
 		if (viewport && view) {
 			Blur = BlurStartAmount;
-			if (ShowBlur && CurrentRace.Players[Player].View >= 0)
-				mcTurboBlur::Instance->Amounts[CurrentRace.Players[Player].View] = 1.0f - Blur;
+			if (ShowBlur && CurrentRace.Players[Player].Unknown20 >= 0)
+				mcTurboBlur::Instance->Amounts[CurrentRace.Players[Player].Unknown20] = 1.0f - Blur;
 			if (FOV != TurboFOV)
 				Approach(FOV, TurboFOV, TurboFOV / FovOutTime, datTimeManager::GetSeconds());
 		}
@@ -279,8 +279,8 @@ void carSSTurbo::Update()
 		if (viewport && view) {
 			if (Blur != 1.0f) {
 				Blur += (1.0f - Blur) * (1.0f / BlurOffTime) * datTimeManager::GetSeconds();
-				if (CurrentRace.Players[Player].View >= 0)
-					mcTurboBlur::Instance->Amounts[CurrentRace.Players[Player].View] = 1.0f - Blur;
+				if (CurrentRace.Players[Player].Unknown20 >= 0)
+					mcTurboBlur::Instance->Amounts[CurrentRace.Players[Player].Unknown20] = 1.0f - Blur;
 			}
 			if (FOV != NormalFOV)
 				Approach(FOV, NormalFOV, TurboFOV / FovInTime, datTimeManager::GetSeconds());
