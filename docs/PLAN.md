@@ -95,6 +95,7 @@ Carried over from the Rayman ports:
 - [ ] compared by screenshot with the Phase 1 exe (kept as a binary, never as a switch)
 - [ ] Direct3D 9 deleted in the same merge
 - [ ] proof: scenarios unchanged, screenshots reviewed, frame time no worse than before
+- [ ] screenshots of our own renderer in the README, as soon as its picture is right
 
 ### Phase 3: the rest of the platform
 - [ ] keyboard, mouse, gamepads, force feedback; timers; files, settings and saves in a per-user folder
@@ -123,6 +124,7 @@ Carried over from the Rayman ports:
 - [ ] proof: scenarios and sweep against the 32-bit baseline; a LAN race between 32 and 64 bit
 
 ### Phase 7: player features
+- [ ] what the original has but cannot be reached: list in `docs/RESTORE.md`, the user decides what comes back, each behind a setting
 - [ ] widescreen with a correct interface, high resolutions; gamepad hotplug; port settings
 - [ ] high frame rates: what depends on the frame time beyond what the original meant
 - [ ] proof: scenarios unchanged with every feature off
@@ -138,6 +140,8 @@ Carried over from the Rayman ports:
   `tools/regress.py build/retail/mc2.exe --save=build/reference`, ours against them with `--against=build/reference`.
 - **Decompilation:** ported up to `7bf2771`: 22 finished functions and 20 better drafts. 423 drafts are left.
   What it commits after that is ported the same way, by function, each finished one checked against the retail code.
+- **Linux:** the retail harness runs under Wine (`"launcher": ["wine"]` in `local.json`, with a virtual desktop) and gives the lines of Windows in all six
+  scenarios, every frame. So the slow tests can run there.
 - **Retail:** `build/retail/mc2.exe` is a copy that imports `hook.dll`. The DLL holds the same two sources as our builds; the names of the engine get their
   addresses from the operands of our functions that have the retail code. All six scenarios give the same lines in two runs.
 - **Races by argument:** `-nofe -level=CITY -race=NAME`. Main reads `NAME.rinf` before the archive is open, so the runner puts it into the folder of the run;
