@@ -241,7 +241,6 @@ void mcLayer::DisplayLoadingScreen(char text, bool nextRace)
 			}
 			if (bitmap)
 				gfxPipeline::CopyBitmap((gfxPipeline::m_iWidth - bitmap->Width) >> 1, (gfxPipeline::m_iHeight - bitmap->Height) >> 1, bitmap);
-			image->Release();
 		}
 
 		txtFormat format;
@@ -279,6 +278,8 @@ void mcLayer::DisplayLoadingScreen(char text, bool nextRace)
 		gfxEndFrame();
 		FUN_005c3560();
 	}
+	if (image)
+		image->Release();
 
 	txtFreeFontTex(font);
 	if (hasStrings)
