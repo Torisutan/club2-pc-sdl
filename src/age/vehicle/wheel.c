@@ -117,11 +117,11 @@ void vehWheel::CalcSuspensionForce(float disp, bool hit, float cosAngle, float b
 }
 
 
-float vehWheel::WeatherFriction = 1.0f;
+float vehWheel::WeatherFriction = 1.0f;                 // 0x00673E4C
 
-static float MinNormalY = 0.17f; // on steeper ground the tires have no grip
+static float MinNormalY = 0.17f;                         // 0x00673E50, on steeper ground the tires have no grip
 
-static float BumpSpeedPower = 0.25f;
+static float BumpSpeedPower = 0.25f;                     // 0x00673E54
 
 static float TireRelaxRate = 0.1f;	// 0x00673E58
 
@@ -697,7 +697,7 @@ void vehWheel::ComputeDwtdw(float torque, float *slope, float *limit, float *sli
 
 	if (Hit) {
 		Vector3 velocity;
-		InertialCS->GetLocalFilteredVelocity(Contact.Position, velocity);
+		InertialCS->GetLocalFilteredVelocity2(Contact.Position, velocity);
 		phCollider *collider = PHLEVEL->GetCollider(Contact.Inst->LevelIndex);
 		if (collider) {
 			Vector3 groundVelocity;
@@ -770,7 +770,7 @@ void vehWheel::ComputeDwtdw(float torque, float *slope, float *limit, float *sli
 			grips = true;
 			tireSlope = gripSlope;
 		} else {
-			maxSlope = 1.0f / OptimumSlipPercent / speed * SuspensionForce * friction * Radius * Radius;
+			maxSlope = (((1.0f / OptimumSlipPercent) / speed) * SuspensionForce * friction) * Radius * Radius;
 			if (gripSlope <= maxSlope) {
 				grips = true;
 				tireSlope = gripSlope;

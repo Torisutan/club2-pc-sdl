@@ -13,8 +13,8 @@
 extern datCallbackArray ResetCallbacks;                  // our name
 
 gfxViewport *gfxViewport::First;
-Matrix44 gfxViewport::CullNear;
-Matrix44 gfxViewport::CullFar;
+Matrix44 gfxViewport::CullNear;                         // 0x0085B220
+Matrix44 gfxViewport::CullFar;                          // 0x0085B260
 
 // 0x005FA3C0
 gfxViewport::~gfxViewport()

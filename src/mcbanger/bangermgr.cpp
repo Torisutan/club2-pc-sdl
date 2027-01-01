@@ -20,8 +20,8 @@
 
 
 int Unknown00662804 = 500;                               // how many bangers are checked in a frame
-bool Unknown00662808 = true;
-bool Unknown006968B4;                                    // updates all of them, a guess
+bool Unknown00662808 = true;                             // 0x00662808
+bool Unknown006968B4;                                    // 0x006968B4, updates all of them, a guess
 mcBangerManager *mcBangerManager::Instance;
 
 // 0x00477F70

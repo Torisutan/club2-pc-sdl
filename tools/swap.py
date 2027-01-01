@@ -6,7 +6,7 @@ Every function of the source that has another code than the retail program is a 
 in groups; a group that changes the lines is split until the guilty ones are alone. Needs build/retail (tools/retail.py), build/vc7 (tools/vc7.py) and retail's lines in build/reference (regress.py --save).
 Our code is linked here, to retail's functions and data: a draft calls what the retail program calls.
 """
-import concurrent.futures, pathlib, struct, sys
+import concurrent.futures, pathlib, re, struct, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import regress, retail, vc7
@@ -36,6 +36,11 @@ class Program:
         for symbol in symbols.values():
             if symbol[2] > 0:
                 self.defined.setdefault(self.key(path, symbol), (path, symbol))
+        for name, address in re.findall(r"^[^\n/(]*?([\w:]+)(?:\[[^;=\n]*)?(?: = [^;\n]*)?;[ \t]*// 0x([0-9A-F]{8})", path.read_text("latin-1"), re.M):
+            begin = "?" + "@".join(reversed(name.split("::"))) + "@@"
+            for symbol in symbols.values():
+                if symbol[2] > 0 and (symbol[0].startswith(begin) or symbol[0] == "_" + name):
+                    self.vote(self.key(path, symbol), int(address, 16))
         tagged = {}
         for address, begin in retail.tags(path):
             tagged.setdefault(begin, []).append(address)
