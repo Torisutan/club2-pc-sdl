@@ -87,9 +87,10 @@ Carried over from the Rayman ports:
 - [x] the resource system removed (only a widget for developers sets `UseResources`; no `.rsc` or `.rnt` file ships)
 - [x] other unused parts removed (not in `gfx`, which Phase 2 replaces)
 - [x] arithmetic of `src/age/vector` in the order of the original compiler
-- [x] results of the C library (sine, power, ..) rounded where retail rounds them; the shared products of vectors and matrices in the order that
+- [x] results of the C library (sine, power, ..) in physics, cars, traffic and camera rounded where retail rounds them; the shared products of vectors and matrices in the order that
       retail uses most
 - [ ] the single products whose order in retail is another one, physics first (decision 3)
+- [ ] results of the C library in HUD, menus, drawing, editors and sound rounded where retail rounds them
 - [ ] a sweep that loads and runs all three cities at every time of day and weather, once under AddressSanitizer too
 - [ ] proof: scenarios and sweep equal retail in every field, with both compilers
 
