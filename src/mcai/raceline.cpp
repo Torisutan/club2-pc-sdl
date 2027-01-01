@@ -174,10 +174,8 @@ float DistanceToLine(const Vector3 &point, const Vector3 &direction, const Vecto
 void aiRaceLine::FUN_004b5610()
 {
 	if (HasLast && HasNext) {
-		float radius = (1.0f - TurnCos * 0.29289323f) * Place.RightRadius;
-		radius = Type == 2 ? radius : radius - 0.75f;
-		float lastRadius = LastRadius * 0.70710677f;
-		lastRadius = LastType == 2 ? lastRadius : lastRadius - 0.75f;
+		float radius = Type == 2 ? (1.0f - TurnCos * 0.29289323f) * Place.RightRadius : (1.0f - TurnCos * 0.29289323f) * Place.RightRadius - 0.75f;
+		float lastRadius = LastType == 2 ? LastRadius * 0.70710677f : LastRadius * 0.70710677f - 0.75f;
 		float nextRadius;
 		if (NextType == 2) {
 			if (HasThird)
@@ -339,7 +337,7 @@ bool IdealTurn(Vector3 &center, float &radius, Vector3 &tangent, const Vector3 &
 		return false;
 	}
 	center.AddScaled(corner, direction, second);
-	radius = length * second;
+	radius = direction.Dot(lastNormal) * second;
 	tangent.AddScaled(center, lastNormal, -radius);
 	return true;
 }
@@ -441,7 +439,7 @@ bool CurveToSegment(Vector3 &center, float &radius, const Vector3 &start, const 
 				tangent.Negate();
 			Vector3 offset;
 			offset.Subtract(position, end);
-			if (!SameSign(target.Dot(offset), target.Dot(tangent))) {
+			if (!SameSign(target.Dot(tangent), target.Dot(offset))) {
 				radius = pointRadius;
 				center.Set(pointCenter);
 			}
@@ -452,7 +450,7 @@ bool CurveToSegment(Vector3 &center, float &radius, const Vector3 &start, const 
 				tangent.Negate();
 			Vector3 offset;
 			offset.Subtract(position, start);
-			if (SameSign(target.Dot(offset), target.Dot(tangent))) {
+			if (SameSign(target.Dot(tangent), target.Dot(offset))) {
 				radius = pointRadius;
 				center.Set(pointCenter);
 			}
@@ -609,9 +607,7 @@ bool aiRaceLine::FUN_004b71d0()
 		offset.Add(Position);
 		Vector3 last;
 		last.Add(Vector3(Place.Center.x, 0.0f, Place.Center.y), vp);
-		float lastRadius = LastRadius + 1.0f;
-		if (lastRadius * lastRadius <= Position.FlatDist2(last) &&
-			Mag2(vp.x, vp.y, vp.z) >= offset.DotProduct(vp) && Mag2(vp.x, vp.y, vp.z) >= offset.Dot(vp)) {
+		if (!(Position.FlatDist2(last) < (LastRadius + 1.0f) * (LastRadius + 1.0f) || offset.Dot(vp) > vp.Mag2() || offset.Dot(vp) > vp.Mag2())) {
 			Vector3 normal(up.z, up.y, -up.x);
 			float side = offset.Dot(normal);
 			if (side > radius)
@@ -658,10 +654,10 @@ bool aiRaceLine::FUN_004b74e0()
 	Vector3 corner(Place.Center.x, 0.0f, Place.Center.y);
 	Vector3 target;
 	target.AddScaled(Vector3(Place.Center.x, 0.0f, Place.Center.y), inside, Place.RightRadius);
-	float side = Place.RightRadius * 0.579828f;
 	if (point.Dot(inside) > 0.0f)
-		side = -side;
-	point.AddScaled(corner, point, side);
+		point.AddScaled(corner, point, -Place.RightRadius * 0.579828f);
+	else
+		point.AddScaled(corner, point, Place.RightRadius * 0.579828f);
 	point.AddScaled(up, 60.0f);
 	Vector3 offset;
 	offset.Subtract(Position, corner);
@@ -795,6 +791,12 @@ bool aiRaceLine::FUN_004b7b00(Vector3 &direction, const Vector3 &position)
 }
 
 
+// Keeps a radius above the one of a curvature. Our guess of an inline function.
+inline float HoldRadius(float radius, float limit)
+{
+	return 1.0f / Clamp(1.0f / radius, -limit, limit);
+}
+
 // 0x004B7C10
 void aiRaceLine::Drifts(bool &innerFound, float &innerRadius, bool &outerFound, float &outerRadius)
 {
@@ -836,7 +838,9 @@ void aiRaceLine::Drifts(bool &innerFound, float &innerRadius, bool &outerFound, 
 	float outerDistance = DistanceLineToPoint(PoFar, offset, Position);
 	offset.Subtract(Ci, PiFar);
 	float innerDistance = DistanceLineToPoint(PiFar, offset, Position);
-	offset.Add(Vector3(Place.Center.x, 0.0f, Place.Center.y), vp);
+	Vector3 corner;
+	SetFlat(corner, Place.Center);
+	offset.Add(corner, vp);
 	if (Position.Dist2(offset) > LastRadius * LastRadius) {
 		float share = outerDistance / (innerDistance + outerDistance);
 		float edge = share > 0.5f ? 1.0f - share : share;
@@ -860,7 +864,7 @@ void aiRaceLine::Drifts(bool &innerFound, float &innerRadius, bool &outerFound, 
 		float sideCurvature = atSide ? 0.5f / sideRadius : 0.0f;
 		float hitCurvature = hit ? 1.25f / radius : 0.0f;
 		radius = 1.0f / (hitCurvature + sideCurvature + turnCurvature);
-		radius = 1.0f / Clamp(1.0f / radius, -MaxCurvature, MaxCurvature);
+		radius = HoldRadius(radius, MaxCurvature);
 		if (radius > 0.0f) {
 			if (!Left) {
 				outerFound = true;
@@ -1229,15 +1233,15 @@ void aiRaceLine::FindCorridor(bool &innerFound, float &innerRadius, Vector3 &inn
 	}
 	Vector3 normal(-(Ci.z - Pi.z), 0.0f, Ci.x - Pi.x);
 	float line = FlatDot(normal, Ci);
-	Vector3 corner(Place.Center.x, 0.0f, Place.Center.y);
-	if (SameSign(FlatDot(normal, corner) - line, FlatDot(normal, Ni) - line)) {
-		Vector3 end;
-		end.Subtract(Ci, Ni);
-		end.Scale(2.0f);
-		end.Add(Ci);
+	Vector3 point;
+	point.Set(Place.Center.x, 0.0f, Place.Center.y);
+	if (SameSign(FlatDot(normal, point) - line, FlatDot(normal, Ni) - line)) {
+		point.Subtract(Ci, Ni);
+		point.Scale(2.0f);
+		point.Add(Ci);
 		Vector3 center;
 		float radius;
-		if (CurveToSegment(center, radius, end, Ni, Position, Direction, Left, true)) {
+		if (CurveToSegment(center, radius, point, Ni, Position, Direction, Left, true)) {
 			DrawCircle(radius, center);
 			if (!innerFound || fabsf(radius) < fabsf(innerRadius)) {
 				innerFound = true;
@@ -1374,10 +1378,10 @@ bool aiRaceLine::FUN_004b99e0()
 			float distance = tangent.Dist(center);
 			float turnRadius = fabsf(IdealRadius);
 			nextRadius = fabsf(nextRadius);
-			if (turnRadius + nextRadius > distance) {
+			if (nextRadius + turnRadius > distance) {
 				if (turnRadius > nextRadius)
 					turnRadius = Max(distance - nextRadius - 1.0f, nextRadius);
-				if (turnRadius + nextRadius > distance) {
+				if (nextRadius + turnRadius > distance) {
 					float t = (distance - turnRadius - nextRadius) / (turnRadius * -0.66f - nextRadius * 0.34f);
 					turnRadius *= 1.0f - 0.66f * t;
 					nextRadius *= 1.0f - t * 0.34f;
@@ -1405,8 +1409,7 @@ bool aiRaceLine::FUN_004b99e0()
 	if (OuterDrifts && DrawOuterDrift)
 		DrawCircle(OuterDriftRadius, curveCenter);
 
-	bool inside = IsLeftOfLine(Co, No, Position);
-	inside = Left ? inside : !inside;
+	bool inside = Left ? IsLeftOfLine(Co, No, Position) : !IsLeftOfLine(Co, No, Position);
 	if (inside) {
 		tangent.Subtract(Co, No);
 		tangent.Scale(2.0f);
@@ -1420,7 +1423,7 @@ bool aiRaceLine::FUN_004b99e0()
 		float radius;
 		inside = IsLeftOfLine(No, To, Position) ? Left : !Left;
 		if (inside) {
-				tangent.Subtract(To, No);
+			tangent.Subtract(To, No);
 			tangent.Scale(2.0f);
 			tangent.Add(To);
 			bool found = CurveToSegment(curveCenter, radius, No, tangent, Position, Direction, !Left, false);
@@ -1432,14 +1435,13 @@ bool aiRaceLine::FUN_004b99e0()
 					ExitFound = true;
 				} else {
 					float exit = 1.0f / ExitRadius;
-					float t = Clamp((150.0f - Co.Dist(No)) * 0.01f, 0.0f, 1.0f);
+					ExitRadius = 1.0f / Lerp(Clamp((150.0f - Co.Dist(No)) * 0.01f, 0.0f, 1.0f), exit, 1.0f / radius);
 					ExitFound = true;
-					ExitRadius = 1.0f / Lerp(t, exit, 1.0f / radius);
 				}
 			}
 		} else if (UseThird && !ThirdSameTurn && fabsf(ThirdCos) < 0.7f) {
 			center.Set(Ni);
-				tangent.Subtract(Co, center);
+			tangent.Subtract(Co, center);
 			tangent.Scale(2.0f);
 			tangent.Add(Co);
 			if (CurveToSegment(curveCenter, radius, tangent, center, Position, Direction, !Left, true)) {

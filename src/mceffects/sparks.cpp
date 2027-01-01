@@ -407,15 +407,19 @@ void DrawSparks()
 			screen.x *= invW;
 			screen.y *= invW;
 			Vector3 move;
+			float length;
 			if (spark->Flags & mcSpark::FLAG_NEW) {
 				spark->Screen.x = screen.x;
 				spark->Screen.y = screen.y;
 				spark->Flags &= ~mcSpark::FLAG_NEW;
-				move.Set(0.0f, 0.0f, 0.0f);
+				move.x = 0.0f;
+				length = 0.0f;
 			} else {
-				move.Set(screen.x - spark->Screen.x, screen.y - spark->Screen.y, 0.0f);
+				move.x = screen.x - spark->Screen.x;
+				length = screen.y - spark->Screen.y;
 			}
-			float length = sqrtf(move.x * move.x + move.y * move.y) * screen.w * 10.0f;
+			move.y = length;
+			length = sqrtf(move.x * move.x + length * length) * screen.w * 10.0f;
 			if (length < -200.0f)
 				length = -200.0f;
 			else if (length > 200.0f)

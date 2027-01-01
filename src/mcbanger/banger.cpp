@@ -246,15 +246,15 @@ void mcBangerFixed::AddParticles(int index, float strength)
 		if (color.z > 1.0f)
 			color.z = 1.0f;
 
-		mcBangerBirthRule *rule = type->BirthRules[index];
-		float emissive = rule->Emissive;
+		float emissive = type->BirthRules[index]->Emissive;
 		color.x += (1.0f - color.x) * emissive;
 		color.y += (1.0f - color.y) * emissive;
 		color.z += (1.0f - color.z) * emissive;
-		oldBirth = rule->GetColorBirth();
-		oldDeath = rule->GetColorDeath();
+		oldBirth = type->BirthRules[index]->GetColorBirth();
+		oldDeath = type->BirthRules[index]->GetColorDeath();
 		birth.Set(oldBirth.x * color.x, oldBirth.y * color.y, oldBirth.z * color.z, oldBirth.w);
 		death.Set(oldDeath.x * color.x, oldDeath.y * color.y, oldDeath.z * color.z, oldDeath.w);
+		mcBangerBirthRule *rule = type->BirthRules[index];
 		rule->SetColorBirth(birth);
 		rule->SetColorDeath(death);
 		rule->ComputeColor();
@@ -324,9 +324,7 @@ void mcBanger::AddParticles(int index, float strength)
 		matrix = &Matrix;
 	} else {
 		// where it stood, without its rotation
-		start.d.x = Unknown44;
-		start.d.y = Unknown42 * 0.01f - 200.0f;
-		start.d.z = Unknown48;
+		start.d.Set(Unknown44, Unknown42 * 0.01f - 200.0f, Unknown48);
 		start.a.Set(1.0f, 0.0f, 0.0f);
 		start.b.Set(0.0f, 1.0f, 0.0f);
 		start.c.Set(0.0f, 0.0f, 1.0f);
@@ -380,7 +378,9 @@ void mcBanger::AddParticles(int index, float strength)
 		}
 		Vector4 color;
 		color = lit ? ambient : LEVEL->Conditions.AmbientLight;
-		color.Set(color.x * 1.5f, color.y * 1.5f, color.z * 1.5f, color.w);
+		color.x *= 1.5f;
+		color.y *= 1.5f;
+		color.z *= 1.5f;
 		if (color.x > 1.0f)
 			color.x = 1.0f;
 		if (color.y > 1.0f)
@@ -388,18 +388,20 @@ void mcBanger::AddParticles(int index, float strength)
 		if (color.z > 1.0f)
 			color.z = 1.0f;
 
-		mcBangerBirthRule *rule = type->BirthRules[index];
-		float emissive = rule->Emissive;
+		float emissive = type->BirthRules[index]->Emissive;
 		color.x += (1.0f - color.x) * emissive;
 		color.y += (1.0f - color.y) * emissive;
 		color.z += (1.0f - color.z) * emissive;
 		color.w += (1.0f - color.w) * emissive;
-		oldBirth = rule->GetColorBirth();
-		oldDeath = rule->GetColorDeath();
+		oldBirth = type->BirthRules[index]->GetColorBirth();
+		oldDeath = type->BirthRules[index]->GetColorDeath();
 		Vector4 birth;
-		birth.Set(color.x, color.y, color.z, oldBirth.w);
+		birth = color;
+		birth.w = oldBirth.w;
 		Vector4 death;
-		death.Set(color.x, color.y, color.z, oldDeath.w);
+		death = color;
+		death.w = oldDeath.w;
+		mcBangerBirthRule *rule = type->BirthRules[index];
 		rule->SetColorBirth(birth);
 		rule->SetColorDeath(death);
 		rule->ComputeColor();

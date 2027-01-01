@@ -116,11 +116,11 @@ bool aiFeedView::Crosses(int zone, const Vector2 &from, const Vector2 &to)
 	Vector2 offset, direction;
 	offset.Subtract(circle.Center, from);
 	direction.Subtract(to, from);
-	float part = offset.Dot(direction) / direction.Mag2();
+	float part = (direction.x * offset.x + direction.y * offset.y) / direction.Mag2();
 	if (fabsf(part) <= 1.0f) {
-		direction.Scale(part);
-		direction.Add(from);
-		if (direction.Dist2(circle.Center) < circle.Radius * circle.Radius)
+		Vector2 point;
+		point.Set(from.x + direction.x * part, from.y + direction.y * part);
+		if (point.Dist2(circle.Center) < circle.Radius * circle.Radius)
 			return true;
 	}
 	return false;

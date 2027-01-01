@@ -264,7 +264,7 @@ void mcCullable::UpdateLod()
 	float dy = center.y - camera.y;
 	float dz = center.z - camera.z;
 	float range = GetRadius() + distance;
-	Lod = dx * dx + dy * dy + dz * dz < range * range ? 0 : 1;
+	Lod = dx * dx + dy * dy + dz * dz < range * range ? false : true;
 }
 
 // 0x005172C0

@@ -155,11 +155,13 @@ int Stream::Read(void *data, int size)
 	int total = 0;
 	if (!CurrentBufferSize && CurrentBufferOffset && Flush() < 0)
 		return -1;
+	int copied = 0;
 	if (size > CurrentBufferSize - CurrentBufferOffset) {
 		if (CurrentBufferSize != CurrentBufferOffset) {
 			memcpy(data, Buffer + CurrentBufferOffset, CurrentBufferSize - CurrentBufferOffset);
 			data = (char *)data + (CurrentBufferSize - CurrentBufferOffset);
 			size -= CurrentBufferSize - CurrentBufferOffset;
+			copied = CurrentBufferSize - CurrentBufferOffset;
 			total = CurrentBufferSize - CurrentBufferOffset;
 			CurrentBufferOffset = CurrentBufferSize;
 		}
@@ -170,7 +172,7 @@ int Stream::Read(void *data, int size)
 			if (count < 0)
 				return -1;
 			CurrentFileOffset += count;
-			return total + count;
+			return copied + count;
 		}
 		CurrentBufferSize = Methods->Read(Handle, Buffer, BufferSize);
 		CurrentBufferOffset = 0;

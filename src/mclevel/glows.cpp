@@ -451,13 +451,10 @@ void mcGlow::Add(const glowInstance &glow)
 	Glows[NumGlows].Scale = glow.Scale;
 	Glows[NumGlows].Intensity = glow.Intensity;
 	Glows[NumGlows].Distance = glow.Distance;
-	if (Glows[NumGlows].InCity) {
-		if (Glows[NumGlows].Flags & glowInstance::STAR)
-			NumCityStars++;
-	} else {
-		if (Glows[NumGlows].Flags & glowInstance::STAR)
-			NumStars++;
-	}
+	if (Glows[NumGlows].InCity && (Glows[NumGlows].Flags & glowInstance::STAR))
+		NumCityStars++;
+	else if (Glows[NumGlows].Flags & glowInstance::STAR)
+		NumStars++;
 	if (Glows[NumGlows].Flags & glowInstance::SOFT_GLOW)
 		NumSoftGlows++;
 	if (Glows[NumGlows].Flags & glowInstance::CONE)
@@ -1050,12 +1047,10 @@ void mcGlow::AddCityLight(const Matrix34 &matrix, const mcLightType *type, bool 
 		glow.Distance = glow.Matrix.d.Dist(Camera.d);
 	else
 		glow.Distance = 0.0f;
+	glow.SetOffsets(type->FlareOffset, type->GlowOffset, type->ConeOffset);
 	glow.SoftGlowColor = type->GlowColor;
 	glow.StarColor = type->FlareColor;
 	glow.ConeColor = type->ConeColor;
-	glow.ConeOffset = type->ConeOffset;
-	glow.SoftGlowOffset = type->GlowOffset;
-	glow.StarOffset = type->FlareOffset;
 	glow.ConeSize = type->ConeSize;
 	glow.Unknown94 = type->ConeSize;
 	glow.InCity = true;

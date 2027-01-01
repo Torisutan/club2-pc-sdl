@@ -37,29 +37,26 @@ bool SphereTouchesPolygon(const Vector3 &center, float radius, int numVerts, con
 		return false;
 	if (distance > radius)
 		return false;
-	int *side = sides;
-	for (int i = 0; i < numVerts; i++, side++) {
-		const Vector3 &vert = verts[i];
-		const Vector3 &next = verts[(i + 1) % numVerts];
+	for (int i = 0; i < numVerts; i++) {
 		Vector3 toCenter;
-		toCenter.Subtract(center, vert);
+		toCenter.Subtract(center, verts[i]);
 		Vector3 edge;
-		edge.Subtract(next, vert);
+		edge.Subtract(verts[(i + 1) % numVerts], verts[i]);
 		Vector3 inward;
 		inward.Cross(normal, edge);
 		if (toCenter.Dot(inward) >= 0.0f) {
-			*side = INSIDE;
+			sides[i] = INSIDE;
 			outside = false;
 		} else {
-			*side = EDGE;
+			sides[i] = EDGE;
 			inside = false;
 			if (edge.Dot(toCenter) < 0.0f) {
-				*side = BEFORE;
+				sides[i] = BEFORE;
 			} else {
 				Vector3 fromNext;
-				fromNext.Subtract(center, next);
+				fromNext.Subtract(center, verts[(i + 1) % numVerts]);
 				if (fromNext.Dot(edge) > 0.0f) {
-					*side = AFTER;
+					sides[i] = AFTER;
 				} else {
 					// The height of the triangle of the edge and the center.
 					float a = toCenter.Mag2();
@@ -79,12 +76,13 @@ bool SphereTouchesPolygon(const Vector3 &center, float radius, int numVerts, con
 			if (sides[i] == AFTER && sides[(i + 1) % numVerts] == BEFORE)
 				break;
 		}
-		float distance2 = verts[(i + 1) % numVerts].Dist2(center);
-		return radius * radius >= distance2;
+		Vector3 toCorner;
+		toCorner.Subtract(verts[(i + 1) % numVerts], center);
+		return Mag2(toCorner.x, toCorner.y, toCorner.z) <= radius * radius;
 	}
 	Vector3 offset;
 	offset.Subtract(center, verts[0]);
-	if (fabsf(normal.Dot(offset)) > radius)
+	if (fabsf(normal.DotProduct(offset)) > radius)
 		return false;
 	return true;
 }
@@ -266,7 +264,8 @@ void mcOccluderSystem::Update(const Vector3 &position, const Vector3 &direction,
 		if (distance <= 1.0f)
 			distance = DEFAULT_ACTIVATE_DISTANCE;
 		if (poly->IsTouched(from, distance)) {
-			Volumes[view][count].NumPlanes = 0;
+			mcOccluderVolume *volume = &Volumes[view][count];
+			volume->NumPlanes = 0;
 			int numInFront = 0;
 			for (int j = 0; j < numVerts; j++) {
 				Vector3 toCamera;
@@ -283,11 +282,11 @@ void mcOccluderSystem::Update(const Vector3 &position, const Vector3 &direction,
 				Vector3 b = Polys[i].GetVert(next);
 				if (a.y < LowestY && b.y < LowestY)
 					continue;
-				AddPlane(numPlanes, &Volumes[view][count], from, b, a);
+				AddPlane(numPlanes, volume, from, b, a);
 				numPlanes++;
 			}
-			Volumes[view][count].Polygon = poly;
-			Volumes[view][count].NumPlanes = numPlanes;
+			volume->Polygon = poly;
+			volume->NumPlanes = numPlanes;
 			count++;
 		}
 	}

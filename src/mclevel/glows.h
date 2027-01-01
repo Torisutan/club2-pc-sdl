@@ -47,6 +47,14 @@ struct glowInstance {
 
 	glowInstance();                                      // 0x0051B2F0
 
+	// Our name.
+	void SetOffsets(float star, float softGlow, float cone)
+	{
+		ConeOffset = cone;
+		SoftGlowOffset = softGlow;
+		StarOffset = star;
+	}
+
 	Matrix34 Matrix;                                     // +0x00
 	bool Directional;                                    // +0x30, not seen from behind
 	bool GrowsWithDistance;                              // +0x31, a guess

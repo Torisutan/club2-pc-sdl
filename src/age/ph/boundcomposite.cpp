@@ -508,9 +508,7 @@ int phBoundComposite::FindIntersections(const phSegment *segment, phIntersection
 		if (Bounds[i]) {
 			phSegment local;
 			phIntersection hits[2];
-			const Matrix34 &matrix = Matrices[i];
-			matrix.UnTransform(segment->StartPos, local.StartPos);
-			matrix.UnTransform(segment->EndPos, local.EndPos);
+			segment->UnTransform(Matrices[i], local);
 			int count = Bounds[i]->FindIntersections(&local, &hits[0], &hits[1]);
 			if (count && isAny)
 				return 1;

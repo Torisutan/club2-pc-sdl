@@ -189,10 +189,9 @@ void mcPickUpManager::TestOpponent(int opponent)
 		mcRacer *racer = OPPONENTMGR->GetOpponent(opponent);
 		mcCar *car = racer->GetCar();
 		int powerUp = car->Pickups->Powerup;
-		carNitro *nitro = car->GetSim()->Nitro;
 		bool hasPowerUp = powerUp != mcCarPickups::NoPowerup;
 		bool nitroFull = false;
-		if (nitro && nitro->Charges >= nitro->MaxCharges) {
+		if (car->GetSim()->Nitro && car->GetSim()->Nitro->Charges >= car->GetSim()->Nitro->MaxCharges) {
 			nitroFull = true;
 			if (hasPowerUp)
 				return;
@@ -236,10 +235,9 @@ void mcPickUpManager::TestPlayer(int player)
 		mcRacer *racer = GetPlayer(player);
 		mcCar *car = racer->GetCar();
 		int powerUp = car->Pickups->Powerup;
-		carNitro *nitro = car->GetSim()->Nitro;
 		bool hasPowerUp = powerUp != mcCarPickups::NoPowerup;
 		bool nitroFull = false;
-		if (nitro && nitro->Charges >= nitro->MaxCharges) {
+		if (car->GetSim()->Nitro && car->GetSim()->Nitro->Charges >= car->GetSim()->Nitro->MaxCharges) {
 			nitroFull = true;
 			if (hasPowerUp)
 				return;

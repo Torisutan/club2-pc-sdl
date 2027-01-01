@@ -304,10 +304,12 @@ int FindNodePath(unsigned short node, const unsigned short *ends, int numEnds, u
 {
 	path[0] = node;
 	int numRails = RAILNETWORK->GetNode(node)->NumRails;
-	unsigned short firstRail = RAILNETWORK->GetNode(node)->FirstRail;
 	bool found = false;
-	for (unsigned short i = 0; i < numRails; i++) {
-		aiRail *rail = RAILNETWORK->GetRail((unsigned short)(firstRail + i));
+	unsigned short i = 0;
+	unsigned short firstRail = RAILNETWORK->GetNode(node)->FirstRail;
+	for (; i < numRails; i++) {
+		unsigned short index = firstRail + i;
+		aiRail *rail = RAILNETWORK->GetRail(index);
 		unsigned short next = rail->StartNode == path[0] ? rail->EndNode : rail->StartNode;
 		if (!(rail->Flags & aiRail::FLAG_SIDEWALK) && RAILNETWORK->GetNode(next)->Flags & aiRailNode::FLAG_MARKED) {
 			for (unsigned short j = 0; j < numEnds && !found; j++) {

@@ -90,12 +90,11 @@ void mcLight::Draw(float brightness, bool isNear)
 {
 	Vector4 glowColor = Type->GlowColor;
 	Vector4 flareColor = Type->FlareColor;
-	Vector4 color;
-	color.Scale(glowColor, brightness);
-	Type->GlowColor = color;
-	Vector4 color2;
-	color2.Scale(flareColor, brightness);
-	Type->FlareColor = color2;
+	Vector4 litGlowColor, litFlareColor;
+	litGlowColor.Scale(glowColor, brightness);
+	litFlareColor.Scale(flareColor, brightness);
+	Type->GlowColor = litGlowColor;
+	Type->FlareColor = litFlareColor;
 	Matrix34 matrix;
 	matrix.Identity();
 	matrix.d = Position;

@@ -50,36 +50,38 @@ bool netIO::Open(int)
 	char name[64];
 	gethostname(name, sizeof(name));
 	LocalAddress.IP = inet_addr(name);
-	if (LocalAddress.IP == INADDR_NONE) {
+	if (LocalAddress.IP != INADDR_NONE) {
+		LocalAddress.Family = AF_INET;
+	} else {
 		hostent *host = gethostbyname(name);
 		if (host) {
 			LocalAddress.Family = host->h_addrtype;
 			memcpy(&LocalAddress.IP, host->h_addr_list[0], host->h_length);
 		}
-	} else {
-		LocalAddress.Family = AF_INET;
 	}
 
 	// Meant to try ten ports, but the limit moves along with the port.
-	netAddress address;
-	if (datRegress::IsActive())
-		address.IP = htonl(INADDR_LOOPBACK);
+	sockaddr_in address;
+	memset(&address, 0, sizeof(address));
+	address.sin_family = AF_INET;
+	address.sin_addr.s_addr = datRegress::IsActive() ? htonl(INADDR_LOOPBACK) : INADDR_ANY;
 	for (unsigned short port = Port; port < port + 10; port++) {
-		address.SetPort(port);
-		if (bind(Socket, (sockaddr *)&address, sizeof(address)) != SOCKET_ERROR) {
+		address.sin_port = SwapBytes(port);
+		if (bind(Socket, (sockaddr *)&address, sizeof(address)) == SOCKET_ERROR) {
+			if (port == port + 9) {
+				Errorf("bind failed");
+				closesocket(Socket);
+				CloseWinSock();
+				State = STATE_FAILED;
+				return false;
+			}
+			Warningf("Failed to bind on port %d", port);
+		} else {
 			char string[32];
 			LocalAddress.Set(LocalAddress.GetIP(), port);
 			Displayf("I am at %s", LocalAddress.GetString(string));
 			break;
 		}
-		if (port == port + 9) {
-			Errorf("bind failed");
-			closesocket(Socket);
-			CloseWinSock();
-			State = STATE_FAILED;
-			return false;
-		}
-		Warningf("Failed to bind on port %d", port);
 	}
 
 	int broadcast = 1;

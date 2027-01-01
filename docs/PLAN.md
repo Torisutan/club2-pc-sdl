@@ -134,8 +134,11 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** the VC7 build against retail (Phase 0). The menu is equal in all 1,300 frames; the five drives depart in frames 21 to 26, before the start and with no
-  key pressed, in `cars` and `active` first. That looks like one cause. Retail's lines: `--save` from a run of `build/retail/mc2.exe`, then `--against`.
+- **Next:** the VC7 build against retail (Phase 0). The menu is equal in all 1,300 frames, the drives until frame 108 (police), 230 (battle), 350 (cruise),
+  502 (checkpoint) and 763 (motorcycle). `tools/swap.py` names the drafts at fault: our version of a function in the retail program. Retail's lines:
+  `tools/regress.py build/retail/mc2.exe --save=build/reference`, ours against them with `--against=build/reference`.
+- **Decompilation:** its working state of 2027-01-01 12:24, not committed there yet, is ported: 22 finished functions and 20 better drafts. 423 drafts are left.
+  What it commits later is ported the same way, by function, each finished one checked against the retail code.
 - **Retail:** `build/retail/mc2.exe` is a copy that imports `hook.dll`. The DLL holds the same two sources as our builds; the names of the engine get their
   addresses from the operands of our functions that have the retail code. All six scenarios give the same lines in two runs.
 - **Races by argument:** `-nofe -level=CITY -race=NAME`. Main reads `NAME.rinf` before the archive is open, so the runner puts it into the folder of the run;

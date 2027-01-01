@@ -389,14 +389,9 @@ void gfxGeometry::AddPs2Packet(int packet, unsigned int fvf, const void *vertice
 	Ps2Write[8] |= (p - Ps2Write) << 16;
 	if (fvf & 0xf) {
 		int destination = address + 4;
-		float x = 0.0f;
-		float y = 0.0f;
-		float z = 0.0f;
-		if (Ps2Sphere) {
-			x = ((float *)Ps2Sphere)[0];
-			y = ((float *)Ps2Sphere)[1];
-			z = ((float *)Ps2Sphere)[2];
-		}
+		Vector3 center(0.0f, 0.0f, 0.0f);
+		if (Ps2Sphere)
+			center.Set(*(const Vector3 *)Ps2Sphere);
 		if (Ps2PositionBits == 16) {
 			int fraction = Ps2PositionFraction;
 			int whole = 15 - fraction;
@@ -410,9 +405,9 @@ void gfxGeometry::AddPs2Packet(int packet, unsigned int fvf, const void *vertice
 			unsigned short *dest = (unsigned short *)p;
 			for (unsigned int i = 0; i < indexCount; i++) {
 				const Vector3 &position = *(const Vector3 *)GetVertexPart(vertices, indices[i], stride, 0);
-				dest[i * 4] = (position.x - x + (1 << whole)) * (1 << fraction);
-				dest[i * 4 + 1] = (position.y - y + (1 << whole)) * (1 << fraction);
-				dest[i * 4 + 2] = (position.z - z + (1 << whole)) * (1 << fraction);
+				dest[i * 4] = (position.x - center.x + (1 << whole)) * (1 << fraction);
+				dest[i * 4 + 1] = (position.y - center.y + (1 << whole)) * (1 << fraction);
+				dest[i * 4 + 2] = (position.z - center.z + (1 << whole)) * (1 << fraction);
 				dest[i * 4 + 3] = indices[i] & 0x8000;
 				if (matrixCount)
 					dest[i * 4 + 3] |= *(const int *)GetVertexPart(vertices, indices[i], stride, sizeof(Vector3));
@@ -421,9 +416,9 @@ void gfxGeometry::AddPs2Packet(int packet, unsigned int fvf, const void *vertice
 			*p++ = VifOffsetOff;
 			float offset = (1 << 23 - fraction) + (1 << whole);
 			*p++ = 0x68010028;
-			*(float *)p++ = offset - x;
-			*(float *)p++ = offset - y;
-			*(float *)p++ = offset - z;
+			*(float *)p++ = offset - center.x;
+			*(float *)p++ = offset - center.y;
+			*(float *)p++ = offset - center.z;
 			Ps2Size += 48;
 		}
 		else {
@@ -451,7 +446,7 @@ void gfxGeometry::AddPs2Packet(int packet, unsigned int fvf, const void *vertice
 		int count = 0;
 		for (int i = 0; i < weightCount; i++) {
 			for (int j = 0; j < indexCount; j++) {
-				if ((indices[j] & 0x7fff) == weights[i].Vertex) {
+				if (weights[i].Vertex == (indices[j] & 0x7fff)) {
 					Ps2Blend &blend = dest[count++];
 					blend.Offset = weights[i].Offset;
 					blend.Weight = weights[i].Weight;

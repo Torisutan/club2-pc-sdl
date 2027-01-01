@@ -350,8 +350,8 @@ int GetShootSide(const Vector3 &position, const Vector3 &velocity, const Vector3
 	Vector2 direction(velocity.x, velocity.z);
 	direction.Normalize();
 	Vector2 offset(other.x - position.x, other.z - position.z);
-	float ahead = direction.x * offset.x + direction.y * offset.y;
-	if (fabsf(ahead) < 10.0f && fabsf(offset.x * direction.y - offset.y * direction.x) < 4.0f)
+	float ahead = offset.Dot(direction);
+	if (fabsf(ahead) < 10.0f && fabsf(direction.y * offset.x - direction.x * offset.y) < 4.0f)
 		return ahead < 0.0f ? 1 : -1;
 	return 0;
 }
@@ -385,7 +385,8 @@ int aiBrain::GetShootDirection(mcRacer *racer)
 		break;
 	case mcPowerUpMgr::ICE:
 	case mcPowerUpMgr::REVERSE_STEER:
-		if (-GetBackward().Dot(Goal.Unknown28) > 0.98f) {
+		float cosine = -GetBackward().Dot(Goal.Unknown28);
+		if (cosine > 0.98f) {
 			chance = 0.0f;
 			if (GetCar()->Input->Brakes >= 0.98f && powerup->Kind == mcPowerUpMgr::ICE)
 				chance = 0.1f;
@@ -528,7 +529,10 @@ void aiBrain::SkipPreRacePath()
 	Vector3 from;
 	Vector3 to;
 	from.Set(last.x, height, last.y);
-	to.Set(last.x + (last.x - previous.x), height, last.y + (last.y - previous.y));
+	Vector2 delta(last.x - previous.x, last.y - previous.y);
+	to.x = delta.x + last.x;
+	to.z = delta.y + last.y;
+	to.y = height;
 	Matrix34 matrix;
 	matrix.LookAt(from, to);
 	Teleport(matrix, velocity);
@@ -605,19 +609,22 @@ void aiBrain::FUN_004b3980()
 	if (!Spheres.NumNext)
 		return;
 
+	aiSteerPlace place;
 	center.Set(Spheres.Next[0].GetPlace().Center);
 	float radius = Spheres.Next[0].GetPlace().RightRadius;
 	if (Spheres.NumNext > 1) {
 		nextCenter.Set(Spheres.Next[1].GetPlace().Center);
 		vn.Subtract(nextCenter, center);
 		hasNext = true;
-		nextRadius = Spheres.Next[1].GetPlace().RightRadius;
+		place = Spheres.Next[1].GetPlace();
+		nextRadius = place.RightRadius;
 		un.Scale(vn, 1.0f / vn.Mag());
 	}
 	if (Spheres.HasLast) {
 		vp.Subtract(Spheres.Last.GetPlace().Center, center);
 		hasLast = true;
-		lastRadius = Spheres.Last.GetPlace().RightRadius;
+		place = Spheres.Last.GetPlace();
+		lastRadius = place.RightRadius;
 		up.Scale(vp, 1.0f / vp.Mag());
 	}
 
@@ -782,27 +789,31 @@ bool aiBrain::UpdateRaceLine()
 		return false;
 	}
 
+	aiSteerPlace place;
 	Vector2 center = Spheres.Next[0].GetPlace().Center;
 	SetMaxSpeed(Spheres.Next[0].GetSpeed());
 	if (Spheres.NumNext > 1) {
 		nextCenter = Spheres.Next[1].GetPlace().Center;
 		vn.Subtract(nextCenter, center);
 		hasNext = true;
-		nextRadius = Spheres.Next[1].GetPlace().RightRadius;
+		place = Spheres.Next[1].GetPlace();
+		nextRadius = place.RightRadius;
 		un.Set(vn);
 		un.Normalize();
 	}
 	if (Spheres.HasLast) {
 		vp.Subtract(Spheres.Last.GetPlace().Center, center);
 		hasLast = true;
-		lastRadius = Spheres.Last.GetPlace().RightRadius;
+		place = Spheres.Last.GetPlace();
+		lastRadius = place.RightRadius;
 		up.Set(vp);
 		up.Normalize();
 	}
 	if (Spheres.NumNext > 2) {
 		thirdWay.Subtract(Spheres.Next[2].GetPlace().Center, nextCenter);
 		hasThird = true;
-		thirdRadius = Spheres.Next[2].GetPlace().RightRadius;
+		place = Spheres.Next[2].GetPlace();
+		thirdRadius = place.RightRadius;
 		thirdDirection.Set(thirdWay);
 		thirdDirection.Normalize();
 	}
@@ -826,8 +837,9 @@ bool aiBrain::UpdateRaceLine()
 	if (Goal.Speed < 0.0f)
 		Goal.Speed = 250.0f * MPH;
 	float speed = Goal.Speed;
+	place = Spheres.Next[0].GetPlace();
 	Line.FUN_004b77c0(position, forward, GetSpeed(), GetCar()->GetSim()->AIInfo->GetHandbrakeEarlyTime(), vp, up, lastRadius, Spheres.Last.Type,
-		Spheres.Next[0].GetPlace(), Spheres.Next[0].Type, vn, un, nextRadius, Spheres.Next[1].Type, hasLast, hasNext, GetPosition().y, GetCar());
+		place, Spheres.Next[0].Type, vn, un, nextRadius, Spheres.Next[1].Type, hasLast, hasNext, GetPosition().y, GetCar());
 	Line.Valid = true;
 	if (hasThird)
 		Line.FUN_004b5300(thirdWay, thirdDirection, thirdRadius, Spheres.Next[2].Type);

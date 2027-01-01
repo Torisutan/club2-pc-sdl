@@ -273,7 +273,11 @@ void mcSkyhat::GetClearColor(Vector3 &color) const
 	if (Lightning) {
 		Vector3 lightning;
 		float flash = GetLightningColor(lightning);
-		color.Add(ClearColor, Vector3(flash * 0.5f, flash * 0.5f, flash * 0.5f));
+		// Half of the flash in white.
+		flash *= 0.5f;
+		lightning.Set(1.0f, 1.0f, 1.0f);
+		lightning.Scale(flash);
+		color.Add(ClearColor, lightning);
 		if (color.x > 1.0f)
 			color.x = 1.0f;
 		if (color.y > 1.0f)

@@ -41,10 +41,10 @@ aiRoad *aiPathGraph::AdvanceCurrentIsect(int &shortcut)
 		Displayf("lastIsect");
 	AddPassed(GetCurrent());
 
-	aiPathPoint *point = Current;
-	bool toEnd = point->NumEdges == 1 && point->Edges[0].Point == GetEndIndex();
+	bool toEnd = Current->NumEdges == 1 && Current->Edges[0].Point == GetEndIndex();
 	bool moreLaps = LapsLeft > 0;
-	if (point->NumEdges && !(toEnd && moreLaps)) {
+	if (Current->NumEdges && !(toEnd && moreLaps)) {
+		aiPathPoint *point = Current;
 		for (int i = 0; i < Current->NumEdges; i++) {
 			choice -= point->Edges[i].Probability;
 			if (choice <= 0.0f) {

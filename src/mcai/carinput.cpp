@@ -60,11 +60,12 @@ void aiCarInput::Reset()
 void aiCarInput::Impact(const phImpact *impact, const phInst *other)
 {
 	if (other && CarSim->Speed > 25.0f && other->Archetype && (other->Archetype->TypeFlags & 0x800)) {
-		float behind = (other->Matrix.d.x - CarSim->GetICS()->Matrix.d.x) * CarSim->GetICS()->Matrix.c.x
-			+ (other->Matrix.d.z - CarSim->GetICS()->Matrix.d.z) * CarSim->GetICS()->Matrix.c.z;
-		float side = fabsf(CarSim->GetICS()->GetMatrix().a.FlatDot(impact->GetTotalImpulse(other)));
+		Vector3 offset;
+		offset.Subtract(other->Matrix.d, CarSim->GetICS()->Matrix.d);
+		float behind = offset.FlatDot(CarSim->GetICS()->Matrix.c);
+		float side = fabsf(impact->GetTotalImpulse(other).FlatDot(CarSim->Collider->InertialCS->GetMatrix().a));
 		if ((Car->GetSim()->IsBike() || behind > 1.0f) && side > 100.0f) {
-			float rate = (Clamp((CarSim->Speed - 40.2336f) * 0.0248548f, 0.0f, 1.0f) + 1.0f) * HitRate;
+			float rate = (Clamp((CarSim->Speed - 90.0f * MPH) * (1.0f / (90.0f * MPH)), 0.0f, 1.0f) + 1.0f) * HitRate;
 			if (Car->GetSim()->IsBike())
 				rate *= 5.0f;
 			Approach(HitAmount, 1.0f, rate, datTimeManager::GetSeconds());
@@ -171,14 +172,15 @@ bool aiCarInput::CanReach(const Vector3 &position)
 	float axle = CarSim->WheelBackLeft->Center.z;
 	float radius2 = radius * radius;
 	float side = sqrtf(radius2 - axle * axle);
-	Vector3 offset(position.x - matrix.d.x, 0.0f, position.z - matrix.d.z);
+	Vector3 offset(position);
+	offset.Subtract(matrix.d);
 	Vector3 back;
 	back.Scale(matrix.c, axle);
 	offset.Subtract(back);
 	if (offset.x * matrix.c.x + offset.z * matrix.c.z < 0.0f) {
-		Vector3 right;
-		right.Scale(matrix.a, side);
+		Vector3 right(matrix.a);
 		Vector3 left(matrix.a);
+		right.Scale(side);
 		left.Scale(-side);
 		return offset.FlatDist2(right) > radius2 && offset.FlatDist2(left) > radius2;
 	}
@@ -201,6 +203,12 @@ inline float AddSpeed2(float speed, float speed2)
 	return speed * speed + speed2;
 }
 
+// Towards the goal with one speed upwards and with another one downwards.
+inline bool Approach(float &value, float goal, float upRate, float downRate, float seconds)
+{
+	return Approach(value, goal, value < goal ? upRate : downRate, seconds);
+}
+
 // 0x004BC270
 void aiCarInput::UpdateDriving()
 {
@@ -211,8 +219,8 @@ void aiCarInput::UpdateDriving()
 	Vector3 velocity(position);
 	velocity.Subtract(CarSim->Collider->LastMatrix.d);
 	velocity.Scale(datTimeManager::GetInvSeconds());
-	float speed = velocity.Mag();
 	Points[0] = position;
+	float speed = velocity.Mag();
 	for (int i = 1; i < NumPoints; i++)
 		Points[i] = goal;
 	Vector3 direction;
@@ -224,6 +232,7 @@ void aiCarInput::UpdateDriving()
 		float scale = 1.0f / distance;
 		direction.x *= scale;
 		direction.z *= scale;
+		up *= scale;
 	}
 
 	float brakes = 0.0f;
@@ -320,7 +329,7 @@ void aiCarInput::UpdateDriving()
 		Approach(Steering, 0.0f, 5.0f, seconds);
 	if (HitAmount > 0.5f)
 		CarSim->Aero->Scale = HitAeroScale;
-	Approach(Brakes, brakes, !(Brakes < brakes) ? BrakesOffRate : BrakesOnRate, seconds);
+	Approach(Brakes, brakes, BrakesOnRate, BrakesOffRate, seconds);
 	if (Handbrake != handbrake)
 		Approach(Handbrake, handbrake, HandbrakeRate, seconds);
 	if (Throttle != throttle)
