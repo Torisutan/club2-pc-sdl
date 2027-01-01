@@ -10,6 +10,7 @@ public:
 	mcOptionsData &Copy(const mcOptionsData &options);
 
 	enum { MaxProfiles = 1, MaxChatTexts = 10 };
+	enum { Stereo, Surround, Mono, FourSpeakers };       // for Speakers; what these modes are is a guess
 
 	int ControllerConfig[MaxProfiles];                   // +0x00
 	int Vibration[MaxProfiles];                          // +0x04
@@ -21,7 +22,7 @@ public:
 	int Speedometer[MaxProfiles];                        // +0x1C
 	float Unknown20[2];                                  // 0.1 and 0.9
 	bool Subtitles;                                      // +0x28
-	float VolumeSettings[4];                             // +0x2C, as in mcaudio/mcoptions.h
+	float VolumeSettings[4];                             // +0x2C, as set in the menu
 	int Speakers;                                        // +0x3C
 	char PlayerName[9];                                  // +0x40
 	char ChatTexts[MaxChatTexts][40];                    // +0x49, the messages that are ready to be sent
@@ -54,7 +55,7 @@ public:
 	void SetVolume(int option, float volume);            // 0x0053E1D0, option: EnumOption of mcVolumeGroup
 
 	bool Changed;                                        // +0x1FC, since the last save
-	float Volumes[4];                                    // +0x200, as in mcaudio/mcoptions.h
+	float Volumes[4];                                    // +0x200, the squares of the settings
 	bool VolumesChanged;                                 // +0x210
 	int Unknown214[2];
 	int TimeOfDay;                                       // +0x21C, a guess: an index of TimeOfDayNames

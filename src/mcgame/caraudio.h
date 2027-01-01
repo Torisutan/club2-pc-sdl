@@ -272,6 +272,7 @@ public:
 	void SetHorn(bool on);                               // 0x004D6830
 	void SetSiren(bool on);                              // 0x004D6870
 	bool IsInTunnel();                                   // 0x004D6890
+	bool IsMuffled() const { return WheelSound.Muffled; }	// the world gets quieter, our name
 
 	mcCar *Car;                                          // +0x0C
 	mcVolumeGroup *Group;                                // +0x10

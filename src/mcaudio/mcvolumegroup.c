@@ -1,5 +1,5 @@
 #include "mcaudio/mcvolumegroup.h"
-#include "mcaudio/mcoptions.h"
+#include "mcgame/options.h"
 
 
 // 0x0052BD50

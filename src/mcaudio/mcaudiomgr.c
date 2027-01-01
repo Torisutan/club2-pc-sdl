@@ -1,15 +1,19 @@
 #include "mcaudio/mcaudiomgr.h"
 #include "mcaudio/citywalla.h"
-#include "mcaudio/mcgame.h"
 #include "mcaudio/mcmusic.h"
-#include "mcaudio/mcoptions.h"
 #include "mcaudio/mcvolumegroup.h"
 #include "mcaudio/racespeech.h"
 #include "agesnd/system.h"
 #include "core/new.h"
 #include "data/args.h"
 #include "data/timemgr.h"
+#include "mcai/manager.h"
+#include "mcgame/caraudio.h"
 #include "mcgame/mcdata.h"
+#include "mcgame/options.h"
+#include "mcgame/pcoptions.h"
+#include "mcgame/playercamera.h"
+#include "mcgame/playermgr.h"
 #include "snd_control/bank.h"
 #include "snd_control/control3d.h"
 #include "snd_control/sound.h"
@@ -727,7 +731,7 @@ void mcAudioMgr::Update()
 	ReverbPriority = 0.0f;
 
 	float reverb = 0.0f;
-	if (PLAYERMGR && PLAYERMGR->NumPlayers) {
+	if (PLAYERMGR && PLAYERMGR->GetNumPlayers()) {
 		int player = CurrentRace.Unknown159 ? CurrentRace.Unknown15C : 0;
 		if (PLAYERMGR->IsValid(player)) {
 			if (PLAYERMGR->GetPlayer(player)->GetCar()->GetAudio()->IsInTunnel()) {
@@ -737,13 +741,13 @@ void mcAudioMgr::Update()
 			}
 
 			int nearCars = 0;
-			const Vector3 &camera = PLAYERMGR->GetPlayer(player)->View->Cameras->Current->Matrix.d;
+			const Vector3 &camera = PLAYERMGR->GetPlayer(player)->GetCamera()->GetMatrix().d;
 			int i;
 			for (i = 0; i < OPPONENTMGR->GetNumOpponents(); i++) {
-				if (OPPONENTMGR->GetOpponent(i)->GetRacer()->GetMatrix().d.Dist2(camera) < 900.0f)
+				if (OPPONENTMGR->GetOpponent(i)->GetMatrix().d.Dist2(camera) < 900.0f)
 					nearCars++;
 			}
-			for (i = 0; i < PLAYERMGR->NumPlayers; i++) {
+			for (i = 0; i < PLAYERMGR->GetNumPlayers(); i++) {
 				if (i != player && PLAYERMGR->IsValid(i) && PLAYERMGR->GetPlayer(i)->GetMatrix().d.Dist2(camera) < 900.0f)
 					nearCars++;
 			}

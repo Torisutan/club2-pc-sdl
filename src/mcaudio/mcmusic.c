@@ -1,6 +1,5 @@
 #include "mcaudio/mcmusic.h"
 #include "mcaudio/mcaudiomgr.h"
-#include "mcaudio/mcgame.h"
 #include "mcgame/const.h"
 #include "mcaudio/mcvolumegroup.h"
 #include "agesnd/stream.h"
@@ -16,9 +15,12 @@
 #include "data/tokenizer.h"
 #include "mcgame/mcdata.h"
 #include "mcgame/pausemenu.h"
+#include "mcgame/playermgr.h"
 #include "mcgame/progressmanager.h"
 #include "mcgame/racemgr.h"
+#include "mchud/hud.h"
 #include "mchud/popup.h"
+#include "mchud/splash.h"
 #include "snd_control/bank.h"
 #include "text/stringdata.h"
 #include "text/stringtable.h"
@@ -286,16 +288,16 @@ bool mcMusic::GetSongName(char *name, int size)
 // 0x0052E3B0
 void mcMusic::ShowSongName(int player)
 {
-	mcHud *hud = PLAYERMGR->GetPlayer(player)->GetHud();
+	hudHud *hud = PLAYERMGR->GetPlayer(player)->GetHud();
 	if (!hud)
 		return;
-	hudSplashMgr *text = hud->Splash;
+	hudSplashMgr *text = hud->GetSplash();
 	if (!text)
 		return;
 
 	wchar_t title[100];
 	if (GetWideSongName(title, 90)) {
-		text->SetText(hudSplashMgr::SONG_NAME, title);
+		text->SetText(hudSplashMgr::MUSIC, title);
 	} else {
 		char name[128];
 		if (!GetSongName(name, sizeof(name)))
@@ -310,9 +312,9 @@ void mcMusic::ShowSongName(int player)
 			slash = strchr(name, '/');
 		if (slash)
 			*slash = 0;
-		text->SetText(hudSplashMgr::SONG_NAME, STRINGTABLE.Get(name)->Text);
+		text->SetText(hudSplashMgr::MUSIC, STRINGTABLE.Get(name)->Text);
 	}
-	text->Start(hudSplashMgr::SONG_NAME);
+	text->Start(hudSplashMgr::MUSIC);
 }
 
 // 0x0052E4A0
