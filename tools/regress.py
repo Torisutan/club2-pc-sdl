@@ -38,6 +38,8 @@ def start(exe, name, k, shots):
             shutil.copy(path, target) if path.suffix == ".dll" else os.link(path, target)
     (folder / "userdata").mkdir()
     shutil.copy(exe, folder / exe.name)
+    for dll in exe.parent.glob("*.dll"):
+        shutil.copy(dll, folder / dll.name)
     (folder / "input.txt").write_text("\n".join(l for l in lines if not l.startswith(("args:", "frames:"))))
     env = dict(os.environ, MC2_REGRESS_OUT="lines.txt", MC2_REGRESS_INPUT="input.txt", MC2_REGRESS_FRAMES=setting("frames"),
                MC2_REGRESS_ARGS="-window -novblank -width=640 -height=480 -noaudio " + setting("args"), MC2_REGRESS_SHOTS=shots)

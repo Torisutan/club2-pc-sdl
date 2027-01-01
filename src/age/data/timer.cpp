@@ -55,8 +55,8 @@ Timer::Timer()
 			double seconds = (double)end.QuadPart - (double)start.QuadPart;
 			seconds /= (double)frequency.QuadPart;
 			if (datRegress::IsActive()) {
-				seconds = 0.001;
-				ticks = datRegress::TicksPerMillisecond;
+				seconds = 0.1;
+				ticks = 100 * datRegress::TicksPerMillisecond;
 			}
 			TicksToMilliseconds = seconds * 1000.0 / ticks;
 			QuickTicksToMilliseconds = TicksToMilliseconds;

@@ -69,7 +69,7 @@ Carried over from the Rayman ports:
 - [x] the VC7 build runs: menu and a race
 - [x] harness in our builds: scripted input, virtual clock, one line of state digests per frame, unattended, without taking focus
       (`src/age/data/regress.h`, `src/mcgame/regress.cpp`, `tools/regress.py`)
-- [ ] the same harness in the retail program, at the same functions
+- [x] the same harness in the retail program, at the same functions (`tools/retail.py`, `tools/retail/hook.cpp`)
 - [ ] the precision of the x87 in retail measured while it runs
 - [ ] scenarios: menu, checkpoint race, cruise, battle mode, police chase, motorcycle
 - [ ] proof: retail gives the same lines in two runs of every scenario
@@ -126,10 +126,12 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** the harness in the retail program (Phase 0): a DLL with the same two sources that takes the place of the functions which ask `datRegress` in
-  our source. The digests read the objects at their retail addresses, which the VC7 layouts share.
-- **VC7 build:** menu (900 frames) and a race in Los Angeles with the car driven by script (1,800 frames) give the same lines in two runs.
-  Arguments for a race: `-nofe -level=CITY -race=NAME`; without `-level` the race is not found and the program crashes in `no_city`.
+- **Next:** the precision of the x87 in retail (Phase 0), read by the hook while the program runs; then the other scenarios.
+- **Retail:** `build/retail/mc2.exe` is a copy that imports `hook.dll`. The DLL holds the same two sources as our builds; the names of the engine get their
+  addresses from the operands of our functions that have the retail code. Menu (900 frames) and race (1,800) give the same lines in two runs.
+- **VC7 build against retail:** the menu is equal in all 900 lines, and its picture in frame 800. The race is equal up to frame 20; in frame 21 `cars` and
+  `active` differ (before the start, no key pressed), camera and player from frame 609, random numbers from 636.
+- **Races by argument:** `-nofe -level=CITY -race=NAME`; without `-level` the race is not found and the program crashes in `no_city`.
 - **Not in the digests yet:** pedestrians, trains, traffic that is not an active object, police, the menus beyond the number of the screen. Runs are made with
   `-noaudio`, so waits for speech are not covered.
 - **Test runs need a real desktop:** on a hidden one Direct3D 9 has no adapter (`GetDeviceCaps` gives `D3DERR_NOTAVAILABLE`) and the program crashes in

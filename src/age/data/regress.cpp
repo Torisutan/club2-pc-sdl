@@ -5,11 +5,13 @@
 #include <string.h>
 
 
+const unsigned int FNV_START = 0x811C9DC5;
+
 int datRegress::State;
 unsigned int datRegress::Frame;
 unsigned int datRegress::NumFrames = 3600;
 unsigned __int64 datRegress::Time;
-unsigned int datRegress::Hash;
+unsigned int datRegress::Hash = FNV_START;
 unsigned int datRegress::PartHash;
 datRegress::Line datRegress::Lines[MaxLines];
 int datRegress::NumLines;
@@ -27,8 +29,6 @@ static const struct {
 	{ "ESC", 0x01 }, { "TAB", 0x0F }, { "ENTER", 0x1C }, { "LCTRL", 0x1D }, { "LSHIFT", 0x2A }, { "LALT", 0x38 }, { "SPACE", 0x39 },
 	{ "UP", 0xC8 }, { "LEFT", 0xCB }, { "RIGHT", 0xCD }, { "DOWN", 0xD0 }, { "A", 0x1E }, { "C", 0x2E }, { "S", 0x1F }, { "X", 0x2D }, { "Z", 0x2C }
 };
-
-const unsigned int FNV_START = 0x811C9DC5;
 
 static unsigned int AddHash(unsigned int hash, const void *data, int size)
 {
