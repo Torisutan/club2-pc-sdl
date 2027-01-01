@@ -134,8 +134,7 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** the VC7 build against retail (Phase 0). The menu is equal in all 1,300 frames, the drives until frame 108 (police), 230 (battle), 350 (cruise),
-  502 (checkpoint) and 763 (motorcycle). `tools/swap.py` names the drafts at fault: our version of a function in the retail program. Retail's lines:
+- **Next:** the VC7 build against retail (Phase 0). The menu is equal in all 1,300 frames, the drives until frame 230 (battle), 502 (checkpoint), 542 (police), 568 (cruise), 765 (motorcycle). `tools/swap.py` names the drafts at fault: our version of a function in the retail program. Retail's lines:
   `tools/regress.py build/retail/mc2.exe --save=build/reference`, ours against them with `--against=build/reference`.
 - **Decompilation:** ported up to `7bf2771`: 22 finished functions and 20 better drafts. 423 drafts are left.
   What it commits after that is ported the same way, by function, each finished one checked against the retail code.

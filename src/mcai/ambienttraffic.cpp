@@ -842,7 +842,7 @@ void aiAmbientTraffic::ChangeSomeLanes(aiAmbientVehicle *vehicles, int count, in
 			continue;
 		const Vector3 &velocity = vehicle.GetVelocity();
 		const Vector3 &obstacleVelocity = obstacle->GetVelocity();
-		if (velocity.Dot(obstacleVelocity) > 0.0f && obstacle->GetVelocity().Mag() > vehicle.GetVelocity().Mag())
+		if (velocity.Dot(obstacleVelocity) > 0.0f && obstacle->GetVelocity().Mag2() > vehicle.GetVelocity().Mag2())
 			continue;
 		if (!vehicle.LaneChange && left)
 			TryToChangeLanes(vehicles, i, direction, rail->Left, PI / 2, part);

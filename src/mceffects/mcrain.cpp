@@ -107,7 +107,7 @@ void mcRain::Update(const Matrix34 *matrix)
 	if (!Active)
 		return;
 	if (!GetPlayer(Player)->GetCamera()) {
-		Errorf("mcRain::Update - no camera");
+		Warningf("mcRain::Update - no camera");
 		return;
 	}
 

@@ -609,10 +609,10 @@ void memMemoryAllocator::Free(void *block, bool isArray)
 
 	freenode *n = (freenode *)GetNode(block);
 	if (n != (node *)Heap && n->GetPrev()->GetNext() != n)
-		Errorf("Free(%p) - Prev node no longer points back to us", block);
+		Quitf("Free(%p) - Prev node no longer points back to us", block);
 	node *next = n->GetNext();
 	if (next != (node *)GetEnd() && next->GetPrev() != n)
-		Errorf("Free(%p) - Next node no longer points back to us", block);
+		Quitf("Free(%p) - Next node no longer points back to us", block);
 
 	n->IsUsed = false;
 	n->Size = node::Align(n->Size);

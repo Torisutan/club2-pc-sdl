@@ -1586,7 +1586,7 @@ bool mcRaceBase::FUN_00489710()
 		NumOpponents = 0;
 		Unknown010 = 0;
 	}
-	mcRaceEditor::Destroy();
+	mcRaceEditor::Delete();
 	return true;
 }
 
