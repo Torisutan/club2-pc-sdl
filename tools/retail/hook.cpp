@@ -1,7 +1,7 @@
 // The test harness (src/age/data/regress.h) in the retail program: a DLL that the copy made by tools/retail.py imports. Before anything of the
 // program runs, the functions that ask datRegress in our source get replacements here. The engine's names stand for their retail addresses.
-#define private public
 #include "data/regress.h"
+#define private public
 #include "data/timer.h"
 #include "gfx/dx9pipe.h"
 #include "gfx/pipeline.h"
@@ -54,6 +54,23 @@ static void ReplaceImport(const char *dll, const char *name, void *function)
 		}
 	}
 	Fail(name);
+}
+
+// Tells when the precision of the x87 changes: 0x007F is single, 0x027F double. The clock is asked all over a frame.
+static void CheckPrecision(const char *where)
+{
+	static unsigned short last;
+	unsigned short control;
+	__asm fnstcw control
+	if (control != last)
+		fprintf(stderr, "hook: x87 control word %04X in frame %u, %s\n", control, datRegress::GetFrame(), where);
+	last = control;
+}
+
+static unsigned int GetTicks()
+{
+	CheckPrecision("clock");
+	return datRegress::GetTicks();
 }
 
 static void Sleep_(int milliseconds) { datRegress::Sleep(milliseconds); }
@@ -134,6 +151,7 @@ static HRESULT WINAPI Present(IDirect3DDevice9 *device, const RECT *source, cons
 // mcGame::Execute asks at the end of each frame.
 static bool WantsToQuit()
 {
+	CheckPrecision("end of the frame");
 	RegressEndFrame();
 	if (!RealPresent) {
 		void **present = *(void ***)lpD3DDevice + 17;
@@ -170,7 +188,7 @@ BOOL WINAPI DllMain(HINSTANCE, DWORD reason, LPVOID)
 	if (!datRegress::IsActive())
 		Fail("MC2_REGRESS_OUT is not set");
 	ReplaceArgs();
-	Replace(0x00611C60, datRegress::GetTicks);           // Timer::QuickTicks
+	Replace(0x00611C60, GetTicks);                       // Timer::QuickTicks
 	Replace(0x00611C80, Sleep_);                         // Timer::Sleep
 	Replace(0x00618780, datRegress::GetMilliseconds);    // coreGetTime
 	Replace(0x00603A10, UpdateKeyboard);                 // ioKeyboard::Update

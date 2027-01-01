@@ -60,7 +60,9 @@ Carried over from the Rayman ports:
 - Ambience: 48 DirectMusic segments with 26 DLS banks. Videos: Bink.
 - Direct3D 9: fixed function with about 50 render states, ten shader programs in byte code, which is the game's: they are rewritten in GLSL.
 - Races run on real frame time (`datTimeManager::RealTime`), with a fixed rate by argument (`-framerate`).
-- Direct3D is created without `D3DCREATE_FPU_PRESERVE`, so retail should compute in single precision on the x87. Not measured yet.
+- Retail computes in single precision on the x87: the control word is 0x027F (double) at the start and 0x007F (single) from frame 0 on, in every look over
+  900 frames of menu and 1,800 of a race. Direct3D sets it, created without `D3DCREATE_FPU_PRESERVE`. What is computed before the device exists (static
+  objects, the first settings) is in double precision. The word limits the mantissa only: the exponent keeps its range, and `fsin` and the like their precision.
 
 ## Phases
 
@@ -72,7 +74,7 @@ Carried over from the Rayman ports:
 - [x] harness in our builds: scripted input, virtual clock, one line of state digests per frame, unattended, without taking focus
       (`src/age/data/regress.h`, `src/mcgame/regress.cpp`, `tools/regress.py`)
 - [x] the same harness in the retail program, at the same functions (`tools/retail.py`, `tools/retail/hook.cpp`)
-- [ ] the precision of the x87 in retail measured while it runs
+- [x] the precision of the x87 in retail measured while it runs
 - [ ] scenarios: menu, checkpoint race, cruise, battle mode, police chase, motorcycle
 - [ ] proof: retail gives the same lines in two runs of every scenario
 - [ ] the VC7 build against retail; drafts that differ repaired until all scenarios are equal
@@ -132,7 +134,8 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** the precision of the x87 in retail (Phase 0), read by the hook while the program runs; then the other scenarios.
+- **Next:** the scenarios (Phase 0). First check what `race` really plays: the log says "race file not found" for the first attempt, before the archive is
+  open, and `RaceType=roam` also later, though there is a countdown and five opponents.
 - **Retail:** `build/retail/mc2.exe` is a copy that imports `hook.dll`. The DLL holds the same two sources as our builds; the names of the engine get their
   addresses from the operands of our functions that have the retail code. Menu (900 frames) and race (1,800) give the same lines in two runs.
 - **VC7 build against retail:** the menu is equal in all 900 lines, and its picture in frame 800. The race is equal up to frame 20; in frame 21 `cars` and

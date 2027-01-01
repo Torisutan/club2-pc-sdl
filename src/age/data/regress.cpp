@@ -84,6 +84,7 @@ void datRegress::Init()
 	if (!name)
 		return;
 	State = 1;
+	setvbuf(stderr, 0, _IONBF, 0);                       // _exit does not write what a buffer holds
 	Out = fopen(name, "w");
 	if (!Out)
 		Fail("cannot write", name);
@@ -205,6 +206,7 @@ void datRegress::EndFrame()
 	Time += TicksPerFrame;
 	if (Frame >= NumFrames) {
 		fclose(Out);
+		fflush(stdout);
 		_exit(0);
 	}
 }
