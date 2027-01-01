@@ -1,6 +1,7 @@
 // Names: Midtown Madness 2 linker map (output.obj) and age/core/output.h in mc2hook (MIT). The names of the static
 // functions, of the levels and of the variables in front of them are ours, except for the ShowPopup switches.
 #include "core/output.h"
+#include "data/regress.h"
 #include "data/stream.h"
 #include <stdarg.h>
 #include <stdio.h>
@@ -126,7 +127,7 @@ static void DefaultPrinter(int level, const char *format, va_list args)
 
 	vsprintf(message, format, args);
 	__asm fnstcw controlWord
-	if ((ShowPopupErrors && level == LEVEL_ERROR) || (ShowPopupQuits && level == LEVEL_FATAL)) {
+	if (((ShowPopupErrors && level == LEVEL_ERROR) || (ShowPopupQuits && level == LEVEL_FATAL)) && !datRegress::IsActive()) {
 		datOutput::CallBeforeMsgBoxFunction();
 		MessageBox(0, message, Prefixes[level] + ColorLength, MB_ICONHAND);
 		if (level == LEVEL_ERROR)

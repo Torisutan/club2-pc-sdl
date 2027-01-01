@@ -1,6 +1,7 @@
 // Names: Midtown Madness 2 linker map (timer.obj).
 #include "data/timer.h"
 #include "core/output.h"
+#include "data/regress.h"
 #include <windows.h>
 
 
@@ -14,6 +15,8 @@ float Timer::QuickTicksToMicroseconds;
 // 0x00611C60
 unsigned int Timer::QuickTicks()
 {
+	if (datRegress::IsActive())
+		return datRegress::GetTicks();
 	__asm {
 		push edx
 		rdtsc
@@ -30,7 +33,10 @@ unsigned int Timer::Ticks()
 // 0x00611C80
 void Timer::Sleep(int milliseconds)
 {
-	::Sleep(milliseconds);
+	if (datRegress::IsActive())
+		datRegress::Sleep(milliseconds);
+	else
+		::Sleep(milliseconds);
 }
 
 // The first timer measures the speed of the processor.
@@ -48,6 +54,10 @@ Timer::Timer()
 			ticks = QuickTicks() - ticks;
 			double seconds = (double)end.QuadPart - (double)start.QuadPart;
 			seconds /= (double)frequency.QuadPart;
+			if (datRegress::IsActive()) {
+				seconds = 0.001;
+				ticks = datRegress::TicksPerMillisecond;
+			}
 			TicksToMilliseconds = seconds * 1000.0 / ticks;
 			QuickTicksToMilliseconds = TicksToMilliseconds;
 			QuickTicksToMicroseconds = TicksToMilliseconds * 1000.0f;

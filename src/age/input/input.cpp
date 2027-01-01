@@ -5,6 +5,7 @@
 #include "mouse.h"
 #include "pad.h"
 #include "forcefeedback.h"
+#include "data/regress.h"
 
 
 bool ioInput::bUseJoystick = true;
@@ -14,6 +15,8 @@ void (*ioInput::UpdateCallbacks[MaxCallbacks])();
 // 0x00604820
 void ioInput::Begin(bool useWindow)
 {
+	if (datRegress::IsActive())
+		bUseJoystick = false;
 	ioMouse::Begin(useWindow);
 	if (bUseKeyboard)
 		ioKeyboard::Begin(useWindow);

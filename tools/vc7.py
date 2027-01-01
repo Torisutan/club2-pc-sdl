@@ -1,12 +1,11 @@
 """Build the program with the original compiler, Visual C++ 7.0: build/vc7/mc2.exe and its map.
 
-    python -I tools/vc7.py [--args="-window -skipintro"]
+    python -I tools/vc7.py
 
-It is compared with the retail program. --args adds to the arguments that Main has in place of those of the command line.
-Needs the paths in local.json. The import libraries of Miles and Bink are made from the names in the DLLs of the game; the shader programs
-and the font are read from the retail program. What is made of them stays in build/.
+It is compared with the retail program (tools/regress.py). Needs the paths in local.json. The import libraries of Miles and Bink are made from
+the names in the DLLs of the game; the shader programs and the font are read from the retail program. What is made of them stays in build/.
 """
-import concurrent.futures, hashlib, json, os, pathlib, re, struct, subprocess, sys
+import concurrent.futures, functools, hashlib, json, os, pathlib, re, struct, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / "src", ROOT / "build/vc7"
@@ -84,9 +83,27 @@ def retail_data():
     return path
 
 
-def compile_file(path, obj, newest):
+@functools.lru_cache(None)
+def includes(path):
+    """The files of src/ that a file includes itself."""
+    names = re.findall(rb'^\s*#\s*include\s*"([^"]+)"', path.read_bytes(), re.M)
+    tries = ([d / n.decode() for d in (path.parent, SRC, SRC / "age")] for n in names)
+    return [found for t in tries if (found := next((p for p in t if p.exists()), None))]
+
+
+def newest(path):
+    """When the file or anything that it includes was last changed."""
+    seen, todo = set(), [path]
+    while todo:
+        if (p := todo.pop().resolve()) not in seen:
+            seen.add(p)
+            todo += includes(p)
+    return max(p.stat().st_mtime for p in seen)
+
+
+def compile_file(path, obj):
     """Error text, empty if it compiled or is current."""
-    if obj.exists() and obj.stat().st_mtime > max(path.stat().st_mtime, newest):
+    if obj.exists() and obj.stat().st_mtime > newest(path):
         return ""
     obj.parent.mkdir(parents=True, exist_ok=True)
     code, text = run("cl.exe", *FLAGS, "/TC" if path.parent.name == "zlib" else "/TP", f"/Fo{obj}", path, cwd=path.parent)
@@ -99,17 +116,10 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for name in ("mss32", "binkw32"):
         import_library(name)
-    newest = max(p.stat().st_mtime for p in SRC.rglob("*.h"))
     jobs = [(p, (OUT / p.relative_to(SRC)).with_suffix(".obj")) for p in sorted(SRC.rglob("*")) if p.suffix in (".c", ".cpp")]
     jobs.append((retail_data(), OUT / "retail_data.obj"))
-    more = next((a[7:] for a in sys.argv[1:] if a.startswith("--args=")), "")
-    if more:
-        text, fixed = (SRC / "mcgame/mc.cpp").read_text(), "-archive=assets_p.dat"
-        assert text.count(fixed) == 1
-        (OUT / "mc_args.cpp").write_text(text.replace(fixed, f"{fixed} {more}"))
-        jobs = [(OUT / "mc_args.cpp", OUT / "mc_args.obj") if p == SRC / "mcgame/mc.cpp" else (p, o) for p, o in jobs]
     with concurrent.futures.ThreadPoolExecutor(max(1, os.cpu_count() - 2)) as pool:
-        errors = [e for e in pool.map(lambda j: compile_file(*j, newest), jobs) if e]
+        errors = [e for e in pool.map(lambda j: compile_file(*j), jobs) if e]
     if errors:
         sys.exit(f"{len(errors)} files do not compile\n" + "\n".join(e[-400:] for e in errors[:5]))
     (OUT / "link.rsp").write_text("\n".join(f'"{o}"' for _, o in jobs) + "\n" + "\n".join(f"{l}.lib" for l in LIBS) + "\n")

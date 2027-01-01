@@ -1,6 +1,7 @@
 // Names: see keyboard.h. s_keybDI, g_keybDev, hwndTop and dipdw are in the exe's messages.
 #include "keyboard.h"
 #include "winpriv.h"
+#include "data/regress.h"
 #include <string.h>
 
 
@@ -240,6 +241,11 @@ void ioKeyboard::End()
 // 0x00603A10
 void ioKeyboard::Update()
 {
+	if (datRegress::IsActive()) {
+		m_Active ^= 1;
+		datRegress::GetKeys(m_Keys[m_Active]);
+		return;
+	}
 	if (!g_keybDev) {
 		memcpy(m_Keys[1], m_Keys[0], sizeof(m_Keys[0]));
 		return;
@@ -257,7 +263,7 @@ void ioKeyboard::Update()
 // 0x00603A90
 int ioKeyboard::GetBufferedInput(char *buffer, int size)
 {
-	if (!g_keybDev)
+	if (!g_keybDev || datRegress::IsActive())
 		return 0;
 
 	DIDEVICEOBJECTDATA data[32];

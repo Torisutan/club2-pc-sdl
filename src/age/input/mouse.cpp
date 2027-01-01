@@ -1,6 +1,7 @@
 // Names: see mouse.h. s_mouseDI, s_mouseDev, hwndTop, dipdw and DIMouseCaps are in the exe's messages.
 #include "mouse.h"
 #include "winpriv.h"
+#include "data/regress.h"
 
 
 static IDirectInput8W *s_mouseDI;
@@ -71,6 +72,8 @@ void ioMouse::End()
 // 0x006046D0
 void ioMouse::Update()
 {
+	if (datRegress::IsActive())
+		return;
 	if (!s_mouseDev) {
 		m_dZ = m_WindowWheel;
 		m_WindowWheel = 0;

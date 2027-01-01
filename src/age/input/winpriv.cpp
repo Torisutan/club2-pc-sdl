@@ -3,6 +3,7 @@
 #include "eventq.h"
 #include "keyboard.h"
 #include "mouse.h"
+#include "data/regress.h"
 
 
 IDirectInput8W *lpDI;
@@ -83,6 +84,9 @@ static void ReleaseMouse()
 // 0x00605860
 LRESULT CALLBACK InputWindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam)
 {
+	if (datRegress::IsActive())
+		return DefWindowProc(window, message, wParam, lParam);
+
 	RECT rect;
 	GetClientRect(window, &rect);
 

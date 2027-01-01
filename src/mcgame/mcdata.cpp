@@ -7,6 +7,7 @@
 #include "data/args.h"
 #include "data/asset.h"
 #include "data/random.h"
+#include "data/regress.h"
 #include "data/stream.h"
 #include "data/string.h"
 #include "data/timemgr.h"
@@ -413,6 +414,10 @@ void mcConfig::SetArgs(const char *args)
 {
 	datArgParser::SaveToArchive(Args);
 	strcpy(Args, args);
+	if (datRegress::IsActive()) {
+		strcat(Args, " ");
+		strcat(Args, datRegress::GetArgs());
+	}
 	datArgParser::Kill();
 	datArgParser::RestoreFromArchive(Args);
 }

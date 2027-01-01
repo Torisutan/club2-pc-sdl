@@ -1,0 +1,96 @@
+"""Play scenarios in a build and compare the state of each frame.
+
+    python -I tools/regress.py EXE [SCENARIO ..] [--runs=2] [--against=DIR] [--shots=300,900] [--save=DIR]
+
+A scenario is tools/scenarios/NAME.txt: "args:" and "frames:", then the script (src/age/data/regress.h). Without names: all. Each run has a folder
+of its own, build/run/BUILD/NAME.K, with the data of the game from a copy in build/game and without the user's settings. The runs are compared with
+each other, and with DIR/NAME.txt; --save keeps the lines there. Pictures: FRAME.bmp in the run's folder.
+"""
+import json, os, pathlib, shutil, subprocess, sys, time
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SCENARIOS, DATA = ROOT / "tools/scenarios", ROOT / "build/game"
+IDLE = 0x40  # priority
+TIMEOUT = 600  # seconds
+
+
+def game_data():
+    """Our copy of the data, without programs and videos. Runs link to it, never to the game itself."""
+    done = DATA / "complete"
+    if done.exists():
+        return
+    game = pathlib.Path(json.loads((ROOT / "local.json").read_text())["game"])
+    shutil.copytree(game, DATA, ignore=shutil.ignore_patterns("*.exe", "video", "userdata"), dirs_exist_ok=True)
+    done.touch()
+
+
+def start(exe, name, k, shots):
+    lines = (SCENARIOS / f"{name}.txt").read_text().splitlines()
+    setting = lambda key: next(l.split(":", 1)[1].strip() for l in lines if l.startswith(key + ":"))
+    folder = ROOT / f"build/run/{exe.parent.name}/{name}.{k}"
+    if folder.exists():
+        shutil.rmtree(folder)
+    for path in DATA.rglob("*"):
+        target = folder / path.relative_to(DATA)
+        if path.is_file() and path.name != "complete":
+            target.parent.mkdir(parents=True, exist_ok=True)
+            # A DLL that runs cannot be deleted, not even by another of its names.
+            shutil.copy(path, target) if path.suffix == ".dll" else os.link(path, target)
+    (folder / "userdata").mkdir()
+    shutil.copy(exe, folder / exe.name)
+    (folder / "input.txt").write_text("\n".join(l for l in lines if not l.startswith(("args:", "frames:"))))
+    env = dict(os.environ, MC2_REGRESS_OUT="lines.txt", MC2_REGRESS_INPUT="input.txt", MC2_REGRESS_FRAMES=setting("frames"),
+               MC2_REGRESS_ARGS="-window -novblank -width=640 -height=480 -noaudio " + setting("args"), MC2_REGRESS_SHOTS=shots)
+    with open(folder / "log.txt", "w") as log:
+        return folder, int(setting("frames")), subprocess.Popen([str(folder / exe.name)], cwd=folder, env=env, stdin=subprocess.DEVNULL,
+                                                                 stdout=log, stderr=log, creationflags=IDLE)
+
+
+def difference(a, b):
+    """Where two lists of lines differ first, or an empty text."""
+    for x, y in zip(a, b):
+        if x != y:
+            fields = [f"{p} / {q}" for p, q in zip(x.split()[2:], y.split()[2:]) if p != q]
+            return f"frame {x.split()[0]}: {', '.join(fields)}"
+    return "" if len(a) == len(b) else f"{len(a)} / {len(b)} frames"
+
+
+def main():
+    options = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--"))
+    exe, *names = [a for a in sys.argv[1:] if not a.startswith("--")]
+    exe = pathlib.Path(exe).resolve()
+    names = names or sorted(p.stem for p in SCENARIOS.glob("*.txt"))
+    game_data()
+    begun = time.time()
+    runs = {(name, k): start(exe, name, k, options.get("shots", "")) for name in names for k in range(int(options.get("runs", 2)))}
+    failed, results = False, {}
+    for (name, k), (folder, frames, process) in runs.items():
+        try:
+            code = process.wait(max(1, begun + TIMEOUT - time.time()))
+        except subprocess.TimeoutExpired:
+            process.kill()
+            process.wait()
+            code = "timeout"
+        out = folder / "lines.txt"
+        lines = results[name, k] = out.read_text().splitlines() if out.exists() else []
+        if code or len(lines) != frames:
+            failed = True
+            print(f"{name}.{k}: FAILED, ended with {code} after {len(lines)} of {frames} frames, see {folder / 'log.txt'}")
+    for name in names:
+        lines = results[name, 0]
+        others = [(f"run {k}", results[name, k]) for k in range(1, int(options.get("runs", 2)))]
+        if "against" in options:
+            others.append((options["against"], (pathlib.Path(options["against"]) / f"{name}.txt").read_text().splitlines()))
+        for what, other in others:
+            text = difference(lines, other)
+            failed |= bool(text)
+            print(f"{name}: {'DIFFERS from' if text else 'equals'} {what}{': ' + text if text else f', {len(lines)} frames'}")
+        if "save" in options and not failed:
+            pathlib.Path(options["save"]).mkdir(parents=True, exist_ok=True)
+            (pathlib.Path(options["save"]) / f"{name}.txt").write_text("\n".join(lines) + "\n", newline="\n")
+    print(f"{'FAILED' if failed else 'passed'}, {time.time() - begun:.0f} s")
+    return failed
+
+
+if __name__ == "__main__":
+    sys.exit(main())

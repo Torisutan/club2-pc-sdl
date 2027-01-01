@@ -1,6 +1,7 @@
 // The file name follows the class netIO, which is in messages of the exe (0x005E6E90 to 0x005E733F).
 #include "net/netio.h"
 #include "core/output.h"
+#include "data/regress.h"
 #include "core/remote.h"
 #include <stdio.h>
 #include <string.h>
@@ -61,6 +62,8 @@ bool netIO::Open(int)
 
 	// Meant to try ten ports, but the limit moves along with the port.
 	netAddress address;
+	if (datRegress::IsActive())
+		address.IP = htonl(INADDR_LOOPBACK);
 	for (unsigned short port = Port; port < port + 10; port++) {
 		address.SetPort(port);
 		if (bind(Socket, (sockaddr *)&address, sizeof(address)) != SOCKET_ERROR) {

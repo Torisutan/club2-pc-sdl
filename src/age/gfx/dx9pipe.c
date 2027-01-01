@@ -17,6 +17,7 @@
 #include "core/output.h"
 #include "data/args.h"
 #include "data/callback.h"
+#include "data/regress.h"
 #include "input/input.h"
 #include "input/winpriv.h"
 #include "vector/vector4.h"
@@ -894,6 +895,25 @@ HRESULT gfxCreateIndexBuffer(UINT size, DWORD usage, D3DFORMAT format, D3DPOOL p
 	return error;
 }
 
+// The picture of a test run, from the back buffer: the window is behind others.
+static void SaveFrame()
+{
+	IDirect3DSurface9 *back, *copy;
+	D3DSURFACE_DESC desc;
+	D3DLOCKED_RECT locked;
+	if (FAILED(lpD3DDevice->GetBackBuffer(0, 0, D3DBACKBUFFER_TYPE_MONO, &back)))
+		return;
+	back->GetDesc(&desc);
+	if (SUCCEEDED(lpD3DDevice->CreateOffscreenPlainSurface(desc.Width, desc.Height, desc.Format, D3DPOOL_SYSTEMMEM, &copy, 0))) {
+		if (SUCCEEDED(lpD3DDevice->GetRenderTargetData(back, copy)) && SUCCEEDED(copy->LockRect(&locked, 0, D3DLOCK_READONLY))) {
+			datRegress::SaveShot(desc.Width, desc.Height, locked.pBits, locked.Pitch);
+			copy->UnlockRect();
+		}
+		copy->Release();
+	}
+	back->Release();
+}
+
 // 0x005F0F30
 void gfxPipeline::EndFrame()
 {
@@ -914,6 +934,8 @@ void gfxPipeline::EndFrame()
 	lpD3DDevice->SetStreamSource(0, 0, 0, 0);
 	lpD3DDevice->EndScene();
 	if (!m_RenderTarget) {
+		if (datRegress::IsActive() && datRegress::IsShotFrame())
+			SaveFrame();
 		HRESULT result = lpD3DDevice->Present(0, 0, 0, 0);
 		if (result == D3DERR_DEVICELOST) {
 			LoseResources();

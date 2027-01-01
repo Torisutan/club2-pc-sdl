@@ -6,6 +6,7 @@
 #include "gfx/viewport.h"
 #include "core/new.h"
 #include "data/args.h"
+#include "data/regress.h"
 #include "input/input.h"
 #include "input/mouse.h"
 #include "input/winpriv.h"
@@ -55,7 +56,7 @@ static LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPA
 			return 0;
 		return InputWindowProc(window, message, wParam, lParam);
 	case WM_ACTIVATEAPP:
-		if (wParam)
+		if (wParam || datRegress::IsActive())
 			gfxPipeline::Flags &= ~gfxPipeline::FLAG_INACTIVE;
 		else
 			gfxPipeline::Flags |= gfxPipeline::FLAG_INACTIVE;
@@ -116,6 +117,10 @@ void gfxPipeline::gfxWindowCreate(const char *title)
 	windowStyle = GetWindowLong(hwndMain, GWL_STYLE);
 	GetWindowRect(hwndMain, &windowRect);
 	GetClientRect(hwndMain, &clientRect);
+	if (datRegress::IsActive()) {
+		SetWindowPos(hwndMain, HWND_BOTTOM, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
+		return;
+	}
 	ShowWindow(hwndMain, SW_SHOWNORMAL);
 	UpdateWindow(hwndMain);
 	SetFocus(hwndMain);

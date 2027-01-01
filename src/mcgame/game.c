@@ -8,6 +8,7 @@
 #include "data/callback.h"
 #include "data/hash.h"
 #include "data/parser.h"
+#include "data/regress.h"
 #include "data/timemgr.h"
 #include "data/timer.h"
 #include "fx/ptx.h"
@@ -43,6 +44,7 @@
 #include "mcgame/progressmanager.h"
 #include "mcgame/racemgr.h"
 #include "mcgame/racestate.h"
+#include "mcgame/regress.h"
 #include "mcgame/replaymgr.h"
 #include "mchud/popupmgr.h"
 #include "mclevel/level.h"
@@ -518,6 +520,9 @@ void mcGame::Execute()
 			while (timer.Time() < 0.33f && datTimeManager::GetTimeLeft(timer) > 0.25f)
 				Timer::Sleep(1);
 		}
+
+		if (datRegress::IsActive())
+			RegressEndFrame();
 	} while (!quit && !gfxWantsToQuit());
 }
 
