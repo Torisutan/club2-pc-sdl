@@ -548,7 +548,7 @@ float phBoundBox::GetExtent(const Vector3 &direction) const
 	Vector3 halfSize(Max);
 	halfSize.Subtract(Min);
 	halfSize.Scale(0.5f);
-	return v.Dot(Offset) + fabsf(v.x * halfSize.x) + fabsf(v.y * halfSize.y) + fabsf(v.z * halfSize.z);
+	return v.x * Offset.x + (v.y * Offset.y + (v.z * Offset.z + (fabsf(v.x * halfSize.x) + (fabsf(v.y * halfSize.y) + fabsf(v.z * halfSize.z)))));
 }
 
 // 0x005A9060

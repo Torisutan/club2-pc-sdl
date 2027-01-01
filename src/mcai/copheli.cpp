@@ -136,10 +136,9 @@ bool aiCopHelicopter::UpdateLight()
 	if (SwingAngle > 1000.0f)
 		SwingAngle = 0.0f;
 	LightPosition.Set(Target);
-	Vector3 swing(sinf(SwingAngle), 0.0f, cosf(SwingAngle));
-	swing.Scale(SwingRadius);
-	Vector3 wobble(sinf(SwingAngle * 3.0f), 0.0f, cosf(SwingAngle * 1.8f));
-	wobble.Scale(SwingRadius * 0.3f);
+	Vector3 swing(Mul(sin(SwingAngle), SwingRadius), 0.0f, Mul(cos(SwingAngle), SwingRadius));
+	float radius = SwingRadius * 0.3f;
+	Vector3 wobble(Mul(sin(SwingAngle * 3.0f), radius), 0.0f, Mul(cos(SwingAngle * 1.8f), radius));
 	LightPosition.Add(swing);
 	LightPosition.Add(wobble);
 	return true;

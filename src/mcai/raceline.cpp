@@ -468,16 +468,16 @@ void FollowCircle(Vector3 &newPosition, Vector3 &newDirection, Vector3 center, f
 	radius = fabsf(radius);
 	float angle = distance / radius;
 	Vector3 offset;
-	offset.x = (cosf(angle) - 1.0f) * radius;
-	offset.z = sinf(angle) * radius;
+	offset.x = (float)((Unrounded)cos(angle) - 1.0f) * radius;
+	offset.z = Mul(sin(angle), radius);
 	Vector3 toCenter;
 	toCenter.Subtract(center, position);
 	toCenter.Normalize();
 	newPosition.Scale(toCenter, -offset.x);
 	newPosition.AddScaled(direction, offset.z);
 	newPosition.Add(position);
-	newDirection.Scale(toCenter, sinf(angle));
-	newDirection.AddScaled(direction, cosf(angle));
+	newDirection.Scale(toCenter, (float)sin(angle));
+	newDirection.AddScaled(direction, (float)cos(angle));
 }
 
 // 0x004B6C80
@@ -668,7 +668,7 @@ bool aiRaceLine::FUN_004b74e0()
 		toTarget.Subtract(target, Position);
 		toPoint.Normalize();
 		toTarget.Normalize();
-		if (acosf(toPoint.Dot(toTarget)) <= 0.6f) {
+		if (acos(toPoint.Dot(toTarget)) <= 0.6f) {
 			Goal.Position.Set(point);
 			Goal.Direction.Set(up);
 			Goal.Direction.Negate();

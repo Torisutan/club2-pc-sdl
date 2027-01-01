@@ -117,7 +117,7 @@ void carNitro::Update()
 			Stop();
 
 		vehCarSim *sim = Car->GetSim();
-		float boost = powf(TimeLeft, NitroBoostExp) * -NitroBoostAmount;
+		float boost = Mul(pow(TimeLeft, NitroBoostExp), -NitroBoostAmount);
 		Vector3 force;
 		force.Scale(sim->GetInst()->Matrix.c, boost);
 		force.Scale(sim->Throttle);

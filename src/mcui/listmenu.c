@@ -750,7 +750,7 @@ void mcUiListMenu::Draw()
 		int x = X;
 		int y = Y;
 		int rowHeight = RowHeight;
-		float pulse = (1.0f - CursorMinPulseValue) * Abs(sinf(datTimeManager::GetElapsedTime() * CursorPulseSpeed)) + CursorMinPulseValue;
+		float pulse = (1.0f - CursorMinPulseValue) * Abs((float)sin(datTimeManager::GetElapsedTime() * CursorPulseSpeed)) + CursorMinPulseValue;
 		switch (Animation) {
 		case MovingUp:
 		case MovingDown: {

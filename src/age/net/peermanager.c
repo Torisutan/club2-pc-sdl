@@ -2,6 +2,7 @@
 // Not here, because they are not exact yet (docs/wip/peermanager.c): UpdateTraffic, SendRefusal, CheckUnreliable, UpdateOutgoing
 // and ProcessAck.
 #include "net/peermanager.h"
+#include "vector/mathutil.h"
 #include "core/output.h"
 #include "core/time.h"
 #include "data/random.h"
@@ -160,10 +161,10 @@ void netPeerManager::UpdateTraffic()
 		float sent = (Traffic.BytesSent - Traffic.LastBytesSent) * (1.0f / seconds) * 0.008f;
 		float received = (Traffic.BytesReceived - Traffic.LastBytesReceived) * (1.0f / seconds) * 0.008f;
 		for (unsigned int rate = 0; rate < TrafficRates; rate++) {
-			float weight = pow(0.1f, seconds / RateTimes[rate]);
-			weights[rate] = weight;
-			Traffic.SendRates[rate] = sent * (1.0f - weight) + Traffic.SendRates[rate] * weight;
-			Traffic.ReceiveRates[rate] = received * (1.0f - weight) + Traffic.ReceiveRates[rate] * weight;
+			Unrounded weight = pow(0.1f, seconds / RateTimes[rate]);
+			weights[rate] = (float)weight;
+			Traffic.SendRates[rate] = sent * (float)(1.0f - weight) + Mul(Traffic.SendRates[rate], weight);
+			Traffic.ReceiveRates[rate] = received * (float)(1.0f - weight) + Mul(Traffic.ReceiveRates[rate], weight);
 		}
 		for (int i = 0; i < MaxPeers; i++)
 			UpdatePeerTraffic(i, seconds, weights);

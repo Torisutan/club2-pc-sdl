@@ -234,7 +234,7 @@ void phCollider::GetInvMassMatrix(const phImpactContact &contact, const Vector3 
 // 0x00591BD0
 void phCollider::SetMaxPush(const Vector3 &push, const phCollider *other)
 {
-	float push2 = push.Mag2();
+	float push2 = push.Length2();
 	if (push2 > MaxPush2) {
 		MaxPush2 = push2;
 		PushInst = other ? other->Inst : NO_PUSH_INST;

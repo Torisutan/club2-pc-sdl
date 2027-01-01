@@ -104,8 +104,8 @@ void fxMeshCard::Init(int vertexCount, const fxMeshCardVertex *vertices, int rot
 	float step = 2.0f * PI / rotations;
 	Vector2 *position = Positions;
 	for (; rotations; rotations--) {
-		float c = cosf(angle);
-		float s = sinf(angle);
+		float c = (float)cos(angle);
+		float s = (float)sin(angle);
 		for (int i = 0; i < vertexCount; i++) {
 			position[i].x = c * vertices[i].x - s * vertices[i].y;
 			position[i].y = s * vertices[i].x + c * vertices[i].y;

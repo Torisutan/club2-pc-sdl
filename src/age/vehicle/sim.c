@@ -1,6 +1,6 @@
 #include "sim.h"
 #include "model/getpivot.h"
-#include "vector/transformpoint.h"
+#include "vector/sumorder.h"
 #include <stdio.h>
 #include "vehicle/sim.h"
 
@@ -106,7 +106,7 @@ void vehSim::UpdateInstMatrix()
 	phInertialCS *ics = GetICS();
 	if (ics) {
 		Vector3 offset;
-		TransformVector(offset, ModelOffset, ics->Matrix);
+		Transform3x3InOrder<231, 132, 132>(offset, ModelOffset, ics->Matrix);
 		GetInst()->Matrix.Set(ics->Matrix);
 		GetInst()->Matrix.d.Add(offset);
 	}

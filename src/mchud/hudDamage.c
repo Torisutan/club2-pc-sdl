@@ -113,7 +113,7 @@ void hudDamage::Draw()
 	if (damage < shared->BlinkThreshold)
 		alpha = 1.0f;
 	else
-		alpha = Abs(sinf((rawDamage * 10.0f) * 0.8f) * datTimeManager::GetElapsedTime()) + 0.2f;
+		alpha = Abs((float)sin((rawDamage * 10.0f) * 0.8f) * datTimeManager::GetElapsedTime()) + 0.2f;
 
 	const hudDamageShared::TexData &tex = shared->SinglePlayer;
 	Matrix34 center;

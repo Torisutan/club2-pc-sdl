@@ -14,14 +14,14 @@ void Quaternion::Normalize()
 void Quaternion::Slerp(float t, const Quaternion &p, const Quaternion &q)
 {
 	float angle = p.Angle(q) * 0.5f;
-	float sine = sinf(angle);
+	float sine = (float)sin(angle);
 	if (sine != 0.0f) {
 		float inv = 1.0f / sine;
 		Quaternion from = p;
 
 		float toAngle = t * angle;
-		float s = sinf(angle - toAngle) * inv;
-		float r = sinf(toAngle) * inv;
+		float s = (float)sin(angle - toAngle) * inv;
+		float r = (float)sin(toAngle) * inv;
 		x = from.x * s + q.x * r;
 		y = from.y * s + q.y * r;
 		z = from.z * s + q.z * r;
@@ -37,7 +37,7 @@ void Quaternion::FromRotation(const Vector3 &axis, float angle)
 {
 	angle *= 0.5f;
 	Unrounded sine = sin(angle);
-	Set(axis.x * (float)sine, axis.y * (float)sine, Mul(axis.z, sine), cosf(angle));
+	Set(axis.x * (float)sine, axis.y * (float)sine, Mul(axis.z, sine), (float)cos(angle));
 }
 
 // 0x0060CE70

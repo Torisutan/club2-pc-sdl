@@ -9,6 +9,7 @@
 #include "mclevel/glows.h"
 #include "vector/mathutil.h"
 #include "vector/matrix34.h"
+#include "vector/sumorder.h"
 
 
 static gfxTexture *StarTexture;                          // 0x006C2724
@@ -58,17 +59,17 @@ void mcLight::Apply(int index, const Vector3 &position, float brightness)
 	gfxLight light;
 	light.Type = gfxLight::Directional;
 	light.Direction.Subtract(position, Position);
-	float distance2 = light.Direction.Mag2();
+	float distance2 = Dot231(light.Direction, light.Direction);
 	light.Direction.Scale(InvSqrt(distance2));
 	mcLightType *type = Type;
 	float intensity = type->Intensity / distance2;
 	float cosine = light.Direction.Dot(Direction);
-	float angle = acosf(cosine) * 57.295776f;
+	float angle = Mul(acos(cosine), 57.295776f);
 	float amount = 0.0f;
 	if (angle < 45.0f) {
 		float side = (1.0f - angle * (1.0f / 45.0f)) * 2.0f;
 		side = Min(side, 1.0f);
-		amount = powf(cosine, type->SpotDropoff) * side * intensity;
+		amount = Mul(pow(cosine, type->SpotDropoff), side) * intensity;
 	}
 	light.Diffuse.Scale(type->Color, amount);
 	light.Diffuse.Scale(brightness);

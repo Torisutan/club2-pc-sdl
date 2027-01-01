@@ -422,7 +422,7 @@ bool aiCop::Respawn()
 						Matrix34 matrix;
 						matrix.Identity();
 						matrix.d.Set(node->Position);
-						matrix.RotateY(atan2f(node->Direction.x, node->Direction.z) + PI);
+						matrix.RotateY((float)(atan2(node->Direction.x, node->Direction.z) + PI));
 						Vector3 velocity = matrix.c * (-120.0f * MPH);
 						Opponent->Car->Reset();
 						Teleport(matrix, velocity);

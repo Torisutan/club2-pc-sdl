@@ -83,7 +83,7 @@ void vehTransmission::ComputeConstants()
 	if (forward > 2) {
 		float step = (float)pow(AutoRatios[AutoNumGears - 1] / AutoRatios[GEAR_FIRST], 1.0f / (forward - 1));
 		for (i = 1; i < forward - 1; i++)
-			AutoRatios[i + 2] = powf(step, i - GearBias * ((float)(i - forward + 1) * i) / (forward - 1)) * AutoRatios[GEAR_FIRST];
+			AutoRatios[i + 2] = Mul(pow(step, i - GearBias * ((float)(i - forward + 1) * i) / (forward - 1)), AutoRatios[GEAR_FIRST]);
 	}
 
 	for (i = GEAR_FIRST; i < AutoNumGears - 1; i++) {
@@ -120,7 +120,7 @@ void vehTransmission::ComputeConstants()
 	if (forward > 2) {
 		float step = (float)pow(ManualRatios[ManualNumGears - 1] / ManualRatios[GEAR_FIRST], 1.0f / (forward - 1));
 		for (i = 1; i < forward - 1; i++)
-			ManualRatios[i + 2] = powf(step, i - GearBias * ((float)(i - forward + 1) * i) / (forward - 1)) * ManualRatios[GEAR_FIRST];
+			ManualRatios[i + 2] = Mul(pow(step, i - GearBias * ((float)(i - forward + 1) * i) / (forward - 1)), ManualRatios[GEAR_FIRST]);
 	}
 }
 

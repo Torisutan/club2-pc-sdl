@@ -111,7 +111,7 @@ void FreeHeadlights()
 // 0x00511D80
 void MakeProjection(float fov, float aspect, float nearClip, float farClip, Matrix44 &matrix)
 {
-	float scale = 1.0f / tanf(fov * (3.14159265f / 180.0f) * 0.5f);
+	float scale = 1.0f / (float)tan(fov * (3.14159265f / 180.0f) * 0.5f);
 	matrix.Zero();
 	matrix.a.x = scale / aspect;
 	matrix.b.y = scale;
@@ -163,7 +163,7 @@ void mcCarReflection::FUN_00511e20()
 		float nearClip = HeadlightNear;
 		float farClip = HeadlightFar;
 		float angle = HeadlightFov * 0.5f;
-		float height = cosf(angle) / sinf(angle);
+		float height = (float)(cos(angle) / sin(angle));
 		float width = height / HeadlightAspect;
 		projection.a.Set(nearClip / width * 2.0f, 0.0f, 0.0f, 0.0f);
 		projection.b.Set(0.0f, nearClip / height * 2.0f, 0.0f, 0.0f);

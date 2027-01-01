@@ -198,7 +198,7 @@ void DrawLoadingIcon()
 {
 	LoadingIconPhase += LoadingIconTimer.Time();
 	LoadingIconTimer.Reset();
-	float wave = sinf(LoadingIconPhase);
+	float wave = (float)sin(LoadingIconPhase);
 	float height = fabsf(wave * 0.5f);
 
 	if (LoadingIconStopping)

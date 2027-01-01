@@ -127,8 +127,8 @@ public:
 	float FlatDist(const Vector3 &v) const { return sqrtf(FlatDist2(v)); }
 	float InvLength() const { float length2 = Length2(); return length2 != 0.0f ? 1.0f / sqrtf(length2) : 0.0f; }	// our name
 	float InvMag() const { float mag2 = Mag2(); return mag2 != 0.0f ? 1.0f / sqrtf(mag2) : 0.0f; }
-	void Normalize() { Scale(InvMag()); }
-	void Normalize(const Vector3 &v) { Scale(v, v.InvMag()); }
+	void Normalize() { Scale(InvLength()); }
+	void Normalize(const Vector3 &v) { Scale(v, v.InvLength()); }
 	bool IsZero() const	// not inlined at 0x004D7E70
 	{
 		if (x == 0.0f && y == 0.0f && z == 0.0f)

@@ -358,7 +358,7 @@ void mcPopup::DrawMemoryCard(bool)
 	for (int i = 0; i < 2; i++) {
 		Vector4 color;
 		if (Selected == i)
-			color.Lerp((sinf(BlinkTime * 8.1f) + 1.0f) * 0.5f, SelectedTextColor, SelectedTextFadedOutColor);
+			color.Lerp(((float)sin(BlinkTime * 8.1f) + 1.0f) * 0.5f, SelectedTextColor, SelectedTextFadedOutColor);
 		else
 			color = RegularTextColor;
 		for (int j = 0; j < NumColumns; j++) {
@@ -609,7 +609,7 @@ void mcPopup::Draw(bool)
 	for (i = 0; i < count; i++) {
 		Vector4 color;
 		if (Selected == i)
-			color.Lerp((sinf(BlinkTime * 8.1f) + 1.0f) * 0.5f, SelectedTextColor, SelectedTextFadedOutColor);
+			color.Lerp(((float)sin(BlinkTime * 8.1f) + 1.0f) * 0.5f, SelectedTextColor, SelectedTextFadedOutColor);
 		else
 			color = RegularTextColor;
 		int team = ItemTeams[i];

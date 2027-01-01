@@ -224,7 +224,7 @@ void Matrix34::Dot3x3Transpose(const Matrix34 &m, const Matrix34 &n)
 void Matrix34::FUN_00607050(float angle)
 {
 	Unrounded cosine = cos(angle);
-	float sine = sinf(angle);
+	float sine = (float)sin(angle);
 
 	Vector3 side;
 	side.x = (float)(a.x * cosine);
@@ -241,8 +241,8 @@ void Matrix34::FUN_00607050(float angle)
 // 0x00607100
 void Matrix34::MakeRotateX(float angle)
 {
-	float cosine = cosf(angle);
-	float sine = sinf(angle);
+	float cosine = (float)cos(angle);
+	float sine = (float)sin(angle);
 
 	a.Set(1.0f, 0.0f, 0.0f);
 	b.Set(0.0f, cosine, sine);
@@ -252,8 +252,8 @@ void Matrix34::MakeRotateX(float angle)
 // 0x00607140
 void Matrix34::MakeRotateY(float angle)
 {
-	float cosine = cosf(angle);
-	float sine = sinf(angle);
+	float cosine = (float)cos(angle);
+	float sine = (float)sin(angle);
 
 	a.Set(cosine, 0.0f, -sine);
 	b.Set(0.0f, 1.0f, 0.0f);
@@ -263,8 +263,8 @@ void Matrix34::MakeRotateY(float angle)
 // 0x00607180
 void Matrix34::MakeRotateZ(float angle)
 {
-	float cosine = cosf(angle);
-	float sine = sinf(angle);
+	float cosine = (float)cos(angle);
+	float sine = (float)sin(angle);
 
 	a.Set(cosine, sine, 0.0f);
 	b.Set(-sine, cosine, 0.0f);
@@ -310,21 +310,21 @@ Vector3 Matrix34::GetEulers(const char *order) const
 {
 	if (order[2] == 'x') {
 		if (order[1] == 'y' && order[0] == 'z') {
-			return Vector3(atan2f(-c.y, c.z), asinf(c.x), atan2f(-b.x, a.x));
+			return Vector3((float)atan2(-c.y, c.z), (float)asin(c.x), (float)atan2(-b.x, a.x));
 		} else if (order[1] == 'z' && order[0] == 'y') {
-			return Vector3(atan2f(b.z, b.y), atan2f(c.x, a.x), asinf(-b.x));
+			return Vector3((float)atan2(b.z, b.y), (float)atan2(c.x, a.x), (float)asin(-b.x));
 		}
 	} else if (order[2] == 'y') {
 		if (order[1] == 'x' && order[0] == 'z') {
-			return Vector3(asinf(-c.y), atan2f(c.x, c.z), atan2f(a.y, b.y));
+			return Vector3((float)asin(-c.y), (float)atan2(c.x, c.z), (float)atan2(a.y, b.y));
 		} else if (order[1] == 'z' && order[0] == 'x') {
-			return Vector3(atan2f(-c.y, b.y), atan2f(-a.z, a.x), asinf(a.y));
+			return Vector3((float)atan2(-c.y, b.y), (float)atan2(-a.z, a.x), (float)asin(a.y));
 		}
 	} else if (order[2] == 'z') {
 		if (order[1] == 'x' && order[0] == 'y') {
-			return Vector3(asinf(b.z), atan2f(-a.z, c.z), atan2f(-b.x, b.y));
+			return Vector3((float)asin(b.z), (float)atan2(-a.z, c.z), (float)atan2(-b.x, b.y));
 		} else if (order[1] == 'y' && order[0] == 'x') {
-			return Vector3(atan2f(b.z, c.z), asinf(-a.z), atan2f(a.y, a.x));
+			return Vector3((float)atan2(b.z, c.z), (float)asin(-a.z), (float)atan2(a.y, a.x));
 		}
 	}
 
@@ -343,21 +343,21 @@ void Matrix34::FromEulersXYZ(const Vector3 &e)
 		cx = 1.0f;
 	} else {
 		cx = cos(e.x);
-		sx = sinf(e.x);
+		sx = (float)sin(e.x);
 	}
 	if (e.y == 0.0f) {
 		sy = 0.0f;
 		cy = 1.0f;
 	} else {
 		cy = cos(e.y);
-		sy = sinf(e.y);
+		sy = (float)sin(e.y);
 	}
 	if (e.z == 0.0f) {
 		sz = 0.0f;
 		cz = 1.0f;
 	} else {
 		cz = cos(e.z);
-		sz = sinf(e.z);
+		sz = (float)sin(e.z);
 	}
 
 	a.x = Mul(cz, cy);
@@ -382,14 +382,14 @@ void Matrix34::FromEulersXZY(const Vector3 &e)
 		cx = 1.0f;
 	} else {
 		cx = cos(e.x);
-		sx = sinf(e.x);
+		sx = (float)sin(e.x);
 	}
 	if (e.y == 0.0f) {
 		sy = 0.0f;
 		cy = 1.0f;
 	} else {
 		cy = cos(e.y);
-		sy = sinf(e.y);
+		sy = (float)sin(e.y);
 	}
 	if (e.z == 0.0f) {
 		sz = 0.0f;
@@ -422,21 +422,21 @@ void Matrix34::FromEulersYXZ(const Vector3 &e)
 		cx = 1.0f;
 	} else {
 		cx = cos(e.x);
-		sx = sinf(e.x);
+		sx = (float)sin(e.x);
 	}
 	if (e.y == 0.0f) {
 		sy = 0.0f;
 		cy = 1.0f;
 	} else {
 		cy = cos(e.y);
-		sy = sinf(e.y);
+		sy = (float)sin(e.y);
 	}
 	if (e.z == 0.0f) {
 		sz = 0.0f;
 		cz = 1.0f;
 	} else {
 		cz = cos(e.z);
-		sz = sinf(e.z);
+		sz = (float)sin(e.z);
 	}
 
 	a.x = Mul(cz, cy) - sx * (sz * sy);
@@ -461,7 +461,7 @@ void Matrix34::FromEulersYZX(const Vector3 &e)
 		cx = 1.0f;
 	} else {
 		cx = cos(e.x);
-		sx = sinf(e.x);
+		sx = (float)sin(e.x);
 	}
 	if (e.y == 0.0f) {
 		sy = 0.0f;
@@ -475,7 +475,7 @@ void Matrix34::FromEulersYZX(const Vector3 &e)
 		cz = 1.0f;
 	} else {
 		cz = cos(e.z);
-		sz = sinf(e.z);
+		sz = (float)sin(e.z);
 	}
 
 	a.x = Mul(cz, cy);
@@ -500,13 +500,13 @@ void Matrix34::FromEulersZYX(const Vector3 &e)
 		cx = 1.0f;
 	} else {
 		cx = cos(e.x);
-		sx = sinf(e.x);
+		sx = (float)sin(e.x);
 	}
 	if (e.y == 0.0f) {
 		sy = 0.0f;
 		cy = 1.0f;
 	} else {
-		cy = cosf(e.y);
+		cy = (float)cos(e.y);
 		sy = sin(e.y);
 	}
 	if (e.z == 0.0f) {
@@ -539,21 +539,21 @@ void Matrix34::FromEulersZXY(const Vector3 &e)
 		cx = 1.0f;
 	} else {
 		cx = cos(e.x);
-		sx = sinf(e.x);
+		sx = (float)sin(e.x);
 	}
 	if (e.y == 0.0f) {
 		sy = 0.0f;
 		cy = 1.0f;
 	} else {
 		cy = cos(e.y);
-		sy = sinf(e.y);
+		sy = (float)sin(e.y);
 	}
 	if (e.z == 0.0f) {
 		sz = 0.0f;
 		cz = 1.0f;
 	} else {
 		cz = cos(e.z);
-		sz = sinf(e.z);
+		sz = (float)sin(e.z);
 	}
 
 	a.x = sz * sy * sx + Mul(cz, cy);

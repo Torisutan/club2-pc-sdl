@@ -698,8 +698,8 @@ Vector4 Matrix44::SolveSVD(const Vector4 &v) const
 // 0x0060CA60
 Matrix44 &Matrix44::MakeRotX(float angle)
 {
-	float cosine = cosf(angle);
-	float sine = sinf(angle);
+	float cosine = (float)cos(angle);
+	float sine = (float)sin(angle);
 
 	a.Set(1.0f, 0.0f, 0.0f, 0.0f);
 	b.Set(0.0f, cosine, sine, 0.0f);
@@ -711,8 +711,8 @@ Matrix44 &Matrix44::MakeRotX(float angle)
 // 0x0060CAB0
 Matrix44 &Matrix44::MakeRotY(float angle)
 {
-	float cosine = cosf(angle);
-	float sine = sinf(angle);
+	float cosine = (float)cos(angle);
+	float sine = (float)sin(angle);
 
 	a.Set(cosine, 0.0f, -sine, 0.0f);
 	b.Set(0.0f, 1.0f, 0.0f, 0.0f);

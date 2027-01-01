@@ -97,7 +97,7 @@ void aiRailNetwork::MarkCurves()
 		aiRail *rail = &Rails[i];
 		Vector3 start = RAILNETWORK->GetNode(rail->StartNode)->Direction;
 		Vector3 end = RAILNETWORK->GetNode(rail->EndNode)->Direction;
-		if (acosf(end.Dot(start)) > PI / 32.0f)
+		if (acos(end.Dot(start)) > PI / 32.0f)
 			rail->Flags |= aiRail::FLAG_CURVE;
 		else
 			rail->Flags &= ~aiRail::FLAG_CURVE;

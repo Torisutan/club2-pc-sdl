@@ -16,25 +16,25 @@ void DrawWireEllipsoid(const Vector3 &radius, const Matrix34 &matrix, int segmen
 	int i, j;
 	for (i = 1; i < segments >> 1; i++) {
 		float angle = i * PI / (segments >> 1);
-		float y = cosf(angle) * radius.y;
-		sine = sinf(angle);
+		float y = (float)cos(angle) * radius.y;
+		sine = (float)sin(angle);
 		vglBegin(gfxLineStrip, segments + 1);
 		for (j = 0; j <= segments; j++) {
 			float turn = j * (2.0f * PI) / segments;
-			vgl_VERTEX_VCT1(cosf(turn) * radius.x * sine, y, (sinf(turn) * radius.z) * sine);
+			vgl_VERTEX_VCT1((float)cos(turn) * radius.x * sine, y, ((float)sin(turn) * radius.z) * sine);
 		}
 		vglEnd();
 	}
 	if (bothWays) {
 		for (i = 0; i < segments >> 1; i++) {
 			float angle = i * PI / (segments >> 1);
-			float x = cosf(angle) * radius.x;
-			float z = sinf(angle) * radius.x;
+			float x = (float)cos(angle) * radius.x;
+			float z = (float)sin(angle) * radius.x;
 			vglBegin(gfxLineStrip, segments + 1);
 			for (j = 0; j <= segments; j++) {
 				float turn = j * (2.0f * PI) / segments;
-				sine = sinf(turn);
-				vgl_VERTEX_VCT1(x * sine, cosf(turn) * radius.y, z * sine);
+				sine = (float)sin(turn);
+				vgl_VERTEX_VCT1(x * sine, (float)cos(turn) * radius.y, z * sine);
 			}
 			vglEnd();
 		}

@@ -4,6 +4,7 @@
 #include "vector/geometry.h"
 #include "vector/matrix34.h"
 #include "vector/quaternion.h"
+#include "vector/sumorder.h"
 
 
 // Densities are relative to water, 1000 kg for a cubic meter.
@@ -40,7 +41,7 @@ void ComputeAngAcceleration(Vector3 &acceleration, float time, float invSeconds,
 	Vector3 side;
 	side.SubtractScaled(angVelocity, direction, speed);
 	side.Normalize();
-	float sideAcceleration = -(side.Dot(angVelocity) * invSeconds);
+	float sideAcceleration = -(Dot132(side, angVelocity) * invSeconds);
 	float needed = ComputeAcceleration(time, 0.0f, speed, turn.GetAngle(), 0.0f);
 	Vector3 result(side * sideAcceleration);
 	result.AddScaled(direction, needed);
@@ -80,7 +81,7 @@ float ComputeSphereMass(float density, float radius)
 // 0x005D0380
 void ComputeSphereAngInertia(float mass, float radius, Vector3 &angInertia)
 {
-	angInertia.x = angInertia.y = angInertia.z = 0.4f * mass * radius * radius;
+	angInertia.x = angInertia.y = angInertia.z = mass * radius * radius * 0.4f;
 }
 
 // 0x005D03B0
@@ -188,9 +189,9 @@ void FUN_005d0640(Vector3 *vertices, float *x, float *y, float *z, float *xy, fl
 	*y = xx + zz;
 	*z = xx + yy;
 	scale *= -0.5f;
-	*xy = (2.0f * (x0 * y0 + x1 * y1 + x2 * y2) + x0 * y1 + x0 * y2 + x1 * y0 + x2 * y0 + x1 * y2 + x2 * y1) * scale;
-	*xz = (2.0f * (x0 * z0 + x1 * z1 + x2 * z2) + x0 * z1 + x0 * z2 + x1 * z0 + x2 * z0 + x1 * z2 + x2 * z1) * scale;
-	*yz = (2.0f * (y0 * z0 + y1 * z1 + y2 * z2) + y0 * z1 + y0 * z2 + y1 * z0 + y2 * z0 + y1 * z2 + y2 * z1) * scale;
+	*xy = (2.0f * (x2 * y2 + x1 * y1 + x0 * y0) + x2 * y1 + x2 * y0 + x1 * y2 + x0 * y2 + x1 * y0 + x0 * y1) * scale;
+	*xz = (2.0f * (x2 * z2 + x1 * z1 + x0 * z0) + x2 * z1 + x2 * z0 + x1 * z2 + x0 * z2 + x1 * z0 + x0 * z1) * scale;
+	*yz = (2.0f * (y2 * z2 + y1 * z1 + y0 * z0) + y2 * z1 + y2 * z0 + y1 * z2 + y0 * z2 + y1 * z0 + y0 * z1) * scale;
 }
 
 

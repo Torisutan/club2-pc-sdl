@@ -53,9 +53,9 @@ void mcStarfield::Init()
 			Stars[i].Position.y *= -1.0f;
 		Stars[i].Position.y *= 0.5f;
 		Stars[i].Position.Normalize();
-		Stars[i].Color.x = ((1.0f - powf(LocalRandom.frand(), 20.0f)) * (1.0f - 0.6f) + 0.6f) * 0.3f;
-		Stars[i].Color.y = ((1.0f - powf(LocalRandom.frand(), 20.0f)) * (1.0f - 0.6f) + 0.6f) * 0.3f;
-		Stars[i].Color.z = ((1.0f - powf(LocalRandom.frand(), 20.0f)) * (1.0f - 0.6f) + 0.6f) * 0.3f;
+		Stars[i].Color.x = ((float)(1.0f - pow(LocalRandom.frand(), 20.0f)) * (1.0f - 0.6f) + 0.6f) * 0.3f;
+		Stars[i].Color.y = ((float)(1.0f - pow(LocalRandom.frand(), 20.0f)) * (1.0f - 0.6f) + 0.6f) * 0.3f;
+		Stars[i].Color.z = ((float)(1.0f - pow(LocalRandom.frand(), 20.0f)) * (1.0f - 0.6f) + 0.6f) * 0.3f;
 		Stars[i].Color.w = 1.0f;
 		Stars[i].Size = 0.0025f;
 		unsigned int color = PackColor(Stars[i].Color.x, Stars[i].Color.y, Stars[i].Color.z);

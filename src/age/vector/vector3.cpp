@@ -97,7 +97,7 @@ float Vector3::Angle(const Vector3 &v) const
 		return 0.0f;
 	if (cosine < -1.0f)
 		return PI;
-	return acosf(cosine);
+	return (float)acos(cosine);
 }
 
 // 0x00609B80

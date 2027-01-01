@@ -260,7 +260,7 @@ float mcInput::GetSSSFactor(float speed)
 	float factor = 1.0f;
 	if (SSSThreshold != 0.0f) {
 		if (speed < SSSThreshold)
-			factor = (SSSValue - 1.0f) * EaseOut(speed / SSSThreshold) + 1.0f;
+			factor = Mul(SSSValue - 1.0f, EaseOut(speed / SSSThreshold)) + 1.0f;
 		else
 			factor = SSSValue;
 	}

@@ -105,25 +105,25 @@ inline void Vector3::Dot(const Vector3 &v, const Matrix34 &m)
 
 inline void Vector3::Dot(const Matrix34 &m)
 {
-	float tx = x * m.a.x + y * m.b.x + z * m.c.x + m.d.x;
-	float ty = x * m.a.y + y * m.b.y + z * m.c.y + m.d.y;
-	z = x * m.a.z + y * m.b.z + z * m.c.z + m.d.z;
+	float tx = z * m.c.x + y * m.b.x + x * m.a.x + m.d.x;
+	float ty = z * m.c.y + x * m.a.y + y * m.b.y + m.d.y;
+	z = z * m.c.z + x * m.a.z + y * m.b.z + m.d.z;
 	x = tx;
 	y = ty;
 }
 
 inline void Matrix34::Transform(const Vector3 &in, Vector3 &out) const
 {
-	out.x = in.x * a.x + in.y * b.x + in.z * c.x + d.x;
-	out.y = in.x * a.y + in.y * b.y + in.z * c.y + d.y;
-	out.z = in.x * a.z + in.y * b.z + in.z * c.z + d.z;
+	out.x = in.y * b.x + in.z * c.x + in.x * a.x + d.x;
+	out.y = in.z * c.y + in.y * b.y + in.x * a.y + d.y;
+	out.z = in.z * c.z + in.y * b.z + in.x * a.z + d.z;
 }
 
 inline void Matrix34::Transform(Vector3 &v) const
 {
-	float x = v.x * a.x + v.y * b.x + v.z * c.x + d.x;
-	float y = v.x * a.y + v.y * b.y + v.z * c.y + d.y;
-	v.z = v.x * a.z + v.y * b.z + v.z * c.z + d.z;
+	float x = v.z * c.x + v.y * b.x + v.x * a.x + d.x;
+	float y = v.z * c.y + v.y * b.y + v.x * a.y + d.y;
+	v.z = v.z * c.z + v.y * b.z + v.x * a.z + d.z;
 	v.x = x;
 	v.y = y;
 }
@@ -148,16 +148,16 @@ inline void Matrix34::UnTransform(Vector3 &v) const
 
 inline void Matrix34::Transform3x3(const Vector3 &in, Vector3 &out) const
 {
-	out.x = in.x * a.x + in.y * b.x + in.z * c.x;
-	out.y = in.x * a.y + in.y * b.y + in.z * c.y;
-	out.z = in.x * a.z + in.y * b.z + in.z * c.z;
+	out.x = in.z * c.x + in.y * b.x + in.x * a.x;
+	out.y = in.z * c.y + in.y * b.y + in.x * a.y;
+	out.z = in.z * c.z + in.y * b.z + in.x * a.z;
 }
 
 inline void Matrix34::Transform3x3(Vector3 &v) const
 {
-	float x = v.x * a.x + v.y * b.x + v.z * c.x;
-	float y = v.x * a.y + v.y * b.y + v.z * c.y;
-	v.z = v.x * a.z + v.y * b.z + v.z * c.z;
+	float x = v.z * c.x + v.y * b.x + v.x * a.x;
+	float y = v.z * c.y + v.y * b.y + v.x * a.y;
+	v.z = v.z * c.z + v.y * b.z + v.x * a.z;
 	v.x = x;
 	v.y = y;
 }
@@ -171,32 +171,32 @@ inline void Matrix34::UnTransform3x3(const Vector3 &in, Vector3 &out) const
 
 inline void Vector3::Dot3x3(const Matrix34 &m)
 {
-	float tx = x * m.a.x + y * m.b.x + z * m.c.x;
-	float ty = x * m.a.y + y * m.b.y + z * m.c.y;
-	z = x * m.a.z + y * m.b.z + z * m.c.z;
+	float tx = z * m.c.x + y * m.b.x + x * m.a.x;
+	float ty = z * m.c.y + y * m.b.y + x * m.a.y;
+	z = z * m.c.z + y * m.b.z + x * m.a.z;
 	x = tx;
 	y = ty;
 }
 
 inline void Vector3::Dot3x3(const Vector3 &v, const Matrix34 &m)
 {
-	x = v.x * m.a.x + v.y * m.b.x + v.z * m.c.x;
-	y = v.x * m.a.y + v.y * m.b.y + v.z * m.c.y;
-	z = v.x * m.a.z + v.y * m.b.z + v.z * m.c.z;
+	x = v.z * m.c.x + v.y * m.b.x + v.x * m.a.x;
+	y = v.z * m.c.y + v.y * m.b.y + v.x * m.a.y;
+	z = v.z * m.c.z + v.y * m.b.z + v.x * m.a.z;
 }
 
 inline void Vector3::Dot3x3Transpose(const Vector3 &v, const Matrix34 &m)
 {
-	x = v.x * m.a.x + v.y * m.a.y + v.z * m.a.z;
-	y = v.x * m.b.x + v.y * m.b.y + v.z * m.b.z;
-	z = v.x * m.c.x + v.y * m.c.y + v.z * m.c.z;
+	x = v.z * m.a.z + v.y * m.a.y + v.x * m.a.x;
+	y = v.z * m.b.z + v.y * m.b.y + v.x * m.b.x;
+	z = v.z * m.c.z + v.y * m.c.y + v.x * m.c.x;
 }
 
 inline void Vector3::Dot3x3Transpose(const Matrix34 &m)
 {
-	float tx = x * m.a.x + y * m.a.y + z * m.a.z;
-	float ty = x * m.b.x + y * m.b.y + z * m.b.z;
-	z = x * m.c.x + y * m.c.y + z * m.c.z;
+	float tx = z * m.a.z + y * m.a.y + x * m.a.x;
+	float ty = z * m.b.z + y * m.b.y + x * m.b.x;
+	z = z * m.c.z + y * m.c.y + x * m.c.x;
 	x = tx;
 	y = ty;
 }
@@ -206,9 +206,9 @@ inline void Vector3::DotTranspose(const Vector3 &v, const Matrix34 &m)
 	float tx = v.x - m.d.x;
 	float ty = v.y - m.d.y;
 	float tz = v.z - m.d.z;
-	x = tx * m.a.x + ty * m.a.y + tz * m.a.z;
-	y = tx * m.b.x + ty * m.b.y + tz * m.b.z;
-	z = tx * m.c.x + ty * m.c.y + tz * m.c.z;
+	x = tz * m.a.z + ty * m.a.y + tx * m.a.x;
+	y = tz * m.b.z + ty * m.b.y + tx * m.b.x;
+	z = tz * m.c.z + ty * m.c.y + tx * m.c.x;
 }
 
 extern const Matrix34 M34_IDENTITY;                      // 0x00679684, our name

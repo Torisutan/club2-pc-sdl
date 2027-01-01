@@ -37,7 +37,7 @@ static void CosSin(unsigned short angle, float &cosine, float &sine)
 SineTableInit::SineTableInit()
 {
 	for (int i = 0; i < SineCount; i++)
-		SineTable[i] = sinf(i * (2.0f * PI / SineSteps));
+		SineTable[i] = (float)sin(i * (2.0f * PI / SineSteps));
 }
 
 // The empty constructor of the exe is at 0x0040BD60, because LINK merged it with others.

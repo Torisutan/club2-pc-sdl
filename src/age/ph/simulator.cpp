@@ -309,7 +309,7 @@ bool phSimulator::FUN_005818a0(phImpact *impact)
 				Matrix34 matrix;
 				Vector3 change;
 				impact->GetInvMassMatrix(j, matrix, i);
-				Transform132(change, impact->Contacts[j].PushA, matrix);
+				Transform3x3InOrder<132, 132, 132>(change, impact->Contacts[j].PushA, matrix);
 				row[j] = ((impact->Contacts[i].Normal.x * change.x + impact->Contacts[i].Normal.z * change.z) + impact->Contacts[i].Normal.y * change.y);
 			}
 		}
@@ -578,7 +578,7 @@ bool phSimulator::FUN_005818a0(phImpact *impact)
 			Matrix34 matrix;
 			Vector3 change;
 			impact->GetInvMassMatrix(j, matrix, i);
-			TransformX231YZ132(change, impact->Contacts[j].PushA, matrix);
+			Transform3x3InOrder<231, 132, 132>(change, impact->Contacts[j].PushA, matrix);
 			(&row.x)[j] = change.Dot(impact->Contacts[i].Normal);
 		}
 	}
@@ -836,7 +836,7 @@ void phSimulator::ApplyDamping(phArchetypeDamp *archetype, phCollider *collider)
 	if (fabsf(damping.z) * seconds > fabsf(velocity.z))
 		damping.z = velocity.z * invSeconds;
 	damping.Scale(-ics->Mass);
-	ics->Matrix.Transform3x3(damping, temp);
+	temp.Dot3x3(damping, ics->Matrix);
 	collider->AddForce(temp);
 
 	ics = collider->InertialCS;
@@ -867,7 +867,7 @@ void phSimulator::ApplyDamping(phArchetypeDamp *archetype, phCollider *collider)
 	if (fabsf(damping.z) * seconds > fabsf(velocity.z))
 		damping.z = velocity.z * invSeconds;
 	damping.Multiply(ics->AngInertia);
-	ics->Matrix.Transform3x3(Vector3(-damping.x, -damping.y, -damping.z), temp);
+	temp.Dot3x3(Vector3(-damping.x, -damping.y, -damping.z), ics->Matrix);
 	collider->AddTorque(temp);
 }
 
@@ -938,7 +938,7 @@ void phSimulator::FUN_00585120(phImpact *impact, bool useFriction)
 		product.Dot3x3(matrixAB, matrix);
 		matrix.Subtract3x3(matrixAA, product);
 		a.Impulse.Set(matrix.SolveSVD(change));
-		TransformX231YZ123(change, a.Impulse, matrixAB);
+		Transform3x3InOrder<231, 123, 123>(change, a.Impulse, matrixAB);
 		change.Negate();
 		change.Add(changeB);
 		inverse.Transform3x3(change, b.Impulse);
@@ -960,12 +960,12 @@ void phSimulator::FUN_00585120(phImpact *impact, bool useFriction)
 	if (FUN_00581790(impact)) {
 		// Friction does not hold them: only along the directions that are now in PushA.
 		Vector3 changeAA, changeAB, changeBA, changeBB;
-		Transform231(changeAA, a.PushA, matrixAA);
+		Transform3x3InOrder<231, 231, 231>(changeAA, a.PushA, matrixAA);
 		float a1 = changeAA.Dot(a.Normal);
-		TransformX231YZ123(changeBA, b.PushA, matrixBA);
+		Transform3x3InOrder<231, 123, 123>(changeBA, b.PushA, matrixBA);
 		float b1 = changeBA.Dot(a.Normal);
 		float c1 = -changeA.DotProduct(a.Normal);
-		Transform231(changeAB, a.PushA, matrixAB);
+		Transform3x3InOrder<231, 231, 231>(changeAB, a.PushA, matrixAB);
 		float a2 = changeAB.Dot(b.Normal);
 		matrixBB.Transform3x3(b.PushA, changeBB);
 		float b2 = changeBB.Dot(b.Normal);

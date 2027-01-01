@@ -192,9 +192,12 @@ void mcPedMover::InitCurve()
 		from.Negate();
 		to.Negate();
 	}
-	CurveA.x = start->Position.x * 2.0f - end->Position.x * 2.0f + from.x + to.x;
-	CurveA.y = start->Position.y * 2.0f - end->Position.y * 2.0f + from.y + to.y;
-	CurveA.z = start->Position.z * 2.0f - end->Position.z * 2.0f + from.z + to.z;
+	float x = start->Position.x * 2.0f - end->Position.x * 2.0f + to.x;
+	CurveA.x = x + from.x;
+	float y = start->Position.y * 2.0f - end->Position.y * 2.0f + to.y;
+	CurveA.y = y + from.y;
+	float z = start->Position.z * 2.0f - end->Position.z * 2.0f + to.z;
+	CurveA.z = z + from.z;
 	CurveB.x = end->Position.x * 3.0f - start->Position.x * 3.0f - from.x * 2.0f - to.x;
 	CurveB.y = end->Position.y * 3.0f - start->Position.y * 3.0f - from.y * 2.0f - to.y;
 	CurveB.z = end->Position.z * 3.0f - start->Position.z * 3.0f - from.z * 2.0f - to.z;
@@ -233,7 +236,7 @@ void mcPedMover::InitCurve(const Vector3 &from, const Vector3 &fromDirection, co
 	toTangent.Scale(Length);
 	CurveA.x = CurveStart.x * 2.0f - to.x * 2.0f + CurveTangent.x + toTangent.x;
 	CurveA.y = CurveStart.y * 2.0f - to.y * 2.0f + toTangent.y;	// without CurveTangent.y, as in B
-	CurveA.z = CurveStart.z * 2.0f - to.z * 2.0f + CurveTangent.z + toTangent.z;
+	CurveA.z = CurveStart.z * 2.0f - to.z * 2.0f + toTangent.z + CurveTangent.z;
 	CurveB.x = to.x * 3.0f - CurveStart.x * 3.0f - CurveTangent.x * 2.0f - toTangent.x;
 	CurveB.y = to.y * 3.0f - CurveStart.y * 3.0f - toTangent.y;
 	CurveB.z = to.z * 3.0f - CurveStart.z * 3.0f - CurveTangent.z * 2.0f - toTangent.z;

@@ -250,7 +250,7 @@ void mcPlayer::GetPositionAndHeading(const Matrix34 &matrix, Vector4 &position)
 	direction.y = 0.0f;
 	direction.z = matrix.c.z;
 	direction.Normalize();
-	position.w = acosf(direction.Dot(Vector3(0.0f, 0.0f, 1.0f))) * RAD_TO_DEG;
+	position.w = Mul(acos(direction.Dot(Vector3(0.0f, 0.0f, 1.0f))), RAD_TO_DEG);
 	if (direction.x < 0.0f)
 		position.w = 360.0f - position.w;
 }

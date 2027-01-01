@@ -43,7 +43,7 @@ void phContact::SetSamples(int samples)
 void phContact::ComputeInvSamples()
 {
 	if (NumSamples > 1)
-		InvSamples = (SampleRatio - 1.0f) / (powf(SampleRatio, NumSamples) - 1.0f);
+		InvSamples = (SampleRatio - 1.0f) / (float)(pow(SampleRatio, (float)NumSamples) - 1.0f);
 }
 
 // 0x0058FF70
@@ -288,7 +288,7 @@ bool phContact::CalcContactForce(const phImpact *impact, int index, const Vector
 	Vector3 slide;
 	slide.Scale(difference, damp);
 	Unknown5C.Subtract(slide);
-	float slide2 = Unknown5C.Mag2();
+	float slide2 = Unknown5C.Length2();
 	float limit2 = Square(Unknown58 * Friction);
 	bool isSliding;
 	if (limit2 < slide2) {

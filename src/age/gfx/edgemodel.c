@@ -13,6 +13,7 @@
 #include "gfx/viewport.h"
 #include <string.h>
 #include "atl/array.h"
+#include "vector/sumorder.h"
 #include "vector/vector4.h"
 #include <malloc.h>
 
@@ -86,7 +87,9 @@ bool IsFrontFace(const Vector3 &vertex0, const Vector3 &vertex1, const Vector3 &
 void gfxEdgePacket::GetVertices(const Matrix34 *bones, Vector3 *vertices) const
 {
 	for (int i = 0; i < VertexCount; i++) {
-		vertices->Dot(Vertices[i].Position, bones[Vertices[i].Bone]);
+		const Matrix34 &bone = bones[Vertices[i].Bone];
+		Transform3x3InOrder<231, 132, 132>(*vertices, Vertices[i].Position, bone);
+		vertices->Add(bone.d);
 		vertices++;
 	}
 }

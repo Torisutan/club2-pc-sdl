@@ -62,7 +62,7 @@ void mcHandOfGod::Draw()
 		return;
 	}
 	if (Unknown00662DB8) {
-		float alpha = (cosf(time / Duration * (PI * 0.5f)) + 1.0f) * 0.5f;
+		float alpha = (float)(cos(time / Duration * (PI * 0.5f)) + 1.0f) * 0.5f;
 		if (alpha > 1.0f)
 			alpha = 1.0f;
 		float flashAlpha = alpha;

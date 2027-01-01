@@ -140,7 +140,7 @@ bool mcPreRaceCam::IsDone() const
 // 0x004970C0
 void mcPreRaceCam::SetPosDir(const Vector3 &position, const Vector3 &direction)
 {
-	float angle = atan2f(-direction.x, -direction.z);
+	float angle = (float)atan2(-direction.x, -direction.z);
 	PosDir.Identity();
 	PosDir.RotateY(angle);
 	Vector3 offset(position);

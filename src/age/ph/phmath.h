@@ -12,9 +12,9 @@ void FUN_005ce950(const Vector3 &start, const Vector3 &end, Matrix34 &matrix, Ve
 // Whether the angles of a triangle at its first two corners are not above 90 degrees.
 bool FUN_005ceae0(const Vector3 *vertices);
 // The cube root.
-float FUN_005ceb90(float x);
+Unrounded FUN_005ceb90(float x);
 // As atan2f.
-float FUN_005cebe0(float y, float x);
+Unrounded FUN_005cebe0(float y, float x);
 // Of x * x + b * x + c = 0. Returns how many there are.
 int FUN_005cec40(float b, float c, float *first, float *second, float tolerance);
 // Of x * x * x + b * x * x + c * x + d = 0. Returns how many there are.

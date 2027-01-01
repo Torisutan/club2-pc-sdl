@@ -397,28 +397,28 @@ void mcRaceEditor::MovePoint(int direction, Vector2 position)
 			Vector2 way(Points[i].ScreenPosition.x - position.x, Points[i].ScreenPosition.y - position.y);
 			way.Normalize();
 			distance = position.Dist(Points[i].ScreenPosition);
-			angle = asinf(way.y) * 57.295776f;
+			angle = (float)asin(way.y) * 57.295776f;
 		} else if (direction == MOVE_RIGHT) {
 			if ((int)x <= (int)position.x)
 				continue;
 			Vector2 way(Points[i].ScreenPosition.x - position.x, Points[i].ScreenPosition.y - position.y);
 			way.Normalize();
 			distance = position.Dist(Points[i].ScreenPosition);
-			angle = asinf(way.y) * 57.295776f;
+			angle = (float)asin(way.y) * 57.295776f;
 		} else if (direction == MOVE_UP) {
 			if ((int)y >= (int)position.y)
 				continue;
 			Vector2 way(Points[i].ScreenPosition.x - position.x, Points[i].ScreenPosition.y - position.y);
 			way.Normalize();
 			distance = position.Dist(Points[i].ScreenPosition);
-			angle = asinf(way.x) * 57.295776f;
+			angle = (float)asin(way.x) * 57.295776f;
 		} else if (direction == MOVE_DOWN) {
 			if ((int)y <= (int)position.y)
 				continue;
 			Vector2 way(Points[i].ScreenPosition.x - position.x, Points[i].ScreenPosition.y - position.y);
 			way.Normalize();
 			distance = position.Dist(Points[i].ScreenPosition);
-			angle = asinf(way.x) * 57.295776f;
+			angle = (float)asin(way.x) * 57.295776f;
 		} else {
 			continue;
 		}

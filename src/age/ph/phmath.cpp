@@ -70,22 +70,22 @@ bool FUN_005ceae0(const Vector3 *vertices)
 }
 
 // 0x005CEB90
-float FUN_005ceb90(float x)
+Unrounded FUN_005ceb90(float x)
 {
 	if (x > 0.0f)
-		return powf(x, 1.0f / 3.0f);
+		return pow(x, 1.0f / 3.0f);
 	if (x < 0.0f)
-		return -powf(-x, 1.0f / 3.0f);
+		return -pow(-x, 1.0f / 3.0f);
 	return 0.0f;
 }
 
 // 0x005CEBE0
-float FUN_005cebe0(float y, float x)
+Unrounded FUN_005cebe0(float y, float x)
 {
 	if (x > 0.0f)
-		return atanf(y / x);
+		return atan(y / x);
 	if (x < 0.0f)
-		return 3.14159265f - atanf(-(y / x));
+		return (float)(3.14159265f - atan(-(y / x)));
 	if (y > 0.0f)
 		return 3.14159265f / 2;
 	return -3.14159265f / 2;
@@ -125,7 +125,7 @@ int FUN_005cecd0(float b, float c, float d, float *first, float *second, float *
 	if (discriminant > limit) {
 		float root = sqrtf(discriminant);
 		if (first)
-			*first = FUN_005ceb90(r + root) - b * (1.0f / 3.0f) + FUN_005ceb90(r - root);
+			*first = (float)((float)(FUN_005ceb90(r + root) - b * (1.0f / 3.0f)) + FUN_005ceb90(r - root));
 		return 1;
 	}
 	float shift = b * (-1.0f / 3.0f);
@@ -135,28 +135,28 @@ int FUN_005cecd0(float b, float c, float d, float *first, float *second, float *
 				*first = shift;
 			return 1;
 		}
-		float root = FUN_005ceb90(r);
+		Unrounded root = FUN_005ceb90(r);
 		if (first)
-			*first = root + root + shift;
+			*first = (float)(root + root) + shift;
 		if (second)
-			*second = shift - root;
+			*second = (float)(shift - root);
 		return 2;
 	}
 	if (r == 0.0f) {
 		if (first)
 			*first = shift;
-		float root = FUN_005ceb90(sqrtf(-discriminant)) * 1.7320508f;
+		float root = Mul(FUN_005ceb90(sqrtf(-discriminant)), 1.7320508f);
 		if (second)
 			*second = shift - root;
 		if (third)
 			*third = root + shift;
 		return 3;
 	}
-	float angle = FUN_005cebe0(sqrtf(-discriminant), r) * (1.0f / 3.0f);
-	float sine = sinf(angle);
-	float size = FUN_005ceb90(sqrtf(r * r - discriminant));
-	float real = cosf(angle) * size;
-	float imaginary = size * sine * 1.7320508f;
+	float angle = Mul(FUN_005cebe0(sqrtf(-discriminant), r), 1.0f / 3.0f);
+	Unrounded sine = sin(angle);
+	Unrounded size = FUN_005ceb90(sqrtf(r * r - discriminant));
+	float real = Mul(cos(angle), size);
+	float imaginary = Mul(size, sine) * 1.7320508f;
 	if (first)
 		*first = real + real + shift;
 	if (second)

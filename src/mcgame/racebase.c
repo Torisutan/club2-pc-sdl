@@ -291,7 +291,7 @@ bool mcRaceBase::LoadBangers(datBaseTokenizer &tokenizer)
 		tokenizer.GetVector(direction);
 		Matrix34 matrix;
 		matrix.Identity();
-		matrix.RotateY(-atan2f(direction.z, direction.x));
+		matrix.RotateY(-(float)atan2(direction.z, direction.x));
 		matrix.d.Add(position);
 		tokenizer.GetFloat();
 		tokenizer.GetFloat();
@@ -680,8 +680,8 @@ bool mcRaceBase::HitCheckpoint(int checkpoint, const Vector3 &position, bool ext
 void mcRaceBase::PlacePlayers(const Vector4 *position)
 {
 	float heading = position->w;
-	Vector3 right(cosf(heading), 0.0f, -sinf(heading));
-	Vector3 back(sinf(heading), 0.0f, cosf(heading));
+	Vector3 right((float)cos(heading), 0.0f, -(float)sin(heading));
+	Vector3 back((float)sin(heading), 0.0f, (float)cos(heading));
 	int count = 0;
 	for (int i = 0; i < CurrentRace.NumPlayers; i++) {
 		if (PLAYERMGR->IsValid(i))
@@ -1506,7 +1506,7 @@ bool mcRaceBase::FUN_00489710()
 		start.x = position.x;
 		start.y = position.y;
 		start.z = position.z;
-		heading = atan2f(-direction.x, -direction.z);
+		heading = (float)atan2(-direction.x, -direction.z);
 		start.w = heading;
 	} else {
 		position.Set(point->Position);
@@ -1516,7 +1516,7 @@ bool mcRaceBase::FUN_00489710()
 		start.x = position.x;
 		start.y = position.y;
 		start.z = position.z;
-		heading = atan2f(-direction.x, -direction.z);
+		heading = (float)atan2(-direction.x, -direction.z);
 		start.w = heading;
 	}
 
@@ -2343,7 +2343,7 @@ bool mcRaceBase::LoadOpponents(datBaseTokenizer &tokenizer)
 		Vector3 position, direction;
 		tokenizer.GetVector(position);
 		tokenizer.GetVector(direction);
-		float heading = atan2f(-direction.x, -direction.z);
+		float heading = (float)atan2(-direction.x, -direction.z);
 		OpponentInfo[i].StartPosition.Set(position.x, position.y, position.z, heading);
 		if (tokenizer.CheckIToken("DisabledAtStart"))
 			OpponentInfo[i].Enabled = tokenizer.GetInt() <= 0;
@@ -2548,7 +2548,7 @@ int mcRaceBase::LoadStartPositions(const char *city)
 			Vector3 position, direction;
 			tokenizer.GetVector(position);
 			tokenizer.GetVector(direction);
-			float heading = atan2f(-direction.x, -direction.z);
+			float heading = (float)atan2(-direction.x, -direction.z);
 			ResetPositions[0].Set(position.x, position.y, position.z, heading);
 			positionLoaded = true;
 		} else if (tokenizer.CheckIToken("NumPreRaceCameras"))
@@ -2763,7 +2763,7 @@ bool mcRaceBase::Load(datBaseTokenizer &tokenizer, mcRaceBase *parent)
 		startPosition.Set(position);
 		startDirection.Set(direction);
 	}
-	float heading = atan2f(-startDirection.x, -startDirection.z);
+	float heading = (float)atan2(-startDirection.x, -startDirection.z);
 	if (parent)
 		parent->ResetPositions[0].Set(startPosition.x, startPosition.y, startPosition.z, heading);
 	else

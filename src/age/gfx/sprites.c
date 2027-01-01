@@ -68,8 +68,8 @@ void MakeCorners(Vector4 *corners, float scaleX, float scaleY)
 {
 	for (int i = 0; i < AngleCount; i++) {
 		float angle = i * 2 * (PI / 256.0f);
-		float cosine = cosf(angle);
-		float sine = sinf(angle);
+		float cosine = (float)cos(angle);
+		float sine = (float)sin(angle);
 		Vector2 corner(-1.0f, -1.0f);
 		float x = corner.x * cosine - corner.y * sine;
 		float y = corner.x * sine + corner.y * cosine;

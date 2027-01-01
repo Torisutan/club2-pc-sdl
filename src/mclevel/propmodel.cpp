@@ -249,7 +249,7 @@ void mcPropModelType::Draw(const mcPropModel *prop, int pass)
 	float brightness = 1.0f;
 	if (prop->Flags & mcPropModel::FLAG_FLASHING) {
 		const Matrix34 *matrix = prop->Matrix;
-		brightness = cosf((matrix->d.z + matrix->d.x) * 7.6445427f + (matrix->c.z + 12.0f) * datTimeManager::GetElapsedTime());
+		brightness = (float)cos((matrix->d.z + matrix->d.x) * 7.6445427f + (matrix->c.z + 12.0f) * datTimeManager::GetElapsedTime());
 	}
 	if (pass == mcCullableManager::PASS_ENVMAP) {
 		gfxRenderState::SetWorld(*prop->Matrix);

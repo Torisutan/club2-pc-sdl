@@ -391,7 +391,7 @@ void mcFePlayerListMenu::GetItemColor(Vector4 &color, int row, int cursorRow, in
 {
 	if (NETMGR->IsValid(row) && (NextRace.Teams == 2 || NextRace.Teams == 3)) {
 		int team = NextRace.Players[row].Team;
-		float teamPulse = Abs(sinf(datTimeManager::GetElapsedTime() * CursorPulseSpeed));
+		float teamPulse = Abs((float)sin(datTimeManager::GetElapsedTime() * CursorPulseSpeed));
 		if (row == cursorRow)
 			color.Lerp(teamPulse * progress, TeamColors[team], CursorTeamColors[team]);
 		else if (row == lastCursorRow)

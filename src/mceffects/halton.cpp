@@ -44,8 +44,8 @@ void SampleDisk(float u, float v, Vector2 &point)
 {
 	float angle = u * (PI * 2.0f);
 	float radius = sqrtf(v);
-	point.x = cosf(angle) * radius;
-	point.y = sinf(angle) * radius;
+	point.x = Mul(cos(angle), radius);
+	point.y = Mul(sin(angle), radius);
 }
 
 // 0x00515220
@@ -53,7 +53,7 @@ void SampleSphere(float u, float v, Vector3 &point)
 {
 	float angle = u * (PI * 2.0f);
 	float radius = sqrtf((1.0f - v) * v);
-	point.x = cosf(angle) * radius * 2.0f;
+	point.x = Mul(cos(angle), radius) * 2.0f;
 	point.y = 1.0f - v * 2.0f;
-	point.z = sinf(angle) * radius * 2.0f;
+	point.z = Mul(sin(angle), radius) * 2.0f;
 }

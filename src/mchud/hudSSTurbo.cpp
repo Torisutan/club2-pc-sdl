@@ -149,9 +149,9 @@ void hudSSTurbo::Draw()
 			float speed = 1.0f - (turbo->FullTime > 0.0f ? turbo->FullTime / turbo->StayFullTime : 0.0f);
 			if (speed < 0.1f)
 				speed = 0.1f;
-			float lastBlink = cosf(BlinkAngle);
+			float lastBlink = (float)cos(BlinkAngle);
 			BlinkAngle += speed;
-			blink = cosf(BlinkAngle);
+			blink = (float)cos(BlinkAngle);
 			if ((lastBlink < 0.0f && blink > 0.0f) || (lastBlink > 0.0f && blink < 0.0f)) {
 				FullSound->Stop();
 				FullSound->Play();

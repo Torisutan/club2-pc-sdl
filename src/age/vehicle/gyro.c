@@ -49,7 +49,7 @@ void vehGyro::FUN_00570880(const Vector3 &torque, const Vector3 &arm, const Vect
 	phInertialCS *inertialCS = CarSim->GetICS();
 	Vector3 v;
 	v.Cross(torque, arm);
-	v.Scale(-(inertialCS->InvAngInertia.DotProduct(axis) * inertialCS->GetMass()));
+	v.Scale(-(inertialCS->InvAngInertia.Dot(axis) * inertialCS->GetMass()));
 	inertialCS->AddForce(v);
 	v.Set(torque);
 	v.Multiply(CarSim->Unknown48);

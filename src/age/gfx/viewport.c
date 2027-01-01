@@ -138,15 +138,15 @@ void gfxViewport::Perspective(float fov, float aspect, float nearClip, float far
 	if (aspect == 0.0f)
 		aspect = DefaultAspect;
 	float half = fov * (PI / 360.0f);
-	float tangent = tanf(half);
+	float tangent = (float)tan(half);
 	TanY = tangent;
 	TanX = tangent * aspect;
-	float cosine = cosf(half);
-	float sine = sinf(half);
-	float fovX = 2.0f * atanf(TanX);
+	float cosine = (float)cos(half);
+	float sine = (float)sin(half);
+	float fovX = 2.0f * (float)atan(TanX);
 	float halfX = fovX * 0.5f;
-	float cosineX = cosf(halfX);
-	float sineX = sinf(halfX);
+	float cosineX = (float)cos(halfX);
+	float sineX = (float)sin(halfX);
 	float scaleX = 1.0f / sqrtf(sineX * sineX + cosineX * cosineX);
 	Left.Set(-(scaleX * cosineX), -(scaleX * sineX));
 	Right.Set(scaleX * cosineX, -(scaleX * sineX));

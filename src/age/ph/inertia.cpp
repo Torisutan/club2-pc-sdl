@@ -4,6 +4,7 @@
 #include "ph/impact.h"
 #include "ph/mathinertia.h"
 #include "vector/mathutil.h"
+#include "vector/sumorder.h"
 #include "ph/collider.h"
 
 
@@ -397,7 +398,7 @@ void phInertialCS::GetLocalAcceleration(const Vector3 &position, Vector3 &accele
 	Vector3 torque;
 	torque.Cross(AngMomentum, w);
 	torque.Add(Torque);
-	float ax = torque.DotProduct(Matrix.a) * InvAngInertia.x;
+	float ax = torque.Dot(Matrix.a) * InvAngInertia.x;
 	float ay = torque.Dot(Matrix.b) * InvAngInertia.y;
 	float az = torque.Dot(Matrix.c) * InvAngInertia.z;
 	Vector3 turn;
@@ -456,7 +457,7 @@ void phInertialCS::UpdateContacts(float seconds)
 	impulse.AddScaled(Force, seconds);
 	Vector3 change;
 	change.Scale(impulse, -invMassSeconds);
-	change.Dot3x3(velocityMatrix);
+	Transform3x3InOrder<231, 132, 123>(change, change, velocityMatrix);
 	Vector3 angImpulse(change);
 	angImpulse.Dot3x3Transpose(TorqueGradient);
 	angImpulse.Add(AngImpulse);
@@ -469,11 +470,11 @@ void phInertialCS::UpdateContacts(float seconds)
 	velocity.Dot3x3(TorqueGradient);
 	velocity.Add(impulse);
 	velocity.Scale(InvMass);
-	velocity.Dot3x3(velocityMatrix);
+	Transform3x3InOrder<231, 132, 123>(velocity, velocity, velocityMatrix);
 	Velocity.Add(velocity);
 	Momentum.Scale(Velocity, Mass);
 	AngVelocity.Add(angChange);
-	AngMomentum.Dot3x3(AngVelocity, inertia);
+	Transform3x3InOrder<123, 123, 123>(AngMomentum, AngVelocity, inertia);
 }
 
 // 0x00596470

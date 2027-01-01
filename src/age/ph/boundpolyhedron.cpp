@@ -1954,7 +1954,7 @@ bool phBoundPolygonal::TestImpactHotdog(phImpact *impact)
 	Vector3 lastEnds[2];
 	const Matrix34 &lastMatrixA = impact->LastMatrixA;
 	const Matrix34 &lastMatrixB = impact->LastMatrixB;
-	UnTransform231(offset, lastMatrixB.b, lastMatrixA);
+	UnTransform3x3InOrder<231, 231, 231>(offset, lastMatrixB.b, lastMatrixA);
 	lastEnds[0].Scale(offset, -halfLength);
 	lastEnds[1].Negate(lastEnds[0]);
 	offset.Subtract(center, movement);

@@ -101,7 +101,7 @@ float GetSteering(const carAIInfo *info, bool scale, float speed, float angle, f
 	else if (steering > maxSteering)
 		steering = maxSteering;
 	if (scale && speed > 13.4112f)
-		steering = powf(steering, info->SteerGamma);
+		steering = (float)pow(steering, info->SteerGamma);
 	return Sign(angle) * steering;
 }
 
@@ -133,7 +133,7 @@ void FUN_004bbd10(const Vector3 &from, const Vector3 &to, const Vector3 &directi
 		tangent = direction;
 		way.InvScale(length);
 		float t = 0.02f * length;
-		tangent.Scale((t * expf(-t) * 2.7182818f + 0.25f) * length * 1.25f);
+		tangent.Scale((t * (float)exp(-t) * 2.7182818f + 0.25f) * length * 1.25f);
 	}
 	Vector3 a;
 	a.Scale(way, -2.0f * length);
@@ -260,7 +260,7 @@ void aiCarInput::UpdateDriving()
 			for (int i = 0; i < NumPoints; i++)
 				Points[i].Add(position);
 			float side = Clamp(-(direction.z * matrix.c.x - direction.x * matrix.c.z), -1.0f, 1.0f);
-			steering = ::GetSteering(info, HandbrakeAllowed, speed, asinf(side), MaxSteering);
+			steering = ::GetSteering(info, HandbrakeAllowed, speed, (float)asin(side), MaxSteering);
 			float speedUp = AddSpeed2(Goal.Speed, SpeedUpScale * distance * 0.89408f);
 			float slowDown = AddSpeed2(Goal.Speed, SlowDownScale * distance * 0.89408f);
 			if (speed * speed > slowDown) {
@@ -299,7 +299,7 @@ void aiCarInput::UpdateDriving()
 	} else {
 		TurnRadiusScale = ReverseRadiusScale;
 		if (velocity.Dot(matrix.c) > -0.44704f) {
-			steering = ::GetSteering(info, HandbrakeAllowed, speed, asinf(Clamp(direction.z * matrix.c.x - direction.x * matrix.c.z, -1.0f, 1.0f)), MaxSteering);
+			steering = ::GetSteering(info, HandbrakeAllowed, speed, (float)asin(Clamp(direction.z * matrix.c.x - direction.x * matrix.c.z, -1.0f, 1.0f)), MaxSteering);
 			if (oldGear > 0) {
 				gear = 0;
 				GearTime = 0.0f;
@@ -311,7 +311,7 @@ void aiCarInput::UpdateDriving()
 			if (GearTime > 0.0f)
 				throttle = 0.5f;
 		} else {
-			steering = ::GetSteering(info, HandbrakeAllowed, speed, asinf(Clamp(-(direction.z * matrix.c.x - direction.x * matrix.c.z), -1.0f, 1.0f)), MaxSteering);
+			steering = ::GetSteering(info, HandbrakeAllowed, speed, (float)asin(Clamp(-(direction.z * matrix.c.x - direction.x * matrix.c.z), -1.0f, 1.0f)), MaxSteering);
 			if (oldGear > 1) {
 				gear = 1;
 				GearTime = 0.0f;
@@ -412,7 +412,7 @@ void aiCarInput::Update()
 			Roll = 0.0f;
 			Pitch = 0.0f;
 			if (Unknown116 && steering < 0.075f && Throttle >= 1.0f && CarSim->Speed > 10.0f && CarSim->Speed < 50.0f) {
-				Pitch = -Clamp((-45.0f * 0.01745f - asinf(CarSim->GetMatrix().c.y)) * 2.0f, -1.0f, 1.0f);
+				Pitch = -Clamp((float)(-45.0f * 0.01745f - asin(CarSim->GetMatrix().c.y)) * 2.0f, -1.0f, 1.0f);
 				Flags |= mcInput::FLAG_WEIGHT_TRANSFER;
 			// A mistake of the original: the bracket stands in the wrong place.
 			} else if (Unknown117 && fabsf(Steering < 0.075f) && Throttle >= 1.0f && CarSim->Speed > 50.0f) {

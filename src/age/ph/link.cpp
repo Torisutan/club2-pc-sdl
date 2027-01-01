@@ -373,8 +373,9 @@ void phBallLink::GetAngVelocity(const phLinkState *states, Vector3 &velocity) co
 // 0x0059A930
 void phBallLink::SetAngleLimit(float limit)
 {
-	CosLimit = cosf(limit * 0.5f);
-	SinLimit = sqrtf(1.0f - CosLimit * CosLimit);
+	Unrounded cosine = cos(limit * 0.5f);
+	CosLimit = (float)cosine;
+	SinLimit = sqrtf(1.0f - Mul(cosine, cosine));
 	if (limit < 0.0f)
 		SinLimit = -SinLimit;
 }
@@ -451,7 +452,7 @@ void phBallLink::Update(phLinkState *states, float seconds, const Vector3 &veloc
 // 0x0059ADE0
 bool phBallLink::Center(phLinkState &state, float time, float seconds) const
 {
-	if (fabsf(state.Local.Rotation.Dot(InitOrient)) < cosf(0.05f)) {
+	if (fabsf(state.Local.Rotation.Dot(InitOrient)) < cos(0.05f)) {
 		Vector3 turn, local;
 		state.Parent->Rotation.InverseTransform(state.AngVelocity, turn);
 		state.Local.Rotation.InverseTransform(turn, local);

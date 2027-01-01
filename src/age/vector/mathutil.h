@@ -58,8 +58,8 @@ inline float Abs(float a)
 	return a < 0.0f ? -a : a;
 }
 
-// A sine or cosine that is not rounded before it is multiplied: the product is rounded once. The original
-// compiler does this with a float by itself, and rounds a double where the retail code does not. Our names.
+// The result of a function of the C library that is not rounded before it is used: what is made of it is rounded once.
+// The original compiler does this with a float by itself, and rounds a double where the retail code does not. Our names.
 #if defined(_MSC_VER) && _MSC_VER < 1400
 typedef float Unrounded;
 #else
@@ -125,23 +125,23 @@ inline bool Approach(float &value, float goal, float rate, float seconds)
 // EaseOut at 0x004484B0 and EaseIn at 0x00460650.
 inline float EaseInOut(float t)
 {
-	return (1.0f - (t > 0.0f ? t < 1.0f ? cosf(t * PI) : -1.0f : 1.0f)) * 0.5f;
+	return (float)(1.0f - (t > 0.0f ? t < 1.0f ? (Unrounded)cos(t * PI) : -1.0f : 1.0f)) * 0.5f;
 }
 
-inline float EaseOut(float t)
+inline Unrounded EaseOut(float t)
 {
-	return t > 0.0f ? t < 1.0f ? sinf(t * (PI / 2)) : 1.0f : 0.0f;
+	return t > 0.0f ? t < 1.0f ? (Unrounded)sin(t * (PI / 2)) : 1.0f : 0.0f;
 }
 
 inline float EaseIn(float t)
 {
-	return 1.0f - (t > 0.0f ? t < 1.0f ? cosf(t * (PI / 2)) : 0.0f : 1.0f);
+	return (float)(1.0f - (t > 0.0f ? t < 1.0f ? (Unrounded)cos(t * (PI / 2)) : 0.0f : 1.0f));
 }
 
 // From 0 to 1 and back while t goes from 0 to 1. Not inlined at 0x00445590.
 inline float EaseInOutAndBack(float t)
 {
-	return t > 0.0f && t < 1.0f ? (1.0f - cosf(t * (2 * PI))) * 0.5f : 0.0f;
+	return t > 0.0f && t < 1.0f ? (1.0f - (float)cos(t * (2 * PI))) * 0.5f : 0.0f;
 }
 
 // Where a is between low and high, from 0 to 1. The exe has a copy that is not inlined at 0x0046E810.

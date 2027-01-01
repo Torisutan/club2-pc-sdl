@@ -222,7 +222,7 @@ void carSSTurbo::Update()
 			Stop();
 
 		vehCarSim *sim = Car->GetSim();
-		float boost = powf(Charge, TurboBoostExp) * -TurboBoostAmount;
+		float boost = Mul(pow(Charge, TurboBoostExp), -TurboBoostAmount);
 		Vector3 force;
 		force.Scale(sim->GetInst()->Matrix.c, boost);
 		force.Scale(sim->Throttle);

@@ -31,13 +31,13 @@ public:
 		float cosine = Dot(q);
 		if (cosine <= -1.0f || cosine >= 1.0f)
 			return 0.0f;
-		return 2.0f * acosf(fabsf(cosine));
+		return 2.0f * (float)acos(fabsf(cosine));
 	}
 	float GetAngle() const	// our name, not inlined at 0x0059A5D0
 	{
 		if (w > -1.0f) {
 			if (w < 1.0f)
-				return 2.0f * acosf(w);
+				return 2.0f * (float)acos(w);
 			return 0.0f;
 		}
 		return PI;
@@ -45,11 +45,11 @@ public:
 	void FromUnitAxisAngle(const Vector3 &axis, float angle)	// our name
 	{
 		angle *= 0.5f;
-		float sine = sinf(angle);
-		x = axis.x * sine;
-		y = axis.y * sine;
-		z = axis.z * sine;
-		w = cosf(angle);
+		Unrounded sine = sin(angle);
+		x = Mul(axis.x, sine);
+		y = Mul(axis.y, sine);
+		z = Mul(axis.z, sine);
+		w = (float)cos(angle);
 	}
 	void MakeClosest(const Quaternion &q) { if (Dot(q) < 0.0f) Negate(); }	// our name, not inlined at 0x00596A80
 	void Normalize();

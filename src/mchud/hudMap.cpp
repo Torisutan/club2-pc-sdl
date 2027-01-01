@@ -290,7 +290,7 @@ void hudMapLocal::DrawBorder(const Vector2 &direction)
 	matrix.b.y = direction.y;
 	Vector4 color;
 	if (IsChasedByCops()) {
-		float t = Abs(sinf(datTimeManager::GetElapsedTime() * shared->CopWarningBlinkSpeedModifier));
+		float t = Abs((float)sin(datTimeManager::GetElapsedTime() * shared->CopWarningBlinkSpeedModifier));
 		color.Lerp(t, shared->CopWarningBorderColor1, shared->CopWarningBorderColor2);
 	} else {
 		int type = CurrentRace.RaceType;
@@ -603,7 +603,7 @@ void hudMap::DrawRacer(mcRacer *racer, const Vector4 &color, const Vector2 &dire
 	if (car->Pickups->HasFlag) {
 		Vector4 iconColor(color);
 		Vector4 flagColor(shared->FlagColor);
-		float blink = Abs(sinf(datTimeManager::GetElapsedTime() * shared->FlagBlinkSpeedModifier));
+		float blink = Abs((float)sin(datTimeManager::GetElapsedTime() * shared->FlagBlinkSpeedModifier));
 		if (gfxRenderState::GetTexture() != IconTexture)
 			gfxRenderState::SetTexture(IconTexture);
 		Matrix34 matrix;
@@ -684,7 +684,7 @@ void hudMap::DrawCheckpoints(const Matrix44 &view, const Matrix34 &player, bool 
 		Vector4 color(progress->LapsLeft < 2 && current == &race->Checkpoints[numCheckpoints - 1] ?
 			shared->LastCheckpointColor : shared->ActiveCheckointColor);
 		Vector4 background(!current->DifferentHeight ? shared->RegularHeightBkgColor : shared->DifferentHeightBkgColor);
-		float blink = (Abs(sinf(datTimeManager::GetElapsedTime() * shared->ActiveCheckpointBlinkSpeedModifier)) + 1.0f) * 0.5f;
+		float blink = (Abs((float)sin(datTimeManager::GetElapsedTime() * shared->ActiveCheckpointBlinkSpeedModifier)) + 1.0f) * 0.5f;
 		matrix.d = current->Position;
 		color.w *= blink;
 		background.w *= blink;
@@ -721,7 +721,7 @@ void hudMap::DrawFlags(const Matrix44 &view, const Vector2 &direction, const Mat
 		return;
 	bool flag = false;
 	bool visible = false;
-	float blink = Abs(sinf(datTimeManager::GetElapsedTime() * shared->FlagBlinkSpeedModifier));
+	float blink = Abs((float)sin(datTimeManager::GetElapsedTime() * shared->FlagBlinkSpeedModifier));
 	Vector4 goalColor(shared->LastCheckpointColor);
 	float opacity = blink * 0.4f + 0.6f;
 	Matrix34 goal, matrix;

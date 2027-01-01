@@ -1289,7 +1289,7 @@ void mcCarAudio::Update()
 	float ratio = (rpm - idle) / (engine->MaxRPM - idle);
 	if (ratio < 0.0f)
 		ratio = 0.0f;
-	ratio = powf(ratio, RPMCurve);
+	ratio = (float)pow(ratio, RPMCurve);
 	float throttle = engine->ThrottleInput;
 	if (throttle > Throttle)
 		Throttle = throttle;

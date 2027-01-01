@@ -8,6 +8,7 @@
 #include "gfx/rstate.h"
 #include "gfx/vgl.h"
 #include "vector/matrix34.h"
+#include "vector/sumorder.h"
 #include "data/random.h"
 #include "gfx/draw.h"
 #include <stdlib.h>
@@ -73,7 +74,7 @@ swPtxPool::~swPtxPool()
 
 inline float GetDistance(const Vector4 &plane, const Vector3 &point)
 {
-	return plane.x * point.x + plane.y * point.y + plane.z * point.z - plane.w;
+	return plane.y * point.y + plane.z * point.z + plane.x * point.x - plane.w;
 }
 
 // Turns an index that is a little outside the table around.
@@ -361,9 +362,9 @@ void swPtxSystem::BirthRotated(int count, const Matrix34 &matrix)
 	Vector3 positionVar;
 	positionVar.Set(Rule->PositionVar);
 	Vector3 newVelocity, newVelocityVar, newPositionVar;
-	newVelocity.Dot3x3(Rule->Velocity, matrix);
-	newVelocityVar.Dot3x3(Rule->VelocityVar, matrix);
-	newPositionVar.Dot3x3(Rule->PositionVar, matrix);
+	Transform3x3InOrder<132, 231, 123>(newVelocity, Rule->Velocity, matrix);
+	Transform3x3InOrder<123, 132, 231>(newVelocityVar, Rule->VelocityVar, matrix);
+	Transform3x3InOrder<231, 231, 132>(newPositionVar, Rule->PositionVar, matrix);
 	Rule->Velocity = newVelocity;
 	Rule->VelocityVar = newVelocityVar;
 	Rule->PositionVar = newPositionVar;

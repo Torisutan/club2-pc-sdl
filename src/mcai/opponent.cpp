@@ -364,7 +364,7 @@ float aiOpponent::GetCornerSpeed(const Vector3 &direction)
 	flat.y = 0.0f;
 	flat.Normalize();
 	float cosine = Clamp(fabsf(FlatDot(flat, direction)), -0.99999f, 0.99999f);
-	float speed = GetTurnSpeed(fabsf(18.0f / acosf(cosine)) * 0.18726592f);
+	float speed = GetTurnSpeed(fabsf((float)(18.0f / acos(cosine))) * 0.18726592f);
 	speed = Min(speed, TOP_SPEED);
 
 	float turnSpeed;

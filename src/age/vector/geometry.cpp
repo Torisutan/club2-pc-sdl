@@ -262,7 +262,7 @@ float DistanceLineToPoint(const Vector3 &start, const Vector3 &dir, const Vector
 	normal.Cross(d, dir);
 	normal.Cross(dir);
 	normal.Normalize();
-	return -normal.DotProduct(d);
+	return -Dot132(normal, d);
 }
 
 // 0x0060E3F0
@@ -658,7 +658,7 @@ void FUN_0060f2b0(const Matrix34 &m, const Matrix34 &from, const Matrix34 &to, c
 	out.Subtract(from.d, to.d);
 	Vector3 local;
 	local.Dot3x3Transpose(out, from);
-	out.Dot3x3(local, m);
+	Transform3x3InOrder<231, 132, 132>(out, local, m);
 	out.Add(offset);
 }
 
@@ -1134,9 +1134,9 @@ int FindClosestPointSegToPoint(const Vector3 &start, const Vector3 &dir, const V
 float DistanceLineToLine(const Vector3 &a, const Vector3 &aDir, const Vector3 &b, const Vector3 &bDir, Vector3 *normal, float tolerance)
 {
 	normal->Cross(bDir, aDir);
-	float mag2 = normal->Mag2();
-	float aMag2 = aDir.Mag2();
-	if (mag2 < aMag2 * bDir.Mag2() * tolerance)
+	float mag2 = normal->Length2();
+	float aMag2 = aDir.Length2();
+	if (mag2 < aMag2 * bDir.Length2() * tolerance)
 		return DistanceParallelLineToLine(a, b, bDir, normal);
 	if (mag2 > 0.0f) {
 		normal->Scale(1.0f / sqrtf(mag2));

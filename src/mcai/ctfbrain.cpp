@@ -206,7 +206,7 @@ void aiCTFBrain::UpdateEscape()
 			float bestDistance = -99999999.0f;
 			for (int i = 0; i < 13; i++) {
 				float angle = i * (2.0f * 3.14159265f / 13.0f);
-				Vector3 direction(cosf(angle), 0.0f, sinf(angle));
+				Vector3 direction((float)cos(angle), 0.0f, (float)sin(angle));
 				Vector3 start(GetPosition());
 				start.y += 1.0f;
 				Vector3 end;

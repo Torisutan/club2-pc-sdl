@@ -195,12 +195,12 @@ void camTrackCS::UpdateHill()
 		slope *= HillMin;
 		if (slope > 0.9f)
 			slope = 0.9f;
-		Tilt.z = (1.0f - HillLerp) * Tilt.z - asinf(slope) * HillLerp;
+		Tilt.z = (1.0f - HillLerp) * Tilt.z - Mul(asin(slope), HillLerp);
 	} else {
 		slope *= HillMax;
 		if (slope > 0.9f)
 			slope = 0.9f;
-		Tilt.z = asinf(slope) * HillLerp + (1.0f - HillLerp) * Tilt.z;
+		Tilt.z = Mul(asin(slope), HillLerp) + (1.0f - HillLerp) * Tilt.z;
 	}
 }
 
@@ -421,8 +421,8 @@ void camTrackCS::UpdateTrack()
 		Vector3 &camera = Goal.d;
 		if (PHLEVEL->TestSphere(LookAtPosition, radius, &intersection, inst, flags)) {
 			intersection.Depth = radius;
-			yaw = atan2f(((intersection.Normal.x * side.x + intersection.Normal.y * side.y) + intersection.Normal.z * side.z) * intersection.Depth, radius) * 2.0f;
-			pitch = atan2f(intersection.Normal.Dot(YAXIS) * intersection.Depth, radius) * 0.5f;
+			yaw = (float)atan2(((intersection.Normal.x * side.x + intersection.Normal.y * side.y) + intersection.Normal.z * side.z) * intersection.Depth, radius) * 2.0f;
+			pitch = (float)atan2(intersection.Normal.Dot(YAXIS) * intersection.Depth, radius) * 0.5f;
 			yaw = Clamp(yaw, -PI / 4, PI / 4);
 			camera.Subtract(LookAtPosition);
 			if (pitch != 0.0f)
@@ -434,8 +434,8 @@ void camTrackCS::UpdateTrack()
 				Goal.d.y = LookAtPosition.y;
 		} else if (PHLEVEL->TestSweptSphere(LookAtPosition, camera, radius, &intersection, inst, flags, true)) {
 			float distance = camera.Dist(LookAtPosition);
-			pitch = atan2f(intersection.Normal.Dot(YAXIS) * intersection.Depth, distance) * 0.5f;
-			yaw = Clamp(atan2f(intersection.Normal.Dot(side) * intersection.Depth, distance) * 2.0f, -PI / 4, PI / 4);
+			pitch = (float)atan2(intersection.Normal.Dot(YAXIS) * intersection.Depth, distance) * 0.5f;
+			yaw = Clamp((float)atan2(intersection.Normal.Dot(side) * intersection.Depth, distance) * 2.0f, -PI / 4, PI / 4);
 			camera.Subtract(LookAtPosition);
 			if (pitch != 0.0f)
 				Goal.RotateFull(side, -pitch);

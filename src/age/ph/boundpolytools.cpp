@@ -2,6 +2,7 @@
 #include "ph/intersection.h"
 #include "ph/tolerance.h"
 #include "ph/swap.h"
+#include "vector/sumorder.h"
 
 
 float BoundTolerance = 0.035f;                           // 0x00674374
@@ -82,10 +83,12 @@ void FUN_005bd9d0(const Vector3 &startA, const Vector3 &endA, const Vector3 &dir
 void FUN_005bdd50(const Matrix34 &last, const Matrix34 &matrix, const Vector3 &point, Vector3 &moved)
 {
 	Vector3 local;
-	last.UnTransform(point, local);
+	local.Subtract(point, last.d);
+	local.Dot3x3Transpose(last);
 	Matrix34 difference;
 	difference.Subtract(last, matrix);
-	moved.Dot(local, difference);
+	moved.Dot3x3(local, difference);
+	moved.Add(difference.d);
 }
 
 // 0x005BDE30

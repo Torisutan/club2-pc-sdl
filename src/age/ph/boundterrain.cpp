@@ -341,11 +341,11 @@ bool phBoundTerrain6::TestImpactHotdog(phImpact *impact)
 	Vector3 worldCenter(worldOffset);
 	if (boundB->IsOffset) {
 		Vector3 boundOffset;
-		Transform231(boundOffset, boundB->Offset, matrixB);
+		Transform3x3InOrder<231, 231, 231>(boundOffset, boundB->Offset, matrixB);
 		worldCenter.Add(worldOffset, boundOffset);
 	}
 	Vector3 center;
-	UnTransformX123YZ231(center, worldCenter, matrixA);
+	UnTransform3x3InOrder<123, 231, 231>(center, worldCenter, matrixA);
 	float halfLength = boundB->GetLength() * 0.5f;
 	Vector3 ends[2];
 	int i;

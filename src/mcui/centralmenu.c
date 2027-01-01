@@ -143,7 +143,7 @@ void mcUiCentralMenu::MakeShadow(int count, const BlurFrame *frame, BlurFrame *s
 // 0x004507D0
 void mcUiCentralMenu::UpdateColors(Arrow *arrow)
 {
-	float pulse = sinf(datTimeManager::GetElapsedTime() * arrow->PulseSpeed);
+	float pulse = (float)sin(datTimeManager::GetElapsedTime() * arrow->PulseSpeed);
 	arrow->Rgba = Colors[arrow->Color];
 	arrow->Rgba.w *= (1.0f - MinOriginalArrowPulseColor) * Abs(pulse) + MinOriginalArrowPulseColor;
 	if (arrow->Highlighted) {
@@ -178,8 +178,8 @@ void mcUiCentralMenu::Blend(const Arrow &from, const Arrow &to, Arrow &result, f
 	float time = datTimeManager::GetElapsedTime();
 	result.Position.X = Lerp(t, from.Position.X, to.Position.X);
 	result.Position.Y = Lerp(t, from.Position.Y, to.Position.Y);
-	float fromPulse = (1.0f - MinOriginalArrowPulseColor) * Abs(sinf(time * from.PulseSpeed)) + MinOriginalArrowPulseColor;
-	float toPulse = (1.0f - MinOriginalArrowPulseColor) * Abs(sinf(time * to.PulseSpeed)) + MinOriginalArrowPulseColor;
+	float fromPulse = (1.0f - MinOriginalArrowPulseColor) * Abs((float)sin(time * from.PulseSpeed)) + MinOriginalArrowPulseColor;
+	float toPulse = (1.0f - MinOriginalArrowPulseColor) * Abs((float)sin(time * to.PulseSpeed)) + MinOriginalArrowPulseColor;
 	result.Rgba.Lerp(t, Colors[from.Color], Colors[to.Color]);
 	result.Rgba.w *= Lerp(t, fromPulse, toPulse);
 	result.Color = to.Color;
@@ -201,8 +201,8 @@ void mcUiCentralMenu::Blend(const Arrow &from, const Arrow &to, BlurItem &result
 	float time = datTimeManager::GetElapsedTime();
 	result.Position.X = Lerp(t, from.Position.X, to.Position.X);
 	result.Position.Y = Lerp(t, from.Position.Y, to.Position.Y);
-	float fromPulse = (1.0f - MinOriginalArrowPulseColor) * Abs(sinf(time * from.PulseSpeed)) + MinOriginalArrowPulseColor;
-	float toPulse = (1.0f - MinOriginalArrowPulseColor) * Abs(sinf(time * to.PulseSpeed)) + MinOriginalArrowPulseColor;
+	float fromPulse = (1.0f - MinOriginalArrowPulseColor) * Abs((float)sin(time * from.PulseSpeed)) + MinOriginalArrowPulseColor;
+	float toPulse = (1.0f - MinOriginalArrowPulseColor) * Abs((float)sin(time * to.PulseSpeed)) + MinOriginalArrowPulseColor;
 	result.Rgba.Lerp(t, Colors[from.Color], Colors[to.Color]);
 	result.Rgba.w *= Lerp(t, fromPulse, toPulse) * alpha;
 }

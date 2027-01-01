@@ -31,7 +31,7 @@ void phPolygon::CalculateNormal(const Vector3 *vertices)
 	a.Subtract(vertices[Vertices[2]], vertices[Vertices[1]]);
 	b.Subtract(vertices[Vertices[0]], vertices[Vertices[1]]);
 	Normal.Cross(a, b);
-	Area = Normal.Length2();
+	Area = Normal.Mag2();
 	if (Area > 1e-12f) {
 		float mag = sqrtf(Area);
 		Normal.Scale(1.0f / mag);
@@ -43,7 +43,7 @@ void phPolygon::CalculateNormal(const Vector3 *vertices)
 		b.Subtract(vertices[Vertices[2]], v3);
 		Vector3 other;
 		other.Cross(a, b);
-		Area += other.Length() * 0.5f;
+		Area += other.Mag() * 0.5f;
 	}
 	Material = material;
 }

@@ -17,7 +17,7 @@ void mcCarTimer::Reset()
 // 0x004E5360
 void mcCarTimer::Update()
 {
-	float speed = CarSim->GetICS()->Velocity.Mag() * 2.237f;
+	float speed = CarSim->GetICS()->Velocity.Length() * 2.237f;
 	if (!(Flags & 1) && speed > 1.0f) {
 		Times[0] += datTimeManager::GetSeconds();
 		if (speed >= Speeds[0])

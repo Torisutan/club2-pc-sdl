@@ -87,7 +87,9 @@ Carried over from the Rayman ports:
 - [x] the resource system removed (only a widget for developers sets `UseResources`; no `.rsc` or `.rnt` file ships)
 - [x] other unused parts removed (not in `gfx`, which Phase 2 replaces)
 - [x] arithmetic of `src/age/vector` in the order of the original compiler
-- [ ] arithmetic of the rest: physics, cars, traffic, camera (decision 3)
+- [x] results of the C library (sine, power, ..) rounded where retail rounds them; the shared products of vectors and matrices in the order that
+      retail uses most
+- [ ] the single products whose order in retail is another one, physics first (decision 3)
 - [ ] a sweep that loads and runs all three cities at every time of day and weather, once under AddressSanitizer too
 - [ ] proof: scenarios and sweep equal retail in every field, with both compilers
 
@@ -139,11 +141,15 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** Phase 1, arithmetic of the rest.
-- **Arithmetic:** the retail code runs the x87 in single precision, so each operation rounds as in SSE2. What differs is the order in which the original
-  compiler adds and multiplies, the quotients it turns into products, and sines and cosines that it multiplies before they are rounded (`Unrounded` in
-  `mathutil.h`). The source is written in that order where it changes nothing in the VC7 build. To find the places, each function runs on the same random
-  memory in both builds (`build/fpdiff.py`, not in git): of 1641 with arithmetic, 75 round otherwise in the clang build, 1 in the VC7 build (at 1e-23).
+- **Next:** Phase 1, the single products in another order.
+- **Arithmetic:** the retail code runs the x87 in single precision, so each operation rounds as in SSE2. What differs: the order in which the original
+  compiler adds and multiplies, quotients it turns into products, and results of the C library that it uses before they are rounded (`Unrounded` in
+  `mathutil.h`). That compiler does not follow the source in the order of a sum; most often it comes out as z, y, x, so the shared products are written that
+  way. `build/seq.py` (not in git) reads the order of every dot product from the code of the original compiler and of clang, without running either: about 600
+  places are left. `build/fpdiff.py` runs each function on the same random memory in both builds.
+- **First differences of the modern builds** (MSVC and clang alike): menu none, cruise frame 85 (camera), battle 34, checkpoint 23, motorcycle 22, police 0.
+- **VC7 and the single products:** an edit near a sum can make that compiler choose another order elsewhere in the function: 174 such edits at once changed
+  the order in 21 functions. The VC7 build still has to give retail's lines; such places need another form of the source, or the user's word.
 - **AddressSanitizer:** preset `asan`. Beside `mc2.exe` it needs `clang_rt.asan_dynamic-i386.dll` and a copy of `binkw32.dll` with another base (retail's lies in
   its shadow memory). `ASAN_OPTIONS=continue_on_error=1` and `COE_LOG_FILE=asan.txt` put the findings into the folder of the run. What is left is open in
   `docs/BUGS.md`. Its heap places objects elsewhere, so its drives need not equal the other builds.

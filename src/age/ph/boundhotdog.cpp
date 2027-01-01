@@ -37,7 +37,7 @@ phBoundHotdog::~phBoundHotdog()
 // 0x005CA920
 float phBoundHotdog::GetVolume() const
 {
-	return Square(HotdogRadius) * (HotdogRadius * (4.0f / 3.0f) + Length) * 3.14159265f;
+	return HotdogRadius * ((HotdogRadius * (4.0f / 3.0f) + Length) * HotdogRadius) * 3.14159265f;
 }
 
 // 0x005CA940
@@ -530,7 +530,7 @@ bool phBoundHotdog::TestImpactHotdog(phImpact *impact)
 		partB = 2;
 	}
 	matrixA.Transform(position);
-	Transform231(normal, matrixA);
+	Transform3x3InOrder<231, 231, 231>(normal, normal, matrixA);
 	positionB.SubtractScaled(position, normal, HotdogRadius - depth);
 	position.SubtractScaled(normal, HotdogRadius);
 	impact->AddContact(position, positionB, normal, depth, 0, partA, partB);

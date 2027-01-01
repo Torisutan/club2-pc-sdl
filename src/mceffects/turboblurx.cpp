@@ -40,9 +40,9 @@ void mcTurboBlur::Draw(int view)
 		if (LocalRandom.irand() % 2)
 			border = -border;
 		amount = 0.75f;
-		red = cosf(datTimeManager::GetElapsedTime() * 4.0f);
-		green = cosf(datTimeManager::GetElapsedTime() * 3.85f);
-		blue = cosf(datTimeManager::GetElapsedTime() * 2.66f);
+		red = (float)cos(datTimeManager::GetElapsedTime() * 4.0f);
+		green = (float)cos(datTimeManager::GetElapsedTime() * 3.85f);
+		blue = (float)cos(datTimeManager::GetElapsedTime() * 2.66f);
 	} else if (amount <= 0.01f) {
 		return;
 	}

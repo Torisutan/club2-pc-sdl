@@ -406,13 +406,13 @@ void mcCarModel::FUN_004c5030(int color, int icon, const wchar_t *name, bool fla
 	if (!flash)
 		t = 0.0f;
 	else
-		t = (sinf(datTimeManager::GetElapsedTime() * ICONGLOBAL->m_flagFlashRate * 2.0f) + 1.0f) * 0.5f;
+		t = (float)(sin(datTimeManager::GetElapsedTime() * ICONGLOBAL->m_flagFlashRate * 2.0f) + 1.0f) * 0.5f;
 	if (immune)
 		t = 0.0f;
 	Vector4 current;
 	current.Lerp(t, iconColor, flashColor);
 	if (immune)
-		current.Scale((sinf(datTimeManager::GetElapsedTime() * ICONGLOBAL->m_flagImmuneFlashRate) + 1.0f) * 0.5f);
+		current.Scale((float)(sin(datTimeManager::GetElapsedTime() * ICONGLOBAL->m_flagImmuneFlashRate) + 1.0f) * 0.5f);
 	float alpha = 1.0f - Clamp(camera.Dist(shadow->Matrix.d) * (1.0f / 150.0f), 0.01f, 0.99f);
 	gfxRenderState::SetColor(PackColor(current.x * alpha, current.y * alpha, current.z * alpha, alpha));
 	IconModels[icon]->Draw(IconModels[icon]->Shaders, 1);

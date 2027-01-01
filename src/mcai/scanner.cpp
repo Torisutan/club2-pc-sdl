@@ -36,7 +36,7 @@ void aiScanner::Update(const Matrix34 &matrix, const Vector3 &position)
 	if ((Count & 0x7f) == 0)
 		Position.Set(0.0f, 0.0f, Offset);
 	else
-		Position.Set(sinf(Angle) * Offset, 0.0f, -(fabsf(cosf(Angle)) * Offset));
+		Position.Set(Mul(sin(Angle), Offset), 0.0f, -Mul(fabs(cos(Angle)), Offset));
 	{
 		Vector3 before(Position);
 		Position.x = ((before.y * matrix.b.x + before.z * matrix.c.x) + before.x * matrix.a.x) + matrix.d.x;

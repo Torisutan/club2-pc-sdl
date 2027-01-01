@@ -366,10 +366,10 @@ void mcCameraMan::UpdateZoom()
 		return;
 	}
 	float distance = Car->Matrix.d.Dist(Camera->Camera.d);
-	float wave = sinf(distance * (1.0f / 12.0f));
+	Unrounded wave = sin(distance * (1.0f / 12.0f));
 	float fov = (MaxFOV + 15.0f) / (distance * 0.2345f + 1.0f) + (105.0f - Min(120.0f, distance)) * 0.3f;
 	fov += distance * 0.05f;
-	fov += wave * 1.7f;
+	fov += Mul(wave, 1.7f);
 	fov /= Shot.Zoom;
 	if (fov < MinFOV)
 		fov = MinFOV;

@@ -899,7 +899,7 @@ void mcRider::Update()
 		if (wobble >= 0.0f)
 			lean = Clamp(lean - (wobble - 0.5f) * 0.5f, -1.0f, 1.0f);
 		if (Steer == STEER_BURNOUT || NextSteer == STEER_BURNOUT) {
-			float limit = Clamp(powf(CarSim->GetICS()->AngVelocity.y * 0.25f, 2.0f), -1.0f, 1.0f);
+			float limit = Clamp((float)pow(CarSim->GetICS()->AngVelocity.y * 0.25f, 2.0f), -1.0f, 1.0f);
 			lean = Clamp(lean, -limit, limit);
 		}
 		Approach(Lean, lean, LeanRate, datTimeManager::GetSeconds());

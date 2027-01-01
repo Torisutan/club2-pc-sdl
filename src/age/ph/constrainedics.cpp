@@ -3,6 +3,7 @@
 #include "ph/impact.h"
 #include "ph/mathinertia.h"
 #include "vector/matrix34.h"
+#include "vector/sumorder.h"
 #include <math.h>
 
 
@@ -69,7 +70,7 @@ void phConstrainedICS::UpdateContacts(float seconds)
 	impulse.AddScaled(Force, seconds);
 	Vector3 change;
 	change.Scale(impulse, -invMassSeconds);
-	change.Dot3x3(velocityMatrix);
+	Transform3x3InOrder<132, 123, 132>(change, change, velocityMatrix);
 	Vector3 angImpulse(change);
 	angImpulse.Dot3x3Transpose(TorqueGradient);
 	angImpulse.Add(AngImpulse);
@@ -82,7 +83,7 @@ void phConstrainedICS::UpdateContacts(float seconds)
 	velocity.Dot3x3(TorqueGradient);
 	velocity.Add(impulse);
 	velocity.Scale(InvMass);
-	velocity.Dot3x3(velocityMatrix);
+	Transform3x3InOrder<132, 123, 132>(velocity, velocity, velocityMatrix);
 	if (TranslationDOF > 0) {
 		if (TranslationDOF == 1) {
 			Velocity.AddScaled(TranslationDir, velocity.Dot(TranslationDir));
@@ -105,7 +106,7 @@ void phConstrainedICS::UpdateContacts(float seconds)
 		} else {
 			AngVelocity.Add(angChange);
 		}
-		AngMomentum.Dot3x3(AngVelocity, inertia);
+		Transform3x3InOrder<231, 123, 123>(AngMomentum, AngVelocity, inertia);
 	}
 }
 
@@ -140,7 +141,7 @@ bool phConstrainedICS::CanPush(const phImpactContact &contact, bool isA, const V
 		if (RotationDOF == 2) {
 			Vector3 dir;
 			Matrix.Transform3x3(RotationDir, dir);
-			if (acosf(dir.Dot(RotationDir)) > RotationLimit) {
+			if (acos(dir.Dot(RotationDir)) > RotationLimit) {
 				Vector3 axis;
 				axis.Set(dir);
 				axis.Cross(RotationDir);
@@ -222,7 +223,7 @@ void phConstrainedICS::ApplyRotationLimit()
 		if (RotationDOF == 2) {
 			Vector3 dir;
 			Matrix.Transform3x3(RotationDir, dir);
-			float angle = acosf(dir.Dot(RotationDir));
+			float angle = (float)acos(dir.Dot(RotationDir));
 			if (angle > RotationLimit) {
 				Vector3 axis;
 				axis.Set(dir);

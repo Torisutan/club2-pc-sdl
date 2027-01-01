@@ -373,7 +373,7 @@ bool phLevelSimple::TestSweptSphere(const Vector3 &start, const Vector3 &end, fl
 						const phBound *bound = inst->Archetype->Bound;
 						const Matrix34 &matrix = inst->Matrix;
 						matrix.UnTransform(start, localStart);
-						UnTransformX123YZ231(localDirection, direction, matrix);
+						UnTransform3x3InOrder<123, 231, 231>(localDirection, direction, matrix);
 						if (bound->TestHotdog(localStart, localDirection, radius, length, position, normal, depth, isSweep)
 							&& depth > intersection->Depth) {
 							intersection->Inst = inst;
@@ -398,7 +398,7 @@ bool phLevelSimple::TestSweptSphere(const Vector3 &start, const Vector3 &end, fl
 						const Matrix34 &matrix = collider->GetMatrix();
 						const phBound *bound = archetype->Bound;
 						matrix.UnTransform(start, localStart);
-						UnTransformX123YZ231(localDirection, direction, matrix);
+						UnTransform3x3InOrder<123, 231, 231>(localDirection, direction, matrix);
 						if (bound->TestHotdog(localStart, localDirection, radius, length, position, normal, depth, isSweep)
 							&& depth > intersection->Depth) {
 							intersection->Inst = collider->Inst;
@@ -422,7 +422,7 @@ bool phLevelSimple::TestSweptSphere(const Vector3 &start, const Vector3 &end, fl
 					if (FUN_005880f0(box.d, sphereRadius, inst, inst->Matrix, includeFlags)) {
 						const phBound *bound = archetype->Bound;
 						inst->Matrix.UnTransform(start, localStart);
-						UnTransformX123YZ231(localDirection, direction, inst->Matrix);
+						UnTransform3x3InOrder<123, 231, 231>(localDirection, direction, inst->Matrix);
 						if (bound->TestHotdog(localStart, localDirection, radius, length, position, normal, depth, isSweep)
 							&& depth > intersection->Depth) {
 							intersection->Inst = inst;
@@ -446,7 +446,7 @@ bool phLevelSimple::TestSweptSphere(const Vector3 &start, const Vector3 &end, fl
 					if (FUN_005880f0(box.d, sphereRadius, inst, inst->Matrix, includeFlags)) {
 						const phBound *bound = archetype->Bound;
 						inst->Matrix.UnTransform(start, localStart);
-						UnTransformX123YZ231(localDirection, direction, inst->Matrix);
+						UnTransform3x3InOrder<123, 231, 231>(localDirection, direction, inst->Matrix);
 						if (bound->TestHotdog(localStart, localDirection, radius, length, position, normal, depth, isSweep)
 							&& depth > intersection->Depth) {
 							intersection->Inst = inst;

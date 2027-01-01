@@ -715,7 +715,7 @@ aiAmbientVehicleType::aiAmbientVehicleType()
 	AxleOffset = 0.0f;
 	for (int i = 0; i < 512; i++) {
 		float angle = i * (2 * PI / 512);
-		SteerDirections[i].Set(sinf(angle), cosf(angle));
+		SteerDirections[i].Set((float)sin(angle), (float)cos(angle));
 	}
 	NumArchetypes = 0;
 	Archetypes = 0;

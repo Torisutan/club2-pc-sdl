@@ -54,8 +54,9 @@ void mcVehicleDensityTable::Normalize()
 	for (int i = 0; i < count; i++)
 		sum += Weights[i];
 	if (sum > 0.0f) {
+		float scale = 1.0f / sum;
 		for (int i = 0; i < count; i++)
-			Weights[i] /= sum;
+			Weights[i] *= scale;
 	} else {
 		Warningf("mcVehicleDensityTable::Normalize() the sum is zero");
 	}

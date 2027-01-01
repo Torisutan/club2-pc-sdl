@@ -95,8 +95,8 @@ void swPtxBirthRule::ComputeKeys()
 		Keys[i].Damping.Set(VelocityDamping);
 		Keys[i].Acceleration.Set(0.0f, Gravity, 0.0f);
 		Keys[i].Angle = (1.0f - t) * RotateSpeed * Life;
-		Keys[i].Sin = sinf(Keys[i].Angle);
-		Keys[i].Cos = cosf(Keys[i].Angle);
+		Keys[i].Sin = (float)sin(Keys[i].Angle);
+		Keys[i].Cos = (float)cos(Keys[i].Angle);
 	}
 }
 
@@ -150,8 +150,8 @@ void swPtxBirthRule::ComputeRotation()
 	for (int i = 0; i < KeyCount; i++) {
 		float t = i * (1.0f / KeyCount);
 		Keys[i].Angle = (1.0f - t) * RotateSpeed * Life;
-		Keys[i].Sin = sinf(Keys[i].Angle);
-		Keys[i].Cos = cosf(Keys[i].Angle);
+		Keys[i].Sin = (float)sin(Keys[i].Angle);
+		Keys[i].Cos = (float)cos(Keys[i].Angle);
 	}
 }
 

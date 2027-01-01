@@ -2,6 +2,7 @@
 #include "vehicle/trailerjoint.h"
 #include "vector/mathutil.h"
 #include "data/timemgr.h"
+#include "vector/sumorder.h"
 #include "vector/transformpoint.h"
 
 
@@ -77,13 +78,13 @@ void dgTrailerJoint::DoJointTorque(const Matrix34 &matrix1, const Matrix34 &tran
 	TransformVector(direction, matrix2.c, transpose1);
 	Vector3 torque;
 	torque.Zero();
-	if (fabsf(direction.z) < cosf(FreeLean)) {
+	if (fabsf(direction.z) < cos(FreeLean)) {
 		if (direction.z >= 1.0f)
 			lean = 0.0f;
 		else if (direction.z <= -1.0f)
 			lean = PI;
 		else
-			lean = acosf(direction.z);
+			lean = (float)acos(direction.z);
 		if (lean > 0.00001f) {
 			axis.Set(direction.y, -direction.x, 0.0f);
 			axis.Normalize();
@@ -93,7 +94,7 @@ void dgTrailerJoint::DoJointTorque(const Matrix34 &matrix1, const Matrix34 &tran
 
 		Vector3 velocity;
 		velocity.Subtract(ICS2->AngVelocity, ICS1->AngVelocity);
-		leanVelocity = -velocity.Dot(leanAxis);
+		leanVelocity = -Dot132(velocity, leanAxis);
 		rollVelocity = -velocity.Dot(matrix2.c);
 		Vector3 leaning = velocity + matrix2.c * rollVelocity;
 
@@ -115,7 +116,7 @@ void dgTrailerJoint::DoJointTorque(const Matrix34 &matrix1, const Matrix34 &tran
 		Vector3 local;
 		local.Dot3x3(leanAxis, transpose2);
 		Vector3 side = direction % axis;
-		roll = atan2f(local.Dot(side), local.Dot(axis));
+		roll = (float)atan2(local.Dot(side), local.Dot(axis));
 		float inertia = 1.0f / (ICS2->InvAngInertia.z + ICS1->InvAngInertia.z);
 		float spring = 40.0f / PI * inertia;
 		float damping = Unknown006C521C * inertia;
@@ -444,7 +445,7 @@ void dgTrailerJoint::Update()
 		if (angle2 < 1.0f)
 			scale = 1.0f - angle2 * (1.0f / 24.0f);
 		else
-			scale = sinf(halfAngle) * invAngle * 2.0f;
+			scale = Mul(sin(halfAngle), invAngle) * 2.0f;
 		force.Scale(scale);
 	}
 	Vector3 impulse;

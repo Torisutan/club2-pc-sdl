@@ -300,7 +300,7 @@ void vehWheel::Update()
 		// On an axle it follows the ground.
 		float angle = 0.0f;
 		if (OnGround) {
-			angle = -(asinf(ContactMatrix.c.y) - asinf(WheelMatrix.c.y));
+			angle = -(float)(asin(ContactMatrix.c.y) - asin(WheelMatrix.c.y));
 			angle = Clamp(angle, -AxleLimit, AxleLimit);
 		}
 		Approach(Rotation, angle, 4.0f, datTimeManager::GetSeconds());
@@ -554,7 +554,7 @@ float vehWheel::GetBumpDisplacement(float distance)
 		return 0.0f;
 	BumpDistance += (irand() * (1.0f / 32768.0f) + 0.618f) * datTimeManager::GetSeconds() * distance;
 	BumpDistance = fmodf(BumpDistance, Material->Width);
-	return sinf(BumpDistance / Material->Width * (2.0f * PI)) * Material->Height;
+	return Mul(sin(BumpDistance / Material->Width * (2.0f * PI)), Material->Height);
 }
 
 // Moves the tire over the ground. At the limit it slides back, and slide becomes 0.
@@ -728,7 +728,7 @@ void vehWheel::ComputeDwtdw(float torque, float *slope, float *limit, float *sli
 			float oldBump = Bump;
 			float speed = sqrtf(LatVelocity * LatVelocity + LongVelocity * LongVelocity);
 			if (speed > 1.0f && BumpSpeedPower != 1.0f)
-				speed = powf(speed, BumpSpeedPower);
+				speed = (float)pow(speed, BumpSpeedPower);
 			Bump = GetBumpDisplacement(speed);
 			bumpRate = (Bump - oldBump) * datTimeManager::GetInvSeconds();
 			GroundDrag = Material->GetDrag();

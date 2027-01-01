@@ -29,7 +29,7 @@ sndVoice sndVoice::Used;
 
 static inline float Log2(float a)
 {
-	return logf(a) / 0.6931472f;
+	return (float)log(a) / 0.6931472f;
 }
 
 // The driver takes MIDI values.
