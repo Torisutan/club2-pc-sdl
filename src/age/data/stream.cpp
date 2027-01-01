@@ -312,7 +312,6 @@ Stream *Stream::PreLoad(Stream *stream)
 	if (!stream)
 		return 0;
 	int size = stream->Size();
-#line 701
 	char *data = NEW char[size];
 	stream->Read(data, size);
 	char name[128];

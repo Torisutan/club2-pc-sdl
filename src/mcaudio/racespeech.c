@@ -237,7 +237,6 @@ void mcSpeechPair::Load(const char *name, sndBank *bank, bool ofOpponent, bool s
 {
 	OfOpponent = ofOpponent;
 	Strict = strict;
-#line 1701
 	Playlists[0] = NEW mcPlaylist;
 	if (!Playlists[0]->Load(name)) {
 		delete Playlists[0];
@@ -247,7 +246,6 @@ void mcSpeechPair::Load(const char *name, sndBank *bank, bool ofOpponent, bool s
 
 	char bikeName[256];
 	formatf(bikeName, sizeof(bikeName), "%s_bike", name);
-#line 1711
 	Playlists[1] = NEW mcPlaylist;
 	if (!Playlists[1]->Load(bikeName)) {
 		delete Playlists[1];
@@ -291,14 +289,12 @@ void mcRaceSpeech::LoadRace(sndBank *bank)
 	LoseLines = 0;
 
 	bool isCareer = GameMode == MODE_CAREER && !CurrentRace.Unknown159;
-#line 228
 	Control = NEW sndControl;
 	Control->SetGroup(Group);
 
 	char name[256];
 	int i, j, k;
 	if (isCareer) {
-#line 233
 		CameraIntro = NEW mcPlaylist;
 		Intro = NEW mcPlaylist;
 		WinLines = NEW mcPlaylist;
@@ -337,7 +333,6 @@ void mcRaceSpeech::LoadRace(sndBank *bank)
 				if (CurrentRace.RaceType != mcRaceConfig::TYPE_HOOKMEN) {
 					const char *hookman = race->FUN_004857f0(0);
 					for (i = 0; i < MaxCheckpointsLeft; i++) {
-#line 295
 						CheckpointsLeft[i] = NEW mcPlaylist;
 						formatf(name, sizeof(name), "%s/dur/dur_chk_left_%d", hookman, i);
 						if (!CheckpointsLeft[i]->Load(name)) {
@@ -345,7 +340,6 @@ void mcRaceSpeech::LoadRace(sndBank *bank)
 							CheckpointsLeft[i] = 0;
 						} else
 							CheckpointsLeft[i]->AddStreams(Bank, false);
-#line 304
 						HookCheckpointsLeft[i] = NEW mcPlaylist;
 						formatf(name, sizeof(name), "%s/dur/dur_hook_chk_left_%d", hookman, i);
 						if (!HookCheckpointsLeft[i]->Load(name)) {
@@ -399,7 +393,6 @@ void mcRaceSpeech::LoadRace(sndBank *bank)
 						}
 					}
 					if (!Intro->GetCount() && !isRoaming) {
-#line 378
 						BurnoutLines = NEW mcPlaylist[2];
 						if (race->RacePreAudio[5]) {
 							formatf(name, sizeof(name), "%s/pre/pre_burn", hookman);
@@ -412,7 +405,6 @@ void mcRaceSpeech::LoadRace(sndBank *bank)
 							BurnoutLines[1].AddStreams(Bank, false);
 						}
 					}
-#line 397
 					Lines[i] = NEW mcSpeechPair[LINE_COUNT];
 					for (j = 0; j < LINE_COUNT; j++) {
 						if (LineInfo[j].Name && hasLines[LineInfo[j].Kind]) {
@@ -441,7 +433,6 @@ void mcRaceSpeech::LoadRace(sndBank *bank)
 					if (BreakNames[i] && (i != BREAK_CRUISE || CurrentRace.RaceType == mcRaceConfig::TYPE_HOOKMEN)) {
 						formatf(name, sizeof(name), BreakNames[i], breakinHookman);
 						if (!BreakLines[i])
-#line 435
 							BreakLines[i] = NEW mcPlaylist;
 						BreakLines[i]->Load(name);
 					}
@@ -449,7 +440,6 @@ void mcRaceSpeech::LoadRace(sndBank *bank)
 				if (numOpponents == 1) {
 					formatf(name, sizeof(name), "%s/break/break_%s_warn", breakinHookman, race->FUN_004857f0(0));
 					if (!BreakLines[BREAK_WARN])
-#line 445
 						BreakLines[BREAK_WARN] = NEW mcPlaylist;
 					BreakLines[BREAK_WARN]->Load(name);
 				}
@@ -469,7 +459,6 @@ void mcRaceSpeech::LoadRace(sndBank *bank)
 		for (j = 0; j < POLICE_COUNT; j++) {
 			if (PoliceNames[i][j]) {
 				formatf(name, sizeof(name), PoliceNames[i][j], CurrentRace.GetCityName());
-#line 472
 				PoliceLines[i][j] = NEW mcPlaylist;
 				if (!PoliceLines[i][j]->Load(name)) {
 					delete PoliceLines[i][j];
@@ -487,7 +476,6 @@ void mcRaceSpeech::LoadRace(sndBank *bank)
 					formatf(name, sizeof(name), StreetNames[i][j], CurrentRace.GetCityName());
 					if (k == 1)
 						strcat(name, "_quick");
-#line 499
 					StreetLines[i][j][k] = NEW mcPlaylist;
 					if (!StreetLines[i][j][k]->Load(name)) {
 						delete StreetLines[i][j][k];

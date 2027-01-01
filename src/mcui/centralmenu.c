@@ -24,7 +24,6 @@
 #include <math.h>
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // 0x004503F0
 void mcUiCentralMenu::AfterLoad()
@@ -765,7 +764,6 @@ mcUiCentralMenu::mcUiCentralMenu(const char *name, int priority) : uiGroup(name,
 	ArrowDown.Texture = gfxGetTexture("ui_arrowdown", false, false);
 	ArrowLeft.Texture = gfxGetTexture("ui_arrowleft", false, false);
 	ArrowRight.Texture = gfxGetTexture("ui_arrowright", false, false);
-#line 68
 	Current = NEW Layout;
 	Last = NEW Layout;
 	Blended = NEW Layout;
@@ -791,7 +789,6 @@ mcUiCentralMenu::mcUiCentralMenu(const char *name, int priority) : uiGroup(name,
 void mcUiCentralMenu::Init()
 {
 	uiGroup::Init();
-#line 137
 	UpSound = NEW sndControl("ui:up");
 	DownSound = NEW sndControl("ui:down");
 	LeftSound = NEW sndControl("ui:left");

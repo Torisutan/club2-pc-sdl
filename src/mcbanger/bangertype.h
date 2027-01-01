@@ -101,7 +101,6 @@ public:
 private:
 	void SetName(const char *name)
 	{
-#line 150 "..\\mcbanger/bangertype.h"
 		Name = StringDuplicate(name, __FILE__, __LINE__);
 	}
 	static void FixAngles(crAnimation *animation);

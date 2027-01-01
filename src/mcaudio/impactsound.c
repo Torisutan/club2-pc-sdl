@@ -100,7 +100,6 @@ void mcImpactSound::Init()
 	WasHit = false;
 
 	for (int i = 0; i < NumLevels; i++) {
-#line 79
 		Levels[i].Sound = NEW mcImpactSoundFx;
 		Levels[i].MinVolume = i * (1.0f / 3.0f) + 0.2f;
 		Levels[i].MaxVolume = i * (1.0f / 3.0f) + 1.0f / 3.0f;
@@ -126,7 +125,6 @@ void mcImpactSound::Init()
 	Levels[Large].Sound->AddSound("impacts:impact_large_03");
 	Levels[Large].MaxForce = 80000.0f;
 
-#line 104
 	FillerSound = NEW mcImpactSoundFx;
 	FillerSound->Init(4, 0);
 	FillerSound->SetRadius(15.0f, 50.0f);
@@ -134,13 +132,11 @@ void mcImpactSound::Init()
 	FillerSound->AddSound("impacts:impact_sweetner_02");
 	FillerSound->AddSound("impacts:impact_sweetner_03");
 	FillerSound->AddSound("impacts:impact_sweetner_04");
-#line 111
 	GlassSound = NEW mcImpactSoundFx;
 	GlassSound->SetRadius(15.0f, 50.0f);
 	GlassSound->Init(2, 0);
 	GlassSound->AddSound("impacts:impact_sweetner_glass_01");
 	GlassSound->AddSound("impacts:impact_sweetner_glass_02");
-#line 116
 	RoofSound = NEW mcImpactSoundFx;
 	RoofSound->Init(1, 0);
 	RoofSound->AddSound("impacts:car_top");
@@ -155,13 +151,11 @@ void mcImpactSound::Init()
 	ScrapeVolumeSpeed = 50.0f;
 	ScrapeFrequencySpeed = 100.0f;
 
-#line 130
 	ExplosionSound = NEW mcImpactSoundFx;
 	ExplosionSound->SetRadius(15.0f, 50.0f);
 	ExplosionSound->Init(1, 0);
 	ExplosionSound->AddSound("impacts:explosion_1");
 
-#line 137
 	ScrapeControl = NEW snd3DControl("surfaces:scrape_center");
 	ScrapeControl->SetGroup(Group);
 }
@@ -349,7 +343,6 @@ void mcTimedControl::Update()
 mcTimedSoundFx::mcTimedSoundFx()
 {
 	delete Control;
-#line 545
 	Control = NEW mcTimedControl;
 }
 

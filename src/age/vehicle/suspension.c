@@ -33,7 +33,6 @@ void vehSuspension::Init(vehSim *carSim, const char *baseName, const char *pivot
 
 	Matrix34 pivot;
 	if (GetPivot(pivot, baseName, pivotName)) {
-#line 32
 		SuspensionPivot = NEW Matrix34;
 		SuspensionPivot->Set(pivot);
 

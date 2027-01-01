@@ -16,7 +16,6 @@ inline float GetStoppingDistance(float speed)
 // 0x004BA6F0
 aiStateChase::aiStateChase(aiBrain *brain) : aiStateSteer(brain)
 {
-#line 46
 	ChaseSource = NEW aiSteerSourceChase;
 	Source = ChaseSource;
 	Clear(true);

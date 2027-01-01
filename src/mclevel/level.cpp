@@ -323,7 +323,6 @@ void mcLevel::LoadSoundRefs(const char *path)
 	strcpy(tunePath, "tune/audio/");
 	strcat(tunePath, path);
 	if (NumSoundRefs > 0) {
-#line 1470
 		SoundRefs = NEW mcSoundRefs;
 		SoundRefs->Load(tokenizer, tunePath, NumSoundRefs);
 	}
@@ -375,7 +374,6 @@ void mcLevel::Load(const char *city)
 		if (strcmp("numhoods:", token) == 0) {
 			tokenizer.GetToken(token, sizeof(token));
 			NumHoods = atoi(token);
-#line 223
 			Hoods = NEW mcHood[NumHoods];
 		} else if (strcmp("hood", token) == 0) {
 			tokenizer.GetToken(token, sizeof(token));
@@ -425,7 +423,6 @@ void mcLevel::Load(const char *city)
 
 	Printf("\tLoading PVS\n");
 	if (!datArgParser::Get("nopvs")) {
-#line 317
 		Pvs = NEW mcPVS;
 		UsePvs = Pvs->Load();
 		if (!UsePvs) {
@@ -434,12 +431,10 @@ void mcLevel::Load(const char *city)
 		}
 	}
 	if (!EnvMap) {
-#line 333
 		EnvMap = NEW mcEnvMap;
 		EnvMap->Init();
 	}
 	ShowAll();
-#line 342
 	Lights = NEW mcLight *[GetNumCells()];
 	memset(Lights, 0, NumCells * sizeof(mcLight *));
 	LoadSoundRefs(Folder);
@@ -513,7 +508,6 @@ mcLight *mcLevel::AddLight(const Matrix34 &matrix, mcLightType *type)
 	int x, z;
 	GetCell(matrix.d, x, z);
 	short cell = z * CellsX + x;
-#line 1148
 	return Lights[cell] = NEW mcLight(matrix, type, Lights[cell], cell);
 }
 

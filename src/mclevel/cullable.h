@@ -105,7 +105,6 @@ public:
 	static T *Acquire()
 	{
 		if (!Instance) {
-#line 121 "..\\mclevel/cullable.h"
 			Instance = NEW T;
 			Add(Instance);
 		} else {

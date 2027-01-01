@@ -83,7 +83,6 @@ phArchetypeMgr::Entry *phArchetypeMgr::AddEntry(const char *name)
 		return 0;
 	Entry *entry = &Entries[index];
 	delete[] entry->Name;
-#line 436
 	entry->Name = NEW char[strlen(name) + 1];
 	strcpy(entry->Name, name);
 	Table->Insert(name, entry);
@@ -116,7 +115,6 @@ void phArchetypeMgr::Init(int size)
 	Shutdown();
 	Size = size;
 	Table->Init(size);
-#line 83
 	Entries = NEW Entry[Size];
 	for (int i = 0; i < Size; i++) {
 		Entries[i].Name = 0;
@@ -130,15 +128,12 @@ phArchetype *phArchetypeMgr::CreateArchetype(phBound *bound, const char *name, b
 	phArchetype *archetype = phArchetype::LoadFile(name, bound, phArchetype::DefaultFolder);
 	if (!archetype) {
 		if (type == phArchetype::ARCHETYPE) {
-#line 285
 			archetype = NEW phArchetype;
 		} else if (type == phArchetype::ARCHETYPE_PHYS) {
-#line 289
 			archetype = NEW phArchetypePhys;
 			if (computeMass)
 				ComputeMass(name, archetype, bound, density, computeMass, phArchetype::ARCHETYPE_PHYS);
 		} else if (type == phArchetype::ARCHETYPE_DAMP) {
-#line 297
 			archetype = NEW phArchetypeDamp;
 			if (computeMass)
 				ComputeMass(name, archetype, bound, density, computeMass, phArchetype::ARCHETYPE_DAMP);
@@ -244,7 +239,6 @@ phArchetype *phArchetypeMgr::GetArchetype(const char *name, bool computeMass, da
 // 0x005805C0
 phArchetypeMgr *phArchetypeMgr::CreateInstance(int size)
 {
-#line 39
 	Instance = NEW phArchetypeMgr(size);
 	return Instance;
 }

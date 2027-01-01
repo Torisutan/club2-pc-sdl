@@ -40,7 +40,6 @@ void mcSoundRef::Load(datBaseTokenizer &tokenizer, const char *path)
 
 	char name[256];
 	if (tokenizer.GetToken(name, sizeof(name))) {
-#line 91
 		Name = StringDuplicate(name, __FILE__, __LINE__);
 		FileName = NEW char[strlen(name) + strlen(path) + 2];
 		sprintf(FileName, "%s\\%s", path, name);
@@ -56,7 +55,6 @@ void mcSoundRef::Load(datBaseTokenizer &tokenizer, const char *path)
 		}
 		tokenizer.MatchToken("}");
 
-#line 109
 		Sound = NEW mcSoundFxArea;
 		Sound->Control.SetCount(Bounds.GetCount());
 		for (int j = 0; j < Bounds.GetCount(); j++) {

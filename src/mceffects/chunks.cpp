@@ -205,7 +205,6 @@ void mcChunkMgr::Load()
 	for (int i = 0; i < NumKinds; i++) {
 		char name[32];
 		formatf(name, sizeof(name), "chunk%d", i);
-#line 66
 		Models[i] = NEW gfxPlainModel;
 		if (Models[i]->Load(name))
 			Chunks[i].Model = Models[i];

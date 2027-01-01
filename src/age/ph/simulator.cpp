@@ -28,7 +28,6 @@ extern phCollider *BreakColliders[];                     // 0x006C9060
 // 0x00580A30
 phSimulator::phSimulator()
 {
-#line 115
 	ContactMgr = NEW phContactMgr;
 	phContact::DisableContacts();
 	NumSamples = 1;
@@ -43,7 +42,6 @@ void phSimulator::Init(mcLevelSimple *level)
 {
 	Level = level;
 	UsesSleep = true;
-#line 141
 	Unknown24 = NEW int[MaxCollisions];
 	Unknown20 = 0;
 	Collisions = NEW int[MaxCollisions];

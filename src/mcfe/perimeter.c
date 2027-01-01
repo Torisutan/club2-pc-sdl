@@ -14,7 +14,6 @@
 #include "vector/mathutil.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 static const char *LayoutNames[] = {
 	"TitleScreen", "SavegameSelect", "MainMenu", "ControllerSetup", "WaitForPlayers", "HostSelect", "Login", "Credits", "LanguageSelect",
@@ -119,7 +118,6 @@ mcFePerimeter::mcFePerimeter(const char *name, int priority) : mcUiPerimeter(nam
 	}
 	Current = Layouts[LayoutMainMenu];
 	Last = Current;
-#line 102
 	StopSound = NEW sndControl("ui:visor");
 	StopSound->SetGroup(AUDIOMGR->PauseGroup);
 }

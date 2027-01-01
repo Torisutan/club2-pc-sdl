@@ -1,4 +1,4 @@
-// Names: see chassis.h. #line gives an allocation its original line number, which the exe holds.
+// Names: see chassis.h.
 #include "chassis.h"
 #include "aero.h"
 #include "axle.h"
@@ -141,7 +141,6 @@ void vehChassis::Reset()
 // 0x00569040
 void vehChassis::MakeCollider(const char *name, phInst *inst)
 {
-#line 154
 	Collider = NEW vehCollider(this);
 
 	char boundName[64];
@@ -160,7 +159,6 @@ void vehChassis::MakeCollider(const char *name, phInst *inst)
 		Unknown48.Set(1.25f, 1.25f, 1.25f);
 	}
 
-#line 178
 	phInertialCS *inertialCS = NEW phInertialCS;
 	inertialCS->MaxAngSpeed.Set(2.0f * PI);
 	inertialCS->MaxSpeed = 111.75f;
@@ -185,7 +183,6 @@ void vehChassis::MakeCollider(const char *name, phInst *inst)
 // 0x005692B0
 void vehChassis::MakeAero(const char *name)
 {
-#line 208
 	Aero = NEW vehAero;
 	Aero->Init(this);
 }
@@ -193,7 +190,6 @@ void vehChassis::MakeAero(const char *name)
 // 0x00569300
 void vehChassis::MakeFluid(const char *name)
 {
-#line 216
 	Fluid = NEW vehSplash;
 	Fluid->Init(this, Collider->Bound->Min, Collider->Bound->Max);
 }
@@ -201,7 +197,6 @@ void vehChassis::MakeFluid(const char *name)
 // 0x00569350
 void vehChassis::MakeEngine(const char *name)
 {
-#line 221
 	Engine = NEW vehEngine;
 	Engine->Init(this, name, "engine");
 }
@@ -209,7 +204,6 @@ void vehChassis::MakeEngine(const char *name)
 // 0x005693A0
 void vehChassis::MakeTransmission(const char *name)
 {
-#line 225
 	Transmission = NEW vehTransmission;
 	Transmission->Init(this);
 }
@@ -217,7 +211,6 @@ void vehChassis::MakeTransmission(const char *name)
 // 0x005693F0
 void vehChassis::MakeDrivetrains(const char *name)
 {
-#line 295
 	Drivetrains = NEW vehDrivetrain[2];
 	Drivetrains[0].Init(this, Transmission, Engine);
 	DrivetrainCount++;
@@ -229,7 +222,6 @@ void vehChassis::MakeDrivetrains(const char *name)
 // 0x005694E0
 void vehChassis::MakeAxles(const char *name)
 {
-#line 307
 	Axles = NEW vehAxle[2];
 	if (WheelFrontLeft && WheelFrontRight) {
 		AxleFront = &Axles[AxleCount];
@@ -246,7 +238,6 @@ void vehChassis::MakeAxles(const char *name)
 // 0x00569610
 void vehChassis::MakeSuspensions(const char *name)
 {
-#line 326
 	Suspensions = NEW vehSuspension[CountPivots(name, "shock", 6) + CountPivots(name, "arm", 6) + CountPivots(name, "shaft", 6)];
 
 	if (PivotExists(name, "shock0")) {
@@ -655,7 +646,6 @@ void vehChassis::FileIO(datParser &parser)
 // 0x0056AAE0
 void vehChassis::MakeWheels(const char *name)
 {
-#line 237
 	Wheels = NEW vehWheel[CountPivots(name, "whl", MaxWheels)];
 	if (PivotExists(name, "whl0")) {
 		WheelFrontLeft = &Wheels[WheelCount];

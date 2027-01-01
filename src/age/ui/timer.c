@@ -3,7 +3,6 @@
 #include "ui/base.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // 0x00565EE0
 void uiTimer::Start()
@@ -69,7 +68,6 @@ void uiTimer::Create(float duration, bool repeat, bool start)
 {
 	Duration = duration;
 	Repeat = repeat;
-#line 57
 	DurationData = NEW uiDurationEventData;
 	if (start)
 		Start();

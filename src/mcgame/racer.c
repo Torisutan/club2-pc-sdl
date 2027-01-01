@@ -129,7 +129,6 @@ void mcRacer::Reset()
 // 0x0046A1D0
 mcRacerList *mcRacerList::Create()
 {
-#line 34
 	RACERS = NEW mcRacerList;
 	return RACERS;
 }

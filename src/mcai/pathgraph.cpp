@@ -214,7 +214,6 @@ void aiPathGraph::Init(int numPoints)
 {
 	if (numPoints > 0) {
 		MaxPoints = numPoints + 2;
-#line 91 "pathgraph.cpp"
 		Points = NEW aiPathPoint[MaxPoints];
 	} else {
 		MaxPoints = 0;

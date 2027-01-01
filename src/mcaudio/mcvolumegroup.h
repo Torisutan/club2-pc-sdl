@@ -13,7 +13,6 @@ public:
 	mcVolumeGroup(bool muteOnPause, const char *name, int option, bool pauseOnSilence);
 	~mcVolumeGroup();
 
-#line 11 "..\\mcaudio/mcvolumegroup.h"
 	static mcVolumeGroup *Create(bool muteOnPause, const char *name, int option, bool pauseOnSilence) { return NEW mcVolumeGroup(muteOnPause, name, option, pauseOnSilence); }
 
 	virtual float GetVolume();

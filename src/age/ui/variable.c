@@ -2,7 +2,6 @@
 #include "ui/variable.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // 0x0055E950
 int uiVariable::GetType()
@@ -59,7 +58,6 @@ uiVariable::~uiVariable()
 // 0x0055EDF0
 void uiVariable::CreateData(int stringLength)
 {
-#line 36
 	IntegerData = NEW uiIntegerEventData;
 	StringData = NEW uiStringEventData;
 }

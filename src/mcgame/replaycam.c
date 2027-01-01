@@ -129,7 +129,6 @@ mcReplayCam::mcReplayCam()
 	Unknown2C = false;
 	Unknown78.Zero();
 	Unknown84.Zero();
-#line 71
 	Director = NEW mcMovieDirector;
 }
 
@@ -161,12 +160,10 @@ void mcReplayCam::Init(int index, mcCar *car, camViewCS *view, camCarCS *povCame
 	Director->Init(index, car, view);
 	datArgParser::Get("followcar", 0, FollowCar);
 
-#line 117
 	PointCamera = NEW mcReplayPointCS;
 	PointTarget.Zero();
 	PointCamera->Target = &PointTarget;
 
-#line 126
 	mcTrackCS *chase = NEW mcTrackCS;
 	chase->CollideFlags = 0x11;
 	chase->TrackTo.Set(0.0f, 1.5f, 0.0f);

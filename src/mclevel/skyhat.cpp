@@ -250,12 +250,10 @@ void mcSkyhat::Init(const char *path, int city, int timeOfDay, int weather)
 		speed *= 1.1f;
 		NumLayers++;
 	}
-#line 120
 	Starfield = NEW mcStarfield;
 	Starfield->Init();
 	if (CurrentRace.Weather == mcRaceConfig::WEATHER_RAIN) {
 		BANKMGR->Load("rain", 0, false, false);
-#line 130
 		Thunder = NEW mcSoundFx;
 		Thunder->Init(10, 0);
 		for (int i = 1; i <= 10; i++) {

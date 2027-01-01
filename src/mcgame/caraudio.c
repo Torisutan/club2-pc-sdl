@@ -1,4 +1,4 @@
-// The file name is in the exe, and #line gives an allocation its original line number. The names of the functions are ours.
+// The file name is in the exe. The names of the functions are ours.
 #include "mcgame/caraudio.h"
 #include "core/new.h"
 #include "core/output.h"
@@ -69,11 +69,9 @@ void mcEngineSound::Init(sndVolumeGroup *group)
 		NumRanges++;
 	}
 	if (NumRanges) {
-#line 87
 		Controls = NEW snd3DControl *[NumRanges];
 		for (int i = 0; i < NumRanges; i++) {
 			snd3DControl *&control = Controls[i];
-#line 92
 			control = NEW snd3DControl(Ranges[i].Sample);
 			control->SetGroup(group);
 			control->SetFlags(snd3DControl::Doppler | snd3DControl::DopplerStrong);
@@ -94,7 +92,6 @@ void mcEngineSound::Stop()
 void mcEngineSound::InitDefaults()
 {
 	OwnsRanges = true;
-#line 111
 	Ranges = NEW Range[MaxRanges];
 	Levels = NEW Level[MaxRanges];
 	for (int i = 0; i < MaxRanges; i++) {
@@ -239,20 +236,16 @@ void mcWheelSound::InitDefaults(int wheelCount)
 // 0x004D5170
 void mcWheelSound::Init(sndVolumeGroup *group)
 {
-#line 355
 	SkidControl = NEW snd3DControl(Sample);
 	SkidControl->SetFlags(snd3DControl::Doppler);
 	SkidControl->SetGroup(group);
-#line 359
 	DriveControl = NEW snd3DControl;
 	DriveControl->SetFlags(snd3DControl::Doppler);
 	DriveControl->SetGroup(group);
-#line 363
 	OneShotControl = NEW snd3DControl;
 	OneShotControl->SetGroup(group);
 	Surface = 0;
 	SkidVolume = MasterVolume;
-#line 368
 	SoftSuspension = NEW mcSoundFx3D;
 	SoftSuspension->Init(5, 0);
 	HardSuspension = NEW mcSoundFx3D;
@@ -553,7 +546,6 @@ void mcHornSound::InitDefaults()
 // 0x004D5C70
 void mcHornSound::Init(sndVolumeGroup *group)
 {
-#line 805
 	Control = NEW snd3DControl(Sample);
 	Control->SetVolume(Volume);
 	Control->SetGroup(group);
@@ -627,7 +619,6 @@ void mcFireSound::InitDefaults()
 // 0x004D5DB0
 void mcFireSound::Init(sndVolumeGroup *group)
 {
-#line 888
 	Control = NEW snd3DControl("HUD:car_fire");
 	Control->SetVolume(MinVolume);
 	Control->SetGroup(group);
@@ -696,7 +687,6 @@ void mcGearShiftSound::SetPosition(const Vector3 &position)
 // 0x004D5F50
 void mcGearShiftSound::Init(sndVolumeGroup *group)
 {
-#line 984
 	Control = NEW snd3DControl;
 	Control->SetGroup(group);
 	Control->SetFlags(snd3DControl::Doppler);
@@ -788,7 +778,6 @@ void mcWindSound::SetPosition(const Vector3 &position)
 bool mcWindSound::Init(sndVolumeGroup *group)
 {
 	if (Sample[0]) {
-#line 1111
 		Control = NEW snd3DControl(Sample);
 		Control->SetGroup(group);
 		Speed = 0.0f;
@@ -868,7 +857,6 @@ mcCarPowerupSound::~mcCarPowerupSound()
 // 0x004D6C30
 void mcCarPowerupSound::Init(sndVolumeGroup *group)
 {
-#line 1223
 	Controls = NEW snd3DControl[NumSounds];
 	Controls[0].SetSound("HUD:powerup_sparks");
 	Controls[0].SetGroup(group);
@@ -1163,15 +1151,12 @@ void mcCarAudio::Init(mcCar *car, const char *name, mcVolumeGroup *group)
 	ImpactSound.Init();
 	Horn.InitDefaults();
 	if (IsCopCar(mcConfig::LookupCar(name))) {
-#line 1419
 		Siren = NEW mcSirenSound(CurrentRace.City);
 	}
 	if (!Simple) {
-#line 1424
 		Fire = NEW mcFireSound;
 		Wind = NEW mcWindSound;
 	}
-#line 1428
 	PowerupSound = NEW mcCarPowerupSound;
 
 	char fileName[128];
@@ -1221,7 +1206,6 @@ void mcCarAudio::Init(mcCar *car, const char *name, mcVolumeGroup *group)
 	char sound[64];
 	formatf(sound, sizeof(sound), "%s:backfire_01", BankName);
 	if (BANKMGR->FindSound(sound)) {
-#line 1500
 		BackfireSound = NEW mcSoundFx3D;
 		BackfireSound->Init(2, 0);
 		BackfireSound->AddSound(sound);
@@ -1229,7 +1213,6 @@ void mcCarAudio::Init(mcCar *car, const char *name, mcVolumeGroup *group)
 		BackfireSound->AddSound(sound);
 		BackfireSound->SetFrequency(-0.5f);
 	}
-#line 1508
 	BoostSound = NEW mcSoundFx3D;
 	BoostSound->Init(2, 0);
 	BoostSound->AddSound("HUD:nitro");
@@ -1237,7 +1220,6 @@ void mcCarAudio::Init(mcCar *car, const char *name, mcVolumeGroup *group)
 	BoostSound->SetVolume(1.0f);
 	BoostSound->SetRadius(20.0f, 100.0f);
 	if (!Simple) {
-#line 1517
 		PickupSound = NEW mcSoundFx3D;
 		PickupSound->Init(4, 0);
 		PickupSound->AddSound("HUD:powerup_aquired");
@@ -1246,7 +1228,6 @@ void mcCarAudio::Init(mcCar *car, const char *name, mcVolumeGroup *group)
 		PickupSound->AddSound("HUD:flag_lost");
 		PickupSound->SetVolume(0.7f);
 	}
-#line 1526
 	Unknown080 = NEW mcSoundFx3D;
 	Unknown080->Init(1, 0);
 	Unknown080->AddSound("HUD:nitro");
@@ -1258,7 +1239,6 @@ void mcCarAudio::Init(mcCar *car, const char *name, mcVolumeGroup *group)
 	RPMRatio = (engine->OptRPM - idle) / (engine->MaxRPM - idle);
 	CurrentVolume = 0.8f;
 	Throttle = 0.0f;
-#line 1538
 	GunSounds = NEW snd3DControl[2];
 	GunSounds[0].SetSound("HUD:cheat_gun");
 	GunSounds[0].SetGroup(AUDIOMGR->HudGroup);

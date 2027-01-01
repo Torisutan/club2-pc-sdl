@@ -9,7 +9,6 @@
 // 0x004BAE40
 aiStateDrive::aiStateDrive(aiBrain *brain) : aiStateSteer(brain)
 {
-#line 43
 	GraphSource = NEW aiSteerSourceGraph(brain->PathGraph);
 	Source = GraphSource;
 	Clear(true);

@@ -17,7 +17,6 @@ void zipAutoInit()
 	const char *archive;
 	if (datArgParser::Get("archive", 0, &archive)) {
 		for (int i = 0; datArgParser::Get("archive", i, &archive); i++) {
-#line 22
 			zipFile *file = NEW zipFile;
 			if (file->Init(archive)) {
 				datAssetManager::SetPath("");

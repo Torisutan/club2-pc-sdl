@@ -44,7 +44,6 @@ void mcCityWalla::Reset()
 // 0x00534490
 void mcCityWalla::LoadRace(sndBank *bank)
 {
-#line 76
 	Control = NEW sndControl;
 	Control->SetGroup(AUDIOMGR->WallaGroup);
 	for (int i = 0; i < Playlists.GetCount(); i++) {
@@ -101,7 +100,6 @@ mcCityWalla::mcCityWalla()
 	for (int i = 0; i < LEVEL->NumHoods; i++) {
 		char name[64];
 		formatf(name, sizeof(name), "hood/%s", LEVEL->Hoods[i].Name);
-#line 34
 		Playlists[i] = NEW mcPlaylist;
 		if (!Playlists[i]->Load(name)) {
 			delete Playlists[i];

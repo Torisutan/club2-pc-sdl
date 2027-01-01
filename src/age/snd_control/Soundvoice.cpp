@@ -15,7 +15,6 @@
 #include <string.h>
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 char *sndVoiceSong::Path;
 char *sndVoiceStream::Path;
@@ -153,7 +152,6 @@ void sndVoiceSfx::Init(int count)
 {
 	if (sndManager::Instance->IsEnabled()) {
 		for (int i = 0; i < count; i++)
-#line 164
 			NEW sndVoiceSfx(&FreeSfx, sndSfx::Get(i));
 	}
 }
@@ -281,11 +279,9 @@ sndVoiceSong::sndVoiceSong(sndVoice *list, sndSong *song) : sndVoice(list)
 // 0x005D6F80
 void sndVoiceSong::Init(int count, const char *path)
 {
-#line 304
 	Path = StringDuplicate(path, __FILE__, __LINE__);
 	if (sndManager::Instance->IsEnabled()) {
 		for (int i = 0; i < count; i++)
-#line 310
 			NEW sndVoiceSong(&FreeSongs, sndSong::Get(i));
 	}
 }
@@ -468,11 +464,9 @@ sndVoiceStream::sndVoiceStream(sndVoice *list, sndStream *stream) : sndVoice(lis
 // 0x005D73C0
 void sndVoiceStream::Init(int count, const char *path)
 {
-#line 613
 	Path = StringDuplicate(path, __FILE__, __LINE__);
 	if (sndManager::Instance->IsEnabled()) {
 		for (int i = count - 1; i >= 0; i--)
-#line 620
 			NEW sndVoiceStream(&FreeStreams, sndStream::Get(i));
 	}
 }

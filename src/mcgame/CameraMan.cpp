@@ -579,7 +579,6 @@ void mcCameraMan::Update(float seconds)
 // 0x00472D20
 mcCameraMan::mcCameraMan()
 {
-#line 334
 	PointCamera = NEW mcManCS;
 	Camera = PointCamera;
 	PovOffset.Set(0.0f, 1.38f, 1.16f);

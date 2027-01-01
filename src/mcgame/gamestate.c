@@ -937,7 +937,6 @@ mcGameState::mcGameState()
 // 0x00404C20
 void mcGameState::Create()
 {
-#line 120
 	GAMESTATE = GameStateOwner = NEW mcGameState;
 }
 

@@ -28,7 +28,6 @@ camTrackCS::camTrackCS()
 	Unknown104 = 1;
 	Unknown190.Zero();
 	Unknown19C = 0;
-#line 28
 	Swing = NEW camSwing;
 	Tilt.Zero();
 	Unknown1B0.Zero();

@@ -210,7 +210,6 @@ void  zcfree (voidpf opaque, voidpf ptr)
 voidpf zcalloc (voidpf opaque, unsigned items, unsigned size)
 {
     if (opaque) items += size - size; /* make compiler happy */
-#line 212
     return memset(NEW char[items * size], 0, items * size);
 }
 

@@ -29,7 +29,6 @@
 
 
 // Create (0x0044E7D0) and MoveCursor (0x0044EF50) are in docs/wip/mcui_keyboard.c.
-// #line gives an allocation its original line number, which the exe holds.
 
 txtFontTex *mcUiKeyboard::Font;                          // 0x006957E8
 
@@ -38,7 +37,6 @@ void mcUiKey::SetTextTo(const char *text)
 {
 	if (Text)
 		delete[] Text;
-#line 48
 	Text = NEW char[strlen(text) + 1];
 	strcpy(Text, text);
 }
@@ -48,7 +46,6 @@ void mcUiKey::SetShiftText(const char *text)
 {
 	if (ShiftText)
 		delete[] ShiftText;
-#line 55
 	ShiftText = NEW char[strlen(text) + 1];
 	strcpy(ShiftText, text);
 }
@@ -89,7 +86,6 @@ mcUiKeyboard::mcUiKeyboard(const char *name, int priority) : uiWidget(name, 0, t
 	SelectColor.Set(0.66f, 1.0f, 0.82f, 1.0f);
 	for (int i = 0; i < MaxKeys; i++)
 		Keys[i] = 0;
-#line 110
 	Sound = NEW sndControl("ui:left");
 	Saving = false;
 	InSavedTexts = false;
@@ -122,7 +118,6 @@ mcUiKeyboard::~mcUiKeyboard()
 // 0x0044D600
 mcUiKey *mcUiKeyboard::MakeKey(const char *text, const char *shiftText, int rows, int columns, int action)
 {
-#line 150
 	mcUiKey *key = NEW mcUiKey;
 	key->SetTextTo(text);
 	key->SetShiftText(shiftText);
@@ -176,7 +171,6 @@ void mcUiKeyboard::SetCursorToCurrentKey()
 void mcUiKeyboard::Create(int rows, int columns, int size, const char *text, int keys)
 {
 	MaxLength = size - 1;
-#line 167
 	Text = NEW char[size];
 	SetText(text);
 	Rows = rows;

@@ -21,7 +21,6 @@
 
 void operator delete[](void *block);
 
-// #line gives an allocation its original line number, which the exe holds.
 
 class mcFeMemCardWidgets : public datRefCount {
 public:
@@ -213,16 +212,12 @@ void mcFeMemCard::ShowSaves()
 // 0x00439C90
 void mcFeMemCard::CreateWidgets()
 {
-#line 72
 	mcFeMemCardWidgets *items = Items = NEW mcFeMemCardWidgets;
 	mcUiGroup::CreateWidgets();
-#line 76
 	items->Warning = NEW uiTranslatedText("MemcardAccessWarning", 0, 0, 0, 0, 0);
 	items->Warning->SetActive(false);
-#line 79
 	items->SavegameBox = NEW mcFeMsgBox("SaveSelect_memcard_msgbox", -100);
 	items->SavegameBox->AddReceiver(this, mcFeMsgBoxClosed, &uiWidget::ReceiveEvent);
-#line 82
 	items->MenuBox = NEW mcFeMsgBox("Central_memcard_msgbox", -100);
 	items->MenuBox->AddReceiver(this, mcFeMsgBoxClosed, &uiWidget::ReceiveEvent);
 }
@@ -882,10 +877,8 @@ mcFeMemCard::mcFeMemCard(const char *name, int priority)
 	Exists = true;
 	Card = MEMCARD;
 	Card->SetCallback(this, static_cast<mcMemCard::Callback>(&mcFeMemCard::CardFinished));
-#line 46
 	Entries = NEW mcMemCard::Entry[mcMemCard::MaxSaves];
 	States.reserve(10);
-#line 50
 	Sound = NEW sndControl("ui:screen_display");
 	Sound->SetGroup(AUDIOMGR->PauseGroup);
 }

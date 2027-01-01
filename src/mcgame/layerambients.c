@@ -79,7 +79,6 @@ void mcLayerAmbients::Load()
 		Displayf("Not Loading City %s Trains - Since its Network Mode", CityNames[CurrentRace.City]);
 
 	if (CurrentRace.Unknown164 && CurrentRace.PedestrianDensity) {
-#line 190
 		NEW mcPedMgr;
 		PEDMGR->Load();
 	}
@@ -87,7 +86,6 @@ void mcLayerAmbients::Load()
 	aiAmbientTraffic::Create();
 	TRAFFIC->Load(CityNames[CurrentRace.City], 0);
 
-#line 214
 	NEW mcGlassMgr;
 
 	if (CurrentRace.Unknown161)

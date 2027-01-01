@@ -1,4 +1,4 @@
-// The file name is in the exe. For the names see opponentfactory.h. #line gives an allocation its original line number, which the exe holds.
+// The file name is in the exe. For the names see opponentfactory.h.
 #include "mcai/opponentfactory.h"
 
 #include "core/new.h"
@@ -39,7 +39,6 @@ mcCar *aiOpponentFactory::Make()
 // 0x004BF2F0
 void aiOpponentFactory::MakeCar()
 {
-#line 78
 	Car = NEW mcCar;
 }
 
@@ -47,7 +46,6 @@ void aiOpponentFactory::MakeCar()
 void aiOpponentFactory::MakeSim()
 {
 	mcCar *car = GetCar();
-#line 85
 	vehCarSim *sim = NEW vehCarSim;
 	car->Sim = sim;
 	sim->MakeCollider(Name, car);
@@ -60,17 +58,14 @@ void aiOpponentFactory::MakeSim()
 	sim->MakeAxles(Name);
 	sim->MakeSuspensions(Name);
 
-#line 100
 	carNitro *nitro = NEW carNitro;
 	nitro->Init(-1, car, Name);
 	sim->Nitro = nitro;
 
-#line 105
 	carSSTurbo *turbo = NEW carSSTurbo;
 	turbo->Init(-1, car, Name);
 	sim->SSTurbo = turbo;
 
-#line 110
 	sim->AIInfo = NEW carAIInfo;
 
 	sim->Init(Name);
@@ -91,7 +86,6 @@ void aiOpponentFactory::MakeSim()
 void aiOpponentFactory::MakeModel()
 {
 	mcCar *car = GetCar();
-#line 138
 	mcCarModel *model = NEW mcCarModel;
 	datArgParser::Get("nohighlods");                     // without effect: these cars never have the high levels of detail
 	bool bike = false;
@@ -106,7 +100,6 @@ void aiOpponentFactory::MakeModel()
 void aiOpponentFactory::MakeInput()
 {
 	mcCar *car = GetCar();
-#line 169
 	Car->Input = NEW aiCarInput(car);
 }
 
@@ -114,7 +107,6 @@ void aiOpponentFactory::MakeInput()
 void aiOpponentFactory::MakeDamage()
 {
 	mcCar *car = GetCar();
-#line 181
 	mcCarDamage *damage = NEW aiCarDamage(Opponent);
 	damage->Init(car, Name);
 	car->Damage = damage;
@@ -125,7 +117,6 @@ void aiOpponentFactory::MakeDamage()
 void aiOpponentFactory::MakeAudio()
 {
 	mcCar *car = GetCar();
-#line 189
 	mcCarAudio *audio = NEW mcCarAudio(true);
 	audio->Init(car, Name, AUDIOMGR->OpponentCarGroup);
 	audio->Player = Index | 0x80;
@@ -137,7 +128,6 @@ void aiOpponentFactory::MakeTracks()
 {
 	mcCar *car = GetCar();
 	vehSim *sim = car->Sim;
-#line 209
 	car->Tracks = NEW lvlTrackManager[sim->WheelCount];
 	car->TrackCount = sim->WheelCount;
 	for (int i = 0; i < sim->WheelCount; i++) {
@@ -151,14 +141,12 @@ void aiOpponentFactory::MakeDriver()
 {
 	mcCar *car = GetCar();
 	if (car->GetSim()->IsBike()) {
-#line 243
 		mcRider *rider = NEW mcRider;
 		rider->Init(car->GetSim(), car->Input, Name, "rider", 0, false);
 		rider->ChangePaint(car->GetModel()->Paint);
 		car->GetModel()->Driver = rider;
 		car->Driver = rider;
 	} else {
-#line 253
 		mcCarDriver *driver = NEW mcCarDriver;
 		driver->Init(car->GetSim(), Name);
 		car->GetModel()->Driver = driver;
@@ -171,7 +159,6 @@ void aiOpponentFactory::MakeGyro()
 {
 	mcCar *car = GetCar();
 	if (car->GetSim()->IsBike()) {
-#line 264
 		mcBikeGyro *gyro = NEW mcBikeGyro;
 		gyro->Init(car->GetSim(), Name);
 		gyro->Input = car->Input;
@@ -179,7 +166,6 @@ void aiOpponentFactory::MakeGyro()
 		gyro->Flags &= ~vehGyro::FLAG_SPIN;
 		car->Gyro = gyro;
 	} else {
-#line 276
 		mcCarGyro *gyro = NEW mcCarGyro;
 		gyro->Init(car->GetSim(), Name);
 		gyro->Input = car->Input;
@@ -194,7 +180,6 @@ void aiOpponentFactory::MakeGyro()
 void aiOpponentFactory::MakePickups()
 {
 	mcCar *car = GetCar();
-#line 296
 	mcCarPickups *pickups = NEW mcCarPickups;
 	pickups->Init(Index | 0x80, car, Name);
 	car->Pickups = pickups;

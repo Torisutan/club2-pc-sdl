@@ -53,7 +53,6 @@ aiOpponentManager::~aiOpponentManager()
 // 0x004A9EA0
 aiOpponentManager *aiOpponentManager::Create()
 {
-#line 59 "manager.cpp"
 	return OPPONENTMGR = NEW aiOpponentManager;
 }
 
@@ -138,7 +137,6 @@ void aiOpponentManager::Init(bool useResources)
 		NumCompetitors = 0;
 		if (NumOpponents) {
 			int numPlayers = CurrentRace.NumPlayers;
-#line 99 "manager.cpp"
 			Opponents = NEW aiOpponent[NumOpponents];
 			for (int i = 0; i < NumOpponents; i++) {
 				Opponents[i].Init(i, CarNames[race->OpponentInfo[i].Car], &race->OpponentInfo[i], i, useResources);

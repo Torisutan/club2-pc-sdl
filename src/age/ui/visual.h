@@ -21,7 +21,6 @@ class uiPositionEventData : public uiEventData {
 public:
 	uiPositionEventData() { X = 0; Y = 0; }
 
-#line 55 "..\\ui/visual.h"
 	virtual datRef<uiEventData> New() { return NEW uiPositionEventData; }
 
 	int X;                               // +0x08
@@ -32,7 +31,6 @@ class uiBlendColorEventData : public uiEventData {
 public:
 	uiBlendColorEventData() : Color(1.0f, 1.0f, 1.0f, 1.0f) {}
 
-#line 123 "..\\ui/visual.h"
 	virtual datRef<uiEventData> New() { return NEW uiBlendColorEventData; }
 
 	Vector4 Color;                       // +0x08

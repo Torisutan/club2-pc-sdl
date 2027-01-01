@@ -128,7 +128,6 @@ void hudSplashMgr::Init(int player)
 	texture = gfxGetTexture("msg_go_es", false, false);
 	if (texture)
 		gfxReleaseTexture(texture);
-#line 82
 	Splashes[START_1] = NEW hudSplashImage(player, "msg_1", "splash_start_1", NEW hudSplashFade, "HUD:counter");
 	Splashes[START_2] = NEW hudSplashImage(player, "msg_2", "splash_start_2", NEW hudSplashFade, "HUD:counter");
 	Splashes[START_3] = NEW hudSplashImage(player, "msg_3", "splash_start_3", NEW hudSplashFade, "HUD:counter");
@@ -247,7 +246,6 @@ hudSplash::hudSplash(int player, const char *name, hudSplashAnim *anim, const ch
 	Anim = anim;
 	Anim->Attach(this);
 	if (startSound) {
-#line 291
 		StartSound = NEW sndControl(startSound);
 		StartSound->SetGroup(AUDIOMGR->HudGroup);
 	}
@@ -270,7 +268,6 @@ hudSplash::~hudSplash()
 // 0x0049C670
 void hudSplash::Init()
 {
-#line 328
 	DirName = NEW char[strlen(hudHud::GetTuneDirName()) + 1];
 	strcpy(DirName, hudHud::GetTuneDirName());
 	Load();
@@ -432,7 +429,6 @@ hudSplashDynamicText::hudSplashDynamicText(int player, int size, const char *fon
 {
 	Text = 0;
 	Font = 0;
-#line 580
 	Text = NEW wchar_t[size];
 	Text[0] = 'X';
 	Text[1] = 0;

@@ -10,7 +10,6 @@ public:
 	mcTurboBlur();                                       // 0x00512F00
 	~mcTurboBlur();                                      // empty
 
-#line 22 "..\\mceffects/turboblurx.h"
 	static void Create() { Instance = NEW mcTurboBlur; }
 	static void Destroy()
 	{

@@ -99,16 +99,13 @@ bool crRagdollMgr::Init(int count, bool hasInsts, phInst **insts, phArchetypeDam
 	}
 
 	RagdollCount = count;
-#line 304
 	Ragdolls = NEW crRagdoll[count];
 	if (hasInsts) {
 		if (insts)
 			Insts = insts;
 		else {
-#line 315
 			Insts = NEW phInst *[RagdollCount];
 			for (i = 0; i < RagdollCount; i++)
-#line 318
 				Insts[i] = NEW phInst;
 		}
 	} else
@@ -117,10 +114,8 @@ bool crRagdollMgr::Init(int count, bool hasInsts, phInst **insts, phArchetypeDam
 	if (archetypes)
 		Archetypes = archetypes;
 	else {
-#line 340
 		Archetypes = NEW phArchetypeDamp *[RagdollCount];
 		for (i = 0; i < RagdollCount; i++)
-#line 343
 			Archetypes[i] = NEW phArchetypeDamp;
 	}
 	if (phConfig::IsRefCountingEnabled()) {
@@ -172,7 +167,6 @@ crRagdoll *crRagdollMgr::GetFree(crRagdollType *type)
 // 0x0057E280
 crRagdollMgr *crRagdollMgr::Create()
 {
-#line 23
 	return RAGDOLLMGR = NEW crRagdollMgr;
 }
 
@@ -189,6 +183,5 @@ void crRagdollMgr::InitTypes(int count)
 {
 	KillTypes();
 	TypeCount = count;
-#line 64
 	Types = NEW crRagdollType[count];
 }

@@ -1,4 +1,4 @@
-// The file name is in the exe, next to its allocations. #line gives an allocation its original line number.
+// The file name is in the exe, next to its allocations.
 #include "mcbanger/banger.h"
 #include "core/new.h"
 #include "core/output.h"
@@ -704,12 +704,9 @@ mcBangerAnimation::mcBangerAnimation()
 // 0x00475D80
 void mcBangerAnimation::Init(mcBanger *banger, int index)
 {
-#line 2103
 	Skeleton = NEW crSkeleton(100, false);
 	Skeleton->Init(*banger->Model.Type->Skeleton, 0);
-#line 2107
 	Matrices = NEW Matrix34[banger->Model.Type->Skeleton->BoneCount];
-#line 2109
 	Blender = NEW crBlender(Skeleton, 1, 0, true);
 	Root.Set(banger->Matrix);
 	Skeleton->Root = &Root;
@@ -751,7 +748,6 @@ mcBangerPartType::mcBangerPartType()
 // 0x00475F10
 void mcBangerPartType::SetName(const char *name)
 {
-#line 2194
 	Name = StringDuplicate(name, __FILE__, __LINE__);
 }
 
@@ -825,7 +821,6 @@ mcBangerBirthRule *mcBangerBirthRule::Get(const char *name)
 		rule->RefCount++;
 		return rule;
 	}
-#line 2292
 	rule = NEW mcBangerBirthRule;
 	rule->SetName(name);
 	rule->parFileIO::Load();
@@ -872,7 +867,6 @@ void mcBanger::Init(const char *name, mcBangerType *type)
 	if (!Model.Type->Animated) {
 		Unknown0E = type->NumParts;
 		if (Unknown0E) {
-#line 385
 			Parts = NEW mcBangerPart[Unknown0E];
 			for (int i = 0; i < Unknown0E; i++) {
 				Parts[i].Prop.InitPart(LEVEL->PropFolder, type->Parts[i]->GetName());
@@ -884,7 +878,6 @@ void mcBanger::Init(const char *name, mcBangerType *type)
 				Parts[i].Prop.SetMatrix(&Parts[i].Matrix, false);
 				phArchetype *archetype = mcArchetypeBreak::Get(type->Parts[i]->GetName());
 				if (!archetype) {
-#line 404
 					archetype = NEW phArchetypePhys;
 					archetype->SetBound(NEW phBoundSphere(1.0f));
 					archetype->SetMass(10.0f);
@@ -899,7 +892,6 @@ void mcBanger::Init(const char *name, mcBangerType *type)
 			}
 		}
 	} else {
-#line 429
 		Animation = NEW mcBangerAnimation;
 		Animation->Init(this, Model.Type->RefCount);
 		Matrix.Set(*Animation->Matrices);

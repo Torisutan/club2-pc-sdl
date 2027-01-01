@@ -11,7 +11,6 @@
 #include <new.h>
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 extern int CurrentHeap;
 extern HashTable TexHash;
@@ -54,7 +53,6 @@ gfxTexture::gfxTexture(datResource &resource)
 // 0x005F9FA0
 gfxTexture *gfxTexture::CreateFromMipChain(gfxMipChain *mipChain, gfxTexturePalette *palette)
 {
-#line 150
 	gfxTexture *texture = NEW gfxTexture(mipChain);
 	texture->Width = mipChain->Width;
 	texture->Height = mipChain->Height;
@@ -93,7 +91,6 @@ void gfxTexture::SetTexEnv(unsigned int texEnv)
 void gfxTexture::SetName(const char *name)
 {
 	delete[] Name;
-#line 257
 	Name = StringDuplicate(name, __FILE__, __LINE__);
 }
 
@@ -125,7 +122,6 @@ gfxTexture *gfxTexture::Create(int width, int height, gfxImage::gfxImageFormat t
 	mipmaps = Min(mipmaps, gfxLastMipmap);
 	gfxMipChain *mipChain = gfxMipChain::Create(width, height, type, mipmaps);
 	if (mipChain) {
-#line 112
 		gfxTexture *texture = NEW gfxTexture(mipChain);
 		texture->Width = width;
 		texture->Height = height;
@@ -176,7 +172,6 @@ gfxTexture *gfxCreateRenderTarget(int width, int height, unsigned int flags, int
 	gfxMipChain *mipChain = gfxMipChain::CreateRenderTarget(width, height, type);
 	gfxTexture *texture = 0;
 	if (mipChain) {
-#line 226
 		texture = NEW gfxTexture(mipChain);
 		mipChain->Release();
 		texture->Width = width;

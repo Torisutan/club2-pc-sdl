@@ -66,7 +66,6 @@ void mcSirenSound::Init(sndVolumeGroup *group)
 		else
 			strcpy(LongName, Data->LongSound);
 	}
-#line 96
 	Control = NEW snd3DControl(LongName);
 	Control->SetFlags(snd3DControl::Doppler);
 	Control->SetVolume(LongVolume);

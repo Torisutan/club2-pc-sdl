@@ -7,7 +7,6 @@
 #include <new.h>
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 static void PlacePalette(datResource &resource);
 
@@ -57,7 +56,6 @@ inline gfxTexturePalette::gfxTexturePalette()
 // 0x005FC3A0
 gfxTexturePalette *gfxTexturePalette::Create(int bitsPerPixel, int colors)
 {
-#line 70
 	gfxTexturePalette *palette = NEW gfxTexturePalette;
 	palette->RefCount = 1;
 	palette->Colors = colors;

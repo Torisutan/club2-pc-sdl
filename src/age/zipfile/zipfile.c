@@ -321,7 +321,6 @@ char *PackNames(zipEntry *entries, int count, char *names, int *packedSize)
 			strcpy(previous, name);
 		}
 		if (pass == 1)
-#line 983
 			shared = (char *)AllocateAligned(size, Alignment, __FILE__, __LINE__);
 	}
 	FreeAligned(names);
@@ -334,7 +333,6 @@ char *PackNames(zipEntry *entries, int count, char *names, int *packedSize)
 	Displayf("Compressing name heap down to %d", total);
 	if (packedSize)
 		*packedSize = total;
-#line 1004
 	char *packed = (char *)AllocateAligned(total, Alignment, __FILE__, __LINE__);
 	for (i = 0; i < count; i++) {
 		total -= PackName(0, entries[i].Name);
@@ -551,7 +549,6 @@ bool zipFile::ReadDirectory(const char *name, Stream *stream)
 		stream->ReadInt(&EntryCount, 1);
 		stream->ReadInt(&entriesSize, 1);
 		stream->ReadInt(&namesSize, 1);
-#line 1044
 		Entries = (zipEntry *)AllocateAligned(entriesSize, Alignment, __FILE__, __LINE__);
 		Names = (char *)AllocateAligned(namesSize, Alignment, __FILE__, __LINE__);
 		stream->Seek(SectorSize);
@@ -586,10 +583,8 @@ bool zipFile::ReadDirectory(const char *name, Stream *stream)
 		stream->ReadInt(&directorySize, 1);
 		stream->ReadInt(&directoryOffset, 1);
 		EntryCount = here;
-#line 1098
 		Entries = (zipEntry *)AllocateAligned(EntryCount * sizeof(zipEntry), Alignment, __FILE__, __LINE__);
 		int namesSize = directorySize - EntryCount * (46 - 1);	// the header of each entry goes, a 0 comes
-#line 1101
 		Names = (char *)AllocateAligned(namesSize, Alignment, __FILE__, __LINE__);
 		stream->Seek(directoryOffset);
 

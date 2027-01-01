@@ -22,7 +22,6 @@ class uiDynamicTextEventData : public uiEventData {
 public:
 	uiDynamicTextEventData() { Text = 0; }
 
-#line 58 "..\\ui/text.h"
 	virtual datRef<uiEventData> New() { return NEW uiDynamicTextEventData; }
 
 	const wchar_t *Text;                 // +0x08
@@ -32,7 +31,6 @@ class uiTranslatedTextEventData : public uiEventData {
 public:
 	uiTranslatedTextEventData() { Identifier = ""; }
 
-#line 78 "..\\ui/text.h"
 	virtual datRef<uiEventData> New() { return NEW uiTranslatedTextEventData; }
 
 	const char *Identifier;              // +0x08

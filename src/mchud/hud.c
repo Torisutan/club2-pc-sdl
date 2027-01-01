@@ -308,7 +308,6 @@ hudHud::hudHud()
 	  Timer(0), Clock(0), Splash(0), RankDisplay(0), LapCounter(0), DropCounter(0), Powerup(0), Flag(0), Chat(0),
 	  Player(0)
 {
-#line 59
 	Arrow = NEW hudArrow;
 	LocalMap = NEW hudMapLocal;
 	GlobalMap = NEW hudMapGlobal;
@@ -335,7 +334,6 @@ hudHud::hudHud()
 // 0x00499FD0
 hudHud *hudHud::Create(int player)
 {
-#line 116
 	hudHud *hud = NEW hudHud;
 	hud->Init(player);
 	hud->Arrow->SetVisible(true);

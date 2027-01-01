@@ -1,4 +1,4 @@
-// The file name is in the exe, and #line gives an allocation its original line number. The names of the functions are ours.
+// The file name is in the exe. The names of the functions are ours.
 #include "mcgame/cardriver.h"
 #include "core/new.h"
 #include "core/output.h"
@@ -316,7 +316,6 @@ void mcRider::LoadPaints(gfxModel *model, const char *name, bool isPlayer)
 			Paints[paint]->Unknown00 = 1;
 		}
 		if (paint > 0) {
-#line 1953
 			TextureName = StringDuplicate(buffer, __FILE__, __LINE__);
 			CurrentTexture = OwnTexture;
 			NumPaints = paint;
@@ -523,11 +522,9 @@ void mcRider::Init(vehCarSim *carSim, vehInput *input, const char *name, const c
 	if (!Model)
 		return;
 	char buffer[32];
-#line 195
 	Inst = NEW mcRiderInst;
 	Inst->Rider = this;
 	SkeletonData = crSkeletonData::Create("anim", type);
-#line 205
 	Skeleton = NEW crSkeleton(33, false);
 	Skeleton->Init(*SkeletonData, &DriverMatrix);
 	formatf(buffer, sizeof(buffer), "%s_steer_stop", type);
@@ -627,7 +624,6 @@ void mcRider::Init(vehCarSim *carSim, vehInput *input, const char *name, const c
 	Animations[CRASH_CRINGE] = crAnimation::Create(buffer, false);
 	formatf(buffer, sizeof(buffer), "%s_crash_situp", type);
 	Animations[CRASH_SIT_UP] = crAnimation::Create(buffer, false);
-#line 368
 	WipeoutSound = NEW mcSoundFx;
 	WipeoutSound->Init(3, 0);
 	WipeoutSound->AddSound("wipeout:wipeout_01");

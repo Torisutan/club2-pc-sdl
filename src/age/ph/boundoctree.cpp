@@ -268,7 +268,6 @@ void phBoundOctree::TestSmallBound(const phBoundPolygonal *bound, const Matrix34
 void phBoundOctree::LoadTree(datBaseTokenizer &tokenizer, int numCells, int numPolys, int maxHeight, int maxPerCell, float maxDuplication,
 	const Vector3 &min, const Vector3 &max)
 {
-#line 55 "boundoctree.cpp"
 	Octree = NEW phPolytree<phOctreeCell>;
 	Octree->Configure(numPolys, maxHeight, maxPerCell, maxDuplication);
 	Octree->LoadASCII(tokenizer, this, numCells, min, max);

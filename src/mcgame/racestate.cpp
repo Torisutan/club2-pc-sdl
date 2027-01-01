@@ -572,6 +572,5 @@ mcRaceStateDerived::mcRaceStateDerived()
 // 0x00482C90
 void mcRaceStateDerived::Create()
 {
-#line 90
 	RACESTATE = RaceStateOwner = NEW mcRaceStateDerived;
 }

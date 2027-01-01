@@ -7,7 +7,6 @@
 
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // The linker merged it with an equal function.
 // 0x004F5800
@@ -24,10 +23,8 @@ void txtDrawBuffer::Add(gfxTexture *texture, const txtGlyphRect *rects, const tx
 	while (*link)
 		link = &(*link)->Next;
 
-#line 55
 	*link = NEW txtDrawBatch;
 	(*link)->Texture = texture;
-#line 57
 	(*link)->Rects = NEW txtGlyphRect[count];
 	memcpy((*link)->Rects, rects, count * sizeof(txtGlyphRect));
 	(*link)->Texels = NEW txtGlyphTexels[count];

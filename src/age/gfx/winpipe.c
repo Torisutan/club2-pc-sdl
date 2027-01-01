@@ -175,7 +175,6 @@ void gfxPipeline::SetRes(int width, int height, int depth, int zDepth, bool)
 // 0x005ED9C0
 gfxViewport *gfxPipeline::CreateViewport()
 {
-#line 302
 	return NEW gfxViewport;
 }
 

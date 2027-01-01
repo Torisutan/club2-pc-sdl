@@ -21,7 +21,6 @@
 #include "ui/base.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // Values of the variables. The names are ours.
 enum { ENTRY_PUBLIC = 1, ENTRY_PRIVATE = 2 };
@@ -375,7 +374,6 @@ void mcFeRaceOptions::AddVehicle(int car, const char *name, const char *icon, bo
 	wchar_t text[80];
 	datRef<mcUiFlowControl::SelectionOption> option;
 	swprintf(text, UNICODE_COPY("%s%s"), STRINGTABLE.Get(prefix)->GetText(), STRINGTABLE.Get(name)->GetText());
-#line 991
 	option = NEW mcUiFlowControl::SelectionOption(0);
 	option->SetValue(car);
 	option->SetText(text, true);
@@ -434,18 +432,14 @@ void mcFeRaceOptions::CreateVehicleGroups(int level)
 {
 	mcFeRaceOptionsWidgets *items = Items;
 	mcUnlocking *progress = &PROGRESSMGR->Progress;
-#line 939
 	items->TeamACars = NEW Group(level, PicturesCars);
-#line 940
 	items->TeamBCars = NEW Group(level, PicturesCars);
 	items->TeamACars->SetNext(items->TeamBCars);
 	items->TeamACars->SetVariable(mcFeNames::AIVehicle1Var, false);
 	items->TeamBCars->SetVariable(mcFeNames::AIVehicle2Var, false);
 	items->TeamACars->SetHelpText("RO_Team_A_Vehicles_Grp_Help");
 	items->TeamBCars->SetHelpText("RO_Team_B_Vehicles_Grp_Help");
-#line 948
 	items->AICars1 = NEW Group(level, PicturesCars);
-#line 949
 	items->AICars2 = NEW Group(level, PicturesCars);
 	items->AICars1->SetNextMethod((Group::NextMethod)&mcFeRaceOptions::GetGroupAfterAICars1, this);
 	items->AICars1->SetVariable(mcFeNames::AIVehicle1Var, false);
@@ -473,7 +467,6 @@ void mcFeRaceOptions::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	mcFeRaceOptionsWidgets *items = Items;
 	datRef<mcUiFlowControl::SelectionOption> option;
 
-#line 693
 	items->PowerUps = NEW Group(200, PicturesPowerUps);
 	items->PowerUps->SetVariable(mcFeNames::PowerUpsModeVar, false);
 	items->PowerUps->SetHelpText("RO_PowerUps_Grp_Help");
@@ -481,13 +474,11 @@ void mcFeRaceOptions::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	items->PowerUps->AddOption("RO_PowerUpsMode_None", "ui_icon_none", 0, 0, 0, false);
 	items->PowerUps->AddOption("RO_PowerUpsAct_Player_Activated", "ui_icon_playeractivated", 1, 0, 1, false);
 	items->BigIcons->AddPicture(PicturesPowerUps, "ui_img_powerups", 0, -1);
-#line 703
 	items->Cops = NEW Group(250, PicturesCops);
 	items->Cops->SetVariable(mcFeNames::CopsVar, false);
 	items->Cops->AddOption("RO_Cops_On", "ui_icon_on", 1, 0, 1, true);
 	items->Cops->AddOption("RO_Cops_Off", "ui_icon_off", 0, 0, 0, true);
 	items->BigIcons->AddPicture(PicturesCops, "ui_img_cops", 0, -1);
-#line 711
 	items->Pedestrians = NEW Group(200, PicturesPedestrians);
 	items->Pedestrians->SetVariable(mcFeNames::PedestriansVar, false);
 	items->Pedestrians->SetHelpText("RO_Peds_Grp_Help");
@@ -495,7 +486,6 @@ void mcFeRaceOptions::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	items->Pedestrians->AddOption("RO_Pedestrian_Density_None", "ui_icon_off", 0, 0, 0, false);
 	items->Pedestrians->AddOption("RO_Pedestrian_Density_On", "ui_icon_on", 3, 0, 3, false);
 	items->BigIcons->AddPicture(PicturesPedestrians, "ui_img_peds", 0, -1);
-#line 723
 	items->Traffic = NEW Group(200, PicturesTraffic);
 	items->Traffic->SetVariable(mcFeNames::TrafficVar, false);
 	items->Traffic->SetHelpText("RO_Traffic_Grp_Help");
@@ -505,7 +495,6 @@ void mcFeRaceOptions::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	items->Traffic->AddOption("RO_Traffic_Density_Medium", "ui_icon_adj_med", 2, 0, 2, false);
 	items->Traffic->AddOption("RO_Traffic_Density_High", "ui_icon_adj_high", 3, 0, 3, false);
 	items->BigIcons->AddPicture(PicturesTraffic, "ui_img_traffic", 0, -1);
-#line 733
 	items->TimeOfDay = NEW Group(200, PicturesTimeOfDay);
 	items->TimeOfDay->SetVariable(mcFeNames::TimeOfDayVar, false);
 	items->TimeOfDay->SetNextMethod((Group::NextMethod)&mcFeRaceOptions::GetGroupAfterTimeOfDay, this);
@@ -515,7 +504,6 @@ void mcFeRaceOptions::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	items->BigIcons->AddPicture(PicturesTimeOfDay, "ui_img_dusk", 0, 2);
 	items->BigIcons->AddPicture(PicturesTimeOfDay, "ui_img_midnight", 0, 1);
 	items->BigIcons->AddPicture(PicturesTimeOfDay, "ui_img_dawn", 0, 0);
-#line 755
 	items->AllowedCars = NEW Group(200, PicturesAllowedCars);
 	items->AllowedCars->SetVariable(mcFeNames::AllowedCarsVar, false);
 	items->AllowedCars->AddOption("CM_Net_Cars_All", "ui_icon_cruise", mcFeInternet::CARS_ALL, 0, mcFeInternet::CARS_ALL, true);
@@ -540,7 +528,6 @@ void mcFeRaceOptions::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	items->BigIcons->AddPicture(PicturesAllowedCars, "ui_img_filter_tokyovehicles", 0, mcFeInternet::CARS_TOKYO);
 	items->BigIcons->AddPicture(PicturesAllowedCars, "ui_img_filter_motorcycles", 0, mcFeInternet::CARS_BIKES);
 	items->BigIcons->AddPicture(PicturesAllowedCars, "ui_img_filter_cops", 0, mcFeInternet::CARS_COPS);
-#line 782
 	items->Weather = NEW Group(200, PicturesWeather);
 	items->Weather->SetVariable(mcFeNames::WeatherVar, false);
 	items->Weather->SetNext(items->TimeOfDay);
@@ -550,7 +537,6 @@ void mcFeRaceOptions::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	items->BigIcons->AddPicture(PicturesWeather, "ui_img_clear", 0, 0);
 	items->BigIcons->AddPicture(PicturesWeather, "ui_img_rain", 0, 2);
 	items->BigIcons->AddPicture(PicturesWeather, "ui_img_fog", 0, 1);
-#line 797
 	items->AIOpponents = NEW Group(200, PicturesAIOpponents);
 	items->AIOpponents->SetVariable(mcFeNames::AIOpponentsOnOffVar, false);
 	items->AIOpponents->SetNextMethod((Group::NextMethod)&mcFeRaceOptions::GetGroupAfterAIOpponents, this);
@@ -558,7 +544,6 @@ void mcFeRaceOptions::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	items->AIOpponents->AddOption("RO_AIOpponents_Off", "ui_icon_off", 0, 0, -1, true);
 	items->BigIcons->AddPicture(PicturesAIOpponents, "ui_img_ai", 0, -1);
 	CreateVehicleGroups(500);
-#line 810
 	items->PlayersPerTeam = NEW Group(300, PicturesPlayersPerTeam);
 	items->PlayersPerTeam->SetVariable(mcFeNames::NumPlayersPerTeamVar, false);
 	items->PlayersPerTeam->SetNextMethod((Group::NextMethod)&mcFeRaceOptions::GetGroupAfterPlayersPerTeam, this);
@@ -568,7 +553,6 @@ void mcFeRaceOptions::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	items->PlayersPerTeam->AddOption("RO_TeamPlayers_3", "ui_icon_race3", 3, 0, 3, false);
 	items->PlayersPerTeam->AddOption("RO_TeamPlayers_4", "ui_icon_race4", 4, 0, 4, false);
 	items->BigIcons->AddPicture(PicturesPlayersPerTeam, "ui_img_carsperteam", 0, -1);
-#line 820
 	items->AIPlayers = NEW Group(300, PicturesAIPlayers);
 	items->AIPlayers->SetVariable(mcFeNames::NumAIPlayersVar, false);
 	items->AIPlayers->SetNextMethod((Group::NextMethod)&mcFeRaceOptions::GetGroupAfterAIPlayers, this);
@@ -582,21 +566,18 @@ void mcFeRaceOptions::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	items->AIPlayers->AddOption("RO_AIPlayers_6", "ui_icon_race6", 6, 0, 6, false);
 	items->AIPlayers->AddOption("RO_AIPlayers_7", "ui_icon_race7", 7, 0, 7, false);
 	items->BigIcons->AddPicture(PicturesAIPlayers, "ui_img_cpuplayers", 0, -1);
-#line 835
 	items->TeamMode = NEW Group(200, PicturesTeamMode);
 	items->TeamMode->SetVariable(mcFeNames::TeamModeVar, false);
 	items->TeamMode->SetNextMethod((Group::NextMethod)&mcFeRaceOptions::GetGroupAfterTeamMode, this);
 	items->TeamMode->AddOption("RO_Team_Mode_Melee", "ui_icon_noteams", 0, 0, -1, true);
 	items->TeamMode->AddOption("RO_Team_Mode_Yes", "ui_icon_differentteams", 2, 0, -1, true);
 	items->BigIcons->AddPicture(PicturesTeamMode, "ui_img_teams", 0, -1);
-#line 842
 	items->SplitScreenTeamMode = NEW Group(200, PicturesTeamMode);
 	items->SplitScreenTeamMode->SetVariable(mcFeNames::TeamModeVar, false);
 	items->SplitScreenTeamMode->SetNextMethod((Group::NextMethod)&mcFeRaceOptions::GetGroupAfterTeamMode, this);
 	items->SplitScreenTeamMode->AddOption("RO_Team_Mode_Melee", "ui_icon_noteams", 0, 0, -1, true);
 	items->SplitScreenTeamMode->AddOption("RO_Team_Mode_Opposing", "ui_icon_differentteams", 2, 0, -1, true);
 	items->SplitScreenTeamMode->AddOption("RO_Team_Mode_Cooperative", "ui_icon_sameteam", 1, 0, -1, true);
-#line 849
 	items->NetworkTeamMode = NEW Group(200, PicturesTeamMode);
 	items->NetworkTeamMode->SetVariable(mcFeNames::TeamModeVar, false);
 	items->NetworkTeamMode->SetNextMethod((Group::NextMethod)&mcFeRaceOptions::GetGroupAfterTeamMode, this);
@@ -604,20 +585,17 @@ void mcFeRaceOptions::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	items->NetworkTeamMode->AddOption("RO_Team_Mode_Unbalanced", "ui_icon_team_unbal", 3, 0, -1, true);
 	items->NetworkTeamMode->AddOption("RO_Team_Mode_Balanced", "ui_icon_team_bal", 2, 0, -1, true);
 	items->BigIcons->AddPicture(PicturesTeamMode, "ui_img_teams", 0, -1);
-#line 857
 	items->HeavyFlag = NEW Group(200, PicturesHeavyFlag);
 	items->HeavyFlag->SetVariable(mcFeNames::HeavyFlagVar, false);
 	items->HeavyFlag->SetNextMethod((Group::NextMethod)&mcFeRaceOptions::GetGroupAfterHeavyFlag, this);
 	items->HeavyFlag->AddOption("RO_HeavyFlag_On", "ui_icon_flagheavy", 1, 0, -1, true);
 	items->HeavyFlag->AddOption("RO_HeavyFlag_Off", "ui_icon_flaglight", 0, 0, -1, true);
 	items->BigIcons->AddPicture(PicturesHeavyFlag, "ui_img_flagweight", 0, -1);
-#line 864
 	items->HeavyDetonator = NEW Group(200, PicturesHeavyFlag);
 	items->HeavyDetonator->SetVariable(mcFeNames::HeavyFlagVar, false);
 	items->HeavyDetonator->SetNextMethod((Group::NextMethod)&mcFeRaceOptions::GetGroupAfterHeavyFlag, this);
 	items->HeavyDetonator->AddOption("RO_HeavyDetonator_On", "ui_icon_flagheavy", 1, 0, -1, true);
 	items->HeavyDetonator->AddOption("RO_HeavyDetonator_Off", "ui_icon_flaglight", 0, 0, -1, true);
-#line 870
 	items->TimeLimit = NEW Group(200, PicturesTimeLimit);
 	items->TimeLimit->SetVariable(mcFeNames::TimeLimitVar, false);
 	items->TimeLimit->SetNextMethod((Group::NextMethod)&mcFeRaceOptions::GetGroupAfterTimeLimit, this);
@@ -629,7 +607,6 @@ void mcFeRaceOptions::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	items->TimeLimit->AddOption("RO_Time_Limit_20", "ui_icon_race20", 20, 0, -1, true);
 	items->TimeLimit->AddOption("RO_Time_Limit_30", "ui_icon_race30", 30, 0, -1, true);
 	items->BigIcons->AddPicture(PicturesTimeLimit, "ui_img_timelimit", 0, -1);
-#line 882
 	items->CaptureLimit = NEW Group(200, PicturesCaptureLimit);
 	items->CaptureLimit->SetVariable(mcFeNames::CaptureLimitVar, false);
 	items->CaptureLimit->SetNext(items->TimeLimit);
@@ -640,7 +617,6 @@ void mcFeRaceOptions::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	items->CaptureLimit->AddOption("RO_Capture_Limit_5", "ui_icon_race5", 5, 0, -1, true);
 	items->CaptureLimit->AddOption("RO_Capture_Limit_10", "ui_icon_race10", 10, 0, -1, true);
 	items->BigIcons->AddPicture(PicturesCaptureLimit, "ui_img_capturelimit", 0, -1);
-#line 893
 	items->EntryType = NEW Group(200, PicturesEntryType);
 	items->EntryType->SetVariable(mcFeNames::EntryTypeVar, false);
 	items->EntryType->SetNext(items->Weather);
@@ -648,7 +624,6 @@ void mcFeRaceOptions::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	items->EntryType->AddOption("RO_Entry_Type_Private_Password", "ui_icon_private", 2, 0, 2, true);
 	items->BigIcons->AddPicture(PicturesEntryType, "ui_img_private_public", 0, -1);
 	items->EntryType->Variable->SetInteger(1);
-#line 906
 	items->Settings = NEW Group(100, PicturesSettings);
 	items->Settings->SetNextMethod((Group::NextMethod)&mcFeRaceOptions::GetGroupAfterSettings, this);
 	items->Settings->AddOption("RO_Settings_General", "ui_icon_generalsettings", 0, 0, 0, true);
@@ -697,39 +672,29 @@ void mcFeRaceSettings::Read()
 // 0x004345B0
 void mcFeRaceOptions::CreateWidgets()
 {
-#line 68
 	mcFeRaceOptionsWidgets *items = Items = NEW mcFeRaceOptionsWidgets;
 	mcUiGroup::CreateWidgets();
 	Input->AddReceiver(this, uiInputExtra2, &uiWidget::ReceiveEvent);
-#line 74
 	items->FlowControl = NEW mcUiFlowControl;
-#line 76
 	items->Menu = NEW mcFeCentralMenu(mcFeNames::RaceOptionsMenu, 10);
 	items->Menu->SetFlowControl(items->FlowControl);
-#line 79
 	items->IconMenu = NEW mcFeIconMenu(mcFeNames::RaceOptionsIconMenu, 0);
 	items->IconMenu->SetFlowControl(items->FlowControl);
 	items->IconMenu->SetPerimeter(HUB->GetPerimeter());
-#line 83
 	items->BigIcons = NEW mcFeBigIcons(mcFeNames::RaceOptionsBigIcons, 30);
 	items->BigIcons->SetFlowControl(items->FlowControl);
-#line 86
 	items->Vehicles = NEW mcFeVehicle3d(mcFeNames::RaceOptionsVehicles, 20);
 	items->Vehicles->SetFlowControl(items->FlowControl);
 	items->Vehicles->SmokeName = mcFeNames::Smoke;
-#line 90
 	items->Navigator = NEW mcUiNavigator(mcFeNames::RaceOptionsNavigator, items->FlowControl, (const uiRef<mcUiCentralMenu> &)items->Menu,
 		(const uiRef<mcUiIconMenu> &)items->IconMenu, (const uiRef<mcUiIconBase> &)items->BigIcons);
 	items->Navigator->SetInput(Input);
 	items->Navigator->SetVehicles((const uiRef<mcUiIconBase> &)items->Vehicles);
-#line 95
 	items->PasswordHeading = NEW mcFeHeading("ROInsertPassword", "RO_Insert_Password_Heading", 10);
 	items->PasswordHeading->SetIgnoresMessageMode(true);
-#line 97
 	items->Keyboard = NEW mcFeKeyboard("RaceOptionsKeyboard", 0);
 	items->Keyboard->Hide(false);
 	items->Keyboard->Create(7, 10, 32, "", mcUiKeyboard::KEYS_DIGITS | mcUiKeyboard::KEYS_LETTERS);
-#line 100
 	items->KeyboardInput = NEW uiInput("RaceOptionsKeyboardInput", 0);
 	items->KeyboardInput->SetActive(false);
 	items->KeyboardInput->AddReceiver(items->Keyboard, uiInputAny, &uiWidget::ReceiveEvent);

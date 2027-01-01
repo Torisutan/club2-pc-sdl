@@ -118,7 +118,6 @@ mcForceFieldManager::~mcForceFieldManager()
 // 0x00477F20
 mcForceFieldManager *mcForceFieldManager::Create()
 {
-#line 93
 	Instance = NEW mcForceFieldManager;
 	return Instance;
 }

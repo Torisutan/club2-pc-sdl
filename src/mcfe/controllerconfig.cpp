@@ -21,7 +21,6 @@
 #include <stdlib.h>
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // In control.c, but not in its header.
 enum { BINDINGS_KEYBOARD, BINDINGS_JOYSTICK, NumBindingSets };
@@ -474,11 +473,9 @@ void mcFeControllerConfig::Update()
 // 0x0042FEF0
 void mcFeControllerConfig::CreateWidgets()
 {
-#line 79
 	mcFeControllerConfigWidgets *items = Items = NEW mcFeControllerConfigWidgets;
 	mcUiGroup::CreateWidgets();
 
-#line 83
 	items->Heading = NEW mcFeHeading("ControllerConfig_Heading", "ControllerCon_Heading", 10);
 
 	items->List = NEW mcFeHeadedListMenu("ControllerConfigList", ColumnCount, 40, 0, true, "navigator_largest", false);
@@ -500,7 +497,6 @@ void mcFeControllerConfig::CreateWidgets()
 	Input->SetScanCode(uiInput::Extra1, KEY_R);
 	Input->SetScanCode(uiInput::Extra2, KEY_C);
 
-#line 104
 	items->MsgBox = NEW mcFeMsgBox("Reset_Confirmation", -100);
 	items->MsgBox->AddReceiver(this, mcFeMsgBoxClosed, &uiWidget::ReceiveEvent);
 

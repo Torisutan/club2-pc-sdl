@@ -25,7 +25,6 @@
 #include <malloc.h>
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 static const float FontVersion = 1.02f;
 
@@ -65,7 +64,6 @@ void txtGlyph::Load(Stream *stream)
 void txtFontTex::SetName(const char *name)
 {
 	delete[] Name;
-#line 578
 	Name = StringDuplicate(name, __FILE__, __LINE__);
 }
 
@@ -474,12 +472,10 @@ void txtFontTex::Init(int numGlyphs, const char *name)
 	NumTextures = 0;
 	Unknown184 = 0;
 	delete[] Name;
-#line 319
 	Name = StringDuplicate(name, __FILE__, __LINE__);
 	if (Glyphs)
 		delete[] Glyphs;
 	if (numGlyphs)
-#line 328
 		Glyphs = NEW txtGlyph[numGlyphs];
 	else
 		Glyphs = 0;
@@ -493,7 +489,6 @@ bool txtFontTex::Load(const char *name, bool verbose)
 {
 	Init(0, "default");
 	delete[] Name;
-#line 346
 	Name = StringDuplicate(name, __FILE__, __LINE__);
 
 	char file[256];
@@ -538,7 +533,6 @@ bool txtFontTex::Load(const char *name, bool verbose)
 	}
 
 	stream->ReadInt(&NumGlyphs, 1);
-#line 431
 	Glyphs = NEW txtGlyph[NumGlyphs];
 	int i;
 	for (i = 0; i < NumGlyphs; i++)
@@ -764,7 +758,6 @@ txtFontTex *txtGetFontTex(const char *name, bool verbose)
 		return font;
 	}
 
-#line 87
 	font = NEW txtFontTex;
 	char phase[32];
 	if (FontPhase)

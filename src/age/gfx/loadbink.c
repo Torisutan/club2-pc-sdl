@@ -23,7 +23,6 @@ gfxImage *gfxLoadBinkImage(const char *name, bool)
 	if (!stream)
 		return 0;
 	int size = stream->Size();
-#line 63
 	char *data = NEW char[size];
 	stream->Read(data, size);
 	stream->Close();

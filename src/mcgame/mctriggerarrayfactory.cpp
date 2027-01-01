@@ -37,7 +37,6 @@ bool AddTriggerEvent(atArray<mcTriggerEvent *> &events, const mcTriggerEventData
 	case mcTriggerEventData::KIND_TRAFFIC: {
 		Displayf(" Got a TLC Event ");
 		aiTrafficControl *control = RAILNETWORK->GetTrafficControl(data->Index);
-#line 120 "mctriggerarrayfactory.cpp"
 		mcTrafficTriggerEvent *traffic = NEW mcTrafficTriggerEvent(control);
 		traffic->Sequence = (int)data->Sequence;
 		traffic->LightTime = data->GetLightTime();
@@ -46,7 +45,6 @@ bool AddTriggerEvent(atArray<mcTriggerEvent *> &events, const mcTriggerEventData
 	}
 	case mcTriggerEventData::KIND_PED: {
 		Displayf(" Got an Ped  Event ");
-#line 129 "mctriggerarrayfactory.cpp"
 		mcPedTriggerEvent *ped = NEW mcPedTriggerEvent;
 		ped->Index = data->Index;
 		event = ped;
@@ -54,7 +52,6 @@ bool AddTriggerEvent(atArray<mcTriggerEvent *> &events, const mcTriggerEventData
 	}
 	case mcTriggerEventData::KIND_AMBIENT: {
 		Displayf(" Got an Ambient Vehicle  Event ");
-#line 137 "mctriggerarrayfactory.cpp"
 		mcAmbientTriggerEvent *ambient = NEW mcAmbientTriggerEvent;
 		ambient->Index = data->Index;
 		event = ambient;
@@ -62,7 +59,6 @@ bool AddTriggerEvent(atArray<mcTriggerEvent *> &events, const mcTriggerEventData
 	}
 	case mcTriggerEventData::KIND_BANGER: {
 		Displayf(" Got a Banger Event ");
-#line 145 "mctriggerarrayfactory.cpp"
 		mcBangerTriggerEvent *banger = NEW mcBangerTriggerEvent;
 		banger->Index = data->Index;
 		event = banger;
@@ -70,7 +66,6 @@ bool AddTriggerEvent(atArray<mcTriggerEvent *> &events, const mcTriggerEventData
 	}
 	case mcTriggerEventData::KIND_OPPONENT: {
 		Displayf(" Got an Opponent Trigger Event ");
-#line 153 "mctriggerarrayfactory.cpp"
 		mcOpponentTriggerEvent *opponent = NEW mcOpponentTriggerEvent;
 		opponent->Index = data->Index;
 		event = opponent;
@@ -78,7 +73,6 @@ bool AddTriggerEvent(atArray<mcTriggerEvent *> &events, const mcTriggerEventData
 	}
 	case mcTriggerEventData::KIND_SOUND: {
 		Displayf(" Got a Sound Trigger Event ");
-#line 161 "mctriggerarrayfactory.cpp"
 		mcSoundTriggerEvent *sound = NEW mcSoundTriggerEvent;
 		sound->Index = data->Index;
 		event = sound;
@@ -86,7 +80,6 @@ bool AddTriggerEvent(atArray<mcTriggerEvent *> &events, const mcTriggerEventData
 	}
 	case mcTriggerEventData::KIND_COP_HELICOPTER: {
 		Displayf(" Got a CopHeli Trigger Event ");
-#line 169 "mctriggerarrayfactory.cpp"
 		mcCopHeliTriggerEvent *helicopter = NEW mcCopHeliTriggerEvent;
 		helicopter->Index = data->Index;
 		event = helicopter;
@@ -125,7 +118,6 @@ bool mcTriggerArrayFactory::LoadEvents(datBaseTokenizer &tokenizer, atArray<mcTr
 // 0x00515E80
 void mcTriggerArrayFactory::LoadLine(datBaseTokenizer &tokenizer)
 {
-#line 76 "mctriggerarrayfactory.cpp"
 	mcTrigger *trigger = NEW mcTriggerLine;
 	trigger->Load(this, tokenizer);
 	Append(trigger);
@@ -134,7 +126,6 @@ void mcTriggerArrayFactory::LoadLine(datBaseTokenizer &tokenizer)
 // 0x00515EC0
 void mcTriggerArrayFactory::LoadCircle(datBaseTokenizer &tokenizer)
 {
-#line 83 "mctriggerarrayfactory.cpp"
 	mcTrigger *trigger = NEW mcTriggerRadius;
 	trigger->Load(this, tokenizer);
 	Append(trigger);
@@ -143,7 +134,6 @@ void mcTriggerArrayFactory::LoadCircle(datBaseTokenizer &tokenizer)
 // 0x00515F10
 void mcTriggerArrayFactory::LoadTimer(datBaseTokenizer &tokenizer)
 {
-#line 91 "mctriggerarrayfactory.cpp"
 	mcTrigger *trigger = NEW mcTriggerTimer;
 	trigger->Load(this, tokenizer);
 	Append(trigger);

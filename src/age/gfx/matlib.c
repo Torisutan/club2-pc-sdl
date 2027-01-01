@@ -7,7 +7,6 @@
 
 extern datCallbackArray ResetCallbacks;
 
-// #line gives an allocation its original line number, which the exe holds.
 
 struct gfxMaterialBlock {
 	enum { Size = 64 };
@@ -56,7 +55,6 @@ inline gfxMaterialBlock::gfxMaterialBlock(gfxMaterialBlock *next)
 gfxMaterial *gfxCopyMaterial(const gfxMaterial &material)
 {
 	if (!gfxShareMaterials) {
-#line 12
 		gfxMaterial *copy = NEW gfxMaterial;
 		*copy = material;
 		return copy;
@@ -76,7 +74,6 @@ gfxMaterial *gfxCopyMaterial(const gfxMaterial &material)
 	if (!FirstBlock)
 		ResetCallbacks.Add(datCallback(FreeMaterials));
 	if (UsedMaterials == gfxMaterialBlock::Size) {
-#line 40
 		FirstBlock = NEW gfxMaterialBlock(FirstBlock);
 		UsedMaterials = 0;
 	}

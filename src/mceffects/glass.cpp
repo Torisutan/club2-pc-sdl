@@ -359,7 +359,6 @@ void mcGlass::InitLight()
 // 0x00511A00
 void mcGlassMgr::Add(const mcBanger *banger)
 {
-#line 80
 	mcGlass *glass = NEW mcGlass(banger);
 	glass->Next = First;
 	First = glass;

@@ -369,11 +369,9 @@ void mcRaceEditor::AddPoints(int count)
 {
 	if (!Points) {
 		NumPoints = count;
-#line 3013
 		Points = NEW mcRacePoint[count];
 	} else {
 		mcRacePoint *points = Points;
-#line 3017
 		Points = NEW mcRacePoint[NumPoints + count];
 		for (int i = 0; i < NumPoints; i++)
 			Points[i] = points[i];
@@ -1194,18 +1192,15 @@ bool mcRaceEditor::CreatePoints()
 	int i;
 	EditorCity = NextRace.City;
 	if (!RAILNETWORK) {
-#line 413
 		NEW aiRailNetwork;
 		OwnsRailNetwork = true;
 		RAILNETWORK->Load(CityNames[CurrentRace.City], true, false);
 	}
 	int numRoads = RAILNETWORK->NumRoads;
 	int numIntersections = 0;
-#line 426
 	Race = NEW mcRaceBase(15);
 	Race->LoadPathFindingShortcuts(CityNames[CurrentRace.City], CityNames[CurrentRace.City]);
 	int numShortcuts = Race->NumPathFindingShortcuts;
-#line 431
 	Nodes = NEW mcRaceNode[numRoads + numShortcuts];
 	for (i = 0; i < numRoads; i++) {
 		aiRoad *road = RAILNETWORK->GetRoad(i);
@@ -1999,7 +1994,6 @@ int mcRaceEditor::FindWay(int way, int numTargets, const int *targets, int from,
 {
 	int result = 0;
 	int count = RAILNETWORK->NumRoads + Race->NumPathFindingShortcuts;
-#line 4597
 	mcRaceStep *steps = NEW mcRaceStep[count];
 	int start = Points[from].Intersection;
 	steps[start].Node = start;
@@ -2258,7 +2252,6 @@ const char *mcRaceEditor::GetClassName()
 // 0x00412580
 mcRaceEditor *mcRaceEditor::Create()
 {
-#line 1084
 	Instance = NEW mcRaceEditor;
 	return Instance;
 }
@@ -2271,11 +2264,9 @@ void mcRaceEditor::FindWays()
 		delete[] Ways;
 		if (NumLaps > 1) {
 			int count = mcRacePoint::GetCount();
-#line 2277
 			Ways = NEW mcRaceWay[count];
 		} else {
 			int count = mcRacePoint::GetCount() - 1;
-#line 2279
 			Ways = NEW mcRaceWay[count];
 		}
 		int from = 0;
@@ -2453,7 +2444,6 @@ aiPathGraph *mcRaceEditor::FUN_00412b70(int &count)
 			}
 		}
 	}
-#line 4821
 	aiPathGraph *graph = NEW aiPathGraph(count + 2);
 	graph->Clear(count);
 	aiPathPoint point;
@@ -3524,17 +3514,13 @@ void mcRaceEditor::CreateMenu()
 {
 	USES_UNICODE;
 	HasMenu = true;
-#line 720
 	Menu = NEW mcRaceEditorMenu;
 	mcRaceEditorMenu *menu = Menu;
-#line 722
 	Base = NEW uiBase("reBase");
 	Base->SetLanguage("", LanguageID, 0, true);
 	uiInput::SetDefaultDevices(uiInput::Keyboard | uiInput::PadAll);
 	uiInput::SetDefaultScanCode(uiInput::Cancel, 1);
-#line 728
 	menu->Mouse = NEW mcUiMouse;
-#line 732
 	menu->Background = NEW mcUiBackground("EditorBack", 10);
 	SetWindow();
 	menu->Background->SetWindow(WindowX, WindowY, WindowWidth, WindowHeight);
@@ -3544,75 +3530,54 @@ void mcRaceEditor::CreateMenu()
 	formatf(directory, sizeof(directory), "tune/ui/%dx%d", width, height);
 	Base->SetDirectory(directory);
 
-#line 752
 	menu->MapInput = NEW uiInput("mapInput", 0);
 	menu->MapInput->SetActive(true);
 
-#line 762
 	menu->Keyboard = NEW mcUiKeyboard("reKeyboard", 0);
 	menu->Keyboard->Hide(false);
 	menu->Keyboard->Create(9, 10, sizeof(EditorRace.Name), EditorRace.Name,
 		mcUiKeyboard::KEYS_DIGITS | mcUiKeyboard::KEYS_LETTERS | mcUiKeyboard::KEYS_8 | mcUiKeyboard::KEYS_10 | mcUiKeyboard::KEYS_20);
-#line 766
 	menu->KeyboardInput = NEW uiInput("reKeyboardInput", 0);
 	menu->KeyboardInput->SetActive(false);
 	menu->KeyboardInput->AddReceiver(menu->Keyboard, uiInputAny, &uiWidget::ReceiveEvent);
 
-#line 781
 	menu->AsyncIo = NEW mcUiAsyncIo;
-#line 782
 	menu->Smoke = NEW mcUiSmoke("reSMOKE", 40);
 
-#line 784
 	menu->FlowControl = NEW mcUiFlowControl;
-#line 785
 	menu->TextMenu = NEW mcUiCentralMenu("reTextMenu", 10);
 	menu->TextMenu->SetFlowControl(menu->FlowControl);
-#line 787
 	menu->Navigator = NEW mcUiNavigator("reNavigator", menu->FlowControl, menu->TextMenu);
-#line 788
 	menu->Perimeter = NEW mcUiPerimeter("rePerimeter", 20);
-#line 790
 	menu->Input = NEW uiInput("reInput", 0);
 	menu->Input->SetActive(false);
 	menu->Input->AddReceiver(menu->Navigator, uiInputAny, &uiWidget::ReceiveEvent);
 	menu->Navigator->SetInput(menu->Input);
 
-#line 800
 	menu->CarFlowControl = NEW mcUiFlowControl;
-#line 801
 	menu->CarMenu = NEW mcUiCentralMenu("reCarMenu", 10);
 	menu->CarMenu->SetFlowControl(menu->CarFlowControl);
-#line 803
 	menu->CarNavigator = NEW mcUiNavigator("reCarNavigator", menu->CarFlowControl, menu->CarMenu);
-#line 804
 	menu->CarHeading = NEW mcUiHeading("reCarMenuHeading", "CM_vehicles_single_player_Help", 10);
-#line 806
 	menu->CarInput = NEW uiInput("reCarInput", 0);
 	menu->CarInput->SetActive(false);
 	menu->CarInput->AddReceiver(menu->CarNavigator, uiInputAny, &uiWidget::ReceiveEvent);
 	menu->CarNavigator->SetInput(menu->CarInput);
 
-#line 815
 	menu->CarVehicles = NEW mcFeVehicle3d("reCarVehicles", 20);
 	menu->CarVehicles->SetFlowControl(menu->CarFlowControl);
 	menu->CarVehicles->SmokeName = "reSMOKE";
 	menu->CarNavigator->SetVehicles((const uiRef<mcUiIconBase> &)menu->CarVehicles);
 
-#line 821
 	menu->RaceFlowControl = NEW mcUiFlowControl;
-#line 822
 	menu->RaceMenu = NEW mcUiCentralMenu("reRaceMenu", 10);
 	menu->RaceMenu->SetFlowControl(menu->RaceFlowControl);
-#line 824
 	menu->RaceNavigator = NEW mcUiNavigator("reRaceNavigator", menu->RaceFlowControl, menu->RaceMenu);
-#line 826
 	menu->RaceInput = NEW uiInput("reRaceInput", 0);
 	menu->RaceInput->SetActive(false);
 	menu->RaceInput->AddReceiver(menu->RaceNavigator, uiInputAny, &uiWidget::ReceiveEvent);
 	menu->RaceNavigator->SetInput(menu->RaceInput);
 
-#line 835
 	menu->AmbientDensity = NEW mcUiFlowControl::SelectionGroup(200, -1);
 	menu->AmbientDensity->AddOption("RO_Traffic_Density_None", 0, -1, 0, -1, true);
 	menu->AmbientDensity->AddOption("RO_Traffic_Density_Low", 0, -1, 0, -1, true);
@@ -3620,7 +3585,6 @@ void mcRaceEditor::CreateMenu()
 	menu->AmbientDensity->AddOption("RO_Traffic_Density_High", 0, -1, 0, -1, true);
 	menu->AmbientDensity->Select(AmbientDensity);
 
-#line 842
 	menu->PedestrianDensity = NEW mcUiFlowControl::SelectionGroup(200, -1);
 	menu->PedestrianDensity->SetNext(menu->AmbientDensity);
 	menu->PedestrianDensity->AddOption("RO_Pedestrian_Density_None", 0, 0, 0, -1, true);
@@ -3630,7 +3594,6 @@ void mcRaceEditor::CreateMenu()
 	mcUnlocking &progress = PROGRESSMGR->Progress;
 	char name[80];
 	for (int i = 0; i < 2; i++) {
-#line 853
 		menu->OpponentCars[i] = NEW mcUiFlowControl::SelectionGroup(300, -1);
 		for (int j = 0; j < 32; j++) {
 			wchar_t text[80];
@@ -3654,11 +3617,9 @@ void mcRaceEditor::CreateMenu()
 			menu->OpponentCars[1]->SetNext(menu->OpponentCars[0]);
 	}
 
-#line 879
 	menu->PlayerOnly = NEW mcUiFlowControl::SelectionGroup(200, -1);
 	menu->PlayerOnly->AddOption("RE_PlayerOnlyMessage", 0, 0, 0, -1, true);
 
-#line 882
 	menu->NumOpponents = NEW mcUiFlowControl::SelectionGroup(200, -1);
 	menu->NumOpponents->SetNext(menu->OpponentCars[0]);
 	menu->NumOpponents->SetNextMethod((mcUiFlowControl::SelectionGroup::NextMethod)&mcRaceEditor::GetCarsGroup, this);
@@ -3669,7 +3630,6 @@ void mcRaceEditor::CreateMenu()
 	menu->NumOpponents->AddOption("RO_AIPlayers_4", 0, 4, 0, -1, true);
 	menu->NumOpponents->SelectValue(NumOpponents == mcEditorRaces::NOT_SET ? 4 : NumOpponents);
 
-#line 894
 	menu->Timer = NEW mcUiFlowControl::SelectionGroup(200, -1);
 	menu->Timer->SetNext(menu->PedestrianDensity);
 	menu->Timer->AddOption("CM_time_global", 0, 2, 0, -1, true);
@@ -3677,7 +3637,6 @@ void mcRaceEditor::CreateMenu()
 	menu->Timer->AddOption("CM_no_time", 0, 0, 0, -1, true);
 	menu->Timer->SelectValue(Timer);
 
-#line 901
 	menu->NumLaps = NEW mcUiFlowControl::SelectionGroup(200, -1);
 	menu->NumLaps->SetNext(menu->Timer);
 	menu->NumLaps->AddOption("RE_ONE_LAP", 0, 1, 0, -1, true);
@@ -3686,14 +3645,12 @@ void mcRaceEditor::CreateMenu()
 	menu->NumLaps->AddOption("RE_FOUR_LAP", 0, 4, 0, -1, true);
 	menu->NumLaps->SelectValue(NumLaps);
 
-#line 909
 	menu->RaceType = NEW mcUiFlowControl::SelectionGroup(200, -1);
 	menu->RaceType->SetNextMethod((mcUiFlowControl::SelectionGroup::NextMethod)&mcRaceEditor::GetLapsGroup, this);
 	menu->RaceType->AddOption("CM_cp_ordered", 0, mcRaceConfig::TYPE_ORDERED, 0, -1, true);
 	menu->RaceType->AddOption("CM_cp_unordered", 0, mcRaceConfig::TYPE_UNORDERED, 0, -1, true);
 	menu->RaceType->SelectValue(RaceType - Timer);
 
-#line 915
 	menu->Weather = NEW mcUiFlowControl::SelectionGroup(200, -1);
 	menu->Weather->SetNext(menu->RaceType);
 	menu->Weather->AddOption("RO_Clear", 0, 0, 0, -1, true);
@@ -3701,7 +3658,6 @@ void mcRaceEditor::CreateMenu()
 	menu->Weather->AddOption("RO_Fog", 0, 1, 0, -1, true);
 	menu->Weather->SelectValue(Weather);
 
-#line 924
 	menu->TimeOfDay = NEW mcUiFlowControl::SelectionGroup(200, -1);
 	menu->TimeOfDay->SetNext(menu->Weather);
 	menu->TimeOfDay->AddOption("RO_Dusk", "ui_icon_time_dusk", 2, 0, -1, true);
@@ -3709,14 +3665,12 @@ void mcRaceEditor::CreateMenu()
 	menu->TimeOfDay->AddOption("RO_Dawn", "ui_icon_time_dawn", 0, 0, -1, true);
 	menu->TimeOfDay->SelectValue(TimeOfDay);
 
-#line 934
 	menu->Pages = NEW mcUiFlowControl::SelectionGroup(100, 0);
 	menu->Pages->SetNextMethod((mcUiFlowControl::SelectionGroup::NextMethod)&mcRaceEditor::GetOpponentsGroup, this);
 	menu->Pages->AddOption("RE_RACE_OPTIONS", 0, -1, menu->TimeOfDay, -1, true);
 	menu->Pages->AddOption("RE_OPPONENT_OPTIONS", 0, -1, menu->NumOpponents, -1, true);
 	menu->Pages->FastArrows = true;
 
-#line 940
 	menu->TestCar = NEW mcUiFlowControl::SelectionGroup(100, 0);
 	for (int car = 0; car < 32; car++) {
 		const char *carName = CarNames[car];
@@ -3730,7 +3684,6 @@ void mcRaceEditor::CreateMenu()
 	}
 	menu->TestCar->SelectValue(CurrentRace.Players[0].Car);
 
-#line 959
 	menu->Races = NEW mcUiFlowControl::SelectionGroup(100, 0);
 	menu->Races->AddOption("", 0, 0, 0, -1, true).Option->SetText(UNICODE_COPY(EditorRaces.Races[EditorCity * mcEditorRaces::RacesPerCity + 0].Name), true);
 	menu->Races->AddOption("", 0, 1, 0, -1, true).Option->SetText(UNICODE_COPY(EditorRaces.Races[EditorCity * mcEditorRaces::RacesPerCity + 1].Name), true);
@@ -3781,7 +3734,6 @@ void mcRaceEditor::Init()
 	SetMenus();
 	LoadTextures();
 	CreateRenderTarget();
-#line 1067
 	Sound = NEW sndControl("ui:down");
 	FloatSound = NEW sndControl("ui:float_nav");
 	MoveSound = NEW sndControl("ui:float_nav");

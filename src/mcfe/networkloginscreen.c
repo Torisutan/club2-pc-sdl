@@ -16,7 +16,6 @@
 #include "ui/text.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 class mcFeNetworkLoginWidgets : public datRefCount {
 public:
@@ -153,22 +152,16 @@ void mcFeNetworkLoginScreen::ShowLoggedIn()
 void mcFeNetworkLoginScreen::CreateWidgets()
 {
 	char name[80];
-#line 55
 	mcFeNetworkLoginWidgets *items = Items = NEW mcFeNetworkLoginWidgets;
 	mcUiGroup::CreateWidgets();
 	formatf(name, sizeof(name), "LoggingInText");
-#line 60
 	items->LoggingInText = NEW uiTranslatedText(name, "LOGIN_LoggingIn", 0, 0, 0, 0);
 	formatf(name, sizeof(name), "LoginSucceededText");
-#line 63
 	items->LoginSucceededText = NEW uiTranslatedText(name, "LOGIN_LoginSucceeded", 0, 0, 0, 0);
 	formatf(name, sizeof(name), "LoggedOutText");
-#line 66
 	items->LoggedOutText = NEW uiTranslatedText(name, "LOGIN_LoggedOut", 0, 0, 0, 0);
 	formatf(name, sizeof(name), "LoginMessageText");
-#line 69
 	items->LoginMessageText = NEW uiTranslatedText(name, "LOGIN_LoginMessage", 0, 0, 0, 0);
-#line 71
 	items->ErrorBox = NEW mcFeMsgBox("LoginError", -100);
 	items->ErrorBox->AddReceiver(this, mcFeMsgBoxClosed, &uiWidget::ReceiveEvent);
 }

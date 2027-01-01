@@ -7,7 +7,6 @@
 #undef GetClassName	// it would rename the virtual functions of the classes that follow
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // 0x005628D0
 bool uiVisual::IsVisible()
@@ -125,7 +124,6 @@ void uiVisualWithBlendColor::SetBlendColor(const datRef<uiEventData> &data, int 
 // 0x00562EC0
 void uiVisual::CreateData()
 {
-#line 36
 	PositionData = NEW uiPositionEventData;
 	SetFileFromMaster(true);
 }
@@ -183,6 +181,5 @@ uiVisual::uiVisual(const char *name, int x, int y, const uiRef<uiMaster> &master
 uiVisualWithBlendColor::uiVisualWithBlendColor(const char *name, int x, int y, const uiRef<uiMaster> &master)
 	: uiVisual(name, x, y, master), BlendColor(1.0f, 1.0f, 1.0f, 1.0f)
 {
-#line 277
 	BlendColorData = NEW uiBlendColorEventData;
 }

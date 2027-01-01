@@ -716,7 +716,6 @@ void LoadCheckpointModels()
 	for (int k = 0; k < mcCP::NumKinds; k++) {
 		char name[64];
 		formatf(name, sizeof(name), "%s_%s", LookNames[k], "losangeles");
-#line 301
 		Looks[k] = NEW mcCP;
 		Looks[k]->SetName(name);
 		Looks[k]->SetUnknown08();

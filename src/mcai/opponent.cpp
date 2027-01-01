@@ -203,25 +203,21 @@ bool aiOpponent::Init(int index, const char *name, const mcRaceOpponent *data, i
 	ApplyFriction();
 	SetStartPosition(data->StartPosition);
 	Index = index;
-#line 225
 	Stuck = NEW aiCarStuck(Car->GetSim());
 	InitialSpeed = data->InitialSpeed;
 
 	switch (RACEMGR->Race->Type) {
 	case mcRaceConfig::TYPE_CTF:
-#line 234
 		Brain = NEW aiCTFBrain(this);
 		Kind = KIND_CTF;
 		break;
 	case mcRaceConfig::TYPE_DETONATE:
-#line 241
 		Brain = NEW aiDetonateBrain(this);
 		Kind = KIND_DETONATE;
 		break;
 	default:
 		switch (data->Kind) {
 		case mcRaceOpponent::KIND_CAR: {
-#line 252
 			aiRaceBrain *brain = NEW aiRaceBrain(this, data->Route, data->PreRacePath, paint);
 			brain->SetPersonality(data->Personality);
 			Brain = brain;
@@ -234,7 +230,6 @@ bool aiOpponent::Init(int index, const char *name, const mcRaceOpponent *data, i
 			break;
 		}
 		case mcRaceOpponent::KIND_HOOKMAN: {
-#line 270
 			aiHookman *brain = NEW aiHookman(this, data->Route, data->Unknown44);
 			brain->Hookman = CurrentRace.Hookmen[data->Unknown09];
 			Brain = brain;
@@ -242,13 +237,11 @@ bool aiOpponent::Init(int index, const char *name, const mcRaceOpponent *data, i
 			break;
 		}
 		case mcRaceOpponent::KIND_COP:
-#line 277
 			Brain = NEW aiCop(this, data->Route, data->PreRacePath, data->RespawnCop, data->AttackPlayersOnly,
 				data->CopBehaveAlongside, data->CopBehaveBlock, data->CopBehaveNudge, data->CopBehaveRam);
 			Kind = KIND_COP;
 			break;
 		default:
-#line 281
 			Brain = NEW aiBrain(this, data->Route, data->PreRacePath);
 			Kind = KIND_RACE;
 			break;

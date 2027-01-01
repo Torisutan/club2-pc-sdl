@@ -435,7 +435,6 @@ mcProgressManager::mcProgressManager() : State(STATE_NONE), Changed(false)
 // 0x0053C6E0
 mcProgressManager *mcProgressManager::Create()
 {
-#line 68
 	PROGRESSMGR = NEW mcProgressManager;
 	return PROGRESSMGR;
 }

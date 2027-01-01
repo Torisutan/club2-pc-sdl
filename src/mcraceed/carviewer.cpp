@@ -19,7 +19,6 @@
 #include "vehicle/wheel.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 mcCarViewer *mcCarViewer::Instance;
 
@@ -169,7 +168,6 @@ mcCarViewer::mcCarViewer()
 // 0x00419DB0
 mcCarViewer *mcCarViewer::Create()
 {
-#line 52
 	Instance = NEW mcCarViewer;
 	return Instance;
 }

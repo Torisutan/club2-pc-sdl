@@ -75,17 +75,14 @@ inline void phQuadtreeCell::GetChildBox(int child, Vector3 &childMin, Vector3 &c
 // 0x0059C880
 void phQuadtreeCell::CreateBuffers(int maxPolys, int maxEdges, int maxVerts)
 {
-#line 285
 	Polys = NEW unsigned short[maxPolys];
 	PolyBits = NEW unsigned char[(maxPolys + 7) / 8];
 	MaxPolys = maxPolys;
 	NumPolysFound = 0;
-#line 290
 	Edges = NEW unsigned short[maxEdges];
 	EdgeBits = NEW unsigned char[(maxEdges + 7) / 8];
 	MaxEdges = maxEdges;
 	NumEdges = 0;
-#line 295
 	Verts = NEW unsigned short[maxVerts];
 	VertBits = NEW unsigned char[(maxVerts + 7) / 8];
 	MaxVerts = maxVerts;
@@ -153,7 +150,6 @@ void phQuadtreeCell::SaveASCII(datBaseTokenizer &tokenizer) const
 // 0x0059CB20
 void phQuadtreeCell::Split()
 {
-#line 805
 	Children = NEW phQuadtreeCell[4];
 }
 

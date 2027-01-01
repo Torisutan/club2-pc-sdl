@@ -62,7 +62,6 @@ mcSpotlightBeam::mcSpotlightBeam()
 	Material2 = gfxMaterial::FlatWhite;
 	Model = 0;
 	Unknown008 = true;
-#line 157 "mcspotlight.cpp"
 	Settings = NEW mcSpotlight;
 }
 

@@ -14,7 +14,6 @@
 #include <float.h>
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 uiString *uiImage::Folder;
 
@@ -41,7 +40,6 @@ void uiImageBase::Set(const char *name)
 // 0x005650C0
 void uiImage::InitClass()
 {
-#line 198
 	Folder = NEW uiString(0);
 }
 

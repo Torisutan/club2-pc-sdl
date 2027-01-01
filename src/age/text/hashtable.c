@@ -4,7 +4,6 @@
 #include "core/output.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // 0x005E2760
 txtHashEntry::txtHashEntry(unsigned int hash, txtStringData *data, txtHashEntry *next)
@@ -33,7 +32,6 @@ bool txtHashTable::Insert(unsigned int hash, txtStringData *data)
 		if (entry->Hash == hash)
 			return false;
 
-#line 74
 	txtHashEntry *added = NEW txtHashEntry(hash, data, Entries[hash % Size]);
 	added->Next = Entries[index];
 	Entries[index] = added;
@@ -55,7 +53,6 @@ txtStringData *txtHashTable::Access(unsigned int hash)
 txtHashTable::txtHashTable(int size)
 {
 	Size = ComputePrime(size);
-#line 20
 	Entries = NEW txtHashEntry *[Size];
 	for (int i = 0; i < Size; i++)
 		Entries[i] = 0;

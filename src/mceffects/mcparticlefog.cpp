@@ -39,7 +39,6 @@ void mcParticleFog::Init(int, const Vector3 &center, const Vector3 &size, float 
 	Size = size;
 	Size.y = 10.0f;
 	Count = (int)(Abs(size.x) * Abs(size.z) * 0.025f);
-#line 176
 	Particles = NEW Particle[Count];
 	SetVisible(true);
 }

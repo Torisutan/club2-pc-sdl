@@ -49,7 +49,6 @@ void aiTrafficControl::ForceGreenLight(int light)
 bool aiTrafficControl::Load(datTagFile &file, int version)
 {
 	file.GetFile()->Read(&Count, sizeof(Count));
-#line 82
 	Indices = NEW unsigned short[Count];
 	file.GetFile()->Read(Indices, Count * sizeof(unsigned short));
 	return true;

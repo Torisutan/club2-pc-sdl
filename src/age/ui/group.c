@@ -5,7 +5,6 @@
 #include "core/output.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // 0x00562440
 void uiGroup::SetActive(bool active)
@@ -108,7 +107,6 @@ void uiGroupBase::FileIO(datParser &parser)
 // 0x00562680
 uiRef<uiMaster> uiGroupBase::CreateMaster(const char *name, const uiRef<uiMaster> &master, bool addToMaster)
 {
-#line 280
 	return NEW uiMaster(name, master, addToMaster);
 }
 
@@ -128,7 +126,6 @@ uiGroupBase::uiGroupBase(const char *name, int priority, const uiRef<uiMaster> &
 	char *masterName = 0;
 	if (name) {
 		int size = strlen(name) + sizeof("-Master");
-#line 109
 		masterName = NEW char[size];
 		formatf(masterName, size, "%s%s", name, "-Master");
 	}

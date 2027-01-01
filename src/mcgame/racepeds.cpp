@@ -100,7 +100,6 @@ void mcControlledPed::Load(datBaseTokenizer &tokenizer)
 	tokenizer.MatchToken("}");
 	tokenizer.MatchIToken("NumPedPathNode");
 	NumNodes = tokenizer.GetInt() + 1;
-#line 102
 	Nodes = NEW Node[NumNodes];
 	Nodes[0].Position = position;
 	Nodes[0].Direction = direction;

@@ -56,7 +56,6 @@ void aiObstacleGrid::Init(const Vector2 &min, const Vector2 &max)
 	Max.x = NumColumns * 20.0f + Min.x;
 	Max.y = NumRows * 20.0f + Min.y;
 	NumCells = NumRows * NumColumns;
-#line 88
 	Cells = NEW aiObstacle *[NumCells];
 	memset(Cells, 0, NumCells * sizeof(aiObstacle *));
 }

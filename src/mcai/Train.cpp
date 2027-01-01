@@ -97,7 +97,6 @@ void mcTrain::Init(int numSegments, mcTrainTrack *track)
 {
 	Shutdown();
 	Segments.SetCount(numSegments);
-#line 36 "Train.cpp"
 	Controller = NEW mcTrainController;
 	Controller->Init(this, track);
 }

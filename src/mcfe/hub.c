@@ -406,7 +406,6 @@ void mcFEHub::Draw()
 void mcFEHub::CreateVariables()
 {
 	mcFEHubWidgets *widgets = Widgets;
-#line 1351
 	widgets->MainSelection = NEW uiVariable(mcFeNames::MainSelectionVar, 1, 0);
 	widgets->NumberOfPlayers = NEW uiVariable(mcFeNames::NumberOfPlayersVar, 1, 0);
 	widgets->NetworkNumberOfPlayers = NEW uiVariable(mcFeNames::NetworkNumberOfPlayersVar, 1, 0);
@@ -414,7 +413,6 @@ void mcFEHub::CreateVariables()
 	widgets->VehiclePlayer2 = NEW uiVariable(mcFeNames::VehiclePlayer2Var, 1, 0);
 	widgets->VehicleColorPlayer1 = NEW uiVariable(mcFeNames::Player1Paint, 1, 0);
 	widgets->VehicleColorPlayer2 = NEW uiVariable(mcFeNames::VehicleColorPlayer2Var, 1, 0);
-#line 1364
 	widgets->City = NEW uiVariable(mcFeNames::CityVar, 1, 0);
 	widgets->Race = NEW uiVariable(mcFeNames::RaceVar, 1, 0);
 	widgets->RaceHookmen = NEW uiVariable(mcFeNames::RaceHookmenVar, 1, 0);
@@ -423,13 +421,11 @@ void mcFEHub::CreateVariables()
 	widgets->BattleMode = NEW uiVariable(mcFeNames::BattleModeVar, 1, 0);
 	widgets->AllowedCars = NEW uiVariable(mcFeNames::AllowedCarsVar, 1, 0);
 	widgets->IsRaceCustomized = NEW uiVariable(mcFeNames::IsRaceCustomizedVar, 1, 0);
-#line 1378
 	widgets->NetworkType = NEW uiVariable(mcFeNames::NetworkTypeVar, 1, 0);
 	widgets->LANRole = NEW uiVariable(mcFeNames::LANRoleVar, 1, 0);
 	widgets->InternetRole = NEW uiVariable(mcFeNames::InternetRoleVar, 1, 0);
 	widgets->NetworkLogin = NEW uiVariable(mcFeNames::NetworkLoginVar, 1, 0);
 	widgets->NetworkConfig = NEW uiVariable(mcFeNames::NetworkConfigVar, 1, 0);
-#line 1385
 	widgets->FilterCity = NEW uiVariable(mcFeNames::FilterCityVar, 1, 0);
 	widgets->FilterRaceType = NEW uiVariable(mcFeNames::FilterRaceTypeVar, 1, 0);
 	widgets->FilterTimeOfDay = NEW uiVariable(mcFeNames::FilterTimeOfDayVar, 1, 0);
@@ -440,23 +436,18 @@ void mcFEHub::CreateVariables()
 	widgets->FilterRaceHookmen = NEW uiVariable(mcFeNames::FilterRaceHookmenVar, 1, 0);
 	widgets->FilterRaceIndex = NEW uiVariable(mcFeNames::FilterRaceIndexVar, 1, 0);
 	widgets->FilterHostName = NEW uiVariable(mcFeNames::FilterHostNameVar, sizeof(FilterHostName), 0);
-#line 1409
 	widgets->VoiceVolume = NEW uiVariable(mcFeNames::VoiceVolumeVar, 1, 0);
 	widgets->MusicVolume = NEW uiVariable(mcFeNames::MusicVolumeVar, 1, 0);
 	widgets->SfxVolume = NEW uiVariable(mcFeNames::SfxVolumeVar, 1, 0);
 	widgets->PlayerVehicleVolume = NEW uiVariable(mcFeNames::PlayerVehicleVolumeVar, 1, 0);
 	widgets->StereoMono = NEW uiVariable(mcFeNames::StereoMonoVar, 1, 0);
-#line 1415
 	widgets->EntryType = NEW uiVariable(mcFeNames::EntryTypeVar, 1, 0);
-#line 1419
 	widgets->TimeOfDay = NEW uiVariable(mcFeNames::TimeOfDayVar, 1, 0);
 	widgets->Weather = NEW uiVariable(mcFeNames::WeatherVar, 1, 0);
 	widgets->Traffic = NEW uiVariable(mcFeNames::TrafficVar, 1, 0);
 	widgets->Pedestrians = NEW uiVariable(mcFeNames::PedestriansVar, 1, 0);
 	widgets->Cops = NEW uiVariable(mcFeNames::CopsVar, 1, 0);
-#line 1425
 	widgets->PowerUpsMode = NEW uiVariable(mcFeNames::PowerUpsModeVar, 1, 0);
-#line 1427
 	widgets->AIOpponentsOnOff = NEW uiVariable(mcFeNames::AIOpponentsOnOffVar, 1, 0);
 	widgets->AIVehicle1 = NEW uiVariable(mcFeNames::AIVehicle1Var, 1, 0);
 	widgets->AIVehicle2 = NEW uiVariable(mcFeNames::AIVehicle2Var, 1, 0);
@@ -466,7 +457,6 @@ void mcFEHub::CreateVariables()
 	widgets->TimeLimit = NEW uiVariable(mcFeNames::TimeLimitVar, 1, 0);
 	widgets->CaptureLimit = NEW uiVariable(mcFeNames::CaptureLimitVar, 1, 0);
 	widgets->HeavyFlag = NEW uiVariable(mcFeNames::HeavyFlagVar, 1, 0);
-#line 1438
 	widgets->DevPeds = NEW uiVariable(mcFeNames::DevPedsVar, 1, 0);
 	widgets->DevProps = NEW uiVariable(mcFeNames::DevPropsVar, 1, 0);
 	widgets->DevTraffic = NEW uiVariable(mcFeNames::DevTrafficVar, 1, 0);
@@ -1464,13 +1454,11 @@ mcFEHub::mcFEHub()
 // 0x0041FBE0
 void mcFEHub::Init()
 {
-#line 125
 	Widgets = NEW mcFEHubWidgets;
 	mcFEHubWidgets *widgets = Widgets;
 	BANKMGR->Load("ui", 0, false, false);
 	gfxRenderState::Default();
 	PROGRESSMGR->ResetState();
-#line 136
 	Base = NEW uiBase(mcFeNames::Base);
 	Base->SetLanguage("", LanguageID, 0, true);
 	uiInput::SetDefaultDevices(0x77771);
@@ -1484,11 +1472,8 @@ void mcFEHub::Init()
 			NETMGR->Quit(0);
 	}
 
-#line 156
 	widgets->Colors = NEW mcFeColors(mcFeNames::Colors, 10000);
-#line 160
 	widgets->Background = NEW mcFeBackground(mcFeNames::Background, 10);
-#line 162
 	widgets->WindowMaster = NEW uiWindowedRendering(mcFeNames::WindowMaster, 0, 0);
 	widgets->WindowMaster->Push();
 	SetWindow(widgets->WindowMaster);
@@ -1498,13 +1483,11 @@ void mcFEHub::Init()
 	formatf(directory, sizeof(directory), "tune/ui/%dx%d", widgets->WindowMaster->GetTextureWidth(), widgets->WindowMaster->GetTextureHeight());
 	Base->SetDirectory(directory);
 
-#line 192
 	widgets->Mouse = NEW mcUiMouse;
 	widgets->AsyncIo = NEW mcUiAsyncIo;
 	widgets->Perimeter = NEW mcFePerimeter(mcFeNames::Perimeter, 20);
 	widgets->Smoke = NEW mcFeSmoke(mcFeNames::Smoke, 40);
 	widgets->Flare = NEW mcFeFlare(mcFeNames::Flare, 30);
-#line 199
 	widgets->TitleScreen = NEW mcFeTitleScreen(mcFeNames::TitleScreen, 0);
 	widgets->GameCredits = NEW mcFeGameCredits(mcFeNames::GameCredits, 0);
 	widgets->CheatCodes = NEW mcFeCheatCodes(mcFeNames::CheatCodes, 0);
@@ -1515,18 +1498,13 @@ void mcFEHub::Init()
 	widgets->HelpPopup = NEW mcFeHelpPopup(mcFeNames::HelpPopup, -10);
 	widgets->NetErrorMessage = NEW mcFeNetErrorMessage(mcFeNames::NetErrorMessage, -10);
 	widgets->RaceOptions = NEW mcFeRaceOptions(mcFeNames::RaceOptions, 0);
-#line 210
 	widgets->ControllerConfig = NEW mcFeControllerConfig(mcFeNames::ControllerConfigScreen, 0);
-#line 212
 	widgets->WaitForPlayers = NEW mcFeNetworkWaitForPlayersScreen(mcFeNames::WaitForPlayers, 0);
 	widgets->HostSelect = NEW mcFeHostSelectScreen(mcFeNames::HostSelect, 0);
-#line 215
 	widgets->QuickMatch = NEW mcFeQuickMatchScreen(mcFeNames::QuickMatch, 0);
-#line 220
 	widgets->NetworkLoginScreen = NEW mcFeNetworkLoginScreen(mcFeNames::NetworkLogin, 0);
 	widgets->NetCustomSettings = NEW mcFeNetCustomSettings(mcFeNames::NetworkSettings, 0);
 	widgets->UserNames = NEW mcFeUserNames(mcFeNames::NetworkUserNames, 0);
-#line 233
 	widgets->LogoScroll = NEW mcFeLogoScroll(mcFeNames::CentralLogoScroller, 25);
 	widgets->WindowMaster->Pop();
 	Base->Init();

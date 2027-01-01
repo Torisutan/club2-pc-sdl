@@ -1,4 +1,4 @@
-// The file name is from the exe (allocations). For the names see the header. #line gives an allocation its original line number.
+// The file name is from the exe (allocations). For the names see the header.
 #include "mceffects/swptx.h"
 
 #include "core/new.h"
@@ -21,7 +21,6 @@ mcSwPtx::mcSwPtx()
 // 0x00503150
 mcSwPtx *mcSwPtx::Create()
 {
-#line 48
 	return SWPTX = NEW mcSwPtx;
 }
 
@@ -66,7 +65,6 @@ swPtxSystemBase *mcSwPtx::Add(swPtxSystemBase *system)
 // 0x005032C0
 swPtxSystem *mcSwPtx::Add(const char *rule, int count)
 {
-#line 176
 	Systems[Count] = NEW swPtxSystem;
 	((swPtxSystem *)Systems[Count])->Init(rule, count);
 	return (swPtxSystem *)Systems[Count++];

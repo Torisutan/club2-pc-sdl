@@ -11,7 +11,6 @@
 #include <string.h>
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 HashTable swPtxBirthRule::Table(101);
 
@@ -45,7 +44,6 @@ void swPtxBirthRule::Release()
 void swPtxBirthRule::ComputeTiles()
 {
 	delete[] Tiles;
-#line 204
 	Tiles = NEW Vector2[Columns * Rows * 2];
 
 	float width = 1.0f / Columns;
@@ -242,7 +240,6 @@ swPtxBirthRule::swPtxBirthRule()
 	Tiles = 0;
 	ComputeKeys();
 
-#line 113
 	RadiusCallback = NEW datCallback((void (datBase::*)())&swPtxBirthRule::ComputeRadius, this);
 	ColorCallback = NEW datCallback((void (datBase::*)())&swPtxBirthRule::ComputeColor, this);
 	GravityCallback = NEW datCallback((void (datBase::*)())&swPtxBirthRule::ComputeGravity, this);
@@ -281,7 +278,6 @@ swPtxBirthRule *swPtxBirthRule::Get(const char *name, bool)
 		rule->RefCount++;
 		return rule;
 	}
-#line 282
 	rule = NEW swPtxBirthRule;
 	rule->Load(name);
 	rule->SetTexture(rule->TextureName, rule->Columns, rule->Rows);

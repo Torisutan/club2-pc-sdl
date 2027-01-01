@@ -44,7 +44,6 @@ void mcSurfaceSoundListEntry::FileIO(datParser &parser)
 // 0x0052C110
 void mcSurfaceSoundList::Create()
 {
-#line 70
 	Instance = NEW mcSurfaceSoundList;
 	Instance->Load(0);
 }
@@ -66,7 +65,6 @@ mcSurfaceSoundList::mcSurfaceSoundList()
 void mcSurfaceSoundList::Load(const char *variant)
 {
 	for (int i = 0; i < MaxSurfaces; i++) {
-#line 86
 		mcSurfaceSoundListEntry *entry = NEW mcSurfaceSoundListEntry;
 		bool loaded = false;
 		if (variant) {

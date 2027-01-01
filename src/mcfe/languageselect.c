@@ -19,7 +19,6 @@
 #include "ui/base.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // The number of the pictures in the big icons, among those of mainmenu.c.
 enum { PicturesLanguage = 65 };
@@ -205,10 +204,8 @@ void mcFeLanguageSelect::Update()
 // 0x00441BF0
 void mcFeLanguageSelect::CreateWidgets()
 {
-#line 35
 	mcFeLanguageSelectWidgets *items = Items = NEW mcFeLanguageSelectWidgets;
 	mcUiGroup::CreateWidgets();
-#line 40
 	items->FlowControl = NEW mcUiFlowControl;
 	mcUiFlowControl::SelectionGroup *group = NEW mcUiFlowControl::SelectionGroup(30, PicturesLanguage);
 	group->AddOption("one", 0, -1, 0, txtLanguage::ENGLISH, true);
@@ -217,7 +214,6 @@ void mcFeLanguageSelect::CreateWidgets()
 	group->AddOption("four", 0, -1, 0, txtLanguage::FRENCH, true);
 	group->AddOption("five", 0, -1, 0, txtLanguage::SPANISH, true);
 	items->FlowControl->SetFirstGroup(group);
-#line 49
 	items->List = NEW mcFeLanguageSelectListMenu(mcFeNames::LanguageSelectList, 0);
 	items->List->SetInput(Input);
 	items->List->AddLanguage(txtLanguage::ENGLISH, "English", 0);
@@ -225,7 +221,6 @@ void mcFeLanguageSelect::CreateWidgets()
 	items->List->AddLanguage(txtLanguage::ITALIAN, "Italiano", 0);
 	items->List->AddLanguage(txtLanguage::FRENCH, "Fran\xE7" "ais", 0);
 	items->List->AddLanguage(txtLanguage::SPANISH, "Espa\xF1ol", 0);
-#line 57
 	items->BigIcons = NEW mcFeBigIcons(mcFeNames::LanguageSelectBigIcons, 30);
 	items->BigIcons->AddPicture(PicturesLanguage, "ui_img_language_english", 0, txtLanguage::ENGLISH);
 	items->BigIcons->AddPicture(PicturesLanguage, "ui_img_language_german", 0, txtLanguage::GERMAN);

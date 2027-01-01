@@ -137,7 +137,6 @@ void mcShadowModel::FindOutline(const Vector3 &position)
 // 0x0050BD60
 void mcShadowModel::FindEdges()
 {
-#line 427 "mcshadow.cpp"
 	Edge *edges = NEW Edge[NumTriangles * 4];
 	int count = 0;
 	int i;
@@ -160,7 +159,6 @@ void mcShadowModel::FindEdges()
 	}
 	NumEdges = count;
 	count = 0;
-#line 473
 	bool *used = NEW bool[NumEdges];
 	for (i = 0; i < NumEdges; i++)
 		used[i] = false;
@@ -271,10 +269,8 @@ void mcShadowModel::Load(const char *name, bool neighbors)
 	t.GetLine(buffer, sizeof(buffer));
 	t.MatchToken("verts:");
 	NumVertices = t.GetInt();
-#line 565 "mcshadow.cpp"
 	Vertices = NEW Vector3[NumVertices];
 	if (neighbors)
-#line 568
 		Neighbors = NEW VertexNeighbors[NumVertices];
 	t.MatchToken("normals:");
 	t.GetLine(buffer, sizeof(buffer));
@@ -292,7 +288,6 @@ void mcShadowModel::Load(const char *name, bool neighbors)
 	int *adjuncts = (int *)_alloca(t.GetInt() * sizeof(int));
 	t.MatchToken("primitives:");
 	NumTriangles = t.GetInt();
-#line 595
 	Triangles = NEW Triangle[NumTriangles];
 	t.MatchToken("matrices:");
 	t.GetLine(buffer, sizeof(buffer));
@@ -332,7 +327,6 @@ void mcShadowModel::Load(const char *name, bool neighbors)
 	stream->Close();
 	ComputeNormals();
 	NumEdges = NumTriangles * 3;
-#line 699
 	Edges = NEW Edge[NumEdges];
 	FindEdges();
 }

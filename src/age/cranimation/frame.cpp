@@ -9,7 +9,6 @@
 #include <stdlib.h>
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // Sine for 512 steps of a full turn, and a quarter more for the cosine.
 enum { SineSteps = 512, SineCount = SineSteps + SineSteps / 4 + 1 };
@@ -65,7 +64,6 @@ void crAnimFrame::Init(int count)
 	}
 	Count = count;
 	Size = RoundUp(count);
-#line 66
 	Values = NEW short[Size];
 }
 

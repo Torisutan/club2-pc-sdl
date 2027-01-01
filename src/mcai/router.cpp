@@ -695,14 +695,12 @@ bool aiRouter::Load(datTagFile &file)
 		case TAG_CELLS:
 			LoadCells(file);
 			file.GetFile()->Read(&NumCellRoads, sizeof(NumCellRoads));
-#line 624
 			CellRoads = NEW unsigned short[NumCellRoads];
 			file.GetFile()->Read(CellRoads, NumCellRoads * sizeof(unsigned short));
 			break;
 		case TAG_NUM_ROADS:
 			file.GetFile()->Read(&NumRoads, sizeof(NumRoads));
 			if (NumRoads) {
-#line 633
 				NextRoads = NEW unsigned char *[NumRoads];
 				memset(NextRoads, 0, NumRoads * sizeof(unsigned char *));
 				nextRoads = (unsigned short *)_alloca(NumRoads * sizeof(unsigned short));
@@ -713,7 +711,6 @@ bool aiRouter::Load(datTagFile &file)
 			unsigned short count;
 			file.GetFile()->Read(&count, sizeof(count));
 			if (count == NumRoads) {
-#line 647
 				NextRoads[road] = NEW unsigned char[(count + 1) / 2];
 				file.GetFile()->Read(nextRoads, count * sizeof(unsigned short));
 				for (unsigned short i = 0; i < count; i++)

@@ -717,7 +717,6 @@ aiBrain::aiBrain(aiOpponent *opponent, aiPathGraph *pathGraph, aiShortcut *preRa
 	Hookman = -1;
 	PathGraph = pathGraph;
 	PreRacePath = preRacePath;
-#line 90
 	Idle = NEW aiStateIdle(this);
 	Race = NEW aiStateRace(this);
 	Shortcut = NEW aiStateShortcut(this, PreRacePath);

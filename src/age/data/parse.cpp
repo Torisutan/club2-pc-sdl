@@ -15,7 +15,6 @@
 
 int (*StringCompare)(const char *, const char *) = strcmp;	// our name; only used here
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // 0x005E2920
 datParser::datParser(const char *name)
@@ -49,7 +48,6 @@ datParserRecord::~datParserRecord()
 // 0x005E29B0
 datParserRecord &datParser::AddRecord(int type, const char *name, void *data, unsigned short count, datCallback *callback)
 {
-#line 80
 	datParserRecord *record = NEW datParserRecord;
 
 	int length = 0;
@@ -175,7 +173,6 @@ void datParser::Indent(datBaseTokenizer &tokenizer)
 // 0x005E2DB0
 datParser *datParser::AddParser(const char *name, datCallback *callback)
 {
-#line 73
 	datParser *parser = NEW datParser(name);
 	parser->Depth = Depth + 2;
 	AddRecord(datParserRecord::Parser, name, parser, 1, callback);

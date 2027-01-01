@@ -53,7 +53,6 @@ void mcLayerFrontEnd::Load()
 	STRINGTABLE.Load("mcstrings", LanguageID, 1, false);
 	mcFeInternet::Create();
 	AUDIOMGR->StartFrontEnd();
-#line 181
 	Hub = NEW mcFEHub;
 	Hub->Init();
 	if (names)

@@ -55,7 +55,6 @@ template <int Size> class aiSteerSphereRing {
 public:
 	aiSteerSphereRing()
 	{
-#line 23 "..\\mcai/steersource.h"
 		Spheres = NEW aiSteerSphere[Size];
 	}
 	~aiSteerSphereRing() { delete[] Spheres; }

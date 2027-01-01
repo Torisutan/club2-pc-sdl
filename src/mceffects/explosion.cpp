@@ -1,4 +1,4 @@
-// The file name is from the exe (allocations), all other names are ours. #line gives an allocation its original line number.
+// The file name is from the exe (allocations), all other names are ours.
 #include "mceffects/mceffects.h"
 
 #include "core/new.h"
@@ -402,7 +402,6 @@ void DrawExplosions()
 // 0x00509850
 mcExplosion::mcExplosion()
 {
-#line 1013
 	Unknown4C = NEW mcExplosionUnknown4C;
 	Particles = NEW mcExplosionParticles;
 	Glow = NEW mcExplosionGlow;
@@ -417,13 +416,11 @@ void LoadExplosions()
 	Stream *file = ASSETP->Open("tune/effects/expl", "raw", false, true);
 	file->Read(Palette, sizeof(Palette));
 	file->Close();
-#line 1049
 	Sound = NEW mcSoundFx3D;
 	Sound->Init(1, 0);
 	Sound->AddSound("impacts:explosion");
 	Sound->SetRadius(50.0f, 250.0f);
 	for (int i = 0; i < mcExplosion::MaxActive; i++) {
-#line 1056
 		Explosions[i] = NEW mcExplosion;
 		Explosions[i]->Init();
 	}

@@ -177,14 +177,12 @@ mcReplay::mcReplay()
 	}
 	Printf("replay using %d bytes\n", size);
 
-#line 89
 	Buffer = NEW char[size];
 	File.Data = Buffer;
 	File.Capacity = size;
 	File.Size = 0;
 	Seed = 0;
 	Unknown0C = 0;
-#line 98
 	Stream = NEW datMemStream;
 	Stream->Open(&File);
 	PausedByMenu = 0;

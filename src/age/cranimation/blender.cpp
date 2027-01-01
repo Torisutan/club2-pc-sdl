@@ -1,5 +1,4 @@
 // The file name is in the exe, next to the allocation.
-// #line gives the allocation its original line number, which the exe holds.
 #include "cranimation/blender.h"
 #include "cranimation/skeleton.h"
 #include "cranimation/skeldata.h"
@@ -12,7 +11,6 @@ crBlender::crBlender(crSkeleton *skeleton, int slotCount, int, bool autoPose)
 	Skeleton = skeleton;
 	Unknown0C = 0;
 	SlotCount = slotCount;
-#line 21
 	Slots = NEW crBlenderSlot[slotCount];
 	AutoPose = autoPose;
 	Updating = false;

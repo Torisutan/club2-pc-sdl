@@ -1,4 +1,4 @@
-// Names: see wheelptx.h. #line gives an allocation its original line number, which the exe holds.
+// Names: see wheelptx.h.
 #include "wheelptx.h"
 #include "sim.h"
 #include "wheel.h"
@@ -27,7 +27,6 @@ void vehWheelPtx::ConstructClass(const char *name)
 		return;
 
 	for (int i = 0; i < RuleCount; i++) {
-#line 37
 		asBirthRule *rule = NEW asBirthRule;
 		bool loaded = false;
 		if (name) {

@@ -5,7 +5,6 @@
 #include "vector/convert.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // 0x005DE2D0
 crSkeleton::~crSkeleton()
@@ -79,7 +78,6 @@ crSkeleton::crSkeleton(int count, bool keepPrevious)
 {
 	Data = 0;
 	Root = 0;
-#line 28
 	Bones = NEW crBone[count];
 	Globals = NEW Matrix34[count];
 	PreviousGlobals = keepPrevious ? NEW Matrix34[count] : 0;

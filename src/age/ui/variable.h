@@ -28,7 +28,6 @@ class uiIntegerEventData : public uiValueEventData {
 public:
 	uiIntegerEventData() { Value = 0; }
 
-#line 52 "..\\ui/variable.h"
 	virtual datRef<uiEventData> New() { return NEW uiIntegerEventData; }
 	virtual const char *GetClassName() { return "IntegerEventData"; }
 	virtual bool IsClass(const char *name) { if (!strcmp("IntegerEventData", name)) return true; return uiValueEventData::IsClass(name); }
@@ -53,7 +52,6 @@ public:
 	uiStringEventData() { Value = ""; }
 
 	// The original makes the wrong class here.
-#line 75 "..\\ui/variable.h"
 	virtual datRef<uiEventData> New() { return NEW uiIntegerEventData; }
 	virtual const char *GetClassName() { return "ASCIIStringEventData"; }
 	virtual bool IsClass(const char *name) { if (!strcmp("ASCIIStringEventData", name)) return true; return uiValueEventData::IsClass(name); }

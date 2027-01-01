@@ -545,7 +545,6 @@ mcRain::mcRain()
 	if (!strcmp(CurrentRace.GetWeatherName(), "rainy")) {
 		Active = true;
 		BANKMGR->Load("rain", sndBank::Samples, false, false);
-#line 500
 		Sound = NEW sndControl("rain:rain");
 		Sound->SetGroup(AUDIOMGR->AmbientGroup);
 	}

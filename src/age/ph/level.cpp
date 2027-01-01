@@ -32,7 +32,6 @@ phLevel::phLevel()
 // 0x00580650
 void phLevel::Init()
 {
-#line 77
 	CulledActive = NEW unsigned short[MaxCulledActive];
 	CulledInactive = NEW unsigned short[MaxCulledInactive];
 	CulledStatic = NEW unsigned short[MaxCulledStatic];

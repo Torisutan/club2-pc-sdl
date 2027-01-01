@@ -107,7 +107,6 @@ struct mcRaceWay {
 	mcRaceWay() { NumSteps = 0; Steps = 0; }
 	~mcRaceWay() { NumSteps = 0; delete[] Steps; }
 
-#line 195 "e:\\source\\mc2\\mc2\\src\\mcraceed\\raceeditor.h"
 	void Create(int count) { Steps = NEW mcRaceStep[count]; }
 
 	unsigned short NumSteps;                             // +0x00

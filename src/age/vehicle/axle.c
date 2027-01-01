@@ -45,7 +45,6 @@ void vehAxle::Init(vehSim *carSim, const char *baseName, const char *pivotName, 
 
 	Matrix34 pivot;
 	if (GetPivot(pivot, baseName, pivotName)) {
-#line 47
 		AxlePivot = NEW Matrix34;
 		AxlePivot->Set(pivot);
 	} else {

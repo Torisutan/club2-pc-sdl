@@ -18,11 +18,9 @@ int sndSong::GetCount()
 	return Count;
 }
 
-// #line gives an allocation its original line number, which the exe holds.
 // 0x005D8910
 void sndSong::Init(int count)
 {
-#line 21
 	Songs = NEW sndSong[count];
 	Count = count;
 }

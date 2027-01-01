@@ -378,7 +378,6 @@ void mcCityModel::AddToEnvMap()
 mcCityModelType::mcCityModelType()
 {
 	if (!CurrentRace.UseResources) {
-#line 744
 		Data = NEW mcCityModelData;
 	}
 	Manager = mcCityModelManager::GetInstance();
@@ -408,7 +407,6 @@ mcCullableType *mcCityModelManager::Get(const char *folder, const char *name, co
 {
 	mcCullableType *type = Find(name);
 	if (!type) {
-#line 98
 		type = NEW mcCityModelType;
 		Load(type, folder, name, extension);
 	}

@@ -479,7 +479,6 @@ void phLevelSimple::AllocRooms()
 {
 	NumWorldRooms = (MaxRoomX - MinRoomX + 1) * (MaxRoomZ - MinRoomZ + 1);
 	NumRooms = NumWorldRooms + NumSpecialRooms;
-#line 459
 	Rooms = NEW phLevelRoom[NumRooms];
 }
 
@@ -1620,7 +1619,6 @@ void phLevelSimple::Init()
 	phLevel::Init();
 	AllocRooms();
 	MaxObjects = MaxFixed + MaxStatic + MaxInactive + MaxActive;
-#line 322
 	States = NEW unsigned char[MaxObjects];
 	Indices = NEW unsigned short[MaxObjects];
 	FreeIndices = NEW unsigned short[MaxObjects];

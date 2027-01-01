@@ -1,4 +1,3 @@
-// #line gives an allocation its original line number, which the exe holds.
 #include "mcgame/opponenticon.h"
 #include "core/new.h"
 #include "data/parser.h"
@@ -11,7 +10,6 @@ mcIconGlobal *ICONGLOBAL;
 void CreateOpponentIcon()
 {
 	if (!ICONGLOBAL) {
-#line 26
 		ICONGLOBAL = NEW mcIconGlobal;
 	}
 }

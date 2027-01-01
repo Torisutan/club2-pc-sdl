@@ -56,7 +56,6 @@ void phContactMgr::Resize()
 	HashSize *= 2;
 	MaxContacts *= 2;
 	phContact *oldContacts = Contacts;
-#line 160
 	Contacts = NEW phContact[MaxContacts];
 	ClearContactList();
 	for (int i = 0; i < oldNumContacts; i++) {
@@ -212,7 +211,6 @@ void phContactMgr::HeldContactResize()
 	int oldMax = MaxHeldContacts;
 	phHeldContact *old = HeldContacts;
 	MaxHeldContacts *= 2;
-#line 853
 	HeldContacts = NEW phHeldContact[MaxHeldContacts];
 	ClearHeldContactTable();
 	for (int i = 0; i < oldMax; i++) {
@@ -496,10 +494,8 @@ phContactMgr::phContactMgr()
 {
 	HashSize = 200;
 	MaxContacts = 400;
-#line 44
 	Contacts = NEW phContact[MaxContacts];
 	MaxHeldContacts = 30;
-#line 47
 	HeldContacts = NEW phHeldContact[MaxHeldContacts];
 	Reset();
 }

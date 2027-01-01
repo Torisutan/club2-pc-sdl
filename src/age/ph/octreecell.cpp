@@ -80,17 +80,14 @@ inline void phOctreeCell::GetChildBox(int child, Vector3 &childMin, Vector3 &chi
 // 0x0059E670
 void phOctreeCell::CreateBuffers(int maxPolys, int maxEdges, int maxVerts)
 {
-#line 366
 	Polys = NEW unsigned short[maxPolys];
 	PolyBits = NEW unsigned char[(maxPolys + 7) / 8];
 	MaxPolys = maxPolys;
 	NumPolysFound = 0;
-#line 371
 	Edges = NEW unsigned short[maxEdges];
 	EdgeBits = NEW unsigned char[(maxEdges + 7) / 8];
 	MaxEdges = maxEdges;
 	NumEdges = 0;
-#line 376
 	Verts = NEW unsigned short[maxVerts];
 	VertBits = NEW unsigned char[(maxVerts + 7) / 8];
 	MaxVerts = maxVerts;
@@ -163,7 +160,6 @@ void phOctreeCell::SaveASCII(datBaseTokenizer &tokenizer) const
 // 0x0059E930
 void phOctreeCell::Split()
 {
-#line 1923
 	Children = NEW phOctreeCell[8];
 }
 

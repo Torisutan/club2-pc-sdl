@@ -1,4 +1,4 @@
-// Names: see carsim.h. #line gives an allocation its original line number, which the exe holds.
+// Names: see carsim.h.
 #include "mcgame/carsim.h"
 #include "core/new.h"
 #include "data/parser.h"
@@ -34,7 +34,6 @@ void carSSTurbo::Init(int player, mcCar *car, const char *name)
 {
 	Player = player;
 	Car = car;
-#line 110
 	Effect = NEW mcSlipstreamEffect;
 	Effect->Init(car->GetSim());
 	Effect->LoadModels(name);

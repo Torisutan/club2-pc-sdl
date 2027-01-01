@@ -37,7 +37,6 @@ bool GetPivot(const char *dir, Matrix34 &pivot, const char *baseName, const char
 	Stream *stream = ASSETP->Open(dir, name, "mtx", true, true);
 	if (stream) {
 		stream->Read(&pivot, sizeof(pivot));
-#line 61
 		Matrix34 *copy = NEW Matrix34;
 		memcpy(copy, &pivot, sizeof(pivot));
 		PivotHash.Insert(name, copy);

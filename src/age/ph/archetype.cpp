@@ -362,13 +362,10 @@ phArchetype *phArchetype::Create(int type)
 {
 	switch (type) {
 	case ARCHETYPE:
-#line 97
 		return NEW phArchetype;
 	case ARCHETYPE_PHYS:
-#line 101
 		return NEW phArchetypePhys;
 	case ARCHETYPE_DAMP:
-#line 105
 		return NEW phArchetypeDamp;
 	}
 	return 0;
@@ -385,13 +382,10 @@ phArchetype *phArchetype::CreateOfType(datBaseTokenizer &tokenizer)
 	}
 	tokenizer.GetDelimiter("type:");
 	if (tokenizer.CheckIToken(TypeNames[ARCHETYPE]))
-#line 132
 		return NEW phArchetype;
 	if (tokenizer.CheckIToken(TypeNames[ARCHETYPE_PHYS]))
-#line 136
 		return NEW phArchetypePhys;
 	if (tokenizer.CheckIToken(TypeNames[ARCHETYPE_DAMP]))
-#line 140
 		return NEW phArchetypeDamp;
 	return 0;
 }

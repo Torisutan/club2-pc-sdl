@@ -11,7 +11,6 @@
 #include "ui/text.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 class mcFeHelpPopupWidgets : public datRefCount {
 public:
@@ -51,7 +50,6 @@ mcFeHelpPopup::mcFeHelpPopup(const char *name, int priority)
 	: mcUiGroup(name, priority, 0), MsgFadeDuration(0.5f), OpenSound(0), FadeEnd(0.0f), Shown(true), Text(0)
 {
 	Exists = true;
-#line 35
 	OpenSound = NEW sndControl("ui:accept");
 	OpenSound->SetGroup(AUDIOMGR->PauseGroup);
 }
@@ -131,10 +129,8 @@ void mcFeHelpPopup::Update()
 // 0x0043FEC0
 void mcFeHelpPopup::CreateWidgets()
 {
-#line 52
 	mcFeHelpPopupWidgets *items = Items = NEW mcFeHelpPopupWidgets;
 	mcUiGroup::CreateWidgets();
-#line 56
 	items->Text = NEW uiDynamicText("HelpPopupText", 100, 100, 0, "", 400, 0);
 	items->Text->SetFont("navigator_largest");
 	items->Text->SetActive(false);

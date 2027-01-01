@@ -519,7 +519,6 @@ void aiCopHelicopter::UpdateTarget()
 // 0x004AF010
 aiCopHelicopter::aiCopHelicopter()
 {
-#line 108 "copheli.cpp"
 	Ambient = NEW aiHelicopterAmbient;
 	Path = NEW mcControlledPath;
 	Reset();
@@ -539,7 +538,6 @@ aiCopHelicopter::aiCopHelicopter()
 	BeamColor.Set(0.52f, 0.6f, 1.0f, 0.26f);
 	GroundColor.Set(0.52f, 0.6f, 1.0f, 1.0f);
 	BANKMGR->Load("helicopter", sndBank::Samples, false, false);
-#line 135
 	Sound = NEW snd3DControl("helicopter:helicopter");
 	Sound->SetGroup(AUDIOMGR->TrafficGroup);
 	Sound->SetRadius(80.0f, 240.0f);

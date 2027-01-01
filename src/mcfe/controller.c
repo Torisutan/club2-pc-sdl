@@ -7,7 +7,6 @@
 #include "ui/text.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 class mcFeControllerWidgets : public datRefCount {
 public:
@@ -246,13 +245,11 @@ void mcFeController::Update()
 // 0x0044B0C0
 void mcFeController::CreateWidgets()
 {
-#line 337
 	Items = NEW mcFeControllerWidgets;
 	mcFeControllerWidgets *items = Items;
 	for (int i = 0; i < ButtonCount; i++) {
 		char name[100];
 		formatf(name, sizeof(name), "button_%s", ButtonNames[i]);
-#line 343
 		items->Texts[i] = NEW uiTranslatedText(name, 0, 0, 0, 0, 0);
 		Fades[i].SetTiming(&ButtonAnim);
 	}

@@ -219,11 +219,9 @@ mcPopupMgr::mcPopupMgr(int count)
 	HeadingColor.Set(0.0f, 0.0f, 0.0f, 1.0f);
 	Scale.Set(1.0f, 1.0f);
 	Count = count;
-#line 43
 	mcPopup *last = NEW mcPopup;
 	FreeList = last;
 	for (int i = 1; i < count; i++) {
-#line 49
 		mcPopup *popup = NEW mcPopup;
 		popup->Previous = last;
 		last->Next = popup;
@@ -238,7 +236,6 @@ mcPopupMgr::mcPopupMgr(int count)
 // 0x00498BF0
 mcPopupMgr *mcPopupMgr::Create(int count)
 {
-#line 23
 	POPUPMGR = NEW mcPopupMgr(count);
 	return POPUPMGR;
 }

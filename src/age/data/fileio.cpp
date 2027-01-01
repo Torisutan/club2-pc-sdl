@@ -6,7 +6,6 @@
 #include "data/string.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // 0x005E32B0
 parFileIO::~parFileIO()
@@ -49,7 +48,6 @@ void parFileIO::SetName(const char *name)
 {
 	if (Name)
 		delete[] Name;
-#line 135
 	Name = StringDuplicate(name, __FILE__, __LINE__);
 }
 

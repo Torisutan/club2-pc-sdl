@@ -13,12 +13,10 @@
 #include <string.h>
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // 0x0044BD20
 mcUiFlowControl::mcUiFlowControl() : CurrentPath(0), LastPath(0), Depth(0)
 {
-#line 19
 	CurrentPath = NEW Path;
 	LastPath = NEW Path;
 }
@@ -515,7 +513,6 @@ mcUiFlowControl::SelectionGroup::Item &mcUiFlowControl::SelectionGroup::AddOptio
 	datRef<SelectionGroup> group, int picture, bool help)
 {
 	datRef<SelectionOption> option;
-#line 603
 	option = NEW SelectionOption(text);
 	if (icon)
 		option->SetIcon(icon);
@@ -534,7 +531,6 @@ mcUiFlowControl::SelectionGroup::Item &mcUiFlowControl::SelectionGroup::AddOptio
 	datRef<SelectionGroup> group, int picture, const char *help)
 {
 	datRef<SelectionOption> option;
-#line 639
 	option = NEW SelectionOption(0);
 	option->SetText(text, true);
 	if (icon)

@@ -17,12 +17,10 @@ datResourceType *datResourceType::First;
 datResourceHeader *datResourceHeader::Loaded[Slots];
 datResourceNames *datResourceNames::First;
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // 0x00614AD0
 void *datResourceLoader::FUN_00614ad0(int size)
 {
-#line 214
 	return AllocateAligned(size, 64, __FILE__, __LINE__);
 }
 
@@ -103,7 +101,6 @@ int datResourceHeader::FUN_00614cf0(const void *resource)
 // 0x00614D20
 datResourceNames *datResourceNames::FUN_00614d20(datResourceHeader *header, Stream *stream)
 {
-#line 425
 	datResourceNames *names = (datResourceNames *)NEW char[stream->Size()];
 	stream->Read(names, stream->Size());
 	for (int i = 0; i < names->Count; i++)

@@ -69,7 +69,6 @@ mcTrainManager::~mcTrainManager()
 // 0x004E95C0
 void mcTrainManager::Create()
 {
-#line 18
 	TRAINMGR = NEW mcTrainManager;
 	mcTrainTypeManager::Acquire();
 }

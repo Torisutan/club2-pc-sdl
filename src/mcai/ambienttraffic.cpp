@@ -714,7 +714,6 @@ bool aiAmbientTraffic::LoadTypes(const char *city)
 	if (count > 0) {
 		Types.SetCount(count);
 		for (int i = 0; i < GetNumTypes(); i++) {
-#line 0x353
 			Types[i] = NEW aiAmbientVehicleType;
 			GetType(i)->Load(Table.GetEntry(i)->Name, Table.GetEntry(i)->Count);
 			NumVehicles += Table.GetEntry(i)->Count;
@@ -723,7 +722,6 @@ bool aiAmbientTraffic::LoadTypes(const char *city)
 	}
 	if (count < 1) {
 		Types.SetCount(1);
-#line 0x365
 		Types[0] = NEW aiAmbientVehicleType;
 		GetType(0)->Load("va_accord_l", 300);
 		NumVehicles = 300;
@@ -951,7 +949,6 @@ bool aiAmbientTraffic::Load(const char *city, int)
 	}
 	if (RAILNETWORK->NumRails) {
 		if (NumVehicles)
-#line 0x324
 			Vehicles = NEW aiAmbientVehicle[NumVehicles];
 		int number = 0;
 		int type = 0;
@@ -1140,7 +1137,6 @@ aiAmbientTraffic::aiAmbientTraffic()
 	NumActive = 0;
 	Unknown80 = 2;
 	Unknown81 = 0;
-#line 0x1cf
 	MergeMgr = NEW aiMergeMgr;
 	Unknown84 = 0;
 	Unknown88 = 20;
@@ -1178,7 +1174,6 @@ void aiRaceVehiclePool::Init(int count, aiAmbientTable *table, atArray<aiAmbient
 	Destroy();
 	Types = 0;
 	if (count > 0) {
-#line 0x11c
 		Vehicles = NEW atArray<aiAmbientVehicle>;
 		Vehicles->Resize(count);
 		Types = types;
@@ -1208,7 +1203,6 @@ int aiRaceVehiclePool::Add(aiRaceVehicle *raceVehicle, const mcControlledAmbient
 // 0x004E9070
 aiAmbientTraffic *aiAmbientTraffic::Create()
 {
-#line 0x188
 	TRAFFIC = NEW aiAmbientTraffic;
 	return TRAFFIC;
 }

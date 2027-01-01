@@ -6,7 +6,6 @@
 #include <string.h>
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // The values of one option. The names of this struct and its members are ours.
 struct datArgValues {
@@ -30,7 +29,6 @@ void datArgParser::Init(int argc, char **argv)
 	while (Argv && i < argc) {
 		if (argv[i][0] == CMD_OPTION_PREFIX && !ArgHash.Access(argv[i] + 1)) {
 			char *equals = strchr(argv[i], '=');
-#line 88
 			datArgValues *option = NEW datArgValues;
 			option->Count = equals != 0;
 
@@ -50,7 +48,6 @@ void datArgParser::Init(int argc, char **argv)
 			}
 
 			int first = equals == 0;
-#line 113
 			option->Values = NEW char *[option->Count];
 			for (unsigned int j = 0; j < option->Count; j++)
 				option->Values[j] = StringDuplicate(argv[i + first + j], __FILE__, __LINE__);
@@ -73,7 +70,6 @@ void datArgParser::RestoreFromArchive(char *archive)
 		s++;
 	if (*s) {
 		*s = 0;
-#line 211
 		Argv = NEW char *[1];
 		char *program = NEW char[strlen(archive) + 1];
 		strcpy(program, archive);
@@ -96,7 +92,6 @@ void datArgParser::RestoreFromArchive(char *archive)
 			if (ArgHash.Access(name)) {
 				s = end;
 			} else {
-#line 249
 				datArgValues *option = NEW datArgValues;
 				option->Count = 0;
 				s = end;
@@ -109,7 +104,6 @@ void datArgParser::RestoreFromArchive(char *archive)
 				}
 				ArgHash.Insert(name, option);
 
-#line 273
 				option->Values = NEW char *[option->Count];
 				for (unsigned int i = 0; i < option->Count; i++) {
 					char *value = end;
@@ -117,7 +111,6 @@ void datArgParser::RestoreFromArchive(char *archive)
 						end++;
 					if (*end)
 						*end++ = 0;
-#line 285
 					option->Values[i] = StringDuplicate(value, __FILE__, __LINE__);
 				}
 			}

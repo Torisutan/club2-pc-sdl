@@ -229,7 +229,6 @@ gfxCPVChannel *gfxCPVChannel::Load(const char *dir, const char *name, const gfxM
 		first = block;
 		file->ReadInt(block->Colors, count);
 	}
-#line 1630
 	gfxCPVChannel *channel = NEW gfxCPVChannel;
 	char *data;
 	gfxCpvBuffer->Lock(0, 0, (void **)&data, 0);
@@ -319,35 +318,28 @@ bool gfxModel::Read(datBaseTokenizer &t, unsigned int flags, unsigned int fvf, b
 	Ps2BoneCount = BoneCount;
 
 	EnterStringHeap();
-#line 746
 	Vector3 *vertices = NEW Vector3[vertexCount];
 	Vector4 color;
 	for (int i = 0; i < vertexCount; i++)
 		t.MatchVector("v", vertices[i]);
-#line 750
 	Vector3 *normals = NEW Vector3[normalCount];
 	for (int i = 0; i < normalCount; i++)
 		t.MatchVector("n", normals[i]);
-#line 754
 	unsigned int *colors = NEW unsigned int[colorCount];
 	for (int i = 0; i < colorCount; i++) {
 		t.MatchVector("c", color);
 		colors[i] = PackColor(color);
 	}
-#line 769
 	Vector2 *tex1s = NEW Vector2[tex1Count];
 	for (int i = 0; i < tex1Count; i++)
 		t.MatchVector("t1", tex1s[i]);
-#line 773
 	Vector2 *tex2s = NEW Vector2[tex2Count];
 	for (int i = 0; i < tex2Count; i++)
 		t.MatchVector("t2", tex2s[i]);
 	LeaveStringHeap();
 
-#line 780
 	Shaders = flags & NoShaders ? 0 : NEW gfxShader *[ShaderCount];
 	EnterStringHeap();
-#line 783
 	int *packetCounts = NEW int[ShaderCount];
 	int *drawOrders = NEW int[ShaderCount];
 	LeaveStringHeap();
@@ -463,7 +455,6 @@ bool gfxModel::Read(datBaseTokenizer &t, unsigned int flags, unsigned int fvf, b
 		t.GetDelimiter("}");
 	}
 
-#line 914
 	Geometries = NEW gfxGeometry *[ShaderCount];
 	if (fvf & D3DFVF_POSITION_MASK_LOW)
 		ComputeSphere(vertices, vertexCount, Sphere);
@@ -612,7 +603,6 @@ gfxModel *CreateModel(const char *dir, const char *name, unsigned int flags, uns
 // 0x005F3CB0
 gfxModel *CreateModel(const char *dir, const char *name, unsigned int flags, unsigned int fvf)
 {
-#line 1255
 	gfxModel *model = NEW gfxModel;
 	gfxShaderLoader loader;
 	if (model->Load(dir, name, flags, fvf, &loader))

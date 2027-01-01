@@ -9,7 +9,6 @@
 #include "text/stringtable.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 int uiBase::NextNumber = 1;                              // 0x00673DF8
 uiBase *uiBase::Instance;                                // 0x006C5108
@@ -253,12 +252,10 @@ uiBase::uiBase(const char *name)
 	char masterName[100];
 	formatf(masterName, sizeof(masterName), "%s%s-GlobalMaster", Name->Get()[0] == '~' ? "" : "~", Name->Get());
 	RefCount++;
-#line 43
 	GlobalMaster = NEW uiMaster(masterName, 0, false);
 	RefCount--;
 	StringTable[0] = '\0';
 	NextNumber = 1;
-#line 49
 	LanguageData = NEW uiLanguageEventData;
 	if (!STRINGTABLE.IsInitialized()) {
 		STRINGTABLE.Init();

@@ -813,7 +813,6 @@ void mcMP3Playlist::Add(const char *file, const char *title)
 		Titles.Append(atWString(title));
 		Count++;
 	} else {
-#line 1642
 		char *copy = StringDuplicate(file, __FILE__, __LINE__);
 		char *name = strrchr(copy, '\\');
 		char *slash = strrchr(copy, '/');
@@ -835,7 +834,6 @@ void mcMP3Playlist::Add(const char *file, const char *title)
 // 0x0052FA20
 void mcMusic::AddUserPlaylist(const char *fileName)
 {
-#line 815
 	mcMP3Playlist *playlist = NEW mcMP3Playlist;
 	playlist->Load(fileName);
 
@@ -862,7 +860,6 @@ void mcMusic::AddUserPlaylist(const char *fileName)
 void mcMusic::AddUserSong(const char *fileName)
 {
 	if (!LooseSongs) {
-#line 846
 		LooseSongs = NEW mcMP3Playlist;
 		UserPlaylistNames.Append(atWString("MP3"));
 		UserPlaylists.Append(LooseSongs);
@@ -943,7 +940,6 @@ void mcMusic::LoadRace()
 	SongStarted = false;
 	bool career = GameMode == MODE_CAREER;
 	sndBank *bank = BANKMGR->Add("stream", sndBank::Streams);
-#line 165
 	CruisePlaylist = NEW mcPlaylist;
 	RaceMusicPlaylist = 0;
 	RaceOverPlaylist = 0;
@@ -960,7 +956,6 @@ void mcMusic::LoadRace()
 		int i;
 		for (i = 0; i < opponents; i++) {
 			formatf(name, sizeof(name), "%s/follow_music", race->FUN_004857f0(i));
-#line 184
 			FollowPlaylists[i] = NEW mcPlaylist;
 			if (!FollowPlaylists[i]->Load(name)) {
 				delete FollowPlaylists[i];
@@ -984,7 +979,6 @@ void mcMusic::LoadRace()
 	default:
 		if (career) {
 			formatf(name, sizeof(name), "%s_music", CurrentRace.RaceName);
-#line 224
 			RaceMusicPlaylist = NEW mcPlaylist;
 			RaceMusicPlaylist->Load(name);
 			if (!RaceMusicPlaylist->GetCount() && opponents) {
@@ -1004,7 +998,6 @@ void mcMusic::LoadRace()
 			}
 		}
 		formatf(name, sizeof(name), "%s_raceover_music", CityNames[city]);
-#line 273
 		RaceOverPlaylist = NEW mcPlaylist;
 		if (!RaceOverPlaylist->Load(name)) {
 			delete RaceOverPlaylist;
@@ -1029,7 +1022,6 @@ void mcMusic::LoadRace()
 		lastCity = 2;
 	CityPlaylists.SetCount(lastCity + 1);
 	for (int i = 0; i < lastCity + 1; i++) {
-#line 305
 		CityPlaylists[i] = NEW mcPlaylist;
 		if (i < lastCity || AllCitiesOpen == 1) {
 			formatf(name, sizeof(name), "%s_music", CityNames[i]);
@@ -1054,7 +1046,6 @@ void mcMusic::LoadRace()
 
 	ASSETP->EnumFiles(".\\userdata\\mp3", AddUserFile, this, true);
 
-#line 366
 	AllSongs = NEW mcPlaylist;
 	for (int k = 0; k < CityPlaylists.GetCount(); k++)
 		AllSongs->AddAll(CityPlaylists[k]);
@@ -1073,7 +1064,6 @@ void mcMusic::LoadRace()
 		RacePlaylist = CityPlaylists[PlaylistNumber - 2];
 	Playlist = RacePlaylist;
 
-#line 400
 	RaceControl = NEW sndControl;
 	RaceControl->SetGroup(Group);
 	Control = RaceControl;

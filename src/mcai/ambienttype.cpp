@@ -388,7 +388,6 @@ void aiAmbientVehicleType::Load(short count)
 	LoadModels();
 
 	const int maxTextures = 8;
-#line 536
 	Textures = NEW gfxTexture *[maxTextures];
 	unsigned char numTextures;
 	for (numTextures = 0; numTextures < maxTextures; numTextures++) {
@@ -491,7 +490,6 @@ void aiAmbientVehicleType::Load(short count)
 	if (Kind == KIND_18WHEELER) {
 		// Each truck has its own, because the bound moves with the trailer.
 		NumArchetypes = count + 10;
-#line 705
 		Archetypes = NEW phArchetype *[NumArchetypes];
 		formatf(name, sizeof(name), "%s_BOUND", Name);
 		Archetypes[0] = phArchetypeMgr::GetInstance()->GetArchetype(name, true, 0, phArchetype::ARCHETYPE_PHYS);
@@ -502,11 +500,9 @@ void aiAmbientVehicleType::Load(short count)
 			phBound *copy;
 			switch (bound->GetType()) {
 			case phBound::BOX:
-#line 723
 				copy = NEW phBoundBox;
 				break;
 			case phBound::COMPOSITE:
-#line 727
 				copy = NEW phBoundComposite(static_cast<phBoundComposite *>(bound)->GetNumBounds());
 				break;
 			default:
@@ -521,7 +517,6 @@ void aiAmbientVehicleType::Load(short count)
 		}
 	} else {
 		NumArchetypes = 1;
-#line 749
 		Archetypes = NEW phArchetype *[1];
 		formatf(name, sizeof(name), "%s_BOUND", Name);
 		Archetypes[0] = phArchetypeMgr::GetInstance()->GetArchetype(name, true, 0, phArchetype::ARCHETYPE_PHYS);
@@ -568,7 +563,6 @@ void aiAmbientVehicleType::Load(short count)
 		}
 	}
 	InitPhysics();
-#line 819
 	ImpactSound = NEW mcImpactSound(true);
 	ImpactSound->Init();
 	Ps2PositionBits = quality;

@@ -48,11 +48,9 @@ bool sndStream::FindFile(const char *name, unsigned int *start, unsigned int *si
 	return found;
 }
 
-// #line gives an allocation its original line number, which the exe holds.
 // 0x005D80E0
 void sndStream::Init(int count)
 {
-#line 326
 	Streams = NEW sndStream[count];
 	Count = count;
 	Unknown6D09F0 = 0;

@@ -5,7 +5,6 @@
 #include "core/new.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 class mcFeNetErrorMessageWidgets : public datRefCount {
 public:
@@ -57,10 +56,8 @@ mcFeNetErrorMessage::~mcFeNetErrorMessage()
 // 0x0043F850
 void mcFeNetErrorMessage::CreateWidgets()
 {
-#line 22
 	mcFeNetErrorMessageWidgets *items = Items = NEW mcFeNetErrorMessageWidgets;
 	mcUiGroup::CreateWidgets();
-#line 26
 	items->MsgBox = NEW mcFeMsgBox("NetErrorMsgBox", -100);
 	items->MsgBox->AddReceiver(this, mcFeMsgBoxClosed, &uiWidget::ReceiveEvent);
 }

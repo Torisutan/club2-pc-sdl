@@ -8,7 +8,6 @@
 // A table in a text file, with commas between the columns. The first line has the names of the columns.
 class parCsvFile {
 public:
-#line 10 "../../../age/src\\parse/csv.h"
 	parCsvFile() { MaxColumns = 22; LineSize = 512; Data = 0; Columns = 0; Rows = 0; Names = NEW char *[MaxColumns]; }
 	~parCsvFile() { Kill(); }
 

@@ -194,7 +194,6 @@ FeedRoadManager::FeedRoadManager(int kind) : Unknown10(0)
 {
 	Kind = kind;
 	NumPlayers = 0;
-#line 23
 	Views = NEW aiFeedView[MaxPlayers];
 	Reset();
 	for (int i = 0; i < NumLists; i++)

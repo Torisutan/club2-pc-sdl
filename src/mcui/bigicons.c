@@ -18,7 +18,6 @@
 #include <algorithm>
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // 0x00465AF0
 mcUiBigIcons::~mcUiBigIcons()
@@ -29,7 +28,6 @@ mcUiBigIcons::~mcUiBigIcons()
 // 0x00465B50
 void mcUiBigIcons::Init()
 {
-#line 33
 	DissolveSound = NEW sndControl("ui:screen_dissolve");
 	DissolveSound->SetGroup(AUDIOMGR->PauseGroup);
 }

@@ -88,7 +88,6 @@ void vehEngine::Init(vehSim *carSim, const char *baseName, const char *pivotName
 	Matrix34 pivot;
 	if (baseName && pivotName && GetPivot(pivot, baseName, pivotName)) {
 		if (!EngineVisualMatrixRef) {
-#line 97
 			EngineVisualMatrixRef = NEW Matrix34;
 			EngineVisualMatrixPtr = NEW Matrix34;
 		}

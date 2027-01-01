@@ -260,7 +260,6 @@ void aiAmbientVehicleSounds::SetVehicle(aiObstacle *vehicle)
 
 	const char *name = type->SoundHornLoop;
 	if (*name) {
-#line 0x1da
 		Horn = NEW snd3DControl(name);
 		Horn->SetRadius(type->GetSoundHornInnerRadius(), type->GetSoundHornOuterRadius());
 		Horn->SetVolume(type->GetSoundHornVolume());
@@ -273,7 +272,6 @@ void aiAmbientVehicleSounds::SetVehicle(aiObstacle *vehicle)
 
 	name = type->SoundDrive;
 	if (*name) {
-#line 0x1e9
 		Drive = NEW snd3DControl(name);
 		Drive->SetRadius(type->GetSoundDriveInnerRadius(), type->GetSoundDriveOuterRadius());
 		Drive->SetVolume(type->GetSoundDriveVolume());
@@ -286,7 +284,6 @@ void aiAmbientVehicleSounds::SetVehicle(aiObstacle *vehicle)
 	name = "surfaces:skid_pavement_1";
 	if (LocalRandom.irand() & 1)
 		name = "surfaces:skid_pavement_2";
-#line 0x1fa
 	Skid = NEW snd3DControl(name);
 	Skid->SetRadius(type->GetSoundDriveInnerRadius(), type->GetSoundDriveOuterRadius());
 	Skid->SetVolume(type->GetSoundDriveVolume());
@@ -295,7 +292,6 @@ void aiAmbientVehicleSounds::SetVehicle(aiObstacle *vehicle)
 
 	name = type->SoundSpecial1;
 	if (*name) {
-#line 0x208
 		Special1 = NEW snd3DControl(name);
 		Special1->SetRadius(type->GetSoundHornInnerRadius(), type->GetSoundHornOuterRadius());
 		Special1->SetVolume(type->GetSoundSpecialVolume());
@@ -306,7 +302,6 @@ void aiAmbientVehicleSounds::SetVehicle(aiObstacle *vehicle)
 
 	name = type->SoundSpecial2;
 	if (*name) {
-#line 0x215
 		Special2 = NEW snd3DControl(name);
 		Special2->SetRadius(type->GetSoundHornInnerRadius(), type->GetSoundHornOuterRadius());
 		Special2->SetVolume(type->GetSoundSpecialVolume());
@@ -507,7 +502,6 @@ aiAmbientAudio::aiAmbientAudio()
 	Background = 0;
 	BackgroundFade = 0.0f;
 	BackgroundVolume = 0.5f;
-#line 0x27b
 	Siren = NEW mcSirenSound(CurrentRace.City);
 	Siren->Init(AUDIOMGR->TrafficGroup);
 	Siren->SetDoppler(false);
@@ -517,6 +511,5 @@ aiAmbientAudio::aiAmbientAudio()
 // 0x004F3240
 void aiAmbientAudio::Create()
 {
-#line 599
 	AMBIENTAUDIO = NEW aiAmbientAudio;
 }

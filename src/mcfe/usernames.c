@@ -12,7 +12,6 @@
 #include "ui/base.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 class mcFeUserNamesWidgets : public datRefCount {
 public:
@@ -102,17 +101,13 @@ void mcFeUserNames::UpdatePerimeter()
 // 0x0043CDA0
 void mcFeUserNames::CreateWidgets()
 {
-#line 135
 	mcFeUserNamesWidgets *items = Items = NEW mcFeUserNamesWidgets;
 	mcUiGroup::CreateWidgets();
-#line 147
 	items->Heading = NEW mcFeHeading("Network_UserNames_Heading", "NetUserNames_Heading", 10);
-#line 156
 	items->Keyboard = NEW mcFeKeyboard("UserNameKeyboard", 0);
 	items->Keyboard->Hide(false);
 	items->Keyboard->Create(7, 10, 16, "", mcUiKeyboard::KEYS_DIGITS | mcUiKeyboard::KEYS_LETTERS);
 	items->Keyboard->SetIgnoresMessageMode(false);
-#line 162
 	items->KeyboardInput = NEW uiInput("UserNameKeyboardInput", 0);
 	items->KeyboardInput->SetActive(false);
 	items->KeyboardInput->AddReceiver(items->Keyboard, uiInputAny, &uiWidget::ReceiveEvent);

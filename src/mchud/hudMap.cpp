@@ -577,7 +577,6 @@ void hudMapLocalShared::FileIO(datParser &parser)
 hudMapGlobal::hudMapGlobal()
 {
 	Font = txtGetFontTex("chat", false);
-#line 1954 "hudMap.cpp"
 	Format = NEW txtFormat;
 }
 

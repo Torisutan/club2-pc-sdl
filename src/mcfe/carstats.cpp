@@ -24,7 +24,6 @@
 #include "mcgame/progressmanager.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 static wchar_t NoText[1];                                // 0x006957DC, empty
 
@@ -43,7 +42,6 @@ void mcFeCarStats::AddLogo(const char *name)
 	Logos[NumLogos].Name = name;
 	if (strcmp(name, "none")) {
 		int size = strlen(name) + sizeof("ui_logo_");
-#line 101
 		char *textureName = NEW char[size];
 		formatf(textureName, size, "ui_logo_%s", name);
 		Logos[NumLogos].TextureName = textureName;
@@ -52,7 +50,6 @@ void mcFeCarStats::AddLogo(const char *name)
 		formatf(identifier, sizeof(identifier) - 1, "equip_%s_string", name);
 		Logos[NumLogos].Text = STRINGTABLE.Get(identifier)->Text;
 	} else {
-#line 114
 		Logos[NumLogos].TextureName = StringDuplicate("", __FILE__, __LINE__);
 		Logos[NumLogos].Texture = 0;
 		Logos[NumLogos].Text = NoText;

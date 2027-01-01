@@ -7,7 +7,6 @@
 
 
 // PlaceCell and PlaceCells are in docs/wip/ui_table.c.
-// #line gives an allocation its original line number, which the exe holds.
 
 // 0x00564380
 void uiTable::ArrangeLines()
@@ -49,11 +48,9 @@ uiTable::~uiTable()
 // 0x00564550
 void uiTable::Create(int columns, int rows)
 {
-#line 74
 	Cells = NEW Cell[ColumnCount * rows];
 	Rows = NEW Line[RowCount];
 	Columns = NEW Line[ColumnCount];
-#line 78
 	CellPosition = NEW uiPositionEventData;
 	CellsPosition = NEW uiPositionEventData;
 	AddToMaster(10000);

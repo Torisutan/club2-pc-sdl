@@ -464,7 +464,6 @@ void mcUiAsyncIo::InitVehicles()
 {
 	if (!datArgParser::Get("logresources")) {
 		for (int i = 0; i < VehicleCount; i++) {
-#line 387
 			Vehicles[i] = NEW mcVehicleResource(i);
 			if (Async)
 				Vehicles[i]->FindFiles(zipFile::GetMethods());
@@ -541,7 +540,6 @@ void mcUiAsyncIo::InitTextures()
 // 0x00456DF0
 void mcUiAsyncIo::AddTexture(const char *name)
 {
-#line 455
 	Textures.insert(NEW mcTextureResource(name));
 }
 
@@ -566,7 +564,6 @@ mcUiAsyncIo::mcUiAsyncIo() : Cache(0), UseCache(false), Async(false), LoadAll(fa
 	UseCache = CurrentRace.UseResources && !datArgParser::Get("noferesources");
 	if (UseCache) {
 		datShiplist::Disabled++;
-#line 63
 		Archive = NEW zipFile;
 		char file[256];
 		const char *path;
@@ -596,10 +593,8 @@ mcUiAsyncIo::mcUiAsyncIo() : Cache(0), UseCache(false), Async(false), LoadAll(fa
 		datPager::Init();
 	Displayf("%.2fms spent in mcUiAsyncIo::mcUiAsyncIo mounting archive", timer.GetMilliseconds());
 	if (!LoadAll)
-#line 130
 		Cache = NEW mcUiResourceCache;
 	InitVehicles();
-#line 134
 	Key = NEW mcTextureResource("");
 	Displayf("%.2fms spent in mcUiAsyncIo::mcUiAsyncIo", timer.GetMilliseconds());
 }

@@ -17,7 +17,6 @@ class uiDurationEventData : public uiEventData {
 public:
 	uiDurationEventData() { Duration = 0.0f; }
 
-#line 49 "..\\ui/timer.h"
 	virtual datRef<uiEventData> New() { return NEW uiDurationEventData; }
 
 	float Duration;                      // +0x08

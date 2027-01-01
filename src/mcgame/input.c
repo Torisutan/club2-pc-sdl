@@ -470,7 +470,6 @@ mcInput::mcInput(int player, int transmissionMode, int controller)
 	TransmissionMode = transmissionMode;
 	Unknown4C = 65.0f;
 	Unknown40 = 3;
-#line 117
 	Control = NEW mcControl;
 	SetPlayer(controller);
 	Virtual2C(player);

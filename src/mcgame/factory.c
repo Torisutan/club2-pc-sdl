@@ -1,4 +1,4 @@
-// Names: see factory.h. #line gives an allocation its original line number, which the exe holds.
+// Names: see factory.h.
 #include "mcgame/factory.h"
 
 #include "core/new.h"
@@ -75,7 +75,6 @@ mcCar *mcPlayerFactory::Make()
 // 0x0046BF10
 void mcPlayerFactory::MakeCar()
 {
-#line 186
 	Car = NEW mcCar;
 }
 
@@ -87,7 +86,6 @@ void mcPlayerFactory::MakeInput()
 		car->Input = 0;
 		return;
 	}
-#line 200
 	mcInput *input = NEW mcInput(0, 1, 0);
 	input->Init(car, Name);
 	input->SetPlayer(Controller);
@@ -99,7 +97,6 @@ void mcPlayerFactory::MakeInput()
 void mcPlayerFactory::MakeSim()
 {
 	mcCar *car = GetCar();
-#line 222
 	vehCarSim *sim = NEW vehCarSim;
 	sim->MakeCollider(Name, car);
 	sim->MakeAero(Name);
@@ -111,19 +108,16 @@ void mcPlayerFactory::MakeSim()
 	sim->MakeAxles(Name);
 	sim->MakeSuspensions(Name);
 
-#line 243
 	carNitro *nitro = NEW carNitro;
 	car->Sim = sim;
 	nitro->Init(Player, car, Name);
 	sim->Nitro = nitro;
 
-#line 249
 	carSSTurbo *turbo = NEW carSSTurbo;
 	car->Sim = sim;
 	turbo->Init(Player, car, Name);
 	sim->SSTurbo = turbo;
 
-#line 255
 	sim->AIInfo = NEW carAIInfo;
 
 	sim->Init(Name);
@@ -145,7 +139,6 @@ void mcPlayerFactory::MakeSim()
 void mcPlayerFactory::MakeModel()
 {
 	mcCar *car = GetCar();
-#line 294
 	mcCarModel *model = NEW mcCarModel;
 	model->Unknown20 = true;
 
@@ -176,7 +169,6 @@ void mcPlayerFactory::MakeModel()
 void mcPlayerFactory::MakeDamage()
 {
 	mcCar *car = GetCar();
-#line 397
 	mcCarDamage *damage = NEW mcCarDamage;
 	damage->Init(car, Name);
 	car->Damage = damage;
@@ -187,7 +179,6 @@ void mcPlayerFactory::MakeDamage()
 void mcPlayerFactory::MakeStuck()
 {
 	mcCar *car = GetCar();
-#line 411
 	mcCarStuck *stuck = NEW mcCarStuck;
 	stuck->Init(car->GetSim(), car->Input, Name);
 	car->Stuck = stuck;
@@ -198,14 +189,12 @@ void mcPlayerFactory::MakeGyro()
 {
 	mcCar *car = GetCar();
 	if (car->GetSim()->IsBike()) {
-#line 425
 		mcBikeGyro *gyro = NEW mcBikeGyro;
 		gyro->Init(car->GetSim(), Name);
 		gyro->Input = car->Input;
 		gyro->Flags |= GYRO_FLAG_TWO_WHEELS | GYRO_FLAG_WHEELIE;
 		car->Gyro = gyro;
 	} else {
-#line 436
 		mcCarGyro *gyro = NEW mcCarGyro;
 		gyro->Init(car->GetSim(), Name);
 		gyro->Input = car->Input;
@@ -219,7 +208,6 @@ void mcPlayerFactory::MakeDriver()
 {
 	mcCar *car = GetCar();
 	if (car->GetSim()->IsBike()) {
-#line 457
 		mcRider *rider = NEW mcRider;
 		rider->Init(car->GetSim(), car->Input, Name, "rider", 0, true);
 		int paint = car->GetModel()->Paint;
@@ -229,7 +217,6 @@ void mcPlayerFactory::MakeDriver()
 		car->Driver = rider;
 		car->GetModel()->Shadow->Rider = rider->Skeleton;
 	} else {
-#line 473
 		mcCarDriver *driver = NEW mcCarDriver;
 		driver->Init(car->GetSim(), Name);
 		car->GetModel()->Driver = driver;
@@ -243,7 +230,6 @@ void mcPlayerFactory::MakeFeedback()
 	if (CurrentRace.Players[Player].Unknown20 < 0)
 		return;
 	mcCar *car = GetCar();
-#line 492
 	mcCarFeedback *feedback = NEW mcCarFeedback;
 	feedback->SetDevice(&ioPad::GetPad(CurrentRace.Unknown159 ? 0 : Controller));
 	switch (CurrentRace.Players[Player].GetFeedbackType()) {
@@ -278,7 +264,6 @@ void mcPlayerFactory::MakeAudio()
 		} else if (CurrentRace.NumPlayers >= 2)
 			simple = true;
 	}
-#line 585
 	mcCarAudio *audio = NEW mcCarAudio(remote || simple);
 	audio->Init(car, Name, remote ? AUDIOMGR->OpponentCarGroup : AUDIOMGR->PlayerCarGroup);
 	audio->Player = Player;
@@ -289,7 +274,6 @@ void mcPlayerFactory::MakeAudio()
 void mcPlayerFactory::MakeWheelPtx()
 {
 	mcCar *car = GetCar();
-#line 602
 	vehWheelPtx *ptx = NEW vehWheelPtx;
 	const char *city = CurrentRace.GetCityName();
 	char texture[64];
@@ -309,7 +293,6 @@ void mcPlayerFactory::MakeWheelPtx()
 void mcPlayerFactory::MakePickups()
 {
 	mcCar *car = GetCar();
-#line 639
 	mcCarPickups *pickups = NEW mcCarPickups;
 	pickups->Init(Player, car, Name);
 	car->Pickups = pickups;
@@ -320,7 +303,6 @@ void mcPlayerFactory::MakeTracks()
 {
 	mcCar *car = GetCar();
 	vehSim *sim = car->Sim;
-#line 536
 	car->Tracks = NEW lvlTrackManager[sim->WheelCount];
 	car->TrackCount = sim->WheelCount;
 	for (int i = 0; i < sim->WheelCount; i++) {

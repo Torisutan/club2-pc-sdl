@@ -124,7 +124,6 @@ void ageInit(const char *path, bool flat, bool addExtension)
 		Initialized = true;
 		// Each sets ASSETP.
 		if (addExtension)
-#line 100
 			NEW datExtensionAssetManager;
 		else if (flat)
 			NEW datFlatAssetManager;

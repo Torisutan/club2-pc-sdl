@@ -12,7 +12,6 @@
 #include "ui/text.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 class mcFeMsgBoxWidgets : public datRefCount {
 public:
@@ -229,23 +228,19 @@ void mcFeMsgBox::Update()
 void mcFeMsgBox::CreateWidgets()
 {
 	mcUiGroup::CreateWidgets();
-#line 42
 	Items = NEW mcFeMsgBoxWidgets;
 	mcFeMsgBoxWidgets *items = Items;
 	char name[100];
 	formatf(name, sizeof(name), "%s-ListMenu", Name->Get());
-#line 45
 	items->List = NEW mcFeMsgBoxListMenu(name, 0);
 	items->List->AddReceiver(this, mcUiListMenuClicked, &uiWidget::ReceiveEvent);
 	items->List->SetInput(Input);
 	formatf(name, sizeof(name), "%s-Description", Name->Get());
-#line 50
 	items->Text = NEW uiDynamicText(name, 0, 0, 0, "", 400, 0);
 	items->Text->SetFont("navigator_largest");
 	items->Text->SetShadow(true);
 	items->Text->SetScale(0.8f, 0.8f);
 	items->Text->SetPosition(405, 245);
-#line 58
 	items->ItemData = NEW uiItemEventData;
 	Input->SetActive(false);
 }

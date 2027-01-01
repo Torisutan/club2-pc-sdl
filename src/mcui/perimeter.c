@@ -14,7 +14,6 @@
 #include "vector/mathutil.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // 0x00662790
 const char *mcUiPerimeter::ButtonNames[ButtonCount] = {
@@ -444,7 +443,6 @@ void mcUiPerimeter::ClearButtons()
 mcUiPerimeter::Button::Button(const char *font, ButtonLook *look) : Look(look), Visibility(1.0f), AnimStart(0), AnimLength(1.0f), State(Still),
 	Hidden(false), Highlighted(false), FadeOutLater(false)
 {
-#line 632
 	Widget = NEW uiDynamicText(0, 0, 0, "", TextLength, 0);
 	Widget->SetFont(font);
 	Widget->SetFileFromMaster(false);
@@ -502,13 +500,11 @@ void mcUiPerimeter::AfterLoad()
 // 0x0045C240
 void mcUiPerimeter::CreateWidgets()
 {
-#line 63
 	Pictures = NEW Images;
 	Images *pictures = Pictures;
 	int width = RenderWidth;
 	char name[80];
 	formatf(name, sizeof(name), "%s-top_left", Name->Get());
-#line 71
 	pictures->Items[ImageTopLeft] = NEW uiImage(name, "ui_pc_bkg_toplft", 0, 0, 10, 0, 0);
 	formatf(name, sizeof(name), "%s-top_right", Name->Get());
 	pictures->Items[ImageTopRight] =
@@ -523,7 +519,6 @@ void mcUiPerimeter::CreateWidgets()
 	pictures->Items[ImageBottomRight] =
 		NEW uiImage(name, "ui_pc_bkg_bottomright", width / 2, 192, 10, 0, 0);
 	formatf(name, sizeof(name), "%s-bar_top_left", Name->Get());
-#line 105
 	pictures->Items[ImageBarTopLeft] = NEW uiImage(name, "ui_pc_topbarleft", 0, 0, 5, 0, 0);
 	formatf(name, sizeof(name), "%s-bar_top_right", Name->Get());
 	pictures->Items[ImageBarTopRight] =
@@ -535,13 +530,11 @@ void mcUiPerimeter::CreateWidgets()
 	pictures->Items[ImageBarBottomRight] =
 		NEW uiImage(name, "ui_pc_lowerbar_right", width / 2, 192, 5, 0, 0);
 	formatf(name, sizeof(name), "%s-glow_top", Name->Get());
-#line 131
 	pictures->Items[ImageGlowTop] = NEW uiImage(name, "ui_bkg_neonglow_top", 0, 0, 20, 0, 0);
 	formatf(name, sizeof(name), "%s-glow_bottom", Name->Get());
 	pictures->Items[ImageGlowBottom] =
 		NEW uiImage(name, "ui_bkg_neonglow_bottom", width / 2, 0, 20, 0, 0);
 	UpdateRenderWidth();
 	for (int i = 0; i < ButtonCount; i++)
-#line 154
 		Buttons[i] = NEW Button("navigator_largest", &ButtonTexts);
 }

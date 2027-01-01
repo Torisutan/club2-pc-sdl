@@ -17,7 +17,6 @@
 #include "vector/mathutil.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 class mcFeTitleScreenWidgets : public datRefCount {
 public:
@@ -211,22 +210,17 @@ void mcFeTitleScreen::Update()
 // 0x00445250
 void mcFeTitleScreen::CreateWidgets()
 {
-#line 49
 	Items = NEW mcFeTitleScreenWidgets;
 	mcFeTitleScreenWidgets *items = Items;
 	mcUiGroup::CreateWidgets();
-#line 53
 	items->PressStart = NEW uiTranslatedText("TitleScreenPressStart.txt", "TS_PressStart", 100, 200, -10, 0);
-#line 59
 	items->AttractTimer = NEW uiTimer("attractTimer", 60.0f, false, true, 0);
 	items->AttractTimer->SetRestartOnInput(true);
 	Input->AddReceiver(items->AttractTimer, uiInputAny, &uiWidget::ReceiveEvent);
 	items->AttractTimer->AddReceiver(this, uiTimerExpired, &uiWidget::ReceiveEvent);
-#line 68
 	items->ImageLeft = NEW uiImage("TitleImageLeft", "ui_loadiscreenimage_lft", 0, 0, 0, 0, 0);
 	items->ImageRight = NEW uiImage("TitleImageRight", "ui_loadiscreenimage_right", 0, 0, 0, 0, 0);
 	Input->AddReceiver(this, uiInputStart, &uiWidget::ReceiveEvent);
-#line 77
 	items->MsgBox = NEW mcFeMsgBox("Exit_Confirmation", -100);
 	items->MsgBox->AddReceiver(this, mcFeMsgBoxClosed, &uiWidget::ReceiveEvent);
 }

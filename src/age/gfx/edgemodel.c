@@ -167,7 +167,6 @@ void gfxEdgeModel::DrawShadows(unsigned int color, bool blend)
 	gfxSetRenderState(D3DRS_STENCILPASS, D3DSTENCILOP_ZERO);
 }
 
-#line 126
 // 0x005EAB70
 gfxEdgePacket &gfxEdgePacket::operator=(const gfxEdgePacket &packet)
 {
@@ -189,8 +188,6 @@ gfxEdgePacket &gfxEdgePacket::operator=(const gfxEdgePacket &packet)
 	return *this;
 }
 
-
-#define ATL_ARRAY_FILE "..\\atl/array.h"
 
 static Vector4 NearPlane;								// 0x00858318, only written
 
@@ -323,7 +320,6 @@ void gfxEdgeModel::Read(datBaseTokenizer &t)
 			|| packetTriangles.GetCount() + newTriangle0 + newTriangle1 > gfxEdgePacket::MaxVertices - 4
 			|| packetVertices.GetCount() + newVertex00 + newVertex01 + newVertex02 + newVertex10 + newVertex11 + newVertex12
 				> gfxEdgePacket::MaxVertices - 4) {
-#line 283
 			FINISH_PACKET()
 			vertexMap.Clear();
 			for (j = 0; j < vertexCount; j++)
@@ -369,10 +365,8 @@ void gfxEdgeModel::Read(datBaseTokenizer &t)
 		}
 	}
 	if (packetEdges.GetCount()) {
-#line 328
 		FINISH_PACKET()
 	}
-#line 332
 	Packets = NEW gfxEdgePacket[PacketCount];
 	for (i = 0; i < PacketCount; i++)
 		Packets[i] = packets[i];
@@ -387,7 +381,6 @@ void AddSide(const Vector3 &vertex0, const Vector3 &vertex1, const Vector3 &vert
 	AddTriangle(vertex0, vertex1, vertex2, color);
 }
 
-#line 88
 // 0x005EC030
 gfxEdgeModel *gfxEdgeModel::Create(Stream *stream, const char *name)
 {

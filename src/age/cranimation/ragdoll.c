@@ -104,16 +104,13 @@ void crRagdoll::Init(int maxBounds, int maxLinks, phArchetype *archetype)
 	Archetype = archetype;
 	phBoundComposite *bound = static_cast<phBoundComposite *>(archetype->Bound);
 	if (!bound) {
-#line 64
 		bound = NEW phBoundComposite(maxBounds);
 		Archetype->SetBound(bound);
 	}
-#line 74
 	Matrices = NEW Matrix34[maxBounds];
 	LastMatrices = NEW Matrix34[maxBounds];
 	bound->Matrices = Matrices;
 	bound->LastMatrices = LastMatrices;
-#line 80
 	InertialCS = NEW phLinkedICS;
 	InertialCS->Init(maxLinks);
 	if (Inst)

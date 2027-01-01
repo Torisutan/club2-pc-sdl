@@ -288,13 +288,10 @@ mcRaceHookmen::~mcRaceHookmen()
 // 0x00496290
 void mcRaceHookmen::Allocate()
 {
-#line 86
 	OpponentInfo = NEW mcRaceOpponent[NumOpponents];
 	Opponents = NEW mcOpponentProgress[NumOpponents];
-#line 91
 	CruiseRaces = NEW mcRaceRoam[NumOpponents];
 	FollowRaces = NEW mcRaceRoam[NumOpponents];
-#line 94
 	CruiseRoutes = NEW aiPathGraph *[NumOpponents];
 	FollowRoutes = NEW aiPathGraph *[NumOpponents];
 	for (int i = 0; i < NumOpponents; i++) {
@@ -487,6 +484,5 @@ mcRaceHookmen::mcRaceHookmen(int count) : mcRaceBase(mcRaceConfig::TYPE_HOOKMEN)
 	}
 	const char *name = BreakinNames[CurrentRace.City];
 	if (name)
-#line 72
 		BreakinHookman = StringDuplicate(name, __FILE__, __LINE__);
 }

@@ -19,11 +19,9 @@ int sndSfx::GetCount()
 	return Count;
 }
 
-// #line gives an allocation its original line number, which the exe holds.
 // 0x005D83E0
 void sndSfx::Init(int count)
 {
-#line 23
 	Sfx = NEW sndSfx[count];
 	Count = count;
 }

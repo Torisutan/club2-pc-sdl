@@ -1,4 +1,4 @@
-// Names: see bound.h. #line gives an allocation its original line number, which the exe holds.
+// Names: see bound.h.
 #include "ph/bound.h"
 #include "core/new.h"
 #include "data/resource.h"
@@ -415,7 +415,6 @@ void phBoundComposite::Create(int count)
 {
 	NumBounds = count;
 	MaxBounds = count;
-#line 47
 	Bounds = NEW phBound *[count];
 	memset(Bounds, 0, MaxBounds * sizeof(phBound *));
 	FirstMatrices = NEW Matrix34[MaxBounds];

@@ -18,7 +18,6 @@ static const char *BaseName = "Fe-Base";
 void hudChat::Init(int player, hudHud *hud, int anchor)
 {
 	hudElement::Init(player, hud, anchor, "chat");
-#line 42
 	ChatBox = NEW hudChatBox(70, 10);
 	SetReady(true);
 }
@@ -137,13 +136,11 @@ hudChatShared::hudChatShared()
 	LoadOnce("chat");
 	Keyboard = 0;
 	Input = 0;
-#line 287
 	Base = NEW uiBase(BaseName);
 
 	Keyboard = NEW mcUiKeyboard("hudKeyboard", 0);
 	Keyboard->Create(7, 10, 39, "", mcUiKeyboard::KEYS_DIGITS | mcUiKeyboard::KEYS_LETTERS | mcUiKeyboard::KEYS_8 | mcUiKeyboard::KEYS_10 |
 		mcUiKeyboard::KEYS_20);
-#line 295
 	Input = NEW uiInput("hudKeyboardInput", 0);
 	Input->SetActive(false);
 	Input->SetScanCode(uiInput::Cancel, KEY_ESCAPE);

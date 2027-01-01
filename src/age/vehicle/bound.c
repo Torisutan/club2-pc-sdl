@@ -1,4 +1,4 @@
-// Names: see bound.h. #line gives an allocation its original line number, which the exe holds.
+// Names: see bound.h.
 #include "bound.h"
 #include "core/new.h"
 #include "core/output.h"
@@ -15,7 +15,6 @@
 // 0x0056C8F0
 vehBound::vehBound()
 {
-#line 10
 	Material = NEW lvlMaterial;
 }
 
@@ -32,7 +31,6 @@ vehBound::vehBound(const vehBound &bound)
 	if (phConfig::IsRefCountingEnabled())
 		RefCount = 0;
 
-#line 22
 	Material = NEW lvlMaterial;
 	Vertices = NEW Vector3[bound.NumVertices];
 	Polygons = NEW phPolygon[bound.NumPolygons];
@@ -152,11 +150,9 @@ vehBound *vehBound::Load(const char *name)
 {
 	vehBound *resource = (vehBound *)FUN_00614ef0(name, MAKE_MAGIC('V', 'B', 'N', '0'));
 	if (resource) {
-#line 87
 		return NEW vehBound(*resource);
 	}
 
-#line 92
 	vehBound *bound = NEW vehBound;
 	if (bound->LoadFile(name))
 		return bound;

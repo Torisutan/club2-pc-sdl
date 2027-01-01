@@ -284,7 +284,6 @@ void mcRaceDetonate::PostLoad()
 		}
 	}
 	if (NumRoutes) {
-#line 204
 		Routes = NEW Route[NumRoutes];
 		Markers = NEW mcCheckpointMarker[NumRoutes];
 		Unknown114C = NEW bool[NumRoutes];
@@ -325,7 +324,6 @@ void mcRaceDetonate::PostLoad()
 		}
 	}
 	TeamRace = CurrentRace.Teams != 0;
-#line 256
 	ResetMatrices = NEW Matrix34[RACERS->Count];
 	for (int n = 0; n < RACERS->Count; n++) {
 		mcRacer *racer = RACERS->Racers[n];

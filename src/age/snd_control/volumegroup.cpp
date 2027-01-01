@@ -3,7 +3,6 @@
 #include "data/string.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 sndVolumeGroup *sndVolumeGroup::First;
 
@@ -24,7 +23,6 @@ sndVolumeGroup::sndVolumeGroup(bool muteOnPause, const char *name, bool pauseOnS
 	UserCount = 1;
 	Next = First;
 	First = this;
-#line 28
 	GroupName = StringDuplicate(name, __FILE__, __LINE__);
 }
 

@@ -217,7 +217,6 @@ mcMemCard::Entry &mcMemCard::Entry::operator=(const Entry &entry)
 // 0x00405CC0
 mcMemCard::mcMemCard() : State(STATE_IDLE), User(0), UserCallback(0)
 {
-#line 1879
 	Entries = NEW Entry[MaxSaves + 1];
 	NumEntries = 0;
 	NumRead = 0;
@@ -229,7 +228,6 @@ mcMemCard::mcMemCard() : State(STATE_IDLE), User(0), UserCallback(0)
 // 0x00405D80
 mcMemCard *mcMemCard::Create()
 {
-#line 1904
 	MEMCARD = NEW mcMemCard;
 	return MEMCARD;
 }

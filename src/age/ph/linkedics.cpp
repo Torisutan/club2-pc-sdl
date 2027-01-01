@@ -18,13 +18,11 @@ phLinkedBody::phLinkedBody()
 void phLinkedBody::Init(int numLinks, int numBounds)
 {
 	NumLinks = numLinks;
-#line 62
 	Links = NEW phLink *[numLinks];
 	for (int i = 0; i < NumLinks; i++)
 		Links[i] = 0;
 	Unknown04 = 1.0f;
 	Unknown08 = 1.0f;
-#line 70
 	BoundLinks = NEW int[numBounds];
 	for (int j = 0; j < numBounds; j++)
 		BoundLinks[j] = -1;
@@ -66,7 +64,6 @@ void phLinkedBody::InitLink(phLink *link, float angleLimit, const Vector3 &offse
 void phLinkedBody::AddBallLink(int link, int bound, float angleLimit, const Vector3 &centerOrient, const Vector3 &initOrient,
 	const Vector3 &offset, float length, float inertia, float flex, float damping, int parent)
 {
-#line 99
 	phBallLink *ball = NEW phBallLink;
 	Links[link] = ball;
 	BoundLinks[bound] = link;
@@ -84,7 +81,6 @@ void phLinkedBody::AddBallLink(int link, int bound, float angleLimit, const Vect
 void phLinkedBody::AddElbowLink(int link, int bound, float angleLimit, float centerAngle, float initAngle, const Vector3 &offset,
 	float length, float inertia, float flex, float damping, int parent)
 {
-#line 118
 	phElbowLink *elbow = NEW phElbowLink;
 	Links[link] = elbow;
 	BoundLinks[bound] = link;
@@ -118,7 +114,6 @@ void phLinkedICS::Init(int maxLinks)
 	Unknown1EE = false;
 	LastInverse.Identity();
 	Inverse.Identity();
-#line 176
 	LinkStates = NEW phLinkState[MaxLinks];
 }
 

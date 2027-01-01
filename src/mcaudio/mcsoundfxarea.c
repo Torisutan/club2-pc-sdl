@@ -182,7 +182,6 @@ void mcSoundFxArea::Stop()
 void mcSoundFxArea::AddSound(const char *name)
 {
 	if (!strncmp(name, "Playlist:", 9)) {
-#line 356
 		Playlist = NEW mcPlaylist;
 		if (!Playlist->Load(name + 9)) {
 			delete Playlist;

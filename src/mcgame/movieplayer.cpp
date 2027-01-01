@@ -194,7 +194,6 @@ mcMoviePlayer::mcMoviePlayer()
 	Height = 448;
 	Texture = 0;
 	Player.SetBuffers(512, 448, 0x38000, 0x18000, 0x4000);
-#line 63
 	Subtitles = NEW txtSubtitles;
 	Subtitles->SetFont("navigator_large");
 	int language;
@@ -224,7 +223,6 @@ mcMoviePlayer::mcMoviePlayer()
 // 0x004214C0
 mcMoviePlayer *mcMoviePlayer::Create()
 {
-#line 123
 	Instance = NEW mcMoviePlayer;
 	return Instance;
 }

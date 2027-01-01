@@ -17,7 +17,6 @@
 #include <wchar.h>
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 class mcFeListMenuHeading : public datRefCount {
 public:
@@ -272,7 +271,6 @@ mcFeHeadedListMenu::mcFeHeadedListMenu(const char *name, int columnCount, int ma
 {
 	char headingName[128];
 	formatf(headingName, sizeof(headingName), "%s_heading", name);
-#line 61
 	mcFeListMenuHeading *heading = Heading = NEW mcFeListMenuHeading;
 	heading->List = NEW mcUiListMenu(headingName, columnCount, 1, priority, buffered, font, wordWrap);
 	for (int i = 0; i < columnCount; i++)

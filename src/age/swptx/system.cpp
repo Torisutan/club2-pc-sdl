@@ -13,7 +13,6 @@
 #include <stdlib.h>
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 enum { BatchSize = 32 };                                 // billboards at once, our name
 
@@ -390,7 +389,6 @@ void swPtxSystem::SetRule(const char *name)
 void swPtxSystem::SetCount(int count)
 {
 	if (!Group)
-#line 1186
 		Group = NEW swPtxGroup;
 	if (Rule) {
 		if (!count)
@@ -435,7 +433,6 @@ swPtxSystem::~swPtxSystem()
 // 0x0055ADF0
 swPtxPool::swPtxPool(int count)
 {
-#line 269
 	Particles = NEW swPtxPoolParticle[count];
 	VisibleBlend2 = NEW swPtxPoolParticle *[count];
 	Visible = NEW swPtxPoolParticle *[count];

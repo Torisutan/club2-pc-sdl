@@ -56,7 +56,6 @@ phArchetype *mcArchetypeBreak::CreateOfType(datBaseTokenizer &tokenizer)
 {
 	phArchetype *archetype = phArchetype::CreateOfType(tokenizer);
 	if (!archetype && tokenizer.CheckIToken(TypeName)) {
-#line 115
 		return NEW mcArchetypeBreak;
 	}
 	return archetype;

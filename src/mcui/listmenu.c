@@ -24,7 +24,6 @@
 #include <wchar.h>
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // 0x00462430, the constructor, is in docs/wip/mcui_listmenu.c.
 
@@ -49,7 +48,6 @@ mcUiListMenu::~mcUiListMenu()
 void mcUiListMenu::Init()
 {
 	CreateTexts();
-#line 110
 	UpSound = NEW sndControl("ui:save_game_select");
 	DownSound = NEW sndControl("ui:save_game_select");
 	SlideInSound = NEW sndControl("ui:flyin");
@@ -67,7 +65,6 @@ void mcUiListMenu::CreateTexts()
 	if (!HasTexts) {
 		for (int i = 0; i < ColumnCount; i++) {
 			if (Columns[i].HasText)
-#line 142
 				Columns[i].Texts = NEW wchar_t[(Columns[i].TextLength + 1) * MaxItems * listCount];
 		}
 		HasTexts = true;
@@ -684,11 +681,9 @@ mcUiListMenu::mcUiListMenu(const char *name, int columnCount, int maxItems, int 
 		Counts[i] = 0;
 		Scroll[i] = 0.0f;
 	}
-#line 52
 	Items = NEW Item[MaxItems * listCount];
 	Cells = NEW Cell[MaxItems * listCount * ColumnCount];
 	Columns = NEW mcUiListColumn[columnCount];
-#line 56
 	ItemData = NEW uiItemEventData;
 	Font = txtGetFontTex(font, false);
 	Font->SetHalfPixel(true);

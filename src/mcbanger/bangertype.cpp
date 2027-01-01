@@ -1,4 +1,4 @@
-// The file name is in the exe, next to its allocations. #line gives an allocation its original line number.
+// The file name is in the exe, next to its allocations.
 #include "mcbanger/bangertype.h"
 #include "core/new.h"
 #include "core/output.h"
@@ -29,7 +29,6 @@ void mcBangerType::Init(const char *name)
 {
 	SetName(name);
 	Animated = true;
-#line 173 "bangertype.cpp"
 	Skeleton = NEW crSkeletonData;
 	if (Skeleton->Load(GetName())) {
 		Animation = crAnimation::Create(GetName(), true);
@@ -92,7 +91,6 @@ void mcBangerType::LoadTune(const char *folder, const char *subFolder)
 	tokenizer.CheckToken("ImpactThreshold");
 	if (tokenizer.CheckToken("DefaultAnimSpeed"))
 		AnimSpeed = tokenizer.GetFloat();
-#line 698
 	BreakSound = NEW mcTimedSoundFx;
 	ImpactSound = NEW mcImpactSoundFx;
 	BumpSound = NEW mcImpactSoundFx;
@@ -203,7 +201,6 @@ mcBangerType::~mcBangerType()
 void mcBangerType::Load(datBaseTokenizer &tokenizer)
 {
 	if (!BANGERPTX) {
-#line 259
 		BANGERPTX = NEW swPtxPool(1024);
 		SWPTX->Add(BANGERPTX);
 	}
@@ -211,12 +208,10 @@ void mcBangerType::Load(datBaseTokenizer &tokenizer)
 	char typeName[256];
 	tokenizer.GetToken(typeName, sizeof(typeName));
 	SetName(typeName);
-#line 280 "bangertype.cpp"
 	tokenizer.MatchToken("{");
 	tokenizer.MatchToken("animation:");
 	Animated = tokenizer.GetInt();
 	if (Animated) {
-#line 307
 		Skeleton = NEW crSkeletonData;
 		if (Skeleton->Load(GetName())) {
 			Animation = crAnimation::Create(GetName(), true);
@@ -233,7 +228,6 @@ void mcBangerType::Load(datBaseTokenizer &tokenizer)
 	int parts = 0;
 	int particles = 0;
 	if (NumParts) {
-#line 335
 		Parts = NEW mcBangerPartType *[NumParts];
 		for (int i = 0; i < NumParts; i++) {
 			tokenizer.MatchToken("part");
@@ -277,7 +271,6 @@ void mcBangerType::Load(datBaseTokenizer &tokenizer)
 						matrix.LookAt(center, target);
 						inverse.Inverse(matrix);
 						inverse.Transform(corner);
-#line 410
 						Glass = NEW mcBangerGlass;
 						Glass->Width = fabsf(corner.x * 2.0f);
 						Glass->Height = fabsf(corner.y * 2.0f);
@@ -292,7 +285,6 @@ void mcBangerType::Load(datBaseTokenizer &tokenizer)
 						gfxReleaseModel(model);
 					}
 				} else {
-#line 453
 					Parts[parts] = NEW mcBangerPartType;
 					Parts[parts]->SetName(name);
 					Parts[parts]->SetOffset(offset);
@@ -302,7 +294,6 @@ void mcBangerType::Load(datBaseTokenizer &tokenizer)
 				Effects |= 1 << EXPLOSION;
 			} else if (!strncmp(partName, "particle_spark", 14)) {
 				Effects |= 1 << SPARK;
-#line 471
 				Spark = NEW mcBangerBirthRule;
 				Spark->SetName(Name);
 				Spark->parFileIO::Load();

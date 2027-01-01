@@ -445,7 +445,6 @@ void mcMovieDirector::UpdateCamera(float seconds)
 // 0x00470920
 mcMovieDirector::mcMovieDirector()
 {
-#line 118
 	CameraMan = NEW mcCameraMan;
 	Frozen = false;
 	FreezeTime = 0.0f;

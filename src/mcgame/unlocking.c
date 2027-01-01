@@ -387,7 +387,6 @@ void mcUnlocking::Load(mcProgressManager *progress, const char *name)
 								break;
 						}
 						rule.NumConditions = numConditions;
-#line 121
 						rule.Conditions = NEW Condition[numConditions];
 						for (int column = 2, condition = 0; column < numConditions * 2 + 2; column += 2, condition++)
 							BuildCondition(rule.Conditions[condition], file.GetCell(row, column), file.GetCell(row, column + 1));

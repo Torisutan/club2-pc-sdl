@@ -72,7 +72,6 @@ template <class Cell> phPolytree<Cell>::phPolytree()
 	Bound = 0;
 	MinCellSize = 0.0f;
 	PolyIndices = 0;
-#line 332 "..\\phbound/polytree.h"
 	Root = NEW Cell;
 	MaxHeight = Cell::DefaultMaxHeight;
 	MaxPerCell = Cell::DefaultMaxPerCell;
@@ -87,7 +86,6 @@ template <class Cell> void phPolytree<Cell>::Configure(int numPolyIndices, int m
 		Warningf("phPolytree:Configure - using default max polygons (__TOOL only)");
 		NumPolyIndices = 0xffff;
 	}
-#line 377
 	PolyIndices = NEW unsigned short[NumPolyIndices];
 	if (maxHeight > 0)
 		MaxHeight = maxHeight;

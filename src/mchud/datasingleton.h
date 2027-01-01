@@ -11,7 +11,6 @@
 // One object of a class, shared by everyone who has a member of this type. The first one makes it, the last one frees it.
 template <class T> class DataSingleton {
 public:
-#line 17 DATASINGLETON_FILE
 	DataSingleton()
 	{
 		if (!Instance)

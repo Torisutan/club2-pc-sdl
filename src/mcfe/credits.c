@@ -17,7 +17,6 @@
 #include <string.h>
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 class mcFeGameCreditsWidgets : public datRefCount {
 public:
@@ -47,7 +46,6 @@ void mcFeGameCredits::Load(const char *name)
 		char line[320];
 		char lastTitle[MaxText];
 		while (fgets(line, sizeof(line), stream)) {
-#line 113
 			Entry *entry = NEW Entry;
 			char title[MaxText];
 			char personName[MaxText];
@@ -398,10 +396,8 @@ mcFeGameCredits::~mcFeGameCredits()
 // 0x004447D0
 void mcFeGameCredits::CreateWidgets()
 {
-#line 424
 	mcFeGameCreditsWidgets *items = Items = NEW mcFeGameCreditsWidgets;
 	mcUiGroup::CreateWidgets();
-#line 427
 	items->Timer = NEW uiTimer("creditTimer", TimeStep, true, true, 0);
 	items->Timer->AddReceiver(this, uiTimerExpired, &uiWidget::ReceiveEvent);
 }

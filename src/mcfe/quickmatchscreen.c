@@ -21,7 +21,6 @@
 #include <stdio.h>
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // What is known of one game, a line for each setting. The name is ours.
 class mcFeQuickMatchListMenu : public mcFeListMenu {
@@ -413,14 +412,10 @@ void mcFeQuickMatchScreen::Show()
 // 0x0043F270
 void mcFeQuickMatchScreen::CreateWidgets()
 {
-#line 77
 	mcFeQuickMatchWidgets *items = Items = NEW mcFeQuickMatchWidgets;
 	mcUiGroup::CreateWidgets();
-#line 81
 	items->Heading = NEW mcFeHeading("QuickMatch_Heading", "NetQuickmatch_Heading", 10);
-#line 83
 	items->List = NEW mcFeQuickMatchListMenu("QuickMatchList", 10);
-#line 86
 	items->HostBox = NEW mcFeMsgBox("MessageBox_Host_Game", -100);
 	items->HostBox->AddReceiver(this, mcFeMsgBoxClosed, &uiWidget::ReceiveEvent);
 }

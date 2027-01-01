@@ -71,14 +71,12 @@ mcPlayer::mcPlayer(int index, const char *carName, int controller, bool hasView)
 	Hud = 0;
 	Unknown64 = true;
 	if (hasView) {
-#line 172
 		Rain = NEW mcRain;
 		Rain->Player = Index;
 	} else {
 		Rain = 0;
 	}
 	if (hasView)
-#line 180
 		HandOfGod = NEW mcHandOfGod;
 	else
 		HandOfGod = 0;
@@ -118,7 +116,6 @@ mcPlayer::mcPlayer(int index, const char *carName, int controller, bool hasView)
 	if (!CurrentRace.Unknown159)
 		Car->GetSim()->UpdateLocks();
 	if (hasView)
-#line 273
 		Camera = NEW mcPlayerCamera(index, this, carName);
 	else
 		Camera = 0;

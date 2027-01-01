@@ -286,13 +286,11 @@ mcPlayerCamera::mcPlayerCamera(int index, mcPlayer *player, const char *carName)
 	CurrentRace.Players[Index].GetMapRotation();           // the exe does not use the result
 	Viewport = 0;
 
-#line 149
 	mcPovCS *pov = NEW mcPovCS;
 	pov->CollideFlags = 0x1000f;
 	Cameras[CAMERA_POV] = pov;
 
 	mcTrackCS *chase;
-#line 155
 	chase = NEW mcTrackCS;
 	chase->CollideFlags = 0x1000f;
 	chase->TrackTo.Set(0.0f, 1.63f, 0.0f);
@@ -303,7 +301,6 @@ mcPlayerCamera::mcPlayerCamera(int index, mcPlayer *player, const char *carName)
 	chase->SetDistances();
 	Cameras[CAMERA_CHASE1] = chase;
 
-#line 166
 	chase = NEW mcTrackCS;
 	chase->CollideFlags = 0x1000f;
 	chase->TrackTo.Set(0.0f, 1.44f, 0.0f);
@@ -313,7 +310,6 @@ mcPlayerCamera::mcPlayerCamera(int index, mcPlayer *player, const char *carName)
 	chase->SSDistMax = 6.5f;
 	Cameras[CAMERA_CHASE2] = chase;
 
-#line 176
 	chase = NEW mcTrackCS;
 	chase->CollideFlags = 0x1000f;
 	chase->TrackTo.Set(0.0f, 1.63f, 0.0f);
@@ -323,7 +319,6 @@ mcPlayerCamera::mcPlayerCamera(int index, mcPlayer *player, const char *carName)
 	chase->SSDistMax = 8.0f;
 	Cameras[CAMERA_CHASE3] = chase;
 
-#line 186
 	chase = NEW mcTrackCS;
 	chase->CollideFlags = 0x1000f;
 	chase->TrackTo.Set(0.0f, 1.9f, 0.0f);
@@ -338,7 +333,6 @@ mcPlayerCamera::mcPlayerCamera(int index, mcPlayer *player, const char *carName)
 	chase->SSDistMax = 10.5f;
 	Cameras[CAMERA_CHASE4] = chase;
 
-#line 201
 	camTrackCS *reverse = NEW camTrackCS;
 	reverse->CollideFlags = 0x1000f;
 	reverse->TrackTo.Set(0.0f, 1.75f, 0.0f);
@@ -353,14 +347,11 @@ mcPlayerCamera::mcPlayerCamera(int index, mcPlayer *player, const char *carName)
 	reverse->CameraFOV = 50.0f;
 	ReverseCamera = reverse;
 
-#line 216
 	WipeoutCamera = NEW mcWipeoutCS;
 	WipeoutCamera->CollideFlags = 0x1000f;
-#line 220
 	CinematicCamera = NEW mcCinematicCS;
 	CinematicCamera->CollideFlags = 0x1000f;
 	UseCinematicCamera = false;
-#line 225
 	ReplayCamera = NEW mcReplayCam;
 	Transition = 0;
 	View = 0;
@@ -381,9 +372,7 @@ mcPlayerCamera::mcPlayerCamera(int index, mcPlayer *player, const char *carName)
 	WipeoutCamera->Init(Player->GetCar()->Sim, formatf(name, sizeof(name), "%s_wipeout", carName));
 	CinematicCamera->Init(Player->GetCar()->Sim, formatf(name, sizeof(name), "%s_cinematic", carName));
 
-#line 317
 	View = NEW camViewCS;
-#line 318
 	Transition = NEW camTransitionCS;
 	View->SetTransition(Transition);
 	View->SetCam(Cameras[Current]);

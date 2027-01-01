@@ -58,7 +58,6 @@ void mcNeonGlow::FileIO(datParser &parser)
 // 0x00516E70
 void CreateNeonGlow()
 {
-#line 115 "cullable.cpp"
 	NEONGLOW = NEW mcNeonGlow;
 }
 

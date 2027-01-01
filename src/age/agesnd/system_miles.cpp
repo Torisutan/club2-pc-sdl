@@ -155,7 +155,6 @@ int milesSystem::LoadBank(int bank, int type, const char *name)
 	}
 	else if (!Banks[bank].Data && !Banks[bank].Header) {
 		int size = body->Size();
-#line 673 "system_miles.cpp"
 		Banks[bank].Data = NEW char[size];
 		Banks[bank].Header = NEW milesBankHeader;
 		if (Banks[bank].Data && Banks[bank].Header) {
@@ -174,13 +173,10 @@ int milesSystem::LoadBank(int bank, int type, const char *name)
 			}
 			else {
 				int programCount = Banks[bank].Header->ProgramCount;
-#line 713
 				unsigned short *programOffsets = NEW unsigned short[programCount];
 				stream->Read(programOffsets, programCount * sizeof(unsigned short));
-#line 716
 				Banks[bank].Header->Programs = NEW milesProgram *[programCount];
 				for (int i = 0; i < programCount; i++) {
-#line 720
 					Banks[bank].Header->Programs[i] = NEW milesProgram;
 					stream->Seek(programOffsets[i]);
 					milesProgram *program = Banks[bank].Header->Programs[i];
@@ -190,13 +186,10 @@ int milesSystem::LoadBank(int bank, int type, const char *name)
 					stream->Read(&program->Transpose, 1);
 					stream->Read(&program->FineTune, 1);
 					int splitCount = program->SplitCount;
-#line 736
 					unsigned short *splitOffsets = NEW unsigned short[splitCount];
 					stream->Read(splitOffsets, splitCount * sizeof(unsigned short));
-#line 739
 					program->Splits = NEW milesSplit *[splitCount];
 					for (int j = 0; j < splitCount; j++) {
-#line 743
 						program->Splits[j] = NEW milesSplit;
 						stream->Seek(splitOffsets[j]);
 						milesSplit *split = program->Splits[j];
@@ -208,13 +201,10 @@ int milesSystem::LoadBank(int bank, int type, const char *name)
 						stream->Read(&split->LowNote, 1);
 						stream->Read(&split->HighNote, 1);
 						int sampleCount = split->SampleCount;
-#line 761
 						unsigned short *sampleOffsets = NEW unsigned short[sampleCount];
 						stream->Read(sampleOffsets, sampleCount * sizeof(unsigned short));
-#line 765
 						split->Samples = NEW milesSample *[sampleCount];
 						for (int k = 0; k < sampleCount; k++) {
-#line 769
 							split->Samples[k] = NEW milesSample;
 							stream->Seek(sampleOffsets[k]);
 							milesSample *sample = split->Samples[k];
@@ -338,7 +328,6 @@ void milesSystem::Init()
 	ReverbVolume = -10000;
 }
 
-// #line gives an allocation its original line number, which the exe holds.
 // 0x005D9670
 int milesSystem::SetZipFile(const char *name)
 {
@@ -346,7 +335,6 @@ int milesSystem::SetZipFile(const char *name)
 		return -1;
 	if (ZipFiles[ZipFileCount])
 		delete ZipFiles[ZipFileCount];
-#line 280 "system_miles.cpp"
 	ZipFiles[ZipFileCount] = NEW zipFile;
 	if (ZipFiles[ZipFileCount] && ZipFiles[ZipFileCount]->InitStandard(name)) {
 		ZipMethods = zipFile::GetMethods();

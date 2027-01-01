@@ -24,7 +24,6 @@ static datResourceType MaterialType(MAKE_MAGIC('P', 'M', 'T', '0'), PlaceMateria
 // 0x005D2AB0
 phMaterialMgr *phMaterialMgr::CreateInstance(phMaterial *defaultMaterial, int maxMaterials)
 {
-#line 30
 	if (!Instance) NEW phMaterialMgr(defaultMaterial, maxMaterials);
 	return Instance;
 }
@@ -37,7 +36,6 @@ phMaterialMgr::phMaterialMgr(phMaterial *defaultMaterial, int maxMaterials)
 	if (defaultMaterial)
 		Default = defaultMaterial;
 	else {
-#line 46
 		Default = NEW phMaterial;
 		Default->SetElasticity(0.1f);
 		Default->SetFriction(0.5f);
@@ -45,7 +43,6 @@ phMaterialMgr::phMaterialMgr(phMaterial *defaultMaterial, int maxMaterials)
 	}
 	MaxMaterials = maxMaterials;
 	if (maxMaterials > 0) {
-#line 54
 		Names = NEW char[MaxMaterials][32];
 		Materials = NEW phMaterial *[MaxMaterials];
 		Materials[0] = Default;
@@ -104,11 +101,9 @@ phMaterial *phMaterialMgr::Load(datBaseTokenizer &tokenizer)
 	}
 	if (!material) {
 		if (type == phMaterial::BASE) {
-#line 167
 			material = NEW phMaterial;
 			material->Copy(base);
 		} else {
-#line 172
 			material = NEW phMaterialSound;
 			material->Copy(sound);
 		}
@@ -121,7 +116,6 @@ phMaterial *phMaterialMgr::Load(datBaseTokenizer &tokenizer)
 // 0x005D27C0
 phMaterial *phMaterialMgr::Load(Stream *stream)
 {
-#line 184
 	phMaterial *material = NEW phMaterialSound;
 	material->LoadBinary(stream);
 	AddToTable(material);

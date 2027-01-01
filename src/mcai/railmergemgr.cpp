@@ -1,5 +1,4 @@
 // All names are ours, and so is the name of the file.
-#define ATL_MAP_FILE "../../../age/src\\atl/map.h"
 
 #include "mcai/railmerge.h"
 

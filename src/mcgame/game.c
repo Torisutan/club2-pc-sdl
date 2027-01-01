@@ -529,7 +529,6 @@ void mcGame::Execute()
 // 0x00402560
 mcGame *mcGame::Create()
 {
-#line 194
 	GAME = NEW mcGame;
 	return GAME;
 }

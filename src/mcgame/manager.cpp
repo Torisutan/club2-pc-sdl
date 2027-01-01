@@ -1151,7 +1151,6 @@ mcNetManager::mcNetManager(unsigned short port, int maxSendBuffers) : netPeerMan
 	netIO::Init(port, port);
 	Displayf("Starting Network...");
 	netIO::Open(0);
-#line 122
 	Settings = NEW mcNetSettings;
 	Frames = 0;
 	for (int i = 0; i < MaxPeers; i++) {
@@ -1161,7 +1160,6 @@ mcNetManager::mcNetManager(unsigned short port, int maxSendBuffers) : netPeerMan
 	Clock = 0;
 	StartClock = 0;
 	SendTimer = 0;
-#line 138
 	Ambients = (mcAmbientsPacket *)NEW char[MaxPacketSize];
 	memset(Ambients, 1, MaxPacketSize);
 	NumAmbientEvents = 0;

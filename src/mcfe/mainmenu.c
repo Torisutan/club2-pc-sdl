@@ -42,7 +42,6 @@
 #include <wchar.h>
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // The values of the first list that mcFEHub has no name for. The names are ours.
 enum { SELECTION_OPTIONS = mcFEHub::SELECTION_RACE_EDITOR + 1, SELECTION_QUIT };
@@ -690,7 +689,6 @@ void mcFeMainMenu::CreateHookmanGroups(int level, int raceLevel)
 	for (int city = 0; city < mcFeMainMenuWidgets::NumCities; city++) {
 		mcCityData &data = CityData[city];
 		if (data.NumHookmen) {
-#line 3335
 			items->Hookmen[city] = NEW Group(level, PicturesHookmen);
 			items->Hookmen[city]->SetVariable(mcFeNames::RaceHookmenVar, false);
 			for (int hookman = 0; hookman < data.NumHookmen; hookman++) {
@@ -698,12 +696,10 @@ void mcFeMainMenu::CreateHookmanGroups(int level, int raceLevel)
 				datRef<Group> races;
 				bool disabled = true;
 				mcRaceList &list = data.HookmanRaces[hookman];
-#line 3344
 				races = NEW Group(raceLevel, PicturesRace);
 				races->SetNextMethod((Group::NextMethod)&mcFeMainMenu::GetGroupAfterRace, this);
 				races->SetVariable(mcFeNames::RaceVar, false);
 				items->BigIcons->AddPicture(PicturesRace, "ui_img_race", 0, -1);
-#line 3350
 				option = NEW mcUiFlowControl::SelectionOption(0);
 				formatf(text, sizeof(text), "HM_%s", data.HookmanNames[hookman]);
 				option->SetTextFromStringtable(text);
@@ -723,7 +719,6 @@ void mcFeMainMenu::CreateHookmanGroups(int level, int raceLevel)
 						formatf(text, sizeof(text), "CM_%s", data.RaceNames[race]);
 						formatf(icon, sizeof(icon), "ui_icon_race%d", i + 1);
 						formatf(help, sizeof(help), "%s_Help", text);
-#line 3378
 						raceOption = NEW mcUiFlowControl::SelectionOption(0);
 						raceOption->SetValue(race);
 						raceOption->SetTextFromStringtable(text);
@@ -738,7 +733,6 @@ void mcFeMainMenu::CreateHookmanGroups(int level, int raceLevel)
 						races->AddOption(raceOption, 0);
 					}
 				} else {
-#line 3398
 					raceOption = NEW mcUiFlowControl::SelectionOption(0);
 					raceOption->SetText(UNICODE_COPY("No races defined for this hookman"), true);
 					raceOption->SetIcon("ui_icon_network");
@@ -765,7 +759,6 @@ void mcFeMainMenu::CreateRaceGroups(int level)
 			if (type == mcRaceConfig::TYPE_HOOKMEN || type == mcRaceConfig::TYPE_CRUISE)
 				continue;
 			if (type == mcRaceConfig::TYPE_ROAM) {
-#line 3448
 				items->CruiseOptions[city] = NEW mcUiFlowControl::SelectionOption(0);
 				items->CruiseOptions[city]->SetValue(mcFEHub::ARCADE_ROAM);
 				items->CruiseOptions[city]->SetTextFromStringtable("CM_Arcade_Cruise_Race");
@@ -776,7 +769,6 @@ void mcFeMainMenu::CreateRaceGroups(int level)
 			} else {
 				char text[80], help[100], icon[80];
 				if (!items->Races[city]) {
-#line 3461
 					items->Races[city] = NEW Group(level, PicturesRace);
 					items->Races[city]->SetNextMethod((Group::NextMethod)&mcFeMainMenu::GetGroupAfterRace, this);
 					items->Races[city]->SetVariable(mcFeNames::RaceVar, false);
@@ -785,7 +777,6 @@ void mcFeMainMenu::CreateRaceGroups(int level)
 				formatf(text, sizeof(text), "CM_%s", data.RaceNames[race]);
 				formatf(icon, sizeof(icon), "ui_icon_race%d", number + 1);
 				formatf(help, sizeof(help), "%s_Help", text);
-#line 3472
 				option = NEW mcUiFlowControl::SelectionOption(0);
 				option->SetValue(race);
 				option->SetTextFromStringtable(text);
@@ -816,7 +807,6 @@ void mcFeMainMenu::CreateBattleModeGroups(int level, int raceLevel)
 			switch (data.RaceInfo[race].Type) {
 			case mcRaceConfig::TYPE_CTF:
 				if (!items->FlagRaces[city]) {
-#line 3528
 					items->FlagRaces[city] = NEW Group(raceLevel, PicturesBattleMap);
 					items->FlagRaces[city]->SetNextMethod((Group::NextMethod)&mcFeMainMenu::GetGroupAfterRace, this);
 					items->FlagRaces[city]->SetVariable(mcFeNames::RaceVar, false);
@@ -826,7 +816,6 @@ void mcFeMainMenu::CreateBattleModeGroups(int level, int raceLevel)
 				break;
 			case mcRaceConfig::TYPE_DETONATE:
 				if (!items->DetonateRaces[city]) {
-#line 3543
 					items->DetonateRaces[city] = NEW Group(raceLevel, PicturesBattleMap);
 					items->DetonateRaces[city]->SetNextMethod((Group::NextMethod)&mcFeMainMenu::GetGroupAfterRace, this);
 					items->DetonateRaces[city]->SetVariable(mcFeNames::RaceVar, false);
@@ -842,7 +831,6 @@ void mcFeMainMenu::CreateBattleModeGroups(int level, int raceLevel)
 			formatf(text, sizeof(text), "CM_%s", data.RaceNames[race]);
 			formatf(icon, sizeof(icon), "ui_icon_race%d", number + 1);
 			formatf(help, sizeof(help), "%s_Help", text);
-#line 3564
 			option = NEW mcUiFlowControl::SelectionOption(0);
 			option->SetTextFromStringtable(text);
 			option->SetIcon(icon);
@@ -856,7 +844,6 @@ void mcFeMainMenu::CreateBattleModeGroups(int level, int raceLevel)
 			group->AddOption(option, 0);
 		}
 		if (items->FlagRaces[city] || items->DetonateRaces[city]) {
-#line 3589
 			items->BattleModes[city] = NEW Group(level, PicturesBattleMode);
 			items->BattleModes[city]->SetVariable(mcFeNames::BattleModeVar, false);
 			if (items->FlagRaces[city])
@@ -919,7 +906,6 @@ void mcFeMainMenu::AddVehicle(int car, const char *name, const char *icon, bool 
 		const wchar_t *vehicle = STRINGTABLE.Get(name)->GetText();
 		const wchar_t *prefix = STRINGTABLE.Get("CM_VehiclePrefix_player_1")->GetText();
 		swprintf(text, format, prefix, vehicle);
-#line 3869
 		option = NEW mcUiFlowControl::SelectionOption(0);
 		option->SetValue(car);
 		option->SetText(text, true);
@@ -934,7 +920,6 @@ void mcFeMainMenu::AddVehicle(int car, const char *name, const char *icon, bool 
 		const wchar_t *vehicle = STRINGTABLE.Get(name)->GetText();
 		const wchar_t *prefix = STRINGTABLE.Get("CM_VehiclePrefix_player_2")->GetText();
 		swprintf(text, format, prefix, vehicle);
-#line 3882
 		option = NEW mcUiFlowControl::SelectionOption(0);
 		option->SetValue(car);
 		option->SetText(text, true);
@@ -1180,7 +1165,6 @@ mcUiFlowControl::SelectionGroup *mcFeMainMenu::CreateCityGroup(int level, int pi
 {
 	datRef<mcUiFlowControl::SelectionOption> option;
 	mcUnlocking *progress = &PROGRESSMGR->Progress;
-#line 3061
 	Group *group = NEW Group(level, pictures);
 	group->SetVariable(mcFeNames::CityVar, false);
 	group->SetSelectingMethod((Group::SelectMethod)&mcFeMainMenu::CitySelecting, this);
@@ -1190,7 +1174,6 @@ mcUiFlowControl::SelectionGroup *mcFeMainMenu::CreateCityGroup(int level, int pi
 		formatf(text, sizeof(text), "CM_%s", CityNames[i]);
 		formatf(icon, sizeof(icon), "ui_icon_%s", CityNames[i]);
 		formatf(help, sizeof(help), "%s_Help", text);
-#line 3073
 		option = NEW mcUiFlowControl::SelectionOption(0);
 		option->SetValue(i);
 		option->SetTextFromStringtable(text);
@@ -1215,7 +1198,6 @@ void mcFeMainMenu::CreateRaceEditorGroups(int level)
 	mcFeMainMenuWidgets *items = Items;
 	datRef<mcUiFlowControl::SelectionOption> option;
 	for (int city = 0; city < mcEditorRaces::NumCities; city++) {
-#line 3725
 		items->EditorRaces[city] = NEW Group(level, -1);
 		items->EditorRaces[city]->SetNextMethod((Group::NextMethod)&mcFeMainMenu::RaceEditorRacesSuccessorCallback, this);
 		items->EditorRaces[city]->SetVariable(mcFeNames::RaceEditorRaceVar, false);
@@ -1228,7 +1210,6 @@ void mcFeMainMenu::CreateRaceEditorGroups(int level)
 			const wchar_t *name = UNICODE_COPY(EditorRaces.Races[city * mcEditorRaces::RacesPerCity + i].Name);
 			const wchar_t *prefix = STRINGTABLE.Get("CM_Race_Prefix")->Text;
 			swprintf(text, L"%s%s", prefix, name);
-#line 3737
 			option = NEW mcUiFlowControl::SelectionOption(0);
 			option->SetIcon(icon);
 			option->SetValue(i);
@@ -1245,7 +1226,6 @@ void mcFeMainMenu::CreateVehicleGroups(int level)
 	int i;
 	mcFeMainMenuWidgets *items = Items;
 	mcUnlocking *progress = &PROGRESSMGR->Progress;
-#line 3794
 	items->CareerCars = NEW Group(level, PicturesCar, "CM_vehicles_single_player_Help");
 	items->Cars = NEW Group(level, PicturesCar, "CM_vehicles_single_player_Help");
 	items->Player2Cars = NEW Group(level, PicturesCar, "CM_vehicles_multiplayer_player_2_Help");
@@ -1278,7 +1258,6 @@ void mcFeMainMenu::CreateRaceTypeGroups(int level, int hookmanLevel, int raceLev
 	CreateBattleModeGroups(hookmanLevel, raceLevel);
 	CreateRaceEditorGroups(raceLevel);
 	for (int city = 0; city < mcFeMainMenuWidgets::NumCities; city++) {
-#line 3649
 		items->RaceTypes[city] = NEW Group(level, PicturesBattleMode);
 		items->RaceTypes[city]->SetVariable(mcFeNames::ArcadeRaceTypeVar, false);
 		items->RaceTypes[city]->FastArrows = true;
@@ -1815,14 +1794,12 @@ void mcFeMainMenu::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	char profileText[20], profileIcon[20];
 
 	CreateVehicleGroups(2500);
-#line 1595
 	items->NumberOfPlayers = NEW Group(300, PicturesPlayers);
 	items->NumberOfPlayers->SetNextMethod((Group::NextMethod)&mcFeMainMenu::GetRaceTypeGroup, this);
 	items->NumberOfPlayers->SetVariable(mcFeNames::NumberOfPlayersVar, false);
 	items->NumberOfPlayers->SetSelectingMethod((Group::SelectMethod)&mcFeMainMenu::NumberOfPlayersSelecting, this);
 	items->NumberOfPlayers->AddOption("CM_1_Players", "ui_icon_1player", 1, 0, -1, true);
 
-#line 1613
 	items->RaceOptions = NEW Group(2000, PicturesRaceOptions);
 	items->RaceOptions->SetNextMethod((Group::NextMethod)&mcFeMainMenu::GetCarGroup, this);
 	items->RaceOptions->SetVariable(mcFeNames::IsRaceCustomizedVar, false);
@@ -1834,7 +1811,6 @@ void mcFeMainMenu::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	items->City = CreateCityGroup(200, PicturesCity);
 	CreateRaceTypeGroups(400, 500, 1000);
 
-#line 1627
 	items->NetworkNumberOfPlayers = NEW Group(300, PicturesPlayers);
 	items->NetworkNumberOfPlayers->SetNextMethod((Group::NextMethod)&mcFeMainMenu::GetRaceTypeGroup, this);
 	items->NetworkNumberOfPlayers->SetVariable(mcFeNames::NetworkNumberOfPlayersVar, false);
@@ -1847,7 +1823,6 @@ void mcFeMainMenu::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	items->NetworkNumberOfPlayers->AddOption("CM_8_Players", "ui_icon_8players", 8, 0, -1, true);
 	items->BigIcons->AddPicture(PicturesPlayers, "ui_img_players", 0, -1);
 
-#line 1640
 	items->LANRole = NEW Group(150, PicturesLANRole);
 	items->LANRole->SetVariable(mcFeNames::LANRoleVar, false);
 	items->LANRole->AddOption("CM_LAN_Host_Game", "ui_icon_host", LAN_HOST, items->City, LAN_HOST, true);
@@ -1856,7 +1831,6 @@ void mcFeMainMenu::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	items->BigIcons->AddPicture(PicturesLANRole, "ui_img_host", 0, LAN_HOST);
 	items->BigIcons->AddPicture(PicturesLANRole, "ui_img_join", 0, LAN_JOIN);
 
-#line 1652
 	items->SearchFilter = NEW Group(2200, PicturesSearchFilter);
 	items->SearchFilter->SetVariable(mcFeNames::IsRaceCustomizedVar, false);
 	items->SearchFilter->SetNext(items->Cars);
@@ -1865,13 +1839,11 @@ void mcFeMainMenu::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	items->BigIcons->AddPicture(PicturesSearchFilter, "ui_img_filters", 0, 1);
 	items->BigIcons->AddPicture(PicturesSearchFilter, "ui_img_filters_off", 0, 0);
 
-#line 1678
 	items->LoginRole = NEW Group(150, PicturesInternetRole);
 	items->LoginRole->SetVariable(mcFeNames::InternetRoleVar, false);
 	items->LoginRole->AddOption("CM_Internet_Login", "ui_icon_network_start", INTERNET_LOGIN, 0, INTERNET_LOGIN, true);
 	items->BigIcons->AddPicture(PicturesInternetRole, "ui_img_network_internet", 0, INTERNET_LOGIN);
 
-#line 1712
 	items->InternetRole = NEW Group(150, PicturesInternetRole);
 	items->InternetRole->SetVariable(mcFeNames::InternetRoleVar, false);
 	items->InternetRole->AddOption("CM_Internet_Logout", "ui_icon_network_logout", INTERNET_LOGOUT, 0, INTERNET_LOGOUT, true);
@@ -1884,7 +1856,6 @@ void mcFeMainMenu::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	items->BigIcons->AddPicture(PicturesInternetRole, "ui_img_join", 0, INTERNET_JOIN);
 	items->BigIcons->AddPicture(PicturesInternetRole, "ui_img_network_specific", 0, INTERNET_JOIN_BY_NAME);
 
-#line 1761
 	items->NetworkType = NEW Group(120, PicturesNetworkType);
 	items->NetworkType->SetVariable(mcFeNames::NetworkTypeVar, false);
 	items->NetworkType->SetNextMethod((Group::NextMethod)&mcFeMainMenu::GetGroupAfterNetworkType, this);
@@ -1903,7 +1874,6 @@ void mcFeMainMenu::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	const char *driverName = AUDIOMGR->GetDeviceName(0, driver);
 	while (driverName) {
 		if (driver == 0) {
-#line 1851
 			items->AudioDriver = NEW Group(300, PicturesAudioDriver);
 			items->AudioDriver->SetVariable(mcFeNames::StereoMonoVar, false);
 			items->AudioDriver->SetSelectedMethod((Group::SelectMethod)&mcFeMainMenu::AudioDriverSelected, this);
@@ -1919,7 +1889,6 @@ void mcFeMainMenu::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 		driverName = AUDIOMGR->GetDeviceName(0, driver);
 	}
 
-#line 1866
 	items->VoiceVolume = NEW Group(300, PicturesVoiceVolume);
 	items->VoiceVolume->SetVariable(mcFeNames::VoiceVolumeVar, false);
 	if (items->AudioDriver)
@@ -1929,7 +1898,6 @@ void mcFeMainMenu::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	items->VoiceVolume->SetEnterMethod((Group::EnterMethod)&mcFeMainMenu::VolumeEntered, this);
 	items->BigIcons->AddPicture(PicturesVoiceVolume, "ui_img_audio", 0, -1);
 
-#line 1875
 	items->PlayerVehicleVolume = NEW Group(300, PicturesPlayerVehicleVolume);
 	items->PlayerVehicleVolume->SetVariable(mcFeNames::PlayerVehicleVolumeVar, false);
 	items->PlayerVehicleVolume->SetNext(items->VoiceVolume);
@@ -1938,7 +1906,6 @@ void mcFeMainMenu::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	items->PlayerVehicleVolume->SetEnterMethod((Group::EnterMethod)&mcFeMainMenu::VolumeEntered, this);
 	items->BigIcons->AddPicture(PicturesPlayerVehicleVolume, "ui_img_audio", 0, -1);
 
-#line 1883
 	items->SfxVolume = NEW Group(300, PicturesSfxVolume);
 	items->SfxVolume->SetVariable(mcFeNames::SfxVolumeVar, false);
 	items->SfxVolume->SetNext(items->PlayerVehicleVolume);
@@ -1947,34 +1914,29 @@ void mcFeMainMenu::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	items->SfxVolume->SetEnterMethod((Group::EnterMethod)&mcFeMainMenu::VolumeEntered, this);
 	items->BigIcons->AddPicture(PicturesSfxVolume, "ui_img_audio", 0, -1);
 
-#line 1893
 	items->EnvironmentMapping = NEW Group(300, PicturesEnvironmentMapping);
 	items->EnvironmentMapping->SetSelectedMethod((Group::SelectMethod)&mcFeMainMenu::GraphicsOptionSelected, this);
 	items->EnvironmentMapping->AddOption("CM_fx_envmapping_off", "ui_icon_off", 0, 0, -1, true);
 	items->EnvironmentMapping->AddOption("CM_fx_envmapping_on", "ui_icon_on", 1, 0, -1, true);
 
-#line 1898
 	items->Reflections = NEW Group(300, PicturesReflections);
 	items->Reflections->SetSelectedMethod((Group::SelectMethod)&mcFeMainMenu::GraphicsOptionSelected, this);
 	items->Reflections->SetNext(items->EnvironmentMapping);
 	items->Reflections->AddOption("CM_fx_reflections_off", "ui_icon_off", 0, 0, -1, true);
 	items->Reflections->AddOption("CM_fx_reflections_on", "ui_icon_on", 1, 0, -1, true);
 
-#line 1904
 	items->Shadows = NEW Group(300, PicturesShadows);
 	items->Shadows->SetSelectedMethod((Group::SelectMethod)&mcFeMainMenu::GraphicsOptionSelected, this);
 	items->Shadows->SetNext(items->Reflections);
 	items->Shadows->AddOption("CM_fx_shadows_off", "ui_icon_off", 0, 0, -1, true);
 	items->Shadows->AddOption("CM_fx_shadows_on", "ui_icon_on", 1, 0, -1, true);
 
-#line 1910
 	items->FullScreenEffects = NEW Group(300, PicturesFullScreenEffects);
 	items->FullScreenEffects->SetSelectedMethod((Group::SelectMethod)&mcFeMainMenu::GraphicsOptionSelected, this);
 	items->FullScreenEffects->SetNext(items->Shadows);
 	items->FullScreenEffects->AddOption("CM_fx_fullscreen_off", "ui_icon_off", 0, 0, -1, true);
 	items->FullScreenEffects->AddOption("CM_fx_fullscreen_on", "ui_icon_on", 1, 0, -1, true);
 
-#line 1916
 	items->Resolution = NEW Group(300, PicturesResolution);
 	items->Resolution->SetSelectedMethod((Group::SelectMethod)&mcFeMainMenu::GraphicsOptionSelected, this);
 	items->Resolution->SetEnterMethod((Group::EnterMethod)&mcFeMainMenu::ResolutionEntered, this);
@@ -1995,7 +1957,6 @@ void mcFeMainMenu::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	items->BigIcons->AddPicture(PicturesShadows, "ui_pc_img_noshadows", 0, -1);
 	items->BigIcons->AddPicture(PicturesEnvironmentMapping, "ui_pc_img_environmentmaping", 0, -1);
 
-#line 1944
 	items->MusicVolume = NEW Group(300, PicturesMusicVolume);
 	items->MusicVolume->SetVariable(mcFeNames::MusicVolumeVar, false);
 	items->MusicVolume->SetNext(items->SfxVolume);
@@ -2015,31 +1976,26 @@ void mcFeMainMenu::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 		items->MusicVolume->AddOption(volumeText, volumeIcon, volume, 0, -1, true);
 	}
 
-#line 1968
 	items->Profile = NEW Group(300, PicturesPlayers);
 	items->Profile->SetNextMethod((Group::NextMethod)&mcFeMainMenu::GetGroupAfterProfile, this);
 	for (int profile = 0; profile < mcFeMainMenuWidgets::MaxProfiles; profile++) {
-#line 1981
 		items->Speedometer[profile] = NEW Group(300, PicturesSpeedometer);
 		items->Speedometer[profile]->SetSelectedMethod((Group::SelectMethod)&mcFeMainMenu::GameplayOptionSelected, this);
 		items->Speedometer[profile]->AddOption("CM_Speedometer_mph", "ui_icon_speedometer_m", 0, 0, -1, true);
 		items->Speedometer[profile]->AddOption("CM_Speedometer_kph", "ui_icon_speedometer_k", 1, 0, -1, true);
 
-#line 1986
 		items->IconTransparency[profile] = NEW Group(300, PicturesIconTransparency);
 		items->IconTransparency[profile]->SetNext(items->Speedometer[profile]);
 		items->IconTransparency[profile]->SetSelectedMethod((Group::SelectMethod)&mcFeMainMenu::GameplayOptionSelected, this);
 		items->IconTransparency[profile]->AddOption("CM_Icon_Mode_Transparency_On", "ui_icon_on", 0, 0, -1, true);
 		items->IconTransparency[profile]->AddOption("CM_Icon_Mode_Transparency_Off", "ui_icon_off", 1, 0, -1, true);
 
-#line 1992
 		items->CinematicCamera[profile] = NEW Group(300, PicturesCinematicCamera);
 		items->CinematicCamera[profile]->SetNext(items->IconTransparency[profile]);
 		items->CinematicCamera[profile]->SetSelectedMethod((Group::SelectMethod)&mcFeMainMenu::GameplayOptionSelected, this);
 		items->CinematicCamera[profile]->AddOption("CM_Cinematic_Camera_On", "ui_icon_on", 1, 0, -1, true);
 		items->CinematicCamera[profile]->AddOption("CM_Cinematic_Camera_Off", "ui_icon_off", 0, 0, -1, true);
 
-#line 1998
 		items->Camera[profile] = NEW Group(300, PicturesCamera);
 		items->Camera[profile]->SetNext(items->CinematicCamera[profile]);
 		items->Camera[profile]->SetSelectedMethod((Group::SelectMethod)&mcFeMainMenu::GameplayOptionSelected, this);
@@ -2049,14 +2005,12 @@ void mcFeMainMenu::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 		items->Camera[profile]->AddOption("CM_Default_Camera_3", "ui_icon_camera_3", 3, 0, 3, true);
 		items->Camera[profile]->AddOption("CM_Default_Camera_4", "ui_icon_camera_4", 4, 0, 4, true);
 
-#line 2007
 		items->MapRotation[profile] = NEW Group(300, PicturesMapRotation);
 		items->MapRotation[profile]->SetNext(items->Camera[profile]);
 		items->MapRotation[profile]->SetSelectedMethod((Group::SelectMethod)&mcFeMainMenu::GameplayOptionSelected, this);
 		items->MapRotation[profile]->AddOption("CM_Mini_Map_Rotation_On", "ui_icon_on", 0, 0, -1, true);
 		items->MapRotation[profile]->AddOption("CM_Mini_Map_Rotation_Off", "ui_icon_off", 1, 0, -1, true);
 
-#line 2013
 		items->Mirror[profile] = NEW Group(300, PicturesMirror);
 		items->Mirror[profile]->SetNext(items->MapRotation[profile]);
 		items->Mirror[profile]->SetSelectedMethod((Group::SelectMethod)&mcFeMainMenu::GameplayOptionSelected, this);
@@ -2064,7 +2018,6 @@ void mcFeMainMenu::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 		items->Mirror[profile]->AddOption("CM_Mirror_Off", "ui_icon_off", 1, 0, -1, true);
 		items->Mirror[profile]->AddOption("CM_Mirror_Auto", "ui_icon_auto", 2, 0, -1, true);
 
-#line 2020
 		items->Vibration[profile] = NEW Group(300, PicturesVibration);
 		items->Vibration[profile]->SetSelectedMethod((Group::SelectMethod)&mcFeMainMenu::GameplayOptionSelected, this);
 		items->Vibration[profile]->SetEnterMethod((Group::EnterMethod)&mcFeMainMenu::OptionEntered, this);
@@ -2077,7 +2030,6 @@ void mcFeMainMenu::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 		items->Profile->FastArrows = true;
 	}
 
-#line 2054
 	items->Transmission = NEW Group(300, PicturesPlayers);
 	items->Transmission->AddOption("CM_Transmission_manual", "ui_pc_icon_transmission_manual", 0, 0, 0, true);
 	items->Transmission->AddOption("CM_Transmission_auto", "ui_pc_icon_transmission_automatic", 1, 0, 1, true);
@@ -2096,7 +2048,6 @@ void mcFeMainMenu::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	items->BigIcons->AddPicture(PicturesSpeedometer, "ui_img_speedometer", 0, -1);
 	items->BigIcons->AddPicture(PicturesVibration, "ui_controller_x", 1, -1);
 
-#line 2082
 	items->Subtitles = NEW Group(300, PicturesSubtitles);
 	items->Subtitles->SetNext(items->Transmission);
 	items->Subtitles->SetSelectedMethod((Group::SelectMethod)&mcFeMainMenu::GameplayOptionSelected, this);
@@ -2104,7 +2055,6 @@ void mcFeMainMenu::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	items->Subtitles->AddOption("CM_Movie_Subtitles_Off", "ui_icon_off", 0, 0, -1, true);
 	items->BigIcons->AddPicture(PicturesSubtitles, "ui_img_subtitles", 0, -1);
 
-#line 2099
 	items->InputDevice = NEW Group(200, PicturesInputDevice);
 	FindInputDevices();
 	for (int device = 0; device < MaxInputDevices; device++) {
@@ -2116,7 +2066,6 @@ void mcFeMainMenu::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	items->InputDevice->SetHelpText("CM_InputDevice_Help");
 	items->InputDevice->SetSelectedMethod((Group::SelectMethod)&mcFeMainMenu::DeviceSelected, this);
 
-#line 2117
 	items->Options = NEW Group(200, PicturesOptions);
 	items->Options->AddOption("CM_Controller_Setup", "ui_icon_peripherals", -1, items->InputDevice, OPTIONS_CONTROLS, true);
 	items->Options->AddOption("CM_Game", "ui_icon_option_game", -1, items->Subtitles, OPTIONS_GAME, true);
@@ -2135,7 +2084,6 @@ void mcFeMainMenu::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	items->BigIcons->AddPicture(PicturesOptions, "ui_img_language_select", 0, OPTIONS_LANGUAGE);
 	items->BigIcons->AddPicture(PicturesOptions, "ui_img_option_cheat", 0, OPTIONS_CHEATS);
 
-#line 2204
 	items->MainSelection = NEW Group(100, PicturesMainSelection);
 	items->MainSelection->SetVariable(mcFeNames::MainSelectionVar, false);
 	items->MainSelection->SetEnterMethod((Group::EnterMethod)&mcFeMainMenu::MainSelectionEntered, this);
@@ -2164,70 +2112,52 @@ void mcFeMainMenu::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 // 0x0042E810
 void mcFeMainMenu::CreateWidgets()
 {
-#line 180
 	mcFeMainMenuWidgets *items = Items = NEW mcFeMainMenuWidgets;
 	mcUiGroup::CreateWidgets();
 	Input->AddReceiver(this, uiInputExtra1, &uiWidget::ReceiveEvent);
 	Input->AddReceiver(this, uiInputExtra2, &uiWidget::ReceiveEvent);
-#line 187
 	items->FlowControl = NEW mcUiFlowControl;
-#line 189
 	items->Menu = NEW mcFeCentralMenu(mcFeNames::CentralMenu, 10);
 	items->Menu->SetFlowControl(items->FlowControl);
-#line 192
 	items->Keyboard = NEW mcFeKeyboard("mmKeyboard", 0);
 	items->Keyboard->Hide(false);
 	items->Keyboard->Create(7, 10, 16, "", mcUiKeyboard::KEYS_DIGITS | mcUiKeyboard::KEYS_LETTERS);
-#line 197
 	items->KeyboardInput = NEW uiInput("mmKeyboardInput", 0);
 	items->KeyboardInput->SetActive(false);
 	items->KeyboardInput->AddReceiver(items->Keyboard, uiInputAny, &uiWidget::ReceiveEvent);
 	items->Keyboard->AddReceiver(this, mcUiKeyboardAccepted, &uiWidget::ReceiveEvent);
 	items->Keyboard->AddReceiver(this, mcUiKeyboardCancelled, &uiWidget::ReceiveEvent);
-#line 210
 	items->IconMenu = NEW mcFeIconMenu(mcFeNames::CentralIconMenu, 0);
 	items->IconMenu->SetFlowControl(items->FlowControl);
 	items->IconMenu->SetPerimeter(HUB->GetPerimeter());
-#line 214
 	items->BigIcons = NEW mcFeBigIcons(mcFeNames::CentralBigIcons, 30);
 	items->BigIcons->SetFlowControl(items->FlowControl);
-#line 217
 	items->Vehicles = NEW mcFeVehicle3d(mcFeNames::CentralVehicles, 20);
 	items->Vehicles->SetFlowControl(items->FlowControl);
 	items->Vehicles->SmokeName = mcFeNames::Smoke;
-#line 221
 	items->CarStats = NEW mcFeCarStats(mcFeNames::CentralCarStats, 15);
 	items->CarStats->SetFlowControl(items->FlowControl);
 	items->CarStats->SetVehicles((const uiRef<mcUiVehicle3d> &)items->Vehicles);
-#line 225
 	items->Navigator = NEW mcUiNavigator(mcFeNames::CentralNavigator, items->FlowControl, (const uiRef<mcUiCentralMenu> &)items->Menu,
 		(const uiRef<mcUiIconMenu> &)items->IconMenu, (const uiRef<mcUiIconBase> &)items->BigIcons);
 	items->Navigator->SetInput(Input);
 	items->Navigator->SetVehicles((const uiRef<mcUiIconBase> &)items->Vehicles);
-#line 229
 	items->KeyboardHeading = NEW mcFeHeading("HostNameInputHeading", "CM_EnterHostName", 0);
 	items->KeyboardHeading->SetIgnoresMessageMode(true);
-#line 232
 	items->MissingDeviceMsgBox = NEW mcFeMsgBox("MM_MissingInputDeviceMsgBox", -100);
 	items->MissingDeviceMsgBox->AddReceiver(this, mcFeMsgBoxClosed, &uiWidget::ReceiveEvent);
-#line 240
 	items->ControllerConfig = NEW mcFeController("ControllerConfig", 0);
 
-#line 251
 	PlayerVehicleSound = NEW sndControl("ui:locked");
 	PlayerVehicleSound->SetGroup(AUDIOMGR->PlayerCarGroup);
-#line 254
 	SfxSound = NEW sndControl("ui:locked");
 	SfxSound->SetGroup(AUDIOMGR->HudGroup);
-#line 257
 	VoiceSound = NEW sndControl("ui:locked");
 	VoiceSound->SetGroup(AUDIOMGR->SpeechGroup);
 	StartsSiren = false;
-#line 262
 	Siren = NEW mcSirenSound(1);
 	Siren->Init(AUDIOMGR->PauseGroup);
 	Siren->SetDoppler(true);
-#line 269
 	ColorSound = NEW sndControl("ui:save_game_select");
 	ColorSound->SetGroup(AUDIOMGR->PauseGroup);
 

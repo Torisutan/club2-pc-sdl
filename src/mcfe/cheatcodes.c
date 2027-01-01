@@ -14,7 +14,6 @@
 #include "ui/input.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 int Cheats;                                              // 0x006957C0
 
@@ -83,7 +82,6 @@ void mcFeCheatCodes::SetCheat(int cheat, bool on)
 // 0x00442030
 mcFeCheatCodes::mcFeCheatCodes(const char *name, int priority) : mcUiGroup(name, priority, 0)
 {
-#line 44
 	Sound = NEW sndControl("ui:cheat_code_entered");
 }
 
@@ -164,17 +162,13 @@ void mcFeCheatCodes::Update()
 // 0x00442450
 void mcFeCheatCodes::CreateWidgets()
 {
-#line 60
 	mcFeCheatCodesWidgets *items = Items = NEW mcFeCheatCodesWidgets;
 	mcUiGroup::CreateWidgets();
-#line 64
 	items->Heading = NEW mcFeHeading("Cheat_Codes_Heading", "CheatCodes_Heading", 10);
-#line 66
 	items->Keyboard = NEW mcFeKeyboard("CheatCodeKeyboard", 0);
 	items->Keyboard->Hide(false);
 	items->Keyboard->Create(7, 10, 16, "", mcUiKeyboard::KEYS_DIGITS | mcUiKeyboard::KEYS_LETTERS | mcUiKeyboard::KEYS_SAVED_TEXTS);
 	items->Keyboard->SetIgnoresMessageMode(false);
-#line 71
 	items->KeyboardInput = NEW uiInput("CheatCodeKeyboardInput", 0);
 	items->KeyboardInput->SetActive(false);
 	items->KeyboardInput->AddReceiver(items->Keyboard, uiInputAny, &uiWidget::ReceiveEvent);

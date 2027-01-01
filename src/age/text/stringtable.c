@@ -13,7 +13,6 @@
 #include <string.h>
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 int txtStringTable::MissingMode = MISSING_WARN;
 const char *DefaultFontName;
@@ -95,14 +94,12 @@ txtStringTable::txtStringTable()
 // 0x005E1500
 void txtStringTable::Init()
 {
-#line 199
 	Table = NEW txtHashTable(100);
 }
 
 // 0x005E1530
 bool txtStringTable::Load(const char *name, int language, int flagsMask, bool readIdentifiers)
 {
-#line 269
 	Table = NEW txtHashTable(100);
 
 	Stream *file = Stream::Open(name, true);
@@ -131,12 +128,10 @@ bool txtStringTable::Load(const char *name, int language, int flagsMask, bool re
 	stream->ReadInt(&unused, 1);
 	if (readIdentifiers) {
 		stream->ReadInt(&NumIdentifiers, 1);
-#line 319
 		Identifiers = NEW char *[NumIdentifiers];
 		for (int i = 0; i < NumIdentifiers; i++) {
 			int length;
 			stream->ReadInt(&length, 1);
-#line 324
 			Identifiers[i] = NEW char[length + 1];
 			stream->Read(Identifiers[i], length + 1);
 			Identifiers[i][length] = 0;
@@ -155,7 +150,6 @@ bool txtStringTable::Load(const char *name, int language, int flagsMask, bool re
 	for (int j = 0; j < count; j++) {
 		txtStringData data;
 		if (data.Load(stream, flagsMask)) {
-#line 347
 			txtStringData *string = NEW txtStringData;
 			*string = data;
 			Table->Insert(string->Hash, string);
@@ -212,7 +206,6 @@ txtStringData *txtStringTable::Get(const char *identifier)
 			text = UNICODE_COPY(identifier);
 		}
 
-#line 426
 		string = NEW txtStringData;
 		string->Text = WStringDuplicate(text);
 		string->Hash = txtHash(identifier);

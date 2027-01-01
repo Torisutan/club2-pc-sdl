@@ -34,7 +34,6 @@ hudChatBox::Line::~Line()
 // 0x0049E380
 void hudChatBox::Line::Init(int maxLength)
 {
-#line 47
 	Text = NEW char[maxLength + 1];
 	Text[0] = 0;
 	Height = 0;
@@ -208,7 +207,6 @@ void hudChatBoxShared::FileIO(datParser &parser)
 // 0x0049EA00
 hudChatBox::hudChatBox(int maxLength, int numLines)
 {
-#line 194
 	Lines = NEW Line[numLines];
 	for (int i = 0; i < numLines; i++)
 		Lines[i].Init(maxLength);
@@ -228,7 +226,6 @@ hudChatBox::~hudChatBox()
 // 0x0049EB00
 void hudChatBox::InitShared()
 {
-#line 221
 	Shared = NEW hudChatBoxShared;
 	Shared->Load();
 }

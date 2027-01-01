@@ -95,7 +95,6 @@ void LoadPickups()
 	PowerUpGlowTexture = gfxGetTexture("hud_pu_bkgrnd_glow", true, false);
 	PowerUpModel = gfxGetModel("hud_powerup", 0, 0x112);
 	for (int i = 0; i < mcPowerUpMgr::NumPowerUps; i++) {
-#line 129 "powerupgfx.cpp"
 		PowerUpGfx[i] = NEW mcPowerUpGfx;
 		formatf(name, sizeof(name), "powerup_%s", PowerUpNames[i]);
 		PowerUpGfx[i]->SetName(name);

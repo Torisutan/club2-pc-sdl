@@ -42,7 +42,6 @@ void mcSoundList::Init(int maxSounds, const char *fileName)
 	}
 
 	if (maxSounds) {
-#line 62
 		Sounds = NEW char *[maxSounds];
 		memset(Sounds, 0, maxSounds * sizeof(char *));
 	} else {
@@ -56,7 +55,6 @@ void mcSoundList::AddSound(const char *name)
 {
 	if (NumSounds < MaxSounds) {
 		if (name && *name) {
-#line 108
 			Sounds[NumSounds] = StringDuplicate(name, __FILE__, __LINE__);
 			NumSounds++;
 		} else {
@@ -100,7 +98,6 @@ void mcSoundList::Load(datBaseTokenizer &tokenizer)
 	}
 	if (!Sounds) {
 		MaxSounds = maxSounds;
-#line 234
 		Sounds = NEW char *[maxSounds];
 	}
 
@@ -114,7 +111,6 @@ void mcSoundList::Load(datBaseTokenizer &tokenizer)
 		if (tokenizer.CheckToken(name)) {
 			tokenizer.GetToken(name, sizeof(name));
 			if (name[0])
-#line 260
 				Sounds[i] = StringDuplicate(name, __FILE__, __LINE__);
 			else
 				Sounds[i] = 0;
@@ -183,7 +179,6 @@ mcSoundFx::mcSoundFx()
 {
 	Volume = 1.0f;
 	Frequency = 1.0f;
-#line 422
 	Control = NEW sndControl;
 }
 
@@ -261,7 +256,6 @@ mcSoundFx3D::mcSoundFx3D()
 	RadiusInner = 10.0f;
 	RadiusOuter = 40.0f;
 	delete Control;
-#line 545
 	Control = NEW snd3DControl;
 }
 

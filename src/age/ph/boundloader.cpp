@@ -1,5 +1,4 @@
-// The class and message names are from the exe, the other names are ours. #line gives an allocation its original line number, which
-// the exe holds.
+// The class and message names are from the exe, the other names are ours.
 #include "ph/bound.h"
 #include "core/new.h"
 #include "core/output.h"
@@ -26,43 +25,30 @@ phBound *phBound::Create(int type)
 {
 	switch (type) {
 	case SPHERE:
-#line 31
 		return NEW phBoundSphere(1.0f);
 	case HOTDOG:
-#line 35
 		return NEW phBoundHotdog;
 	case BOX:
-#line 47
 		return NEW phBoundBox;
 	case GEOMETRY:
-#line 51
 		return NEW phBoundGeometry;
 	case TERRAIN:
-#line 55
 		return NEW phBoundTerrain;
 	case TERRAIN6:
-#line 59
 		return NEW phBoundTerrain6;
 	case TERRAINOCTREE:
-#line 63
 		return NEW phBoundTerrainOctree;
 	case TERRAINOCTREE8:
-#line 67
 		return NEW phBoundTerrainOctree8;
 	case OCTREE:
-#line 71
 		return NEW phBoundOctree;
 	case QUADTREE:
-#line 75
 		return NEW phBoundQuadtree;
 	case OTGRID:
-#line 79
 		return NEW phBoundOTGrid;
 	case FORCESPHERE:
-#line 83
 		return NEW phBoundForceField;
 	case COMPOSITE:
-#line 87
 		return NEW phBoundComposite(0);
 	}
 	return 0;
@@ -84,25 +70,18 @@ phBound *phBound::LoadASCII(datBaseTokenizer &tokenizer)
 		memUseHeap heap(3);
 		phBound *bound;
 		if (stricmp(type, "BOX") == 0)
-#line 356
 			bound = NEW phBoundBox;
 		else if (stricmp(type, "SPHERE") == 0)
-#line 360
 			bound = NEW phBoundSphere(1.0f);
 		else if (stricmp(type, "GEOMETRY") == 0)
-#line 364
 			bound = NEW phBoundGeometry;
 		else if (stricmp(type, "HOTDOG") == 0)
-#line 368
 			bound = NEW phBoundHotdog;
 		else if (stricmp(type, "OCTREE") == 0)
-#line 372
 			bound = NEW phBoundOctree;
 		else if (stricmp(type, "QUADTREE") == 0)
-#line 376
 			bound = NEW phBoundQuadtree;
 		else if (stricmp(type, "OTGRID") == 0)
-#line 380
 			bound = NEW phBoundOTGrid;
 		else {
 			Warningf("phBound:Load - unknown type '%s'", type);
@@ -233,7 +212,6 @@ phBound *LoadBoundFile(const char *name)
 		tokenizer.Init(name, stream);
 		if (tokenizer.GetInt() != 110) {
 			stream->Close();
-#line 156
 			phBoundGeometry *geometry = NEW phBoundGeometry;
 			if (!geometry->LoadOldBinary(name, 0)) {
 				delete geometry;
@@ -244,23 +222,18 @@ phBound *LoadBoundFile(const char *name)
 		} else {
 			switch (tokenizer.GetInt()) {
 			case phBound::SPHERE:
-#line 177
 				bound = NEW phBoundSphere(1.0f);
 				break;
 			case phBound::HOTDOG:
-#line 180
 				bound = NEW phBoundHotdog;
 				break;
 			case phBound::BOX:
-#line 183
 				bound = NEW phBoundBox;
 				break;
 			case phBound::GEOMETRY:
-#line 186
 				bound = NEW phBoundGeometry;
 				break;
 			case phBound::OCTREE:
-#line 189
 				bound = NEW phBoundOctree;
 				break;
 			default:
@@ -293,7 +266,6 @@ phBound *LoadBoundFile(const char *name)
 			}
 			if (isOld) {
 				stream->Close();
-#line 238
 				phBoundGeometry *geometry = NEW phBoundGeometry;
 				if (!geometry->LoadOldASCII(name, 0)) {
 					delete geometry;
@@ -304,31 +276,22 @@ phBound *LoadBoundFile(const char *name)
 				tokenizer.MatchToken("type:");
 				tokenizer.GetToken(type, sizeof(type));
 				if (stricmp(type, "SPHERE") == 0)
-#line 253
 					bound = NEW phBoundSphere(1.0f);
 				else if (stricmp(type, "HOTDOG") == 0)
-#line 257
 					bound = NEW phBoundHotdog;
 				else if (stricmp(type, "BOX") == 0)
-#line 261
 					bound = NEW phBoundBox;
 				else if (stricmp(type, "GEOMETRY") == 0)
-#line 265
 					bound = NEW phBoundGeometry;
 				else if (stricmp(type, "OCTREE") == 0)
-#line 269
 					bound = NEW phBoundOctree;
 				else if (stricmp(type, "QUADTREE") == 0)
-#line 273
 					bound = NEW phBoundQuadtree;
 				else if (stricmp(type, "OTGRID") == 0)
-#line 277
 					bound = NEW phBoundOTGrid;
 				else if (stricmp(type, "FORCESPHERE") == 0)
-#line 281
 					bound = NEW phBoundForceField;
 				else if (stricmp(type, "COMPOSITE") == 0)
-#line 285
 					bound = NEW phBoundComposite(0);
 				else {
 					Warningf("phBound:Load - unknown type '%s'", type);

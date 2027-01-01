@@ -11,12 +11,10 @@
 #undef GetClassName	// it would rename the virtual functions of the classes that follow
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // 0x00426840
 mcLobby *mcLobbyDerived::Create()
 {
-#line 25
 	p_mcLobby = NEW mcLobbyDerived;
 	return p_mcLobby;
 }

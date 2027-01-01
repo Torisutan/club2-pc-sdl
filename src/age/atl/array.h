@@ -4,11 +4,6 @@
 
 #include "core/new.h"
 
-// The path that the exe holds with each allocation. The engine and a few files of the game include this file by another path.
-#ifndef ATL_ARRAY_FILE
-#define ATL_ARRAY_FILE "../../../age/src\\atl/array.h"
-#endif
-
 // An array that grows by eight elements at a time.
 template <class T> class atArray {
 public:
@@ -69,7 +64,6 @@ template <class T> inline T *atArray<T>::Resize(int size)
 {
 	T *data = 0;
 	if (size > 0)
-#line 119 ATL_ARRAY_FILE
 		data = NEW T[size];
 	int count = size < Count ? size : Count;
 	for (int i = 0; i < count; i++)
@@ -89,7 +83,6 @@ template <class T> void atArray<T>::Reallocate(int count)
 			Size = count / 8 * 8 + 8;
 		else
 			Size = count;
-#line 154 ATL_ARRAY_FILE
 		Data = NEW T[Size];
 	}
 	Count = count;
@@ -98,7 +91,6 @@ template <class T> void atArray<T>::Reallocate(int count)
 template <class T> void atArray<T>::Copy(const atArray<T> &array)
 {
 	Size = Count = array.Count;
-#line 257 ATL_ARRAY_FILE
 	Data = NEW T[Count];
 	for (int i = 0; i < Count; i++)
 		Data[i] = array.Data[i];

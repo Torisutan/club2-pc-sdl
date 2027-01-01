@@ -13,7 +13,6 @@
 #include "ui/base.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // The values that a player can look for. The names are ours. -1 is any.
 enum { ANY = -1 };
@@ -158,7 +157,6 @@ void mcFeNetCustomSettings::CreateRaceGroup(datRef<Group> &group, int city, int 
 	mcCityData &data = CityData[city];
 	mcRaceList &races = data.HookmanRaces[hookman];
 	datRef<mcUiFlowControl::SelectionOption> option;
-#line 537
 	group = NEW Group(level, pictures);
 	group->SetNext(Items->AllowedCars);
 	group->SetVariable(mcFeNames::FilterRaceIndexVar, false);
@@ -171,7 +169,6 @@ void mcFeNetCustomSettings::CreateRaceGroup(datRef<Group> &group, int city, int 
 			int race = races.Races[i];
 			formatf(text, sizeof(text), "CM_%s", data.RaceNames[race]);
 			formatf(icon, sizeof(icon), "ui_icon_race%d", i + 1);
-#line 552
 			option = NEW mcUiFlowControl::SelectionOption(0);
 			option->SetValue(race);
 			option->SetTextFromStringtable(text);
@@ -197,7 +194,6 @@ void mcFeNetCustomSettings::CreateGroups(const datRef<mcUiFlowControl> &flowCont
 	mcFeNetCustomSettingsWidgets *items = Items;
 	datRef<mcUiFlowControl::SelectionOption> option;
 
-#line 77
 	items->PowerUps = NEW Group(200, PicturesPowerUps);
 	items->PowerUps->SetVariable(mcFeNames::FilterPowerUpsModeVar, false);
 	items->PowerUps->SetHelpText("Net_Filter_PowerUps_Grp_Help");
@@ -205,7 +201,6 @@ void mcFeNetCustomSettings::CreateGroups(const datRef<mcUiFlowControl> &flowCont
 	items->PowerUps->AddOption("RO_PowerUpsMode_None", "ui_icon_none", 0, 0, 0, false);
 	items->PowerUps->AddOption("RO_PowerUpsAct_Player_Activated", "ui_icon_playeractivated", 1, 0, 1, false);
 	items->BigIcons->AddPicture(PicturesPowerUps, "ui_img_powerups", 0, ANY);
-#line 86
 	items->TimeOfDay = NEW Group(200, PicturesTimeOfDay);
 	items->TimeOfDay->SetVariable(mcFeNames::FilterTimeOfDayVar, false);
 	items->TimeOfDay->SetNextMethod((Group::NextMethod)&mcFeNetCustomSettings::GetGroupAfterTimeOfDay, this);
@@ -218,7 +213,6 @@ void mcFeNetCustomSettings::CreateGroups(const datRef<mcUiFlowControl> &flowCont
 	items->BigIcons->AddPicture(PicturesTimeOfDay, "ui_img_dusk", 0, 2);
 	items->BigIcons->AddPicture(PicturesTimeOfDay, "ui_img_midnight", 0, 1);
 	items->BigIcons->AddPicture(PicturesTimeOfDay, "ui_img_dawn", 0, 0);
-#line 114
 	items->Weather = NEW Group(200, PicturesWeather);
 	items->Weather->SetVariable(mcFeNames::FilterWeatherVar, false);
 	items->Weather->SetNext(items->TimeOfDay);
@@ -231,7 +225,6 @@ void mcFeNetCustomSettings::CreateGroups(const datRef<mcUiFlowControl> &flowCont
 	items->BigIcons->AddPicture(PicturesWeather, "ui_img_clear", 0, 0);
 	items->BigIcons->AddPicture(PicturesWeather, "ui_img_rain", 0, mcRaceConfig::WEATHER_RAIN);
 	items->BigIcons->AddPicture(PicturesWeather, "ui_img_fog", 0, 1);
-#line 136
 	items->TeamMode = NEW Group(200, PicturesTeamMode);
 	items->TeamMode->SetVariable(mcFeNames::FilterTeamModeVar, false);
 	items->TeamMode->SetNext(items->Weather);
@@ -240,7 +233,6 @@ void mcFeNetCustomSettings::CreateGroups(const datRef<mcUiFlowControl> &flowCont
 	items->TeamMode->AddOption("RO_Team_Mode_Melee", "ui_icon_noteams", 0, 0, 0, false);
 	items->TeamMode->AddOption("RO_Team_Mode_Yes", "ui_icon_differentteams", 2, 0, 2, false);
 	items->BigIcons->AddPicture(PicturesTeamMode, "ui_img_teams", 0, ANY);
-#line 147
 	items->AllowedCars = NEW Group(200, PicturesCars);
 	items->AllowedCars->SetVariable(mcFeNames::FilterAllowedCarsVar, false);
 	items->AllowedCars->SetNext(items->TeamMode);
@@ -268,7 +260,6 @@ void mcFeNetCustomSettings::CreateGroups(const datRef<mcUiFlowControl> &flowCont
 
 	for (int city = 0; city < NUM_CITIES; city++) {
 		mcCityData &data = CityData[city];
-#line 186
 		items->Hookmen[city] = NEW Group(500, PicturesHookmen);
 		items->Hookmen[city]->SetVariable(mcFeNames::FilterRaceHookmenVar, false);
 		items->Hookmen[city]->SetHelpText("Net_Filter_Hookmen_Grp_Help");
@@ -278,7 +269,6 @@ void mcFeNetCustomSettings::CreateGroups(const datRef<mcUiFlowControl> &flowCont
 			for (int hookman = 0; hookman < data.NumHookmen; hookman++) {
 				char text[40];
 				char icon[40];
-#line 203
 				datRef<mcUiFlowControl::SelectionOption> item = NEW mcUiFlowControl::SelectionOption(0);
 				formatf(text, sizeof(text), "HM_%s", data.HookmanNames[hookman]);
 				item->SetTextFromStringtable(text);
@@ -294,7 +284,6 @@ void mcFeNetCustomSettings::CreateGroups(const datRef<mcUiFlowControl> &flowCont
 		}
 	}
 	items->BigIcons->AddPicture(PicturesRace, "ui_img_race", 0, ANY);
-#line 226
 	items->RaceType = NEW Group(200, PicturesRaceType);
 	items->RaceType->SetVariable(mcFeNames::FilterRaceTypeVar, false);
 	items->RaceType->SetNextMethod((Group::NextMethod)&mcFeNetCustomSettings::GetGroupAfterRaceType, this);
@@ -313,7 +302,6 @@ void mcFeNetCustomSettings::CreateGroups(const datRef<mcUiFlowControl> &flowCont
 	items->BigIcons->AddPicture(PicturesRaceType, "ui_img_careerraces", 0, FILTER_CAREER);
 	items->BigIcons->AddPicture(PicturesRaceType, "ui_img_capturetheflag", 0, FILTER_CTF);
 	items->BigIcons->AddPicture(PicturesRaceType, "ui_img_detonate", 0, FILTER_DETONATE);
-#line 246
 	items->City = NEW Group(200, PicturesCity);
 	items->City->SetVariable(mcFeNames::FilterCityVar, false);
 	items->City->SetNext(items->RaceType);
@@ -394,23 +382,17 @@ void mcFeNetCustomSettings::Show()
 // 0x004318F0
 void mcFeNetCustomSettings::CreateWidgets()
 {
-#line 38
 	mcFeNetCustomSettingsWidgets *items = Items = NEW mcFeNetCustomSettingsWidgets;
 	mcUiGroup::CreateWidgets();
 	Input->AddReceiver(this, uiInputExtra2, &uiWidget::ReceiveEvent);
-#line 47
 	items->FlowControl = NEW mcUiFlowControl;
-#line 49
 	items->Menu = NEW mcFeCentralMenu(mcFeNames::NetworkSettingsMenu, 10);
 	items->Menu->SetFlowControl(items->FlowControl);
-#line 52
 	items->IconMenu = NEW mcFeIconMenu(mcFeNames::NetworkSettingsIconMenu, 0);
 	items->IconMenu->SetFlowControl(items->FlowControl);
 	items->IconMenu->SetPerimeter(HUB->GetPerimeter());
-#line 56
 	items->BigIcons = NEW mcFeBigIcons(mcFeNames::NetworkSettingsBigIcons, 30);
 	items->BigIcons->SetFlowControl(items->FlowControl);
-#line 59
 	items->Navigator = NEW mcUiNavigator(mcFeNames::NetworkSettingsNavigator, items->FlowControl, (const uiRef<mcUiCentralMenu> &)items->Menu,
 		(const uiRef<mcUiIconMenu> &)items->IconMenu, (const uiRef<mcUiIconBase> &)items->BigIcons);
 	items->Navigator->SetInput(Input);

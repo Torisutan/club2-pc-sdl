@@ -119,7 +119,6 @@ void mcLayerRace::Load()
 	datShiplist::SetSection(":RL_STRINGTABLE");
 	DefaultFontName = "popup";
 	STRINGTABLE.Load("mcstrings", LanguageID, 2, false);
-#line 271
 	Fonts = NEW txtFontTex *[NumRaceFonts];
 	for (int i = 0; i < NumRaceFonts; i++)
 		Fonts[i] = txtGetFontTex(RaceFontNames[i], false);

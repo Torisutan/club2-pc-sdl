@@ -17,7 +17,6 @@
 // 0x005246B0
 void mcHood::Init(const char *name)
 {
-#line 51
 	Name = StringDuplicate(name, __FILE__, __LINE__);
 }
 
@@ -58,11 +57,9 @@ void mcHood::FreeCpvs()
 // 0x00524800
 void mcHood::SetNumUnique(int count)
 {
-#line 290
 	Unique = NEW mcCityModel *[count];
 	NumUnique = count;
 	for (int i = 0; i < count; i++) {
-#line 296
 		Unique[i] = NEW mcCityModel;
 	}
 }
@@ -70,11 +67,9 @@ void mcHood::SetNumUnique(int count)
 // 0x00524870
 void mcHood::SetNumInstances(int count)
 {
-#line 306
 	Instances = NEW mcInstCityModel *[count];
 	NumInstances = count;
 	for (int i = 0; i < count; i++) {
-#line 312
 		Instances[i] = NEW mcInstCityModel;
 	}
 }

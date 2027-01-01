@@ -29,7 +29,6 @@ void mcAudioMgr::Destroy()
 // 0x0052B6F0
 void mcAudioMgr::Create(bool enabled)
 {
-#line 40
 	AUDIOMGR = NEW mcAudioMgr(enabled);
 }
 
@@ -73,12 +72,10 @@ mcAudioMgr::mcAudioMgr(bool enabled) : sndManager(enabled, true, 0x60000)
 	WorldFade = 1.0f;
 
 	if (!datArgParser::Get("nomusic")) {
-#line 109
 		Music = NEW mcMusic;
 		Music->SetGroup(MusicGroup);
 	}
 	if (!datArgParser::Get("nospeech")) {
-#line 115
 		Speech = NEW mcRaceSpeech;
 		Speech->SetGroup(SpeechGroup);
 	}
@@ -141,7 +138,6 @@ void mcAudioMgr::StopAll()
 void mcAudioMgr::LoadCity()
 {
 	if (!CurrentRace.Unknown159 && !datArgParser::Get("nowalla")) {
-#line 433
 		Walla = NEW mcCityWalla;
 	}
 }

@@ -434,7 +434,6 @@ mcRaceCheckpoint::mcRaceCheckpoint(int type) : mcRaceBase(type)
 	NumFinishedPlayers = 0;
 	NumFinishedOpponents = 0;
 	FinishedPlayers = 0;
-#line 54                                                 // the original line, which the exe holds for NEW
 	Sound = NEW sndControl;
 	Sound->SetGroup(AUDIOMGR->HudGroup);
 }

@@ -9,12 +9,10 @@
 
 mcPowerUpMgr *POWERUPMGR;
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // 0x00491A60
 mcPowerUpMgr::mcPowerUpMgr()
 {
-#line 23
 	PowerUps = NEW mcPowerUp *[NumPowerUps];
 	memset(PowerUps, 0, NumPowerUps * sizeof(mcPowerUp *));
 
@@ -48,7 +46,6 @@ mcPowerUpMgr::~mcPowerUpMgr()
 // 0x00491D40
 void mcPowerUpMgr::Create()
 {
-#line 55
 	POWERUPMGR = NEW mcPowerUpMgr;
 }
 

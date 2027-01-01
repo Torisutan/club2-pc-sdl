@@ -672,7 +672,6 @@ void aiSteerSource::AddFreewaySpheres(int segment, bool skipFirst, aiRoad *road,
 // 0x004AC510
 aiSteerSource::aiSteerSource()
 {
-#line 200 "steersource.cpp"
 	PathFind = NEW aiPathFind;
 	PathFind->Init(Segments, FoundSegments, OtherSegments, MaxSegments);
 	Reset();

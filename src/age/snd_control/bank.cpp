@@ -11,7 +11,6 @@
 #include <string.h>
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 static inline int ToUpper(char c)
 {
@@ -242,7 +241,6 @@ bool sndBank::Load(const char *name, int type, bool delayed, bool permanent)
 			tokenizer.GetInt();
 			int looped = tokenizer.GetInt();
 			if (type == Samples) {
-#line 205 "bank.cpp"
 				sndSoundSfx *sound = NEW sndSoundSfx;
 				char fullName[260];
 				strcpy(fullName, program);
@@ -269,7 +267,6 @@ bool sndBank::Load(const char *name, int type, bool delayed, bool permanent)
 // 0x005D4AA0
 void sndBank::AddStream(const char *name, bool looped)
 {
-#line 457 "bank.cpp"
 	sndSoundStream *sound = NEW sndSoundStream;
 	char fullName[260];
 	strcpy(fullName, "Stream");
@@ -284,7 +281,6 @@ void sndBank::AddStream(const char *name, bool looped)
 // 0x005D4C00
 void sndBank::AddSequence(const char *name, const char *bankName, int)
 {
-#line 473 "bank.cpp"
 	sndSoundSong *sound = NEW sndSoundSong;
 	char fullName[260];
 	strcpy(fullName, "Sequence");
@@ -352,7 +348,6 @@ sndBankMgr::~sndBankMgr()
 // 0x005D4FF0
 sndBankMgr *sndBankMgr::Create(const char *path)
 {
-#line 513 "bank.cpp"
 	BANKMGR = NEW sndBankMgr;
 	Path = StringDuplicate(path, __FILE__, __LINE__);
 	return BANKMGR;
@@ -361,7 +356,6 @@ sndBankMgr *sndBankMgr::Create(const char *path)
 // 0x005D5050
 sndBank *sndBankMgr::Create(const char *name, int type)
 {
-#line 543 "bank.cpp"
 	sndBank *bank = NEW sndBank(name);
 	bank->Slot = -1;
 	bank->Type = type;

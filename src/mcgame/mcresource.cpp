@@ -12,7 +12,6 @@ static mcResourceLoader *ResourceLoader;
 // 0x0053CA10
 void CreateResourceLoader()
 {
-#line 18
 	ResourceLoader = NEW mcResourceLoader;
 }
 

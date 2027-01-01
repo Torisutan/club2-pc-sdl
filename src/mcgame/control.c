@@ -679,7 +679,6 @@ mcControl::mcControl()
 		FindInputDevices();
 		LoadBindings();
 	}
-#line 803
 	Mapper = NEW ioMapper;
 	Values = NEW ioValue[NUM_ACTIONS];
 }

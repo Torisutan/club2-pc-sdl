@@ -1,4 +1,4 @@
-// Names: see carsim.h. #line gives an allocation its original line number, which the exe holds.
+// Names: see carsim.h.
 #include "mcgame/carsim.h"
 #include "core/new.h"
 #include "data/parser.h"
@@ -77,7 +77,6 @@ void vehCarSim::MakeCollider(const char *name, phInst *inst)
 // 0x004D24C0
 void vehCarSim::MakeAero(const char *name)
 {
-#line 147
 	Aero = NEW mcCarAero;
 	Aero->Init(this);
 }
@@ -85,7 +84,6 @@ void vehCarSim::MakeAero(const char *name)
 // 0x004D2510
 void vehCarSim::MakeFluid(const char *name)
 {
-#line 155
 	Fluid = NEW mcCarSplash;
 	Fluid->Init(this, GetBound()->Min, GetBound()->Max);
 }

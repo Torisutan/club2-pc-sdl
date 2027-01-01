@@ -59,15 +59,12 @@ void mcLayerCpvs::Load()
 
 		if (stream) {
 			int size = stream->Size();
-#line 100
 			char *data = NEW char[size];
 			stream->Read(data, size);
 			stream->Close();
 
-#line 105
 			zipFile *archive = NEW zipFile;
 			coreFileMethods *oldMethods = CurrentFileMethods;
-#line 108
 			char *oldPath = StringDuplicate(datAssetManager::GetPath(), __FILE__, __LINE__);
 			CurrentFileMethods = zipFile::GetMethods();
 			datAssetManager::SetPath("");

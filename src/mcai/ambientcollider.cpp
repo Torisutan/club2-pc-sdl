@@ -175,7 +175,6 @@ aiAmbientCollider::~aiAmbientCollider()
 // 0x004EA890
 void aiAmbientCollider::Create()
 {
-#line 0x70
 	Colliders = NEW aiAmbientCollider[NumColliders];
 	int i;
 	for (i = 0; i < NumColliders; i++)

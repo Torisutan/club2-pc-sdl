@@ -52,7 +52,6 @@ public:
 	void BeginFrame();
 	void EndFrame();
 
-#line 66 "e:\\source\\mc2\\mc2\\src\\mcgame\\game.h"
 	void CreateTransition() { Transition = NEW loadTransition; }
 	void DestroyTransition() { delete Transition; }
 

@@ -26,7 +26,6 @@ void InitHeap(const char *path, int heapSize, bool setRes, bool hierarchical, bo
 	if (!gfxPipeline::BeginGfx())
 		Quitf("Could not start graphics.  Please check that you're in 32bpp mode and you have a DX9-class video driver.");
 
-#line 42
 	SafeHeap = NEW memSafeHeap;
 	Allocator = NEW memMemoryAllocator;
 	SafeHeap->Init(Allocator, heapSize << 20, true, true, datArgParser::Get("checkalloc"));

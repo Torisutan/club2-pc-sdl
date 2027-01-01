@@ -14,7 +14,6 @@
 #include "mcped/ped.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 extern const float Unknown0064E948;                      // 50
 extern const float Unknown0064E94C;                      // 90
@@ -67,11 +66,9 @@ void mcPedMgr::Load()
 		Types[1]->AddVariant(name);
 	}
 	for (int j = 0; j < NumPeds; j++) {
-#line 157
 		Peds[j] = NEW mcPed;
 	}
 	if (!FeedRoads) {
-#line 161
 		FeedRoads = NEW FeedRoadManager(1);
 	}
 }
@@ -119,10 +116,8 @@ void mcPedMgr::SetNumRacePaths(int count)
 	for (int i = 0; i < MaxRaceTypes; i++)
 		RaceTypes[i] = 0;
 	if (NumRacePeds) {
-#line 261
 		RacePeds = NEW mcPed *[NumRacePeds];
 		for (int j = 0; j < NumRacePeds; j++) {
-#line 264
 			RacePeds[j] = NEW mcPed;
 		}
 	}

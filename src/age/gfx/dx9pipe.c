@@ -460,7 +460,6 @@ void gfxListModes(gfxAdapter *adapter)
 	unsigned int i;
 	for (i = 0; i < sizeof(Formats) / sizeof(Formats[0]); i++)
 		count += lpD3D9->GetAdapterModeCount(adapter->Caps.AdapterOrdinal, Formats[i]);
-#line 1216
 	adapter->Modes = NEW gfxDisplayMode[count];
 	adapter->ModeCount = 0;
 	for (i = 0; i < sizeof(Formats) / sizeof(Formats[0]); i++) {
@@ -995,7 +994,6 @@ static void ListAdapters()
 		if (SUCCEEDED(lpD3D9->GetDeviceCaps(i, D3DDEVTYPE_HAL, &caps)))
 			AdapterCount++;
 	}
-#line 1168
 	gfxAdapters = NEW gfxAdapter[AdapterCount];
 	int count = 0;
 	for (i = 0; i < lpD3D9->GetAdapterCount(); i++) {

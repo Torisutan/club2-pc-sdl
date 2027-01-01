@@ -11,7 +11,6 @@
 #include <string.h>
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 bool sndControl::SurroundPan;
 sndVolumeGroup *sndControl::DefaultGroup;
@@ -95,7 +94,6 @@ bool sndControl::SetSound(const char *name)
 	delete[] DirectName;
 	DirectName = 0;
 	if (!sound && name && strncmp(name, "Direct:", 7) == 0) {
-#line 188
 		DirectName = StringDuplicate(name + 7, __FILE__, __LINE__);
 		found = true;
 	}

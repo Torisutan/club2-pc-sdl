@@ -8,7 +8,6 @@
 #include <string.h>
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // 0x005FC480
 gfxShader::gfxShader(const char *)
@@ -35,7 +34,6 @@ gfxShader::~gfxShader()
 // 0x005FC4E0
 gfxShader *gfxShaderLoader::Create(const char *name)
 {
-#line 50
 	return NEW gfxShader(name);
 }
 
@@ -51,13 +49,11 @@ void gfxShaderLoader::SetAttribute(gfxShader *shader, const char *name, const ch
 	if (!strcmp(name, "$tex0")) {
 		if (shader->Name0)
 			FUN_00614ab0(shader->Name0);
-#line 61
 		shader->Name0 = FUN_00614a90(value, __FILE__, __LINE__);
 	}
 	if (!strcmp(name, "$tex1")) {
 		if (shader->Name1)
 			FUN_00614ab0(shader->Name1);
-#line 67
 		shader->Name1 = FUN_00614a90(value, __FILE__, __LINE__);
 	}
 }

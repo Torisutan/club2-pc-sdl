@@ -10,6 +10,5 @@ wchar_t *WStringDuplicate(const wchar_t *string)
 	if (!string)
 		return 0;
 	int length = wcslen(string) + 1;
-#line 15
 	return (wchar_t *)memcpy(NEW wchar_t[length], string, length * sizeof(wchar_t));
 }

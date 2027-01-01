@@ -264,7 +264,6 @@ void phBoundQuadtree::TestSmallBound(const phBoundPolygonal *bound, const Matrix
 void phBoundQuadtree::LoadTree(datBaseTokenizer &tokenizer, int numCells, int numPolys, int maxHeight, int maxPerCell, float maxDuplication,
 	const Vector3 &min, const Vector3 &max)
 {
-#line 55 "boundquadtree.cpp"
 	Quadtree = NEW phPolytree<phQuadtreeCell>;
 	Quadtree->Configure(numPolys, maxHeight, maxPerCell, maxDuplication);
 	Quadtree->LoadASCII(tokenizer, this, numCells, min, max);

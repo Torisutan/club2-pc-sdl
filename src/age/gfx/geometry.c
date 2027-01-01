@@ -108,7 +108,6 @@ void gfxGeometry::BeginPs2(int size, const Vector4 *sphere)
 {
 	EnterStringHeap();
 	Ps2Size = size * 2048;
-#line 515
 	Ps2Write = Ps2Start = NEW int[Ps2Size];
 	LeaveStringHeap();
 	*Ps2Write++ = 0;
@@ -131,7 +130,6 @@ void gfxGeometry::BeginPs2(int size, const Vector4 *sphere)
 
 // 0x005F7A50
 PacketData::PacketData(const void *vertices, int size, const unsigned short *indices, int indexCount, PacketData *next)
-#line 573
 	: Vertices(NEW char[size]), Size(size), Indices(NEW unsigned short[indexCount]), IndexCount(indexCount), Next(next)
 {
 	memcpy(Vertices, vertices, size);
@@ -152,7 +150,6 @@ void gfxGeometry::AddPacket(int packet, unsigned int fvf, const void *vertices, 
 	p.Stride = stride;
 	p.Flags = 0;
 	if (matrixCount) {
-#line 737
 		p.Matrices = NEW unsigned char[matrixCount + 1];
 		p.Matrices[0] = matrixCount;
 		for (int i = 0; i < matrixCount; i++)
@@ -160,7 +157,6 @@ void gfxGeometry::AddPacket(int packet, unsigned int fvf, const void *vertices, 
 	}
 	else
 		p.Matrices = 0;
-#line 745
 	FirstData = NEW PacketData(vertices, vertexCount * stride, indices, indexCount, FirstData);
 	p.FirstVertex = TotalVertices;
 	p.FirstIndex = TotalIndices;
@@ -609,7 +605,6 @@ void gfxGeometry::DrawSkinned(const Matrix44 *matrices) const
 // 0x005F8D40
 void gfxGeometry::AllocatePackets(int count)
 {
-#line 546
 	Packets = NEW gfxPacket[count];
 	PacketCount = count;
 }
@@ -696,7 +691,6 @@ gfxGeometry *gfxGeometry::Create(datBaseTokenizer &t, int version, bool noColors
 {
 	int heap = CurrentHeap;
 	CurrentHeap = gfxModelHeap;
-#line 1351
 	gfxGeometry *geometry = NEW gfxGeometry;
 	geometry->Begin(packetCount, bounds);
 
@@ -741,7 +735,6 @@ gfxGeometry *gfxGeometry::Create(datBaseTokenizer &t, int version, bool noColors
 		t.GetDelimiter("{");
 
 		EnterStringHeap();
-#line 1413
 		char *vertices = NEW char[vertexCount * stride];
 		LeaveStringHeap();
 		char *vertex = vertices;
@@ -804,7 +797,6 @@ gfxGeometry *gfxGeometry::Create(datBaseTokenizer &t, int version, bool noColors
 		}
 
 		EnterStringHeap();
-#line 1529
 		unsigned short *indices = NEW unsigned short[0x4000];
 		LeaveStringHeap();
 		int indexCount = 0;

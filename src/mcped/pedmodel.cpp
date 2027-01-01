@@ -29,7 +29,6 @@
 #include "ph/bound.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // From here on a person has the second and the third model.
 extern const float Unknown0064E948 = 50.0f;
@@ -149,7 +148,6 @@ void mcPedModelType::Load(const char *folder, const char *name, const char *exte
 	else
 		Data = 0;
 	if (!Data) {
-#line 500 "pedmodel.cpp"
 		Data = NEW mcPedModelData;
 		Stream *stream = ASSETP->Open(folder, name, extension, false, true);
 		if (!stream) {
@@ -218,7 +216,6 @@ void mcPedModelType::Load(const char *folder, const char *name, const char *exte
 		}
 	}
 
-#line 629 "pedmodel.cpp"
 	ImpactSound = NEW snd3DControl("impacts:ped");
 	ImpactSound->SetGroup(AUDIOMGR->ImpactGroup);
 	Texture = Data->Lods[0]->Shaders[0]->Texture0;
@@ -242,7 +239,6 @@ void mcPedModelType::ApplyVariant(int variant, gfxModel *model)
 mcPedModelManager::mcPedModelManager() : mcCullableManagerOf<mcPedModelManager>(8, 5, 100.0f)
 {
 	int count = LEVEL->NumCells;
-#line 77 "pedmodel.cpp"
 	Unknown24 = NEW mcCullable *[count];
 	memset(Unknown24, 0, LEVEL->NumCells * sizeof(mcCullable *));
 }
@@ -334,7 +330,6 @@ mcPedModelType *mcPedModelManager::Get(const char *folder, const char *name, con
 {
 	mcPedModelType *type = (mcPedModelType *)Find(name);
 	if (!type) {
-#line 104 "pedmodel.cpp"
 		type = NEW mcPedModelType;
 		Load(type, folder, name, extension);
 	}

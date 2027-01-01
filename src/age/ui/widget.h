@@ -176,7 +176,6 @@ protected:
 // The item of a menu, for the events about one. The constructor does not clear it. Our names.
 class uiItemEventData : public uiEventData {
 public:
-#line 224 "../../../age/src\\ui/widget.h"
 	virtual datRef<uiEventData> New() { return NEW uiItemEventData; }
 
 	int Index;                           // +0x08

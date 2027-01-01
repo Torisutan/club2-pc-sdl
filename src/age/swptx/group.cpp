@@ -20,7 +20,6 @@ swPtxGroup::~swPtxGroup()
 // 0x0055B7A0
 void swPtxGroup::Init(int count)
 {
-#line 32
 	Particles = NEW swPtxParticle[count + 2];
 	Free = &Particles[0];
 	Active = &Particles[1];

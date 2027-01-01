@@ -97,7 +97,6 @@ phBoundComposite *crRagdollType::GetBound() const
 void crRagdollBones::Init(int count)
 {
 	Count = count;
-#line 41
 	Matrices = NEW Matrix34[count];
 	Bones = NEW int[count];
 }
@@ -165,7 +164,6 @@ bool crRagdollType::LoadParts()
 		float angleLimit = 0.0f;
 		phBoundComposite *bound = GetBound();
 		int numBounds = bound->NumBounds;
-#line 373
 		Parts = NEW crRagdollPart[numLinks];
 		Body.Init(numLinks, numBounds);
 		int bones[64][64];

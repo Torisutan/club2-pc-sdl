@@ -25,7 +25,6 @@ void hudSSTurbo::Init(int player, hudHud *hud, int anchor)
 	SharedNumViewports->LoadOnce(file);
 	Texture = gfxGetTexture("hud_turbo_nitrobars", false, false);
 	if (Texture) {
-#line 65
 		MeterSound = NEW sndControl("HUD:sst_meter");
 		MeterSound->SetGroup(AUDIOMGR->HudGroup);
 		FullSound = NEW sndControl("HUD:sst_full");

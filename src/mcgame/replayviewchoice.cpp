@@ -1,5 +1,4 @@
 // The original name of this file is not known. The code lies behind the one that forms the cameras and has its own data in the exe.
-#define ATL_ARRAY_FILE "../../../age/src\\atl/Array.h"
 
 #include "mcgame/moviedirector.h"
 

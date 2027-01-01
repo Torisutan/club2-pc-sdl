@@ -110,7 +110,6 @@ void mcLayerCity::InitPhys()
 	phArchetype::DefaultGravityFactor = 2.0f;
 	phArchetype::SetDefaultFolder("tune/phys");
 
-#line 139
 	PhysLevel = NEW mcLevelSimple;
 	PhysLevel->InitRooms(Vector3(LEVEL->Min.x - 50.0f, LEVEL->Min.y, LEVEL->Min.z - 50.0f), Vector3(LEVEL->Max.x + 50.0f, LEVEL->Max.y, LEVEL->Max.z + 50.0f), 50.0f);
 
@@ -128,7 +127,6 @@ void mcLayerCity::InitPhys()
 	PhysLevel->Init();
 	PHLEVEL = PhysLevel;
 
-#line 168
 	Simulator = NEW mcSimulator;
 	PHSIM = Simulator;
 	Simulator->Init(PhysLevel);
@@ -138,11 +136,9 @@ void mcLayerCity::InitPhys()
 	formatf(name, sizeof(name), "%s_quad_0", CurrentRace.GetCityName());
 	phBound *bound = LoadBound(name);
 	if (bound) {
-#line 187
 		phArchetype *archetype = NEW phArchetype;
 		archetype->SetBound(bound);
 		archetype->SetTypeFlags(0x10000, true);
-#line 191
 		FarGround = NEW phInst;
 		FarGround->SetArchetype(archetype);
 		FarGround->Matrix.Set(M34_IDENTITY);
@@ -150,11 +146,9 @@ void mcLayerCity::InitPhys()
 	}
 
 	bound = LoadBound(CurrentRace.GetCityName());
-#line 201
 	phArchetype *archetype = NEW phArchetype;
 	archetype->SetBound(bound);
 	archetype->SetTypeFlags(0x10000, true);
-#line 204
 	Ground = NEW phInst;
 	Ground->SetArchetype(archetype);
 	Ground->Matrix.Set(M34_IDENTITY);
@@ -197,21 +191,18 @@ void mcLayerCity::Load()
 		const char *root = 0;
 		datArgParser::Get("path", 0, &root);
 		formatf(path, sizeof(path), "%s/texture_x/%s_%s_%s.dat", root, CurrentRace.GetCityName(), CurrentRace.GetTimeOfDayName(), CurrentRace.GetWeatherName());
-#line 321
 		TextureArchive = NEW zipFile;
 		TextureArchive->InitStandard(path);
 	}
 
 	CreateNeonGlow();
 	datDisplayUsed("--- MC: Before LEVEL load ---");
-#line 345
 	NEW mcLevel;
 	crAnimation::TranslationRange = 50.0f;
 	Printf("-- Loading City --\n");
 	datDisplayUsed("--- MC: Before LEVEL load ---");
 	LEVEL->Load(CurrentRace.GetCityName());
 
-#line 356
 	NEW fxParticlesMgr(100);
 	NEW lvlTrackManagerList(128);
 	lvlLoadTrackTextures();
@@ -220,7 +211,6 @@ void mcLayerCity::Load()
 	mcSurfaceSoundList::Create();
 	InitPhys();
 
-#line 373
 	NEW mcOccluderSystem;
 	Warningf("***********************************");
 	Warningf("*** Begin Load Occluder Dataset ***");
@@ -235,18 +225,15 @@ void mcLayerCity::Load()
 	Warningf("*** End Load Occluder Dataset ***");
 	Warningf("***********************************");
 
-#line 401
 	NEW mcGlow;
 	mcSwPtx::Create();
 	GLOWS->Init();
 	GLOWS->LoadConditions(CurrentRace.GetCityName(), CurrentRace.GetTimeOfDayName(), CurrentRace.GetWeatherName());
 	LoadHeadlights();
 	LoadExplosions();
-#line 426
 	NEW mcChunkMgr;
 	CHUNKMGR->Load();
 
-#line 435
 	NEW aiRailNetwork;
 	bool traffic = true;
 	if (RaceEditorOpen)

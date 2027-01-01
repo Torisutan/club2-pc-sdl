@@ -495,7 +495,6 @@ void mcRaceCTF::PostLoad()
 		}
 	}
 	if (NumRoutes) {
-#line 229
 		Routes = NEW Route[NumRoutes];
 		Markers = NEW mcCheckpointMarker[NumRoutes];
 		Unknown1160 = NEW bool[NumRoutes];

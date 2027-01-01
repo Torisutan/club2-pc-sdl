@@ -135,7 +135,6 @@ mcPlayerManager::mcPlayerManager()
 			bool hasView = CurrentRace.Players[i].Unknown20 != -1;
 			const char *carName = CarNames[CurrentRace.Players[i].Car];
 			int controller = CurrentRace.Players[i].Controller;
-#line 121 "playermgr.c"
 			Players[i] = NEW mcPlayer(i, carName, controller, hasView);
 
 			int team = NextRace.Players[i].Team;
@@ -204,7 +203,6 @@ void mcPlayerManager::Update()
 // 0x004674B0
 mcPlayerManager *mcPlayerManager::Create()
 {
-#line 44
 	PLAYERMGR = NEW mcPlayerManager;
 	return PLAYERMGR;
 }

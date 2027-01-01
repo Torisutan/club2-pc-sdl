@@ -361,27 +361,22 @@ bool aiRailNetwork::LoadNetwork(const char *city, bool lights)
 			hasCounts = true;
 			file.GetFile()->Read(&NumNodes, sizeof(NumNodes));
 			if (NumNodes)
-#line 244
 				Nodes = NEW aiRailNode[NumNodes];
 
 			file.GetFile()->Read(&NumRails, sizeof(NumRails));
 			if (NumRails)
-#line 249
 				Rails = NEW aiRail[NumRails];
 
 			file.GetFile()->Read(&NumRoads, sizeof(NumRoads));
 			if (NumRoads)
-#line 254
 				Roads = NEW aiRoad[NumRoads];
 
 			file.GetFile()->Read(&NumTrafficLights, sizeof(NumTrafficLights));
 			if (NumTrafficLights)
-#line 259
 				TrafficLights = NEW aiTrafficLight[NumTrafficLights];
 
 			file.GetFile()->Read(&NumTrafficControls, sizeof(NumTrafficControls));
 			if (NumTrafficControls)
-#line 264
 				TrafficControls = NEW aiTrafficControl[NumTrafficControls];
 
 			Displayf("Rail Network components:");
@@ -468,7 +463,6 @@ bool aiRailNetwork::LoadNetwork(const char *city, bool lights)
 			NumWaitNodes++;
 	}
 	if (NumWaitNodes) {
-#line 375
 		WaitNodes = NEW aiWaitNode[NumWaitNodes];
 		NumWaitNodes = 0;
 		for (i = 0; i < NumNodes; i++) {

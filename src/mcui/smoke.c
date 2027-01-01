@@ -16,7 +16,6 @@
 #include "vector/mathutil.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // 0x0045CB20
 void mcUiSmoke::Cell::Reset()
@@ -526,7 +525,6 @@ void mcUiSmoke::Init()
 	Columns = 18;
 	Rows = 14;
 	CellCount = Columns * Rows;
-#line 270
 	CellsA = NEW Cell[CellCount];
 	CellsB = NEW Cell[CellCount];
 	Cells = CellsA;

@@ -14,7 +14,6 @@
 #include <new.h>
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 static void PlaceAnimation(datResource &resource);
 
@@ -93,7 +92,6 @@ bool crAnimation::Load(Stream *stream)
 	else
 		Flags &= ~FLAG_LOOP;
 
-#line 194
 	Frames = NEW crAnimFrame[FrameCount];
 	for (int i = 0; i < FrameCount; i++) {
 		Frames[i].Init(ValueCount);
@@ -173,7 +171,6 @@ bool crAnimation::Load(const char *dir, const char *name, bool binary)
 		stream->ReadShort(&size, 1);
 		unsigned int *bits = (unsigned int *)_alloca(size * sizeof(unsigned int));
 
-#line 282
 		Frames = NEW crAnimFrame[FrameCount];
 		for (i = 0; i < FrameCount; i++) {
 			Frames[i].Init(ValueCount);
@@ -193,7 +190,6 @@ bool crAnimation::Load(const char *dir, const char *name, bool binary)
 			}
 		}
 	} else {
-#line 303
 		Frames = NEW crAnimFrame[FrameCount];
 		for (int i = 0; i < FrameCount; i++) {
 			Frames[i].Init(ValueCount);
@@ -232,7 +228,6 @@ crAnimation *crAnimation::Create(const char *dir, const char *name, bool binary)
 
 	crAnimation *animation = (crAnimation *)Table.Access(name);
 	if (!animation) {
-#line 115
 		animation = NEW crAnimation;
 		if (!animation->Load(dir, name, binary)) {
 			delete animation;

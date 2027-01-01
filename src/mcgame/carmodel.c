@@ -93,15 +93,12 @@ gfxBlendSet SavedBlendSet = gfxRenderState::GetBlendSet();	// 0x006993A8
 void LoadCarModelIcons()
 {
 	IconModels[ICON_OPPONENT] = gfxGetModel("model", "hud_opponent_icon", 0, 0x112);
-#line 333 "carmodel.c"
 	IconShadows[ICON_OPPONENT] = NEW mcShadowModel;
 	IconShadows[ICON_OPPONENT]->Load("hud_opponent_icon", false);
 	IconModels[ICON_FLAG] = gfxGetModel("model", "checkpoint_flag", 0, 0x112);
-#line 341 "carmodel.c"
 	IconShadows[ICON_FLAG] = NEW mcShadowModel;
 	IconShadows[ICON_FLAG]->Load("checkpoint_flag_em", false);
 	IconModels[ICON_BOMB] = gfxGetModel("model", "bomb_icon", 0, 0x112);
-#line 349 "carmodel.c"
 	IconShadows[ICON_BOMB] = NEW mcShadowModel;
 	IconShadows[ICON_BOMB]->Load("bomb_icon_em", false);
 
@@ -1826,14 +1823,12 @@ void mcCarModel::Init(const char *name, const Matrix34 &matrix, vehCarSim *carSi
 	}
 	UnknownA194 = false;
 	if (HasWeapons) {
-#line 4467 "carmodel.c"
 		MissileSound = NEW snd3DControl("HUD:cheat_missle");
 		MissileSound->SetGroup(AUDIOMGR->PlayerCarGroup);
 	} else {
 		MissileSound = 0;
 	}
 	if (damage) {
-#line 4477 "carmodel.c"
 		TrunkSound = NEW snd3DControl("trunk_slam:trunk_slam");
 		TrunkSound->SetGroup(AUDIOMGR->PlayerCarGroup);
 	} else {
@@ -1854,7 +1849,6 @@ void mcCarModel::Init(const char *name, const Matrix34 &matrix, vehCarSim *carSi
 		Headlights[1]->SetOffset(pivot);
 		Headlights[1]->Model = gfxGetModel("model", "vp_shared_headlight", 0, 0x112);
 	}
-#line 4511 "carmodel.c"
 	Exhaust = NEW mcExhaust;
 	if (Exhaust) {
 		Exhaust->Init(CarSim, name);
@@ -1880,14 +1874,11 @@ mcCarModel::mcCarModel()
 	mcCarModelManager::Acquire();
 	Driver = 0;
 	Exhaust = 0;
-#line 134 "carmodel.c"
 	Headlights[0] = NEW mcSpotlightBeam;
 	Headlights[0]->Init(20.0f, 35.0f, 32, 4, Name);
-#line 138 "carmodel.c"
 	Headlights[1] = NEW mcSpotlightBeam;
 	Headlights[1]->Init(20.0f, 35.0f, 32, 4, Name);
 	Unknown20 = false;
-#line 144 "carmodel.c"
 	Shadow = NEW mcCarShadow;
 	Shadow->Init(Vector3(2.5f, 5.0f, 5.0f));
 	TrunkAngle = 0.0f;
@@ -1902,7 +1893,6 @@ mcCarModel::mcCarModel()
 	VisibleInOwnView = 1;
 	Unknown96E4.Set(1.0f, 1.0f, 1.0f, 0.25f);
 	Unknown96F4.Set(1.0f, 1.0f, 1.0f, 0.0f);
-#line 165 "carmodel.c"
 	RainCallback = NEW datCallback((void (datBase::*)())&mcCarModel::ComputeRainRadius, this);
 	UnknownA180 = 2.5f;
 	Unknown96C4 = 1.0f;

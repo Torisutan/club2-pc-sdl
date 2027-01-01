@@ -14,7 +14,6 @@
 #include "net/netio.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 static const char *GameSpyTitle = "mclub2pc";           // 0x0066304C, of the game, and its key
 static const char *GameSpyKey = "y6E3c9";                // 0x00663050
@@ -615,7 +614,6 @@ void mcLobby::HandleEnumPlayers(PEER peer, int success, int roomType, int index,
 		return;
 	}
 	if (index != -1) {
-#line 600
 		mcLobbyList<mcLobbyPlayer>::Node *player = NEW mcLobbyList<mcLobbyPlayer>::Node;
 		player->Data.Name = nick;
 		Players[roomType].Add(player);
@@ -645,7 +643,6 @@ void mcLobby::HandleListingGames(PEER peer, int success, const char *name, SBSer
 				Warningf("Maximum number of games reached (%d)", MaxGames);
 				return;
 			}
-#line 644
 			mcLobbyList<mcLobbyServer>::Node *game = NEW mcLobbyList<mcLobbyServer>::Node;
 			game->Data.SetName(name);
 			game->Data.Server = server;
@@ -730,7 +727,6 @@ void mcLobby::HandleListGroupRooms(PEER peer, int success, int groupID, SBServer
 		return;
 	}
 	if (groupID) {
-#line 773
 		mcLobbyList<mcLobbyRoom>::Node *room = NEW mcLobbyList<mcLobbyRoom>::Node;
 		room->Data.Name = name;
 		room->Data.GroupID = groupID;
@@ -746,7 +742,6 @@ void mcLobby::HandleListGroupRooms(PEER peer, int success, int groupID, SBServer
 // 0x005392A0
 void mcLobby::HandlePlayerJoined(PEER peer, int roomType, const char *nick)
 {
-#line 978
 	mcLobbyList<mcLobbyPlayer>::Node *player = NEW mcLobbyList<mcLobbyPlayer>::Node;
 	player->Data.Name = nick;
 	Players[roomType].Add(player);

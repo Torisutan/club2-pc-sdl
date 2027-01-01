@@ -21,7 +21,6 @@
 #include <math.h>
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // 0x004634C0
 void mcUiIconMenu::Update()
@@ -316,7 +315,6 @@ mcUiIconMenu::mcUiIconMenu(const char *name, int priority) : uiVisual(name, 0, 0
 {
 	AddToMaster(priority);
 	SetTuned(true);
-#line 35
 	Current = NEW Layout;
 	From = NEW Layout;
 	Blended = NEW Layout;
@@ -614,7 +612,6 @@ void mcUiIconMenu::UpdateLayout()
 // 0x004651C0
 void mcUiIconMenu::Init()
 {
-#line 82
 	LockedSound = NEW sndControl("ui:locked");
 	FlyInSound = NEW sndControl("ui:flyin");
 	OffScreenSound = NEW sndControl("ui:off_screen");

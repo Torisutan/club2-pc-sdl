@@ -608,7 +608,6 @@ void mcCarModelType::LoadPaints(gfxModel *model, int)
 		if (paint > 0) {
 			OwnTextures[NumPaintTextures] = shaders[i]->Texture0;
 			OwnTextures[NumPaintTextures]->Unknown00 = NumPaintTextures + 1;
-#line 2184 "carmodeltype.c"
 			PaintNames[NumPaintTextures] = StringDuplicate(buffer, __FILE__, __LINE__);
 			CurrentTextures[NumPaintTextures] = OwnTextures[NumPaintTextures];
 			NumPaints = paint;
@@ -1267,7 +1266,6 @@ mcCarModelType *mcCarModelManager::Create(const char *folder, const char *name, 
 {
 	char typeName[256];
 	formatf(typeName, sizeof(typeName), "%s%s%s", name, highLods ? "_high" : "", damage ? "_dmg" : "_nodmg");
-#line 1849 "carmodeltype.c"
 	mcCarModelType *type = NEW mcCarModelType;
 	type->SetName(typeName);
 	AddType(type);

@@ -54,14 +54,12 @@ gfxMipChain *gfxMipChain::Create(int width, int height, gfxImage::gfxImageFormat
 	IDirect3DTexture9 *texture = 0;
 	if (FAILED(gfxCreateTexture(width, height, mipmaps + 1, 0, TextureFormats[type], D3DPOOL_MANAGED, &texture)))
 		return 0;
-#line 333
 	return NEW gfxMipChain(width, height, type, mipmaps, texture);
 }
 
 // 0x005F5280
 gfxMipChain *gfxMipChain::Create(IDirect3DTexture9 *texture, int width, int height, gfxImage::gfxImageFormat type, int mipmaps)
 {
-#line 349
 	return NEW gfxMipChain(width, height, type, mipmaps, texture);
 }
 
@@ -198,7 +196,6 @@ gfxMipChain *gfxMipChain::CreateRenderTarget(int width, int height, gfxImage::gf
 		preferred = gfxImage::RGBA8888;
 	}
 
-#line 411
 	gfxMipChain *chain = NEW gfxMipChain(width, height, type, 0, 0);
 	HRESULT result;
 	if (preferred != gfxImage::Depth16 && preferred != gfxImage::Depth32) {

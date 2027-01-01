@@ -27,7 +27,6 @@ public:
 		FlagsMask = flagsMask;
 	}
 
-#line 67 "..\\ui/base.h"
 	virtual datRef<uiEventData> New() { return NEW uiLanguageEventData; }
 
 	char Name[32];                       // +0x08, of the string table

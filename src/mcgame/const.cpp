@@ -10,7 +10,6 @@
 #include "mcgame/mcdata.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // The names that the files and the command line use, in the order of the numbers.
 const char *GameModeNames[] = { "cruise", "arcade", "adventure", "frontend", "raceeditor" }; // 0x00663160
@@ -165,7 +164,6 @@ void mcCityData::LoadMovieData(datBaseTokenizer &tokenizer)
 		tokenizer.GetToken(token, sizeof(token));
 		if (stricmp("pre_city", token) == 0) {
 			tokenizer.GetToken(token, sizeof(token));
-#line 685
 			MovieBeforeCity = NEW char[strlen(token) + 1];
 			strcpy(MovieBeforeCity, token);
 		} else if (stricmp("pre_race", token) == 0) {
@@ -173,7 +171,6 @@ void mcCityData::LoadMovieData(datBaseTokenizer &tokenizer)
 			int race;
 			LookupRace(token, race);
 			tokenizer.GetToken(token, sizeof(token));
-#line 698
 			MoviesBeforeRace[race] = NEW char[strlen(token) + 1];
 			strcpy(MoviesBeforeRace[race], token);
 		} else if (stricmp("post_race", token) == 0) {
@@ -181,7 +178,6 @@ void mcCityData::LoadMovieData(datBaseTokenizer &tokenizer)
 			int race;
 			LookupRace(token, race);
 			tokenizer.GetToken(token, sizeof(token));
-#line 711
 			MoviesAfterRace[race] = NEW char[strlen(token) + 1];
 			strcpy(MoviesAfterRace[race], token);
 		} else if (stricmp("alt_post_race", token) == 0) {
@@ -189,7 +185,6 @@ void mcCityData::LoadMovieData(datBaseTokenizer &tokenizer)
 			int race;
 			LookupRace(token, race);
 			tokenizer.GetToken(token, sizeof(token));
-#line 724
 			OtherMoviesAfterRace[race] = NEW char[strlen(token) + 1];
 			strcpy(OtherMoviesAfterRace[race], token);
 		} else {
@@ -483,7 +478,6 @@ void mcCityData::LoadRaces(datBaseTokenizer &tokenizer, datBaseTokenizer &info, 
 		bool isBattle = stricmp("battle_modes", token) == 0;
 		bool isHookman = !isArcade && !isBattle;
 		if (isHookman) {
-#line 519
 			char *name = NEW char[strlen(token) + 1];
 			strcpy(name, token);
 			HookmanNames[hookman] = name;
@@ -495,7 +489,6 @@ void mcCityData::LoadRaces(datBaseTokenizer &tokenizer, datBaseTokenizer &info, 
 			tokenizer.GetToken(token, sizeof(token));
 			RaceInfo[race].Type = mcConfig::LookupRaceType(token);
 			tokenizer.GetToken(token, sizeof(token));
-#line 538
 			char *name = NEW char[strlen(token) + 1];
 			strcpy(name, token);
 			RaceNames[race] = name;

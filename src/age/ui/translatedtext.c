@@ -3,7 +3,6 @@
 #include "gfx/color.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // 0x00563EC0
 void uiTranslatedText::Draw()
@@ -69,7 +68,6 @@ void uiTranslatedText::SetText(const datRef<uiEventData> &data)
 void uiTranslatedText::Create(const char *identifier)
 {
 	RefCount++;
-#line 56
 	TextData = NEW uiTranslatedTextEventData;
 	Identifier[0] = 0;
 	if (identifier)

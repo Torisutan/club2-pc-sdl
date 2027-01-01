@@ -7,7 +7,6 @@
 #include <string.h>
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // Ends the line at a comment. Our name.
 inline void RemoveComment(char *line)
@@ -40,7 +39,6 @@ bool parCsvFile::Load(const char *dir, const char *name, bool hasComments, int s
 	if (!stream)
 		return false;
 
-#line 77
 	char *line = NEW char[LineSize];
 	int i;
 	if (hasComments) {
@@ -64,7 +62,6 @@ bool parCsvFile::Load(const char *dir, const char *name, bool hasComments, int s
 		if (*next)
 			*next++ = 0;
 		if (cell != next)
-#line 105
 			Names[Columns++] = StringDuplicate(cell, __FILE__, __LINE__);
 	}
 
@@ -85,7 +82,6 @@ bool parCsvFile::Load(const char *dir, const char *name, bool hasComments, int s
 		fgets(line, LineSize, stream);
 	}
 
-#line 134
 	Data = NEW char *[Rows * Columns];
 	memset(Data, 0, Rows * Columns * sizeof(char *));
 
@@ -104,7 +100,6 @@ bool parCsvFile::Load(const char *dir, const char *name, bool hasComments, int s
 			if (*next)
 				*next++ = 0;
 			if (cell != next) {
-#line 154
 				Data[Rows * Columns + column] = StringDuplicate(cell, __FILE__, __LINE__);
 				column++;
 				found = true;

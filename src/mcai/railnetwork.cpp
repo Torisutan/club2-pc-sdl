@@ -55,7 +55,6 @@ void aiRailNetwork::CreateObstacles()
 		if (Nodes[i].Position.z > max.y)
 			max.y = Nodes[i].Position.z;
 	}
-#line 1526
 	if (!Obstacles)
 		Obstacles = NEW aiObstacleGrid;
 	Obstacles->Init(min, max);
@@ -456,7 +455,6 @@ aiRailNetwork::aiRailNetwork()
 	WaitNodes = 0;
 	Obstacles = 0;
 	Router = 0;
-#line 89
 	Router = NEW aiRouter;
 
 	FeedRoads = NEW FeedRoadManager(FeedRoadManager::TRAFFIC);

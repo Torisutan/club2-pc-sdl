@@ -196,7 +196,6 @@ void lvlTrackManager::Draw()
 // 0x00578FE0
 lvlTrackManagerList::lvlTrackManagerList(int size)
 {
-#line 429
 	List = NEW lvlTrackManager *[size];
 	Size = size;
 	Count = 0;
@@ -284,7 +283,6 @@ void lvlTrackManager::Init(const Matrix34 &, float wheelWidth, int maxVertices)
 	OneDivWheelWidth = 1.0f / wheelWidth;
 	if (Vertices)
 		delete[] Vertices;
-#line 102
 	Vertices = NEW lvlTrackVertex[maxVertices];
 	for (int i = 0; i < maxVertices; i++) {
 		Vertices[i].Left.Set(-1.0f, 0.0f, 0.0f);

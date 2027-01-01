@@ -35,7 +35,6 @@
 #include "ui/variable.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 class mcFeNetworkWaitForPlayersWidgets : public datRefCount {
 public:
@@ -619,7 +618,6 @@ mcFeNetworkWaitForPlayersScreen::mcFeNetworkWaitForPlayersScreen(const char *nam
 	SelectSound(0),
 	QuitReason(QUIT_HOST_LEFT)
 {
-#line 63
 	SelectSound = NEW sndControl("ui:save_game_select");
 	SelectSound->SetGroup(AUDIOMGR->PauseGroup);
 }
@@ -1515,10 +1513,8 @@ mcFeNetworkWaitForPlayersWidgets::mcFeNetworkWaitForPlayersWidgets()
 void mcFeNetworkWaitForPlayersScreen::CreateWidgets()
 {
 	char name[80];
-#line 78
 	mcFeNetworkWaitForPlayersWidgets *items = Items = NEW mcFeNetworkWaitForPlayersWidgets;
 	mcUiGroup::CreateWidgets();
-#line 86
 	items->Players = NEW mcFePlayerListMenu("PlayerList", 10);
 	items->Players->SetInput(Input);
 	Input->AddReceiver(this, uiInputExtra3, &uiWidget::ReceiveEvent);
@@ -1526,13 +1522,10 @@ void mcFeNetworkWaitForPlayersScreen::CreateWidgets()
 	Input->AddReceiver(this, uiInputExtra1, &uiWidget::ReceiveEvent);
 	Input->SetButton(10, 0x80);
 	Input->AddReceiver(this, uiInputSelect, &uiWidget::ReceiveEvent);
-#line 107
 	items->Chat = NEW mcFeChatListMenu("NetLobbyChatBox", 20);
 	formatf(name, sizeof(name), "%s-DescriptionsTable", Name->Get());
-#line 111
 	items->DescriptionsTable = NEW uiTable(name, 1, mcFeNetworkWaitForPlayersWidgets::NumDescriptions, 0, 0, 0);
 	for (int i = 0; i < mcFeNetworkWaitForPlayersWidgets::NumDescriptions; i++) {
-#line 115
 		items->Descriptions[i] = NEW uiDynamicText(0, 0, mcFeNetworkWaitForPlayersWidgets::NumDescriptions - i, "", 60, 0);
 		items->Descriptions[i]->SetFont("navigator_largest");
 		items->Descriptions[i]->SetFileFromMaster(false);
@@ -1540,58 +1533,45 @@ void mcFeNetworkWaitForPlayersScreen::CreateWidgets()
 		items->DescriptionsTable->SetCell(items->Descriptions[i], 0, i, &uiWidget::ReceiveEvent);
 	}
 	formatf(name, sizeof(name), "%s-WaitingForDataText", Name->Get());
-#line 124
 	items->WaitingForDataText = NEW uiTranslatedText(name, "JOIN_NoHost", 0, 0, 0, 0);
 	items->WaitingForDataText->SetShadow(true);
 	formatf(name, sizeof(name), "%s-ClientRaceStartingText", Name->Get());
-#line 128
 	items->ClientRaceStartingText = NEW uiTranslatedText(name, "LOBBY_ClientStarting", 0, 0, 0, 0);
 	items->ClientRaceStartingText->SetShadow(true);
 	formatf(name, sizeof(name), "%s-RaceStartingText", Name->Get());
-#line 132
 	items->RaceStartingText = NEW uiTranslatedText(name, "LOBBY_Starting", 0, 0, 0, 0);
 	items->RaceStartingText->SetShadow(true);
 	formatf(name, sizeof(name), "%s-RaceStarting3Text", Name->Get());
-#line 136
 	items->RaceStarting3Text = NEW uiTranslatedText(name, "LOBBY_Starting3", 0, 0, 0, 0);
 	items->RaceStarting3Text->SetShadow(true);
 	formatf(name, sizeof(name), "%s-RaceStarting2Text", Name->Get());
-#line 140
 	items->RaceStarting2Text = NEW uiTranslatedText(name, "LOBBY_Starting2", 0, 0, 0, 0);
 	items->RaceStarting2Text->SetShadow(true);
 	formatf(name, sizeof(name), "%s-RaceStarting1Text", Name->Get());
-#line 144
 	items->RaceStarting1Text = NEW uiTranslatedText(name, "LOBBY_Starting1", 0, 0, 0, 0);
 	items->RaceStarting1Text->SetShadow(true);
 	formatf(name, sizeof(name), "%s-RaceStartingGoText", Name->Get());
-#line 148
 	items->RaceStartingGoText = NEW uiTranslatedText(name, "LOBBY_StartingGo", 0, 0, 0, 0);
 	items->RaceStartingGoText->SetShadow(true);
 	formatf(name, sizeof(name), "%s-RaceStartingNumPl", Name->Get());
-#line 152
 	items->RaceStartingNumPlayersText = NEW uiDynamicText(name, 50, 200, 0, "", 60, 0);
 	items->RaceStartingNumPlayersText->SetFont("navigator_largest");
 	items->RaceStartingNumPlayersText->SetShadow(true);
-#line 158
 	items->ChatKeyboard = NEW mcFeKeyboard("LobbyChatKeyboard", -10);
 	items->ChatKeyboard->Hide(false);
 	items->ChatKeyboard->Create(7, 10, 39, "", mcUiKeyboard::KEYS_DIGITS | mcUiKeyboard::KEYS_LETTERS | mcUiKeyboard::KEYS_8 | mcUiKeyboard::KEYS_10 | mcUiKeyboard::KEYS_20);
-#line 165
 	items->ChatInput = NEW uiInput("LobbyChatKeyboardInput", 0);
 	items->ChatInput->SetActive(false);
 	items->ChatInput->AddReceiver(items->ChatKeyboard, uiInputAny, &uiWidget::ReceiveEvent);
 	items->ChatInput->AddReceiver(this, uiInputSelect, &uiWidget::ReceiveEvent);
 	items->ChatKeyboard->AddReceiver(this, mcUiKeyboardAccepted, &uiWidget::ReceiveEvent);
 	items->ChatKeyboard->AddReceiver(this, mcUiKeyboardCancelled, &uiWidget::ReceiveEvent);
-#line 179
 	items->ChatHeading = NEW mcFeHeading("FE_Chat_Heading", "FEChat_Heading", -10);
 	items->ChatHeading->SetIgnoresMessageMode(true);
 	ConfirmingBoot = false;
 	BootIP = 0;
-#line 185
 	items->ConfirmBox = NEW mcFeMsgBox("Boot_Confirmation", -100);
 	items->ConfirmBox->AddReceiver(this, mcFeMsgBoxClosed, &uiWidget::ReceiveEvent);
-#line 188
 	items->ErrorBox = NEW mcFeMsgBox("WaitingForPlayersError", -100);
 	items->ErrorBox->AddReceiver(this, mcFeMsgBoxClosed, &uiWidget::ReceiveEvent);
 }

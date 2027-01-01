@@ -8,7 +8,6 @@
 #include "data/parser.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // 0x0055F0E0
 void uiWidget::Update()
@@ -154,10 +153,8 @@ uiString *uiWidget::MakeName()
 	if (Master)
 		masterName = Master->GetName();
 	int size = strlen(masterName) + strlen(number) + 3;
-#line 999
 	char *name = NEW char[size];
 	formatf(name, size, "~%s.%s", masterName, number);
-#line 1003
 	return NEW uiString(name, true);
 }
 
@@ -354,7 +351,6 @@ uiWidget::uiWidget(const char *name, const uiRef<uiMaster> &master, bool addToMa
 	if (!name)
 		Name = MakeName();
 	else
-#line 63
 		Name = NEW uiString((char *)name, false);
 	if (giveId)
 		Id = uiBase::Get()->NameToId(Name->Get(), 0);

@@ -116,7 +116,6 @@ void lvlMaterial::SaveData(datBaseTokenizer &tokenizer)
 // 0x005CE0A0
 phMaterialMgr *lvlMaterialMgr::CreateInstance(int maxMaterials)
 {
-#line 225
 	if (!Instance) NEW lvlMaterialMgr(maxMaterials);
 	return Instance;
 }
@@ -130,7 +129,6 @@ void lvlMaterialMgr::DeleteInstance()
 	}
 }
 
-#line 230
 // 0x005CDE10
 lvlMaterialMgr::lvlMaterialMgr(int maxMaterials) : phMaterialMgr(NEW lvlMaterial, maxMaterials)
 {
@@ -161,7 +159,6 @@ phMaterial *lvlMaterialMgr::Load(datBaseTokenizer &tokenizer)
 		}
 		return material;
 	}
-#line 277
 	lvlMaterial *added = NEW lvlMaterial;
 	added->SetName(loaded.Name);
 	added->Copy(loaded);
@@ -178,7 +175,6 @@ phMaterial *lvlMaterialMgr::Load(Stream *stream)
 	loaded.LoadBinary(stream);
 	lvlMaterial *material = Find(loaded.Name);
 	if (!material) {
-#line 299
 		material = NEW lvlMaterial;
 		material->SetName(loaded.Name);
 		material->Copy(loaded);

@@ -29,7 +29,6 @@
 
 static int NatUpdateCount;               // 0x006957C4, for the message about it
 
-// #line gives an allocation its original line number, which the exe holds.
 
 class mcFeHostSelectWidgets : public datRefCount {
 public:
@@ -836,41 +835,30 @@ void mcFeHostSelectScreen::Update()
 void mcFeHostSelectScreen::CreateWidgets()
 {
 	char name[80];
-#line 163
 	mcFeHostSelectWidgets *items = Items = NEW mcFeHostSelectWidgets;
 	mcUiGroup::CreateWidgets();
 	formatf(name, sizeof(name), "SearchingText");
-#line 168
 	items->SearchingText = NEW uiTranslatedText(name, "HOSTSELECT_Searching", 0, 0, 0, 0);
 	formatf(name, sizeof(name), "NoGamesText");
-#line 171
 	items->NoGamesText = NEW uiTranslatedText(name, "HOSTSELECT_NoGames", 0, 0, 0, 0);
-#line 173
 	items->Heading = NEW mcFeHeading("Host_Select_Heading", "NetHostSelect_Heading", 10);
-#line 175
 	items->List = NEW mcFeHostListMenu("HostList", 10);
 	items->List->SetInput(Input);
 	items->List->AddReceiver(this, mcUiListMenuClicked, &uiWidget::ReceiveEvent);
-#line 179
 	items->ConnectingBox = NEW mcFeMsgBox("HostSelectConnecting", -100);
 	items->ConnectingBox->AddReceiver(this, mcFeMsgBoxClosed, &uiWidget::ReceiveEvent);
-#line 182
 	items->ErrorBox = NEW mcFeMsgBox("HostSelectError", -100);
 	items->ErrorBox->AddReceiver(this, mcFeMsgBoxClosed, &uiWidget::ReceiveEvent);
-#line 186
 	items->Keyboard = NEW mcFeKeyboard("HostSelectKeyboard", 0);
 	items->Keyboard->Hide(false);
 	items->Keyboard->Create(7, 10, 32, "", mcUiKeyboard::KEYS_DIGITS | mcUiKeyboard::KEYS_LETTERS);
-#line 189
 	items->KeyboardInput = NEW uiInput("HostSelectKeyboardInput", 0);
 	items->KeyboardInput->SetActive(false);
 	items->KeyboardInput->AddReceiver(items->Keyboard, uiInputAny, &uiWidget::ReceiveEvent);
 	items->Keyboard->AddReceiver(this, mcUiKeyboardAccepted, &uiWidget::ReceiveEvent);
 	items->Keyboard->AddReceiver(this, mcUiKeyboardCancelled, &uiWidget::ReceiveEvent);
-#line 203
 	items->PasswordHeading = NEW mcFeHeading("HSInsertPassword", "HS_Insert_Password_Heading", 10);
 	items->PasswordHeading->SetIgnoresMessageMode(true);
-#line 212
 	AcceptSound = NEW sndControl("ui:accept");
 	AcceptSound->SetGroup(AUDIOMGR->PauseGroup);
 }

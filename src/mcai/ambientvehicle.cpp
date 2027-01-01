@@ -905,12 +905,10 @@ void aiAmbientVehicle::CreateEffects()
 	BlackSmokeRule.VelocityVar = Vector3(0.9f, 0.9f, 0.9f);
 	BlackSmokeRule.DRotationVar = 2;
 
-#line 0xf8a
 	Smoke = NEW fxParticles;
 	Smoke->Init(0x80, 1, 1, 4, 0);
 	Smoke->Unknown70 = 0.0f;
 	Smoke->SetTexture(gfxGetTexture("fx_smoke_particle", true, false), false);
-#line 0xf8f
 	BlackSmoke = NEW fxParticles;
 	BlackSmoke->Init(0xa0, 1, 1, 4, 0);
 	BlackSmoke->Unknown70 = 0.0f;
@@ -1319,7 +1317,6 @@ void aiAmbientVehicle::Init(aiAmbientVehicleType *type, int list, int index)
 	PHLEVEL->AddStaticObject(this, false);
 	PHLEVEL->DisableObject(LevelIndex);
 	if (Type->Kind == aiAmbientVehicleType::KIND_18WHEELER) {
-#line 0x234
 		Trailer = NEW aiAmbientTrailer;
 		Trailer->MassShare = 0.5f;
 	}

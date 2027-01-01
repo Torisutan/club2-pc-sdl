@@ -1,4 +1,3 @@
-// #line gives an allocation its original line number, which the exe holds.
 #include "mcgame/carmanager.h"
 #include "core/new.h"
 #include "vehicle/audio.h"
@@ -10,7 +9,6 @@
 // 0x004CEB30
 void mcCarManager::Create(int size)
 {
-#line 15
 	Instance = NEW mcCarManager(size);
 }
 
@@ -28,7 +26,6 @@ mcCarManager::mcCarManager(int maxCars) : vehAutoMgr(maxCars)
 {
 	int i;
 
-#line 31
 	AudioCount = 0;
 	Audios = NEW vehAudio *[MaxCars];
 	for (i = 0; i < MaxCars; i++)

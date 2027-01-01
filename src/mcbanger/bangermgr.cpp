@@ -1,4 +1,4 @@
-// The file name is in the exe, next to its allocations. #line gives an allocation its original line number.
+// The file name is in the exe, next to its allocations.
 #include "mcbanger/bangermgr.h"
 #include "core/new.h"
 #include "core/output.h"
@@ -40,7 +40,6 @@ void mcBangerManager::SetNumRaceBangers(int count)
 {
 	NumRaceBangers = count;
 	if (count > 0)
-#line 373
 		RaceBangers = NEW mcRaceBanger[count];
 	else
 		RaceBangers = 0;
@@ -261,7 +260,6 @@ void mcBangerManager::Load()
 	int i;
 	for (i = 0; i < NumTypes; i++) {
 		mcBangerType *&type = Types.Append();
-#line 152
 		type = NEW mcBangerType;
 		type->RefCount++;
 		type->Load(tokenizer);
@@ -271,7 +269,6 @@ void mcBangerManager::Load()
 	char name[256];
 	Matrix34 matrix;
 	mcBangerType *type;
-#line 169
 	Bangers = NEW mcBanger[NumBangers];
 	for (i = 0; i < NumBangers; i++) {
 		tokenizer.MatchToken("prop");
@@ -296,7 +293,6 @@ void mcBangerManager::Load()
 	}
 
 	if (NumFixed > 0)
-#line 209
 		Fixed = NEW mcBangerFixed[NumFixed];
 	else
 		Fixed = 0;
@@ -323,7 +319,6 @@ void mcBangerManager::Load()
 	}
 
 	if (NumGfx > 0)
-#line 254
 		Gfx = NEW mcBangerGfx[NumGfx];
 	else
 		Gfx = 0;
@@ -361,7 +356,6 @@ mcRaceBanger *mcBangerManager::AddRaceBanger(int index, const Matrix34 &matrix, 
 		type->RefCount++;
 	} else {
 		mcBangerType *&newType = Types.Append();
-#line 393
 		newType = NEW mcBangerType;
 		newType->RefCount++;
 		newType->Init(name);
@@ -377,7 +371,6 @@ mcRaceBanger *mcBangerManager::AddRaceBanger(int index, const Matrix34 &matrix, 
 // 0x00479130
 mcBangerManager *mcBangerManager::Create()
 {
-#line 740
 	Instance = NEW mcBangerManager;
 	return Instance;
 }

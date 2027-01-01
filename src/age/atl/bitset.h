@@ -45,7 +45,6 @@ inline void atBitSet::Init(int size)
 	delete Words;
 	Size = size;
 	WordCount = (size + 31) >> 5;
-#line 29 "../../../age/src\\atl/bitset.h"
 	Words = NEW unsigned int[WordCount];
 	ClearAll();
 }
@@ -54,7 +53,6 @@ inline void atBitSet::Init(int size)
 inline void atBitSet::Copy(const atBitSet &set)
 {
 	WordCount = set.WordCount;
-#line 36 "../../../age/src\\atl/bitset.h"
 	Words = NEW unsigned int[WordCount];
 	Size = set.Size;
 	for (int i = 0; i < WordCount; i++)

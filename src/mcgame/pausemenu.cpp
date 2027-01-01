@@ -860,7 +860,6 @@ mcPauseMenu::mcPauseMenu()
 	OptionsPopup = POPUPMGR->Allocate(0);
 	CarPopup = POPUPMGR->Allocate(0);
 	ConfirmPopup = POPUPMGR->Allocate(0);
-#line 135
 	Counter = NEW sndControl("HUD:counter");
 	Counter->SetGroup(AUDIOMGR->PauseGroup);
 	Playlist = 0;
@@ -887,7 +886,6 @@ mcPauseMenu::mcPauseMenu()
 // 0x0047E180
 mcPauseMenu *mcPauseMenu::Create()
 {
-#line 227
 	PAUSEMENU = NEW mcPauseMenu;
 	return PAUSEMENU;
 }

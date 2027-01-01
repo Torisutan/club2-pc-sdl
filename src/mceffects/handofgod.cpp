@@ -98,7 +98,6 @@ void mcHandOfGod::Start()
 mcHandOfGod::mcHandOfGod()
 {
 	Reset();
-#line 22
 	Sound = NEW sndControl("HUD:hand_of_god");
 	Sound->SetGroup(AUDIOMGR->HudGroup);
 }

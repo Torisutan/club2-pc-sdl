@@ -68,7 +68,6 @@ void vehFactory::MakeAudio()
 // 0x005754A0
 void vehFactory::MakeFeedback()
 {
-#line 123
 	vehFeedback *feedback = NEW vehFeedback;
 	feedback->Enable(false);
 	Car->Feedback = feedback;

@@ -5,7 +5,6 @@
 #include <string.h>
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // 0x00566E50
 uiString::uiString(int length)
@@ -14,7 +13,6 @@ uiString::uiString(int length)
 	Size = 0;
 	if (length) {
 		int size = length + 1;
-#line 18
 		String = NEW char[size];
 		Size = size;
 		Owned = true;
@@ -39,7 +37,6 @@ void uiString::Assign(const char *string, int length)
 		if (Owned)
 			delete String;
 		int size = length + 1;
-#line 123
 		String = NEW char[size];
 		Size = size;
 		Owned = true;
@@ -49,7 +46,6 @@ void uiString::Assign(const char *string, int length)
 		if (Owned == true)
 			delete String;
 		if (string && *string) {
-#line 135
 			String = NEW char[strlen(string) + 1];
 			strcpy(String, string);
 			Owned = true;

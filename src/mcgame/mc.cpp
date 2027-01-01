@@ -114,7 +114,6 @@ int Main()
 
 	const char *path = ".";
 	datArgParser::Get("path", 0, &path);
-#line 290
 	NEW datFolderAssetManager;
 	datAssetManager::SetPath(path);
 
@@ -130,14 +129,12 @@ int Main()
 	mcConfig::InitRace();
 	bool runForever = datArgParser::Get("runforever");
 	if (datArgParser::Get("shiplist") && !datArgParser::Get("noresources") && !datArgParser::Get("noraceresources") && !datArgParser::Get("archive"))
-#line 323
 		datShiplist::Init("mc2_xbox.shiplist", NEW char[0x30000], 0x30000);
 	LogOtherFiles();
 	FUN_005c3560();
 
 	do {
 		mcConfig::Begin("assets_p.dat");
-#line 339
 		FORCEFEEDBACK = NEW ioForceFeedback(hwndMain);
 		FUN_005c3560();
 

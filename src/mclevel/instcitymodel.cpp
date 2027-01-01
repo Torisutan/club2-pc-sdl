@@ -339,7 +339,6 @@ bool mcInstCityModel::Init(const char *city, const char *name, const char *owner
 	if (!CurrentRace.UseResources) {
 		char cpvName[256];
 		formatf(cpvName, sizeof(cpvName), "%s_%s%s", owner, name, extension);
-#line 515
 		CpvName = StringDuplicate(cpvName, __FILE__, __LINE__);
 	}
 	int underscores = 0;
@@ -380,7 +379,6 @@ mcCullableType *mcInstCityModelManager::Get(const char *folder, const char *name
 {
 	mcCullableType *type = Find(name);
 	if (!type) {
-#line 97
 		type = NEW mcInstCityModelType;
 		Load(type, folder, name, extension);
 	}

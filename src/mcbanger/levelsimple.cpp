@@ -87,7 +87,6 @@ void mcLevelSimple::FUN_00479280()
 void mcLevelSimple::FUN_00479420()
 {
 	int saved = 0;
-#line 112
 	SavedMaterials[saved] = NEW lvlMaterial;
 	SavedMaterials[saved]->Copy(*lvlMaterialMgr::Default);
 	saved++;
@@ -102,7 +101,6 @@ void mcLevelSimple::FUN_00479420()
 							phBound *cell = grid->GetBound(x, z);
 							int count = cell->GetNumMaterials();
 							for (int i = 0; i < count; i++) {
-#line 140
 								SavedMaterials[saved] = NEW lvlMaterial;
 								SavedMaterials[saved]->Copy(*cell->GetMaterialByIndex(i));
 								saved++;
@@ -111,7 +109,6 @@ void mcLevelSimple::FUN_00479420()
 					}
 				} else if (!(inst->Inst->Archetype->TypeFlags & 0x1000)) {
 					for (int i = 0; i < bound->GetNumMaterials(); i++) {
-#line 156
 						SavedMaterials[saved] = NEW lvlMaterial;
 						SavedMaterials[saved]->Copy(*bound->GetMaterialByIndex(i));
 						saved++;

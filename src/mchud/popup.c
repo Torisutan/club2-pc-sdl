@@ -747,7 +747,6 @@ mcPopup::mcPopup()
 	int i;
 	memset(TextOwned, 0, sizeof(TextOwned));
 	Reset();
-#line 49
 	ItemSound = NEW sndControl("HUD:locked");
 	ItemSound->SetGroup(AUDIOMGR->PauseGroup);
 	VisorSound = NEW sndControl("HUD:visor");

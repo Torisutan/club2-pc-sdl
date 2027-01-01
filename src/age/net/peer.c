@@ -73,7 +73,6 @@ void netPeer::SetName(const wchar_t *name)
 void netSendBuffer::Init(int maxBuffers)
 {
 	MaxBuffers = maxBuffers;
-#line 42
 	Buffers = NEW netSendBuffer[MaxBuffers];
 	Used.Init(MaxBuffers);
 }

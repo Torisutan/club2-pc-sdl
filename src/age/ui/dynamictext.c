@@ -8,7 +8,6 @@
 #include "text/stringtable.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 
 template <class T> inline void CheckReferences(datRef<T> data) {}
@@ -52,7 +51,6 @@ void uiDynamicText::SetTranslatedText(const char *identifier)
 // 0x005638F0
 void uiDynamicText::SetMaxLength(int length)
 {
-#line 257
 	wchar_t *text = NEW wchar_t[length + 1];
 	if (MaxLength > length)
 		Text[length] = 0;
@@ -121,11 +119,9 @@ void uiDynamicText::SetText(const datRef<uiEventData> &data)
 // 0x00563C90
 void uiDynamicText::Create(const char *text)
 {
-#line 60
 	TextData = NEW uiDynamicTextEventData;
 	if (MaxLength == -1)
 		MaxLength = strlen(text);
-#line 69
 	Text = NEW wchar_t[MaxLength + 1];
 	AsciiToUnicode(Text, text, strlen(text));
 	Text[strlen(text)] = 0;

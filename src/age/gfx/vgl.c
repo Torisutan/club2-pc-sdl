@@ -9,7 +9,6 @@
 #include "core/output.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // The vertex buffers for one format. Our names.
 struct vglFormat {
@@ -104,7 +103,6 @@ void vglKill()
 // 0x005FAEE0
 vglFormat *vglCreateFormat(unsigned int fvf, int bufferCount, int vertexCount)
 {
-#line 198
 	vglFormat *format = NEW vglFormat;
 	format->VertexCount = vertexCount;
 	format->Data = 0;
@@ -132,7 +130,6 @@ vglFormat *vglCreateFormat(unsigned int fvf, int bufferCount, int vertexCount)
 	format->VertexSize = gfxGetVertexSize(fvf);
 
 	if (fvf) {
-#line 221
 		format->Buffers = NEW IDirect3DVertexBuffer9 *[format->BufferCount];
 		for (int i = 0; i < format->BufferCount; i++)
 			if (FAILED(gfxCreateVertexBuffer(format->VertexCount * format->VertexSize, D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY, fvf,

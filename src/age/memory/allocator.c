@@ -707,7 +707,6 @@ void *memSmallocator::Allocate(memMemoryAllocator *heap)
 		}
 	}
 
-#line 1096
 	Chunk *chunk2 = (Chunk *)heap->Allocate(ChunkSize + sizeof(Chunk), false, "memSmallocator", __LINE__);
 	chunk2->Next = First;
 	chunk2->Used[0] = 1;

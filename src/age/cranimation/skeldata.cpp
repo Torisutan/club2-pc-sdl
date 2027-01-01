@@ -12,7 +12,6 @@
 #include <string.h>
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 static void PlaceSkeletonData(datResource &resource);
 
@@ -141,7 +140,6 @@ bool crSkeletonData::Load(Stream *stream, const char *name)
 		return false;
 	}
 
-#line 128
 	Bones = NEW crBoneData[BoneCount];
 	crBoneData *next = Bones + 1;
 	int index = 0;
@@ -196,7 +194,6 @@ crSkeletonData *crSkeletonData::Create(const char *dir, const char *name)
 		return data;
 	data = (crSkeletonData *)Table.Access(name);
 	if (!data) {
-#line 177
 		data = NEW crSkeletonData;
 		data->Load(dir, name);
 		Table.Insert(name, data);

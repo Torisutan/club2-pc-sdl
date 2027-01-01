@@ -47,7 +47,6 @@ void mcPVS::MakeRows(int view, float distance)
 		RowsDistance[view] = distance;
 		int count = (int)((distance + distance) / CellSize) - 1;
 		delete Rows[view];
-#line 160
 		Rows[view] = NEW char[count * 2];
 		char *rows = Rows[view];
 		for (int i = 0; i < count; i++) {
@@ -266,17 +265,12 @@ void mcPVS::InitCells()
 		numInstModels += LEVEL->Hoods[i].NumInstances;
 	}
 	if (numCityModels)
-#line 630
 		CityModels = NEW mcCityModel *[numCityModels];
 	if (numInstModels)
-#line 632
 		InstModels = NEW mcInstCityModel *[numInstModels];
-#line 635
 	Cells = NEW Cell[LEVEL->NumCells];
-#line 637
 	pvsNode *nodes = NEW pvsNode[MAX_NODES];
 	int numCells = LEVEL->NumCells;
-#line 639
 	pvsNode **lists = NEW pvsNode *[numCells];
 	for (i = 0; i < LEVEL->NumCells; i++)
 		lists[i] = 0;
@@ -306,7 +300,6 @@ void mcPVS::InitCells()
 			count++;
 		Cell &cell = Cells[i];
 		cell.NumCityModels = count;
-#line 690
 		cell.CityModels = NEW mcCityModel *[count];
 		j = 0;
 		for (node = lists[i]; node; node = node->Next)
@@ -338,7 +331,6 @@ void mcPVS::InitCells()
 			count++;
 		Cell &cell = Cells[i];
 		cell.NumInstModels = count;
-#line 752
 		cell.InstModels = NEW mcInstCityModel *[count];
 		j = 0;
 		for (node = lists[i]; node; node = node->Next)
@@ -366,7 +358,6 @@ bool mcPVS::Load()
 			return false;
 		}
 		int size = file->Size() - 8;
-#line 223
 		CellData = (unsigned char **)NEW char[size];
 		char version;
 		file->Read(&version, 1);

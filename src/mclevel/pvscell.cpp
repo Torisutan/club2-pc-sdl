@@ -142,7 +142,6 @@ bool mcOccluderSystem::IsHidden(const Vector3 &center, float radius) const
 // 0x0051F9D0
 mcOccluderPolygon::mcOccluderPolygon()
 {
-#line 1052
 	Verts = NEW Vector3[4];
 	NumVerts = 4;
 }
@@ -176,7 +175,6 @@ void mcOccluderPolygon::ComputePlane()
 // 0x0051FA80
 bool mcOccluderSystem::AllocatePolys(int count)
 {
-#line 1179
 	mcOccluderPolygon *polys = NEW mcOccluderPolygon[count];
 	if (!polys)
 		return false;

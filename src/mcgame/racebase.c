@@ -215,16 +215,13 @@ void mcRaceBase::LoadResetPositions()
 		ResetPosition = 0;
 		int count = tokenizer.GetInt();
 		NumResetPositions = count;
-#line 1370
 		ResetPositions = NEW Vector4[count];
-#line 1371
 		ResetNames = NEW char *[count];
 		for (int i = 0; i < count; i++) {
 			Vector4 position;
 			tokenizer.GetVector(position);
 			char name[32];
 			tokenizer.GetToken(name, sizeof(name));
-#line 1376
 			ResetNames[i] = NEW char[strlen(name) + 1];
 			strcpy(ResetNames[i], name);
 			while (position.w > 360.0f)
@@ -236,7 +233,6 @@ void mcRaceBase::LoadResetPositions()
 	} else {
 		Warningf("Could not open reset position for %s, defaulting to the origin", CurrentRace.GetCityName());
 		NumResetPositions = 2;
-#line 1393
 		ResetPositions = NEW Vector4[2];
 		ResetPositions[0].Set(0.0f, 0.0f, 0.0f, 0.0f);
 		ResetPositions[1].Set(0.0f, 0.0f, 0.0f, 0.0f);
@@ -262,7 +258,6 @@ bool mcRaceBase::LoadWeather(datBaseTokenizer &tokenizer)
 			Vector2 radii;
 			tokenizer.GetVector(radii);
 			tokenizer.MatchToken("}");
-#line 1421
 			mcParticleFog *fog = NEW mcParticleFog;
 			Vector3 size(radii.x, 5.0f, radii.y);
 			fog->Init(0, center, size, 0.0f);
@@ -332,7 +327,6 @@ bool mcRaceBase::LoadHelicopters(datBaseTokenizer &tokenizer)
 			helicopter.Load(tokenizer);
 		return true;
 	}
-#line 1592
 	Helicopters = NEW aiCopHelicopter[count];
 	for (int i = 0; i < NumHelicopters; i++)
 		Helicopters[i].Load(tokenizer);
@@ -545,7 +539,6 @@ bool mcRaceBase::LoadAutoCopNodes(datBaseTokenizer &tokenizer)
 	int count = tokenizer.GetInt();
 	NumAutoCopNodes = count;
 	if (count) {
-#line 2344
 		AutoCopNodes = NEW mcAutoCopNode[count];
 		for (int i = 0; i < NumAutoCopNodes; i++) {
 			char name[128];
@@ -635,7 +628,6 @@ int mcRaceBase::AddShortcut(int first, int second, int source, int destination)
 	shortcut->NumPoints = Shortcuts[first].NumPoints;
 	if (second >= 0)
 		shortcut->NumPoints += Shortcuts[second].NumPoints;
-#line 2516
 	shortcut->Points = NEW aiShortcutPoint[shortcut->NumPoints];
 	for (int i = 0; i < Shortcuts[first].NumPoints; i++)
 		shortcut->Points[i] = Shortcuts[first].Points[i];
@@ -1530,7 +1522,6 @@ bool mcRaceBase::FUN_00489710()
 	if (FUN_0040beb0() > 1) {
 		NumCheckpoints = FUN_0040beb0() - 1;
 		if (NumLaps > 1)
-#line 854
 			Checkpoints = NEW mcCheckpoint[NumCheckpoints + 1];
 		else
 			Checkpoints = NEW mcCheckpoint[NumCheckpoints];
@@ -1551,7 +1542,6 @@ bool mcRaceBase::FUN_00489710()
 
 		Unknown010 = NumOpponents;
 		if (NumOpponents > 0) {
-#line 884
 			OpponentInfo = NEW mcRaceOpponent[NumOpponents];
 			Opponents = NEW mcOpponentProgress[NumOpponents];
 			for (i = 0; i < NumOpponents; i++) {
@@ -1611,7 +1601,6 @@ void aiShortcut::Copy(const aiShortcut &shortcut)
 	DestinationIntersection = shortcut.DestinationIntersection;
 	NumPoints = shortcut.NumPoints;
 	Length = shortcut.Length;
-#line 262
 	Points = NEW aiShortcutPoint[NumPoints];
 	memcpy(Points, shortcut.Points, NumPoints * sizeof(aiShortcutPoint));
 }
@@ -1628,7 +1617,6 @@ void aiShortcut::Load(datBaseTokenizer &tokenizer)
 	int count = tokenizer.GetInt();
 	NumPoints = count;
 	if (count > 0)
-#line 282
 		Points = NEW aiShortcutPoint[count];
 	for (int i = 0; i < count; i++) {
 		Vector3 position;
@@ -1648,7 +1636,6 @@ void aiShortcut::Load(datBaseTokenizer &tokenizer)
 // 0x00485D20
 void mcRaceBase::PostLoad()
 {
-#line 527
 	Racers = NEW mcRaceProgress *[CurrentRace.NumPlayers + NumOpponents];
 	for (int i = 0; i < CurrentRace.NumPlayers; i++)
 		Racers[i] = &Players[i];
@@ -1713,7 +1700,6 @@ bool mcRaceBase::Load(const char *city, const char *name, mcRaceBase *parent)
 bool mcRaceBase::LoadCheckpoints(datBaseTokenizer &tokenizer)
 {
 	NumCheckpoints = tokenizer.GetInt();
-#line 1445
 	Checkpoints = NEW mcCheckpoint[NumCheckpoints];
 	for (int i = 0; i < NumCheckpoints; i++) {
 		tokenizer.MatchIToken("checkpoint");
@@ -1755,7 +1741,6 @@ bool mcRaceBase::LoadPathFindingShortcuts(datBaseTokenizer &tokenizer)
 	NumPathFindingShortcuts = count;
 	if (count == 0)
 		return true;
-#line 2036
 	PathFindingShortcuts = NEW aiShortcut[count];
 	for (int i = 0; i < NumPathFindingShortcuts; i++) {
 		tokenizer.MatchIToken("Shortcut");
@@ -1771,7 +1756,6 @@ bool mcRaceBase::LoadShortcuts(datBaseTokenizer &tokenizer)
 	MaxShortcuts = NumShortcuts + 11;
 	if (NumShortcuts == 0)
 		return true;
-#line 2054
 	Shortcuts = NEW aiShortcut[MaxShortcuts];
 	for (int i = 0; i < NumShortcuts; i++) {
 		tokenizer.MatchIToken("Shortcut");
@@ -2120,7 +2104,6 @@ void mcRaceBase::SetPreRaceCameras()
 void mcRaceOpponent::LoadPreRacePath(datBaseTokenizer &tokenizer)
 {
 	if (tokenizer.CheckIToken("PreRacePath")) {
-#line 142
 		PreRacePath = NEW aiShortcut;
 		PreRacePath->Load(tokenizer);
 	}
@@ -2334,7 +2317,6 @@ void mcRaceBase::FUN_00489670()
 {
 	LoadPathFindingShortcuts(CurrentRace.GetCityName(), CurrentRace.GetCityName());
 	if (NumPathFindingShortcuts) {
-#line 683
 		Shortcuts = NEW aiShortcut[NumPathFindingShortcuts];
 		NumShortcuts = NumPathFindingShortcuts;
 		for (int i = 0; i < NumPathFindingShortcuts; i++)
@@ -2347,7 +2329,6 @@ bool mcRaceBase::LoadOpponents(datBaseTokenizer &tokenizer)
 {
 	NumOpponents = tokenizer.GetInt();
 	Unknown010 = NumOpponents;
-#line 1612
 	OpponentInfo = NEW mcRaceOpponent[NumOpponents];
 	Opponents = NEW mcOpponentProgress[NumOpponents];
 	for (int i = 0; i < NumOpponents; i++) {
@@ -2409,7 +2390,6 @@ bool mcRaceBase::LoadOpponents(datBaseTokenizer &tokenizer)
 			OpponentInfo[i].Kind = mcRaceOpponent::KIND_COP;
 		else
 			OpponentInfo[i].Kind = mcRaceOpponent::KIND_CAR;
-#line 1737
 		OpponentInfo[i].Route = NEW aiPathGraph(0);
 		if (tokenizer.CheckIToken("NumUsedRubberBand") && tokenizer.GetInt()) {
 			tokenizer.MatchIToken("RubberBand");
@@ -2474,7 +2454,6 @@ bool mcRaceBase::LoadSounds(datBaseTokenizer &tokenizer)
 	bool create = false;
 	if (!CurrentRace.Unknown159 && GameMode == MODE_CAREER) {
 		create = true;
-#line 2290
 		Sounds = NEW mcSoundFxArea[count];
 	} else
 		Sounds = 0;
@@ -2594,12 +2573,10 @@ bool mcRaceBase::Load(datBaseTokenizer &tokenizer, mcRaceBase *parent)
 	if (tokenizer.CheckIToken("RaceStartTime"))
 		RaceStartTime = tokenizer.GetFloat();
 	if (tokenizer.CheckIToken("ActualHookman")) {
-#line 978
 		ActualHookman = NEW char[32];
 		tokenizer.GetToken(ActualHookman, 31);
 	}
 	if (tokenizer.CheckIToken("BreakinHookman")) {
-#line 984
 		BreakinHookman = NEW char[32];
 		tokenizer.GetToken(BreakinHookman, 31);
 	}

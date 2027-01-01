@@ -98,7 +98,6 @@ void fxMeshCard::Init(int vertexCount, const fxMeshCardVertex *vertices, int rot
 	if (vertices == Quad && rotations == QuadRotations)
 		Positions = QuadPositions;
 	else
-#line 508
 		Positions = NEW Vector2[rotations * MaxVertices];
 
 	float angle = 0.0f;
@@ -115,7 +114,6 @@ void fxMeshCard::Init(int vertexCount, const fxMeshCardVertex *vertices, int rot
 		position += MaxVertices;
 	}
 
-#line 532
 	TexCoords = NEW Vector2[columns * rows * MaxVertices];
 	Vector2 *texCoord = TexCoords;
 	float width = 1.0f / columns;
@@ -200,7 +198,6 @@ void fxMeshCard::DrawShadows(const asSparkPos *sparks, int count)
 // 0x00577F30
 fxParticlesMgr::fxParticlesMgr(int size)
 {
-#line 704
 	List = NEW fxParticles *[size];
 	Size = size;
 	Count = 0;
@@ -295,7 +292,6 @@ fxParticles::~fxParticles()
 // 0x00578180
 void fxParticles::Init(int count, int columns, int rows, int vertexCount, const fxMeshCardVertex *vertices)
 {
-#line 121
 	Sparks = NEW asSparkInfo[count];
 	Positions = NEW asSparkPos[count];
 	MaxSparks = count >> (useSoftware << 1);

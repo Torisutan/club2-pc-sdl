@@ -36,7 +36,6 @@ public:
 	static void PauseAll(bool paused);
 	static void ClearChanges();
 
-#line 18 "..\\snd_control/volumegroup.h"
 	static sndVolumeGroup *CreateDefault() { return NEW sndVolumeGroup(true, "Default", false); }
 
 	float CurrentVolume;                 // +0x0C

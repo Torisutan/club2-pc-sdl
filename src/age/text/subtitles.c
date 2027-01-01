@@ -18,7 +18,6 @@
 #include <string.h>
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 // 0x005E1BC0
 int SplitCsvLine(const char *line, int count, int size, ...)
@@ -132,7 +131,6 @@ bool txtSubtitles::LoadLines(const char *movie)
 				endTime += correction;
 				Lines[count].Start = startTime;
 				Lines[count].End = endTime;
-#line 201
 				Lines[count].Text[txtLanguage::ENGLISH] = StringDuplicate(english, __FILE__, __LINE__);
 				Lines[count].Text[txtLanguage::SPANISH] = StringDuplicate(spanish, __FILE__, __LINE__);
 				Lines[count].Text[txtLanguage::FRENCH] = StringDuplicate(french, __FILE__, __LINE__);
@@ -206,7 +204,6 @@ txtSubtitles::txtSubtitles()
 	Position.y = 0.88f;
 	Time = 0.0f;
 	Font = 0;
-#line 79
 	Format = NEW txtFormat;
 	SetBox(0, gfxPipeline::m_iHeight, 0, gfxPipeline::m_iWidth, true, true);
 	ThoughtColor.x = 0.75f;

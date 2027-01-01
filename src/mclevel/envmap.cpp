@@ -26,7 +26,6 @@ void mcEnvMap::Init()
 {
 	Redraw = true;
 	Stealth = gfxGetTexture("fx_stealth", 1, 0);
-#line 57
 	CubeMap = NEW gfxCubeMap;
 	Glow = gfxGetTexture("fx_glowstar", 1, 0);
 	CubeMap->Init(Size, 0.1f, 500.0f);

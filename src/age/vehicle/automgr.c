@@ -1,4 +1,3 @@
-// #line gives an allocation its original line number, which the exe holds.
 #include "automgr.h"
 #include "aero.h"
 #include "autocar.h"
@@ -24,91 +23,76 @@ vehAutoMgr::vehAutoMgr(int maxCars)
 	int i;
 	MaxCars = maxCars;
 
-#line 60
 	CarCount = 0;
 	Cars = NEW vehAutoCar *[MaxCars];
 	for (i = 0; i < MaxCars; i++)
 		Cars[i] = 0;
 
-#line 64
 	SimCount = 0;
 	Sims = NEW vehSim *[MaxCars];
 	for (i = 0; i < MaxCars; i++)
 		Sims[i] = 0;
 
-#line 67
 	EngineCount = 0;
 	Engines = NEW vehEngine *[MaxCars];
 	for (i = 0; i < MaxCars; i++)
 		Engines[i] = 0;
 
-#line 70
 	TransmissionCount = 0;
 	Transmissions = NEW vehTransmission *[MaxCars];
 	for (i = 0; i < MaxCars; i++)
 		Transmissions[i] = 0;
 
-#line 73
 	AeroCount = 0;
 	Aeros = NEW vehAero *[MaxCars];
 	for (i = 0; i < MaxCars; i++)
 		Aeros[i] = 0;
 
-#line 76
 	FluidCount = 0;
 	Fluids = NEW vehSplash *[MaxCars];
 	for (i = 0; i < MaxCars; i++)
 		Fluids[i] = 0;
 
-#line 79
 	DrivetrainCount = 0;
 	Drivetrains = NEW vehDrivetrain *[MaxCars * 2];
 	for (i = 0; i < MaxCars * 2; i++)
 		Drivetrains[i] = 0;
 
-#line 82
 	WheelCount = 0;
 	Wheels = NEW vehWheel *[MaxCars * 4];
 	for (i = 0; i < MaxCars * 4; i++)
 		Wheels[i] = 0;
 
-#line 85
 	SuspensionCount = 0;
 	Suspensions = NEW vehSuspension *[MaxCars * 8];
 	for (i = 0; i < MaxCars * 8; i++)
 		Suspensions[i] = 0;
 
-#line 88
 	AxleCount = 0;
 	Axles = NEW vehAxle *[MaxCars * 2];
 	for (i = 0; i < MaxCars * 2; i++)
 		Axles[i] = 0;
 
-#line 93
 	InputCount = 0;
 	Inputs = NEW vehInput *[MaxCars];
 	for (i = 0; i < MaxCars; i++)
 		Inputs[i] = 0;
 
-#line 96
 	StuckCount = 0;
 	Stucks = NEW vehStuck *[MaxCars];
 	for (i = 0; i < MaxCars; i++)
 		Stucks[i] = 0;
 
-#line 99
 	GyroCount = 0;
 	Gyros = NEW vehGyro *[MaxCars];
 	for (i = 0; i < MaxCars; i++)
 		Gyros[i] = 0;
 
-#line 102
 	FeedbackCount = 0;
 	Feedbacks = NEW vehFeedback *[MaxCars];
 	for (i = 0; i < MaxCars; i++)
 		Feedbacks[i] = 0;
 
-#line 105
 	DriverCount = 0;
 	Drivers = NEW vehDriver *[MaxCars];
 	for (i = 0; i < MaxCars; i++)

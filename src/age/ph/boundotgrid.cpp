@@ -471,7 +471,6 @@ void phBoundOTGrid::Create(float cellDim, int minX, int maxX, int minZ, int maxZ
 	MinZ = minZ;
 	MaxZ = maxZ;
 	Depth = maxZ - minZ + 1;
-#line 81
 	Octrees = NEW phBoundOctree[Width * Depth];
 }
 

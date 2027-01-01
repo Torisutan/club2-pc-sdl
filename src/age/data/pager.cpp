@@ -60,7 +60,6 @@ void datPager::Init()
 // 0x00616580
 static bool PageStandardFile(const char *name, corePagingInfo *info, int *handle)
 {
-#line 198
 	info->Name = StringDuplicate(name, __FILE__, __LINE__);
 	info->Offset = 0;
 	int file = coreRawOpenFile(name, true);

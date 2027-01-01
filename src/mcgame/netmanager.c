@@ -65,7 +65,6 @@ mcNetManager *mcNetManager::Create()
 	}
 	int buffers = 100;
 	datArgParser::Get("netbuffers", 0, buffers);
-#line 173
 	NetManagerOwner = NEW mcNetManagerDerived(port, buffers);
 	NETMGR = NetManagerOwner;
 	return NETMGR;

@@ -161,7 +161,6 @@ void mcTrainSegment::Draw(int pass)
 // 0x004F74A0
 void mcTrainSegment::SetSound(const char *name)
 {
-#line 250 "TrainSegment.cpp"
 	Sound = NEW snd3DControl(name);
 	Sound->SetRadius(20.0f, 110.0f);
 	Sound->SetGroup(AUDIOMGR->TrafficGroup);
@@ -237,7 +236,6 @@ void mcTrainSegment::Init(mcTrainType *type)
 	Unlink();
 	Type = type;
 	TrainType = type;
-#line 54 "TrainSegment.cpp"
 	Inst = NEW mcTrainInst;
 	Inst->SetArchetype(TrainType->Archetype);
 	Inst->Matrix.Identity();

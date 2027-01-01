@@ -17,7 +17,6 @@
 
 extern datCallbackArray ResetCallbacks;
 
-// #line gives an allocation its original line number, which the exe holds.
 
 HashTable MovieHash(101);
 gfxTextureMovie *gfxTextureMovie::sm_First;              // 0x0085ADD8
@@ -63,10 +62,8 @@ void gfxPruneTextureMovies()
 void gfxTextureMovie::AddClient(gfxTexture **client, bool randomStart)
 {
 	if (randomStart)
-#line 561
 		Clients = NEW Client(client, Clients, LocalRandom.irand(0, FrameCount - 1));
 	else
-#line 563
 		Clients = NEW Client(client, Clients, 0);
 }
 
@@ -186,10 +183,8 @@ void gfxTextureMovie::KillAll()
 // 0x005F1EB0
 gfxTextureMovie::gfxTextureMovie(const char *name, int frameCount)
 {
-#line 434
 	Name = StringDuplicate(name, __FILE__, __LINE__);
 	Next = sm_First;
-#line 436
 	Frames = NEW gfxTexture *[frameCount];
 	Clients = 0;
 	FrameCount = frameCount;
@@ -209,7 +204,6 @@ gfxTextureMovie::gfxTextureMovie(const char *name, int frameCount)
 // 0x005F1F60
 gfxTextureMovie::gfxTextureMovie(const gfxTextureMovie &movie)
 {
-#line 495
 	Name = StringDuplicate(movie.Name, __FILE__, __LINE__);
 	Next = sm_First;
 	Clients = 0;
@@ -221,7 +215,6 @@ gfxTextureMovie::gfxTextureMovie(const gfxTextureMovie &movie)
 	Last = movie.Last;
 	Unknown24 = movie.Unknown24;
 	Unknown28 = movie.Unknown28;
-#line 507
 	Frames = NEW gfxTexture *[FrameCount];
 	for (int i = 0; i < FrameCount; i++)
 		Frames[i] = movie.Frames[i];
@@ -246,7 +239,6 @@ gfxTextureMovie *gfxGetTextureMovie(gfxTexture **client, const char *name, bool 
 	if (MovieHash.Access(movieName, (const void **)&movie)) {
 		if (movie) {
 			if (copy)
-#line 133
 				movie = NEW gfxTextureMovie(*movie);
 			movie->AddClient(client, false);
 		}
@@ -271,7 +263,6 @@ gfxTextureMovie *gfxGetTextureMovie(gfxTexture **client, const char *name, bool 
 		return 0;
 	}
 
-#line 209
 	movie = NEW gfxTextureMovie(textureName, count);
 	for (int i = 0; i < count; i++)
 		movie->Frames[i] = frames[i];

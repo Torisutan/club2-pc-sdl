@@ -127,7 +127,6 @@ mcLayerMgr::mcLayerMgr()
 // 0x004028E0
 mcLayerMgr *mcLayerMgr::Create()
 {
-#line 53
 	return Instance = NEW mcLayerMgr;
 }
 

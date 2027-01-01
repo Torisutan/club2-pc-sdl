@@ -9,11 +9,9 @@ bool HashAutoRecompute = true;                           // 0x00679778
 HashTable *HashTable::First;                             // 0x008600E8
 extern int CurrentHeap;
 
-// #line gives an allocation its original line number, which the exe holds.
 
 inline HashEntry::HashEntry(const char *name, void *data, HashEntry *next)
 {
-#line 57
 	Name = StringDuplicate(name, __FILE__, __LINE__);
 	Data = data;
 	Next = next;
@@ -59,7 +57,6 @@ int HashTable::Hash(const char *name)
 {
 	if (!Table) {
 		BeginAllocate();
-#line 709
 		Table = NEW HashEntry *[Size];
 		EndAllocate();
 		memset(Table, 0, Size * sizeof(HashEntry *));
@@ -208,7 +205,6 @@ bool HashTable::Insert(const char *name, void *data)
 	}
 
 	BeginAllocate();
-#line 493
 	Table[hash] = NEW HashEntry(name, data, Table[hash]);
 	EndAllocate();
 	Count++;
@@ -309,7 +305,6 @@ void HashTable::Recompute(int size)
 	Size = ComputePrime(size);
 	HashEntry **oldTable = Table;
 	BeginAllocate();
-#line 764
 	Table = NEW HashEntry *[Size];
 	memset(Table, 0, Size * sizeof(HashEntry *));
 	if (Fixed)
@@ -384,7 +379,6 @@ void HashTable::InitFixed(int size, int stringSize)
 	Fixed = true;
 	StringSize = stringSize;
 	BeginAllocate();
-#line 249
 	FixedEntries = NEW FixedHashEntry[Size];
 	EndAllocate();
 	char *names = NEW char[(StringSize + 1) * Size];
@@ -416,7 +410,6 @@ HashTable *HashTable::FUN_006128e0(int size, bool fixed, int stringSize, bool no
 {
 	if (!noHeapSwitch)
 		EnterStringHeap();
-#line 185
 	HashTable *table = NEW HashTable(size, fixed, stringSize, false, noHeapSwitch);
 	if (!noHeapSwitch)
 		LeaveStringHeap();

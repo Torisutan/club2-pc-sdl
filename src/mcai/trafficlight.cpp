@@ -251,7 +251,6 @@ aiTrafficLightMgr::aiTrafficLightMgr() : mcCullableManagerOf<aiTrafficLightMgr>(
 {
 	if (LEVEL) {
 		int count = (LEVEL->CellsX >> 2) * (LEVEL->CellsZ >> 2);
-#line 53
 		Cells = NEW aiTrafficLight *[count];
 		if (!count)
 			count = 1;
@@ -430,7 +429,6 @@ bool aiTrafficLight::Load(datTagFile &file, int version, bool create)
 	file.GetFile()->Read(&unknown, sizeof(unknown));
 	file.GetFile()->Read(&NumNodes, sizeof(NumNodes));
 	if (NumNodes) {
-#line 717
 		Nodes = NEW unsigned short[NumNodes];
 		file.GetFile()->Read(Nodes, NumNodes * sizeof(unsigned short));
 	}
@@ -460,7 +458,6 @@ mcCullableType *aiTrafficLightMgr::Get(const char *, const char *name, const cha
 	mcCullableType *found = Find(name);
 	if (found)
 		return found;
-#line 85
 	aiTrafficLightType *type = NEW aiTrafficLightType;
 	type->LoadModels(name);
 	AddType(type);

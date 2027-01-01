@@ -64,11 +64,9 @@ void mcRaceMgr::CreateRace()
 	case mcRaceConfig::TYPE_ROAM:
 	case mcRaceConfig::TYPE_CRUISE:
 	case mcRaceConfig::TYPE_FOLLOW:
-#line 114
 		Race = NEW mcRaceRoam;
 		break;
 	case mcRaceConfig::TYPE_HOOKMEN:
-#line 118
 		Race = NEW mcRaceHookmen(CurrentRace.NumHookmen);
 		break;
 	case mcRaceConfig::TYPE_UNORDERED:
@@ -77,23 +75,18 @@ void mcRaceMgr::CreateRace()
 	case mcRaceConfig::TYPE_ORDERED:
 	case mcRaceConfig::TYPE_ORDERED_TIME_LOCAL:
 	case mcRaceConfig::TYPE_ORDERED_TIME_GLOBAL:
-#line 127
 		Race = NEW mcRaceCheckpoint(type);
 		break;
 	case mcRaceConfig::TYPE_CTF:
-#line 131
 		Race = NEW mcRaceCTF;
 		break;
 	case mcRaceConfig::TYPE_DETONATE:
-#line 135
 		Race = NEW mcRaceDetonate;
 		break;
 	case mcRaceConfig::TYPE_LOSE_COPS:
-#line 139
 		Race = NEW mcRaceLoseCops;
 		break;
 	case mcRaceConfig::TYPE_DESTROY:
-#line 143
 		Race = NEW mcRaceDestroy;
 		break;
 	}
@@ -274,7 +267,6 @@ mcRaceMgr::mcRaceMgr()
 {
 	Race = 0;
 	Font = txtGetFontTex("popup", false);
-#line 54
 	Sound = NEW sndControl("HUD:accept");
 	Sound->SetGroup(AUDIOMGR->PauseGroup);
 	CreateRace();
@@ -283,7 +275,6 @@ mcRaceMgr::mcRaceMgr()
 // 0x0047C8F0
 mcRaceMgr *mcRaceMgr::Create()
 {
-#line 77
 	RACEMGR = NEW mcRaceMgr;
 	return RACEMGR;
 }

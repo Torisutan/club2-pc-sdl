@@ -21,7 +21,6 @@
 #include "ui/string.h"
 
 
-// #line gives an allocation its original line number, which the exe holds.
 
 class mcFeSavegameSelectWidgets : public datRefCount {
 public:
@@ -147,27 +146,21 @@ void mcFeSavegameSelect::Draw()
 // 0x00440620
 void mcFeSavegameSelect::CreateWidgets()
 {
-#line 46
 	mcFeSavegameSelectWidgets *items = Items = NEW mcFeSavegameSelectWidgets;
 	mcUiGroup::CreateWidgets();
-#line 50
 	items->List = NEW mcFeSavegameSelectListMenu(mcFeNames::SavegameSelectList, 0);
 	items->List->AddReceiver(this, mcUiListMenuClicked, &uiWidget::ReceiveEvent);
 	items->List->SetInput(Input);
-#line 54
 	items->Keyboard = NEW mcFeKeyboard("SavegameSelectKeyboard", -10);
 	items->Keyboard->Create(6, 10, 9, "", mcUiKeyboard::KEYS_DIGITS | mcUiKeyboard::KEYS_LETTERS);
 	items->Keyboard->AddReceiver(this, mcUiKeyboardAccepted, &uiWidget::ReceiveEvent);
 	items->Keyboard->AddReceiver(this, mcUiKeyboardCancelled, &uiWidget::ReceiveEvent);
-#line 58
 	items->KeyboardInput = NEW uiInput("SavegameSelectKeyboardInput", 0);
 	items->KeyboardInput->AddReceiver(items->Keyboard, uiInputAny, &uiWidget::ReceiveEvent);
 	items->Keyboard->Hide(false);
 	items->KeyboardInput->SetActive(false);
-#line 70
 	items->KeyboardHeading = NEW mcFeHeading("SavegameEnterNameHeading", "SS_SavegameEnterName_Heading", -10);
 	items->KeyboardHeading->SetIgnoresMessageMode(true);
-#line 73
 	items->ImageLeft = NEW uiImage("SavegameImageLeft", "ui_loadiscreenimage_lft", 0, 0, 0, 0, 0);
 	items->ImageRight = NEW uiImage("SavegameImageRight", "ui_loadiscreenimage_right", 0, 0, 0, 0, 0);
 }

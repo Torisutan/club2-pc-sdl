@@ -141,7 +141,6 @@ mcReplayMgr::mcReplayMgr()
 // 0x004056C0
 mcReplayMgr *mcReplayMgr::Create()
 {
-#line 58
 	REPLAYMGR = NEW mcReplayMgr;
 	return REPLAYMGR;
 }

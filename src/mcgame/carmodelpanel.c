@@ -36,7 +36,6 @@ mcCarPanel::mcCarPanel()
 	Matrix.Identity();
 	Detached = false;
 	Archetype = 0;
-#line 41 "carmodelpanel.c"
 	Collider = NEW phCollider;
 	Inst = NEW mcCarPanelInst;
 	Inst->Panel = this;

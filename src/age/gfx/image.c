@@ -33,17 +33,14 @@ gfxImage *gfxImage::Create(int width, int height, gfxImageFormat type, int mipma
 {
 	int heap = CurrentHeap;
 	CurrentHeap = gfxImageHeap;
-#line 53
 	gfxImage *image = NEW gfxImage;
 	image->Width = width;
 	image->Height = height;
 	image->BytesPerRow = width * sm_bppByType[type] >> 3;
 	image->Type = type;
-#line 58
 	image->ImageData = NEW unsigned char[image->BytesPerRow * height];
 	image->TexEnv = 0;
 
-#line 62
 	image->PaletteData = type == PA4 || type == PA8 ? NEW unsigned char[(type == PA4 ? 16 : 256) * 4] : 0;
 	if (mipmaps && width > 1 && height > 1) {
 		image->Next = Create(width >> 1, height >> 1, type, mipmaps - 1);
@@ -186,7 +183,6 @@ void gfxImage::Scale(int width, int height)
 	int stepX = ((Width << 15) - 0x8000) / (width - 1) - 1;
 	int stepY = ((Height << 15) - 0x8000) / (height - 1) - 1;
 	int bytesPerRow = width * sm_bppByType[Type] >> 3;
-#line 496
 	unsigned char *data = NEW unsigned char[bytesPerRow * height];
 	unsigned char *dest = data;
 	Width = width;
@@ -283,7 +279,6 @@ void gfxImage::Reformat(gfxImageFormat type, bool useAlpha)
 		return;
 
 	unsigned int count = Width * Height;
-#line 662
 	unsigned char *data = type == RGB888 ? NEW unsigned char[count * 3] : NEW unsigned char[count * 4];
 	unsigned char *source = ImageData;
 	unsigned char *dest = data;

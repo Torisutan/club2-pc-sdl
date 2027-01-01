@@ -324,7 +324,6 @@ mcUiVehicle3d::mcUiVehicle3d(const char *name, int priority) : mcUiIconBase(name
 	if (!DepthTarget)
 		DepthTarget = gfxCreateRenderTarget(512, 512, 0x14, 0);
 	if (!CubeMap) {
-#line 84
 		CubeMap = NEW gfxCubeMap;
 		CubeMap->Init(128, 0.01f, 1000.0f);
 		Unknown00695850 = false;
@@ -335,7 +334,6 @@ mcUiVehicle3d::mcUiVehicle3d(const char *name, int priority) : mcUiIconBase(name
 		formatf(stream, sizeof(stream), "frontend\\%s", CarNames[i]);
 		VoiceBank->AddStream(stream, false);
 	}
-#line 100
 	Voice = NEW sndControl;
 	Voice->SetGroup(AUDIOMGR->PauseGroup);
 	Voice->SetVolume(0.3f);

@@ -250,7 +250,6 @@ bool aiRoad::Load(datTagFile &file, short version)
 {
 	short count = 0;
 	file.GetFile()->Read(&count, sizeof(count));
-#line 229
 	Name = NEW char[count + 1];
 	file.GetFile()->Read(Name, count + 1);
 	SetHood(Name);
@@ -261,14 +260,12 @@ bool aiRoad::Load(datTagFile &file, short version)
 	file.GetFile()->Read(&count, sizeof(count));
 	NumRails = count;
 	if (NumRails) {
-#line 248
 		Rails = NEW unsigned short[NumRails];
 		file.GetFile()->Read(Rails, NumRails * sizeof(unsigned short));
 	}
 	file.GetFile()->Read(&count, sizeof(count));
 	NumNeighbors = count;
 	if (NumNeighbors) {
-#line 255
 		Neighbors = NEW unsigned short[NumNeighbors];
 		file.GetFile()->Read(Neighbors, NumNeighbors * sizeof(unsigned short));
 	}
@@ -276,7 +273,6 @@ bool aiRoad::Load(datTagFile &file, short version)
 		file.GetFile()->Read(&count, sizeof(count));
 		NumPoints[0] = count;
 		if (NumPoints[0]) {
-#line 264
 			Points[0] = NEW aiRoadPoint[NumPoints[0]];
 			for (int i = 0; i < NumPoints[0]; i++)
 				Points[0][i].Load(file);
@@ -284,7 +280,6 @@ bool aiRoad::Load(datTagFile &file, short version)
 		file.GetFile()->Read(&count, sizeof(count));
 		NumPoints[1] = count;
 		if (NumPoints[1]) {
-#line 271
 			Points[1] = NEW aiRoadPoint[NumPoints[1]];
 			for (int i = 0; i < NumPoints[1]; i++)
 				Points[1][i].Load(file);

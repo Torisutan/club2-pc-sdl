@@ -820,7 +820,6 @@ mcGlow::mcGlow()
 	NumGlows = 0;
 	NumDrawn = 0;
 	NumRoadLights = 0;
-#line 179
 	Clear = NEW glowCondition("test2", "midnight_clear");
 	Foggy = NEW glowCondition("test2", "foggy");
 	Bright = NEW glowCondition("test2", "bright");

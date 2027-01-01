@@ -141,7 +141,6 @@ void mcPropModel::InitLights()
 {
 	NumLights = ((mcPropModelType *)Type)->Data->GetNumLights();
 	if (NumLights) {
-#line 454
 		Lights = NEW mcLight *[NumLights];
 		memset(Lights, 0, NumLights * sizeof(*Lights));
 		for (int i = 0; i < NumLights; i++) {
@@ -301,7 +300,6 @@ void mcPropModelType::Draw(const mcPropModel *prop, int pass)
 // 0x00521A30
 mcPropModelManager::mcPropModelManager() : mcCullableManagerOf<mcPropModelManager>(PASS_REFLECTION | PASS_ENVMAP | 0x40, 2, 100.0f)
 {
-#line 51
 	Cells = NEW mcPropModel *[LEVEL->GetNumCells()];
 	memset(Cells, 0, LEVEL->NumCells * sizeof(*Cells));
 	FirstFar = 0;
@@ -443,7 +441,6 @@ mcCullableType *mcPropModelManager::Get(const char *folder, const char *name, co
 {
 	mcCullableType *type = Find(name);
 	if (!type) {
-#line 82
 		type = NEW mcPropModelType;
 		Load(type, folder, name, extension);
 	}

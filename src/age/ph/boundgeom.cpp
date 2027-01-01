@@ -1,4 +1,4 @@
-// The file name is in the exe. Names: see bound.h. #line gives an allocation its original line number, which the exe holds.
+// The file name is in the exe. Names: see bound.h.
 #include "ph/bound.h"
 #include "core/new.h"
 #include "core/output.h"
@@ -64,7 +64,6 @@ phBoundGeometry::~phBoundGeometry()
 void phBoundGeometry::AllocateEdgeNormals()
 {
 	memUseHeap heap(3);
-#line 138
 	EdgeNormals = NEW phEdgeNormal[NumEdges];
 }
 
@@ -266,7 +265,6 @@ void phBoundGeometry::CalculateEdgeNormals()
 		isAllocated = false;
 	} else {
 		Warningf("phBoundGeometry:CalculateEdgeNormals() - temporary dynamic memory allocation");
-#line 2862
 		numPolygons = (char *)AllocateAligned(NumEdges, 4, __FILE__, __LINE__);
 		firstPolygons = (unsigned short *)AllocateAligned(NumEdges * sizeof(unsigned short), 4, __FILE__, __LINE__);
 		isAllocated = true;
@@ -384,7 +382,6 @@ void phBoundGeometry::Init(int numVertices, int numMaterials, int numEdges, int 
 	NumEdges = numEdges;
 	NumPolygons = numPolygons;
 	NumMaterials = numMaterials;
-#line 124
 	Vertices = NEW Vector3[AlignVertices(numVertices)];
 	Edges = NEW phPolyPair[NumEdges];
 	Polygons = NEW phPolygon[NumPolygons];
@@ -679,7 +676,6 @@ void phBoundGeometry::ComputeEdges()
 	int maxNew = NumPolygons * 3;
 	for (int i = NumPolygons - 1; i >= 0; i--)
 		maxNew += Polygons[i].GetNumVertices() >> 2;
-#line 2694
 	phPolyPair *newEdges = NEW phPolyPair[maxNew];
 	for (i = 0; i < NumPolygons; i++) {
 		int numVertices = Polygons[i].GetNumVertices();
@@ -693,7 +689,6 @@ void phBoundGeometry::ComputeEdges()
 		}
 	}
 	if (numNew > 0) {
-#line 2714
 		phPolyPair *edges = NEW phPolyPair[NumEdges + numNew];
 		for (i = 0; i < NumEdges; i++)
 			edges[i] = Edges[i];

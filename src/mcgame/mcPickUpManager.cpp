@@ -85,7 +85,6 @@ void mcPickUpManager::InitCells(bool swap, bool boost)
 	if (PickUps.GetCount() != 0) {
 		NumCells = (LEVEL->NumCells + 3) >> 2;
 		CellsX = (LEVEL->CellsX + 1) >> 1;
-#line 90 "mcPickUpManager.cpp"
 		Cells = NEW mcPickUp *[NumCells];
 		memset(Cells, 0, NumCells * sizeof(mcPickUp *));
 		for (int i = 0; i < PickUps.GetCount(); i++) {

@@ -6,17 +6,12 @@
 
 #include <string.h>
 
-// The path that the exe holds with each allocation. The game includes this file by another path.
-#ifndef ATL_MAP_FILE
-#define ATL_MAP_FILE "..\\atl/map.h"
-#endif
-
 unsigned int atHash(const char *string);
 unsigned int atHash(const class atString &string);
 inline unsigned int atHash(const void *pointer) { return (unsigned int)pointer; }
 unsigned short atNextPrime(unsigned short size);
 
-// A hash table that owns copies of its keys. #line gives an allocation its original line number, which the exe holds.
+// A hash table that owns copies of its keys.
 template <class Key, class T> class atMap {
 public:
 	struct Node {
@@ -68,7 +63,6 @@ template <class Key, class T> void atMap<Key, T>::Kill()
 template <class Key, class T> void atMap<Key, T>::Init()
 {
 	Size = 11;
-#line 222 ATL_MAP_FILE
 	Buckets = NEW Node *[11];
 	for (unsigned int i = 0; i < Size; i++)
 		Buckets[i] = 0;
@@ -76,7 +70,6 @@ template <class Key, class T> void atMap<Key, T>::Init()
 
 template <class Key, class T> void atMap<Key, T>::Resize(unsigned short size)
 {
-#line 199 ATL_MAP_FILE
 	Node **buckets = NEW Node *[size];
 	for (unsigned int i = 0; i < size; i++)
 		buckets[i] = 0;
@@ -105,7 +98,6 @@ template <class Key, class T> void atMap<Key, T>::Insert(const Key &key, const T
 		Resize(atNextPrime(Size));
 
 	unsigned int bucket = atHash(key) % Size;
-#line 136 ATL_MAP_FILE
 	Buckets[bucket] = NEW Node(key, data, Buckets[bucket]);
 }
 

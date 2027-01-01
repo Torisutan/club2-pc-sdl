@@ -100,6 +100,5 @@ gfxBitmap *gfxBitmap::Create(gfxImage *image)
 		}
 	}
 	backBuffer->Release();
-#line 167
 	return NEW gfxBitmap(image, surface);
 }

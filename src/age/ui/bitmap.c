@@ -9,8 +9,6 @@ uiString *uiBitmap::Folder;
 // 0x00567090
 void uiBitmap::InitClass()
 {
-// The original line number, which the exe holds.
-#line 97
 	Folder = NEW uiString(0);
 }
 
