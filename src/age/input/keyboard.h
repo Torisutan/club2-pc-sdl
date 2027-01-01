@@ -1,0 +1,81 @@
+// Names: ioKeyboard in mc2hook, mc2hook/age/input/keyboard.h (MIT), and the community list. KeyPressed is as in Midtown Madness 2.
+#ifndef INPUT_KEYBOARD_H
+#define INPUT_KEYBOARD_H
+
+// The scan codes of DirectInput.
+enum {
+	KEY_ESCAPE = 0x01,
+	KEY_MINUS = 0x0C,
+	KEY_EQUALS = 0x0D,
+	KEY_BACKSPACE = 0x0E,
+	KEY_TAB = 0x0F,
+	KEY_Q = 0x10,
+	KEY_W = 0x11,
+	KEY_E = 0x12,
+	KEY_R = 0x13,
+	KEY_I = 0x17,
+	KEY_O = 0x18,
+	KEY_P = 0x19,
+	KEY_RETURN = 0x1C,
+	KEY_LCONTROL = 0x1D,
+	KEY_A = 0x1E,
+	KEY_S = 0x1F,
+	KEY_D = 0x20,
+	KEY_F = 0x21,
+	KEY_H = 0x23,
+	KEY_K = 0x25,
+	KEY_L = 0x26,
+	KEY_LSHIFT = 0x2A,
+	KEY_Z = 0x2C,
+	KEY_X = 0x2D,
+	KEY_C = 0x2E,
+	KEY_V = 0x2F,
+	KEY_B = 0x30,
+	KEY_N = 0x31,
+	KEY_M = 0x32,
+	KEY_COMMA = 0x33,
+	KEY_PERIOD = 0x34,
+	KEY_RSHIFT = 0x36,
+	KEY_LALT = 0x38,
+	KEY_SPACE = 0x39,
+	KEY_F6 = 0x40,
+	KEY_NUMPAD0 = 0x52,
+	KEY_RCONTROL = 0x9D,
+	KEY_RALT = 0xB8,
+	KEY_HOME = 0xC7,
+	KEY_UP = 0xC8,
+	KEY_PAGEUP = 0xC9,
+	KEY_LEFT = 0xCB,
+	KEY_RIGHT = 0xCD,
+	KEY_END = 0xCF,
+	KEY_DOWN = 0xD0,
+	KEY_PAGEDOWN = 0xD1,
+	KEY_INSERT = 0xD2,
+	KEY_DELETE = 0xD3
+};
+
+struct HWND__;
+
+class ioKeyboard {
+public:
+	static void Begin(bool useWindow);
+	static void End();
+	static void Update();
+
+	// The keys that went down since the last call. Without a buffer, marks them as down instead.
+	static int GetBufferedInput(char *buffer, int size);
+	// The same as text, for a US keyboard. At most three characters, size is not used. Our name.
+	static int GetBufferedText(char *buffer, int size);
+
+	static int KeyDown(int key) { return m_Keys[m_Active][key]; }
+	// Is the key down now, and was not in the frame before?
+	static int KeyPressed(int key) { return m_Keys[m_Active][key] & (m_Keys[0][key] ^ m_Keys[1][key]); }
+
+private:
+	friend long __stdcall InputWindowProc(HWND__ *window, unsigned int message, unsigned int wParam, long lParam);
+
+	static int m_Active;
+	static unsigned char m_Keys[2][256];
+};
+
+#endif
