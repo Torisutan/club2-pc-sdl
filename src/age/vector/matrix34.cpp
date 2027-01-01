@@ -15,12 +15,6 @@ const Matrix34 M34_IDENTITY(	// 0x00679684
 	0.0f, 0.0f, 1.0f,
 	0.0f, 0.0f, 0.0f);
 
-inline void SinCos(float angle, float &sine, float &cosine)
-{
-	cosine = cosf(angle);
-	sine = sinf(angle);
-}
-
 // 0x00606470
 void Matrix34::FUN_00606470(const Matrix34 &m)
 {
@@ -75,17 +69,17 @@ void Matrix34::AddScaled(const Matrix34 &m, float s)
 void Matrix34::Dot(const Matrix34 &m)
 {
 	float ax = a.x * m.a.x + a.y * m.b.x + a.z * m.c.x;
-	float ay = a.x * m.a.y + a.y * m.b.y + a.z * m.c.y;
-	float az = a.x * m.a.z + a.y * m.b.z + a.z * m.c.z;
-	float bx = b.x * m.a.x + b.y * m.b.x + b.z * m.c.x;
-	float by = b.x * m.a.y + b.y * m.b.y + b.z * m.c.y;
+	float ay = a.y * m.b.y + a.z * m.c.y + a.x * m.a.y;
+	float az = a.y * m.b.z + a.z * m.c.z + a.x * m.a.z;
+	float bx = b.y * m.b.x + b.z * m.c.x + b.x * m.a.x;
+	float by = b.y * m.b.y + b.z * m.c.y + b.x * m.a.y;
 	float bz = b.x * m.a.z + b.y * m.b.z + b.z * m.c.z;
 	float cx = c.x * m.a.x + c.y * m.b.x + c.z * m.c.x;
 	float cy = c.x * m.a.y + c.y * m.b.y + c.z * m.c.y;
-	float cz = c.x * m.a.z + c.y * m.b.z + c.z * m.c.z;
+	float cz = c.y * m.b.z + c.z * m.c.z + c.x * m.a.z;
 	float dx = d.x * m.a.x + d.y * m.b.x + d.z * m.c.x + m.d.x;
 	float dy = d.x * m.a.y + d.y * m.b.y + d.z * m.c.y + m.d.y;
-	float dz = d.x * m.a.z + d.y * m.b.z + d.z * m.c.z + m.d.z;
+	float dz = d.y * m.b.z + d.z * m.c.z + d.x * m.a.z + m.d.z;
 
 	a.Set(ax, ay, az);
 	b.Set(bx, by, bz);
@@ -97,27 +91,44 @@ void Matrix34::Dot(const Matrix34 &m)
 void Matrix34::Dot(const Matrix34 &m, const Matrix34 &n)
 {
 	a.x = m.a.x * n.a.x + m.a.y * n.b.x + m.a.z * n.c.x;
-	a.y = m.a.x * n.a.y + m.a.y * n.b.y + m.a.z * n.c.y;
-	a.z = m.a.x * n.a.z + m.a.y * n.b.z + m.a.z * n.c.z;
+	a.y = m.a.y * n.b.y + m.a.z * n.c.y + m.a.x * n.a.y;
+	a.z = m.a.y * n.b.z + m.a.z * n.c.z + m.a.x * n.a.z;
 	b.x = m.b.x * n.a.x + m.b.y * n.b.x + m.b.z * n.c.x;
-	b.y = m.b.x * n.a.y + m.b.y * n.b.y + m.b.z * n.c.y;
-	b.z = m.b.x * n.a.z + m.b.y * n.b.z + m.b.z * n.c.z;
-	c.x = m.c.x * n.a.x + m.c.y * n.b.x + m.c.z * n.c.x;
-	c.y = m.c.x * n.a.y + m.c.y * n.b.y + m.c.z * n.c.y;
-	c.z = m.c.x * n.a.z + m.c.y * n.b.z + m.c.z * n.c.z;
+	b.y = m.b.y * n.b.y + m.b.z * n.c.y + m.b.x * n.a.y;
+	b.z = m.b.y * n.b.z + m.b.z * n.c.z + m.b.x * n.a.z;
+	c.x = m.c.x * n.a.x + m.c.z * n.c.x + m.c.y * n.b.x;
+	c.y = m.c.y * n.b.y + m.c.z * n.c.y + m.c.x * n.a.y;
+	c.z = m.c.y * n.b.z + m.c.z * n.c.z + m.c.x * n.a.z;
 	d.x = m.d.x * n.a.x + m.d.y * n.b.x + m.d.z * n.c.x + n.d.x;
-	d.y = m.d.x * n.a.y + m.d.y * n.b.y + m.d.z * n.c.y + n.d.y;
-	d.z = m.d.x * n.a.z + m.d.y * n.b.z + m.d.z * n.c.z + n.d.z;
+	d.y = m.d.y * n.b.y + m.d.z * n.c.y + m.d.x * n.a.y + n.d.y;
+	d.z = m.d.y * n.b.z + m.d.z * n.c.z + m.d.x * n.a.z + n.d.z;
 }
 
 // 0x006069D0
 void Matrix34::DotTranspose(const Matrix34 &m)
 {
-	a.Dot3x3Transpose(m);
-	b.Dot3x3Transpose(m);
-	c.Dot3x3Transpose(m);
+	float x, y;
+	x = a.x * m.a.x + a.y * m.a.y + a.z * m.a.z;
+	y = a.x * m.b.x + a.z * m.b.z + a.y * m.b.y;
+	a.z = (a.y * m.c.y + a.z * m.c.z) + a.x * m.c.x;
+	a.x = x;
+	a.y = y;
+	x = (b.x * m.a.x + b.y * m.a.y) + b.z * m.a.z;
+	y = b.x * m.b.x + b.z * m.b.z + b.y * m.b.y;
+	b.z = (b.y * m.c.y + b.z * m.c.z) + b.x * m.c.x;
+	b.x = x;
+	b.y = y;
+	x = (c.y * m.a.y + c.z * m.a.z) + c.x * m.a.x;
+	y = c.x * m.b.x + c.z * m.b.z + c.y * m.b.y;
+	c.z = (c.y * m.c.y + c.z * m.c.z) + c.x * m.c.x;
+	c.x = x;
+	c.y = y;
 	d.Subtract(m.d);
-	d.Dot3x3Transpose(m);
+	x = d.y * m.a.y + d.z * m.a.z + d.x * m.a.x;
+	y = d.x * m.b.x + d.z * m.b.z + d.y * m.b.y;
+	d.z = (d.y * m.c.y + d.z * m.c.z) + d.x * m.c.x;
+	d.x = x;
+	d.y = y;
 }
 
 // 0x00606B20
@@ -125,34 +136,34 @@ void Matrix34::DotTranspose(const Matrix34 &m, const Matrix34 &n)
 {
 	a.x = m.a.x * n.a.x + m.a.y * n.a.y + m.a.z * n.a.z;
 	a.y = m.a.x * n.b.x + m.a.y * n.b.y + m.a.z * n.b.z;
-	a.z = m.a.x * n.c.x + m.a.y * n.c.y + m.a.z * n.c.z;
+	a.z = m.a.y * n.c.y + m.a.z * n.c.z + m.a.x * n.c.x;
 	b.x = m.b.x * n.a.x + m.b.y * n.a.y + m.b.z * n.a.z;
-	b.y = m.b.x * n.b.x + m.b.y * n.b.y + m.b.z * n.b.z;
-	b.z = m.b.x * n.c.x + m.b.y * n.c.y + m.b.z * n.c.z;
-	c.x = m.c.x * n.a.x + m.c.y * n.a.y + m.c.z * n.a.z;
-	c.y = m.c.x * n.b.x + m.c.y * n.b.y + m.c.z * n.b.z;
-	c.z = m.c.x * n.c.x + m.c.y * n.c.y + m.c.z * n.c.z;
+	b.y = m.b.y * n.b.y + m.b.z * n.b.z + m.b.x * n.b.x;
+	b.z = m.b.y * n.c.y + m.b.z * n.c.z + m.b.x * n.c.x;
+	c.x = m.c.x * n.a.x + m.c.z * n.a.z + m.c.y * n.a.y;
+	c.y = m.c.y * n.b.y + m.c.z * n.b.z + m.c.x * n.b.x;
+	c.z = m.c.y * n.c.y + m.c.z * n.c.z + m.c.x * n.c.x;
 
 	float x = m.d.x - n.d.x;
 	float y = m.d.y - n.d.y;
 	float z = m.d.z - n.d.z;
-	d.x = x * n.a.x + y * n.a.y + z * n.a.z;
-	d.y = x * n.b.x + y * n.b.y + z * n.b.z;
-	d.z = x * n.c.x + y * n.c.y + z * n.c.z;
+	d.x = x * n.a.x + z * n.a.z + y * n.a.y;
+	d.y = x * n.b.x + z * n.b.z + y * n.b.y;
+	d.z = x * n.c.x + z * n.c.z + y * n.c.y;
 }
 
 // 0x00606C60
 void Matrix34::Dot3x3(const Matrix34 &m)
 {
 	float ax = a.x * m.a.x + a.y * m.b.x + a.z * m.c.x;
-	float ay = a.x * m.a.y + a.y * m.b.y + a.z * m.c.y;
-	float az = a.x * m.a.z + a.y * m.b.z + a.z * m.c.z;
-	float bx = b.x * m.a.x + b.y * m.b.x + b.z * m.c.x;
-	float by = b.x * m.a.y + b.y * m.b.y + b.z * m.c.y;
+	float ay = a.y * m.b.y + a.z * m.c.y + a.x * m.a.y;
+	float az = a.y * m.b.z + a.z * m.c.z + a.x * m.a.z;
+	float bx = b.y * m.b.x + b.z * m.c.x + b.x * m.a.x;
+	float by = b.y * m.b.y + b.z * m.c.y + b.x * m.a.y;
 	float bz = b.x * m.a.z + b.y * m.b.z + b.z * m.c.z;
 	float cx = c.x * m.a.x + c.y * m.b.x + c.z * m.c.x;
 	float cy = c.x * m.a.y + c.y * m.b.y + c.z * m.c.y;
-	float cz = c.x * m.a.z + c.y * m.b.z + c.z * m.c.z;
+	float cz = c.y * m.b.z + c.z * m.c.z + c.x * m.a.z;
 
 	a.Set(ax, ay, az);
 	b.Set(bx, by, bz);
@@ -163,22 +174,35 @@ void Matrix34::Dot3x3(const Matrix34 &m)
 void Matrix34::Dot3x3(const Matrix34 &m, const Matrix34 &n)
 {
 	a.x = m.a.x * n.a.x + m.a.y * n.b.x + m.a.z * n.c.x;
-	a.y = m.a.x * n.a.y + m.a.y * n.b.y + m.a.z * n.c.y;
-	a.z = m.a.x * n.a.z + m.a.y * n.b.z + m.a.z * n.c.z;
+	a.y = m.a.y * n.b.y + m.a.z * n.c.y + m.a.x * n.a.y;
+	a.z = m.a.y * n.b.z + m.a.z * n.c.z + m.a.x * n.a.z;
 	b.x = m.b.x * n.a.x + m.b.y * n.b.x + m.b.z * n.c.x;
-	b.y = m.b.x * n.a.y + m.b.y * n.b.y + m.b.z * n.c.y;
-	b.z = m.b.x * n.a.z + m.b.y * n.b.z + m.b.z * n.c.z;
-	c.x = m.c.x * n.a.x + m.c.y * n.b.x + m.c.z * n.c.x;
-	c.y = m.c.x * n.a.y + m.c.y * n.b.y + m.c.z * n.c.y;
-	c.z = m.c.x * n.a.z + m.c.y * n.b.z + m.c.z * n.c.z;
+	b.y = m.b.y * n.b.y + m.b.z * n.c.y + m.b.x * n.a.y;
+	b.z = m.b.y * n.b.z + m.b.z * n.c.z + m.b.x * n.a.z;
+	c.x = m.c.x * n.a.x + m.c.z * n.c.x + m.c.y * n.b.x;
+	c.y = m.c.y * n.b.y + m.c.z * n.c.y + m.c.x * n.a.y;
+	c.z = m.c.y * n.b.z + m.c.z * n.c.z + m.c.x * n.a.z;
 }
 
 // 0x00606E70
 void Matrix34::Dot3x3Transpose(const Matrix34 &m)
 {
-	a.Dot3x3Transpose(m);
-	b.Dot3x3Transpose(m);
-	c.Dot3x3Transpose(m);
+	float x, y;
+	x = a.x * m.a.x + a.y * m.a.y + a.z * m.a.z;
+	y = a.x * m.b.x + a.z * m.b.z + a.y * m.b.y;
+	a.z = (a.y * m.c.y + a.z * m.c.z) + a.x * m.c.x;
+	a.x = x;
+	a.y = y;
+	x = (b.x * m.a.x + b.y * m.a.y) + b.z * m.a.z;
+	y = b.x * m.b.x + b.z * m.b.z + b.y * m.b.y;
+	b.z = (b.y * m.c.y + b.z * m.c.z) + b.x * m.c.x;
+	b.x = x;
+	b.y = y;
+	x = (c.y * m.a.y + c.z * m.a.z) + c.x * m.a.x;
+	y = c.x * m.b.x + c.z * m.b.z + c.y * m.b.y;
+	c.z = (c.y * m.c.y + c.z * m.c.z) + c.x * m.c.x;
+	c.x = x;
+	c.y = y;
 }
 
 // 0x00606F60
@@ -186,27 +210,30 @@ void Matrix34::Dot3x3Transpose(const Matrix34 &m, const Matrix34 &n)
 {
 	a.x = m.a.x * n.a.x + m.a.y * n.a.y + m.a.z * n.a.z;
 	a.y = m.a.x * n.b.x + m.a.y * n.b.y + m.a.z * n.b.z;
-	a.z = m.a.x * n.c.x + m.a.y * n.c.y + m.a.z * n.c.z;
+	a.z = m.a.y * n.c.y + m.a.z * n.c.z + m.a.x * n.c.x;
 	b.x = m.b.x * n.a.x + m.b.y * n.a.y + m.b.z * n.a.z;
-	b.y = m.b.x * n.b.x + m.b.y * n.b.y + m.b.z * n.b.z;
-	b.z = m.b.x * n.c.x + m.b.y * n.c.y + m.b.z * n.c.z;
-	c.x = m.c.x * n.a.x + m.c.y * n.a.y + m.c.z * n.a.z;
-	c.y = m.c.x * n.b.x + m.c.y * n.b.y + m.c.z * n.b.z;
-	c.z = m.c.x * n.c.x + m.c.y * n.c.y + m.c.z * n.c.z;
+	b.y = m.b.y * n.b.y + m.b.z * n.b.z + m.b.x * n.b.x;
+	b.z = m.b.y * n.c.y + m.b.z * n.c.z + m.b.x * n.c.x;
+	c.x = m.c.x * n.a.x + m.c.z * n.a.z + m.c.y * n.a.y;
+	c.y = m.c.y * n.b.y + m.c.z * n.b.z + m.c.x * n.b.x;
+	c.z = m.c.y * n.c.y + m.c.z * n.c.z + m.c.x * n.c.x;
 }
 
 // Turns the matrix about its own y axis.
 // 0x00607050
 void Matrix34::FUN_00607050(float angle)
 {
-	float cosine = cosf(angle);
+	Unrounded cosine = cos(angle);
 	float sine = sinf(angle);
 
 	Vector3 side;
-	side.Set(a);
-	side.Scale(cosine);
+	side.x = (float)(a.x * cosine);
+	side.y = (float)(a.y * cosine);
+	side.z = (float)(a.z * cosine);
 	side.SubtractScaled(c, sine);
-	c.Scale(cosine);
+	c.x = (float)(c.x * cosine);
+	c.y = (float)(c.y * cosine);
+	c.z = (float)(c.z * cosine);
 	c.AddScaled(a, sine);
 	a.Set(side);
 }
@@ -247,19 +274,19 @@ void Matrix34::MakeRotateZ(float angle)
 // 0x006071C0
 void Matrix34::MakeRotateUnitAxis(const Vector3 &axis, float angle)
 {
-	float cosine = cosf(angle);
-	float sine = sinf(angle);
-	float t = 1.0f - cosine;
+	Unrounded cosine = cos(angle);
+	Unrounded sine = sin(angle);
+	float t = (float)(1.0 - cosine);
 
-	a.x = t * axis.x * axis.x + cosine;
-	b.y = t * axis.y * axis.y + cosine;
-	c.z = t * axis.z * axis.z + cosine;
-	a.y = t * axis.x * axis.y + sine * axis.z;
-	b.x = t * axis.x * axis.y - sine * axis.z;
-	a.z = t * axis.x * axis.z - sine * axis.y;
-	c.x = t * axis.x * axis.z + sine * axis.y;
-	b.z = t * axis.y * axis.z + sine * axis.x;
-	c.y = t * axis.y * axis.z - sine * axis.x;
+	a.x = (float)(t * (axis.x * axis.x) + cosine);
+	b.y = (float)(t * (axis.y * axis.y) + cosine);
+	c.z = (float)(t * (axis.z * axis.z) + cosine);
+	a.y = t * (axis.x * axis.y) + Mul(sine, axis.z);
+	b.x = t * (axis.x * axis.y) - Mul(sine, axis.z);
+	a.z = t * (axis.x * axis.z) - Mul(sine, axis.y);
+	c.x = t * (axis.x * axis.z) + Mul(sine, axis.y);
+	b.z = t * (axis.y * axis.z) + Mul(sine, axis.x);
+	c.y = t * (axis.y * axis.z) - Mul(sine, axis.x);
 }
 
 // Sets the matrix upright if its up axis leans further than the limit.
@@ -308,212 +335,236 @@ Vector3 Matrix34::GetEulers(const char *order) const
 // 0x00607500
 void Matrix34::FromEulersXYZ(const Vector3 &e)
 {
-	float cx, cy, cz, sx, sy, sz;
+	Unrounded cx, cy, cz;
+	float sx, sy, sz;
 
 	if (e.x == 0.0f) {
 		sx = 0.0f;
 		cx = 1.0f;
 	} else {
-		SinCos(e.x, sx, cx);
+		cx = cos(e.x);
+		sx = sinf(e.x);
 	}
 	if (e.y == 0.0f) {
 		sy = 0.0f;
 		cy = 1.0f;
 	} else {
-		SinCos(e.y, sy, cy);
+		cy = cos(e.y);
+		sy = sinf(e.y);
 	}
 	if (e.z == 0.0f) {
 		sz = 0.0f;
 		cz = 1.0f;
 	} else {
-		SinCos(e.z, sz, cz);
+		cz = cos(e.z);
+		sz = sinf(e.z);
 	}
 
-	a.x = cz * cy;
-	a.y = sz * cy;
+	a.x = Mul(cz, cy);
+	a.y = Mul(sz, cy);
 	a.z = -sy;
-	b.x = cz * sy * sx - sz * cx;
-	b.y = sz * sy * sx + cz * cx;
-	b.z = cy * sx;
-	c.x = cz * sy * cx + sz * sx;
-	c.y = sz * sy * cx - cz * sx;
-	c.z = cy * cx;
+	b.x = sx * Mul(sy, cz) - Mul(sz, cx);
+	b.y = sz * sy * sx + Mul(cz, cx);
+	b.z = Mul(cy, sx);
+	c.x = Mul(Mul(sy, cz), cx) + sz * sx;
+	c.y = Mul(sz * sy, cx) - Mul(cz, sx);
+	c.z = Mul(cy, cx);
 }
 
 // 0x00607630
 void Matrix34::FromEulersXZY(const Vector3 &e)
 {
-	float cx, cy, cz, sx, sy, sz;
+	Unrounded cx, cy, cz, sz;
+	float sx, sy;
 
 	if (e.x == 0.0f) {
 		sx = 0.0f;
 		cx = 1.0f;
 	} else {
-		SinCos(e.x, sx, cx);
+		cx = cos(e.x);
+		sx = sinf(e.x);
 	}
 	if (e.y == 0.0f) {
 		sy = 0.0f;
 		cy = 1.0f;
 	} else {
-		SinCos(e.y, sy, cy);
+		cy = cos(e.y);
+		sy = sinf(e.y);
 	}
 	if (e.z == 0.0f) {
 		sz = 0.0f;
 		cz = 1.0f;
 	} else {
-		SinCos(e.z, sz, cz);
+		cz = cos(e.z);
+		sz = sin(e.z);
 	}
 
-	a.x = cy * cz;
-	a.y = sz;
-	a.z = -(cz * sy);
-	b.x = sy * sx - sz * cy * cx;
-	b.y = cx * cz;
-	b.z = sz * sy * cx + cy * sx;
-	c.x = cy * sz * sx + sy * cx;
-	c.y = -(cz * sx);
-	c.z = cy * cx - sy * sz * sx;
+	a.x = Mul(cz, cy);
+	a.y = (float)sz;
+	a.z = -Mul(cz, sy);
+	b.x = sy * sx - Mul(Mul(sz, cy), cx);
+	b.y = Mul(cz, cx);
+	b.z = Mul(Mul(sz, sy), cx) + Mul(cy, sx);
+	c.x = Mul(sz, cy) * sx + Mul(sy, cx);
+	c.y = -Mul(cz, sx);
+	c.z = Mul(cy, cx) - Mul(sz, sy) * sx;
 }
 
 
 // 0x00607750
 void Matrix34::FromEulersYXZ(const Vector3 &e)
 {
-	float cx, sy, cz, cy, sz, sx;
+	Unrounded cx, cy, cz;
+	float sx, sy, sz;
 
 	if (e.x == 0.0f) {
 		sx = 0.0f;
 		cx = 1.0f;
 	} else {
-		SinCos(e.x, sx, cx);
+		cx = cos(e.x);
+		sx = sinf(e.x);
 	}
 	if (e.y == 0.0f) {
 		sy = 0.0f;
 		cy = 1.0f;
 	} else {
-		SinCos(e.y, sy, cy);
+		cy = cos(e.y);
+		sy = sinf(e.y);
 	}
 	if (e.z == 0.0f) {
 		sz = 0.0f;
 		cz = 1.0f;
 	} else {
-		SinCos(e.z, sz, cz);
+		cz = cos(e.z);
+		sz = sinf(e.z);
 	}
 
-	a.x = cy * cz - sz * sx * sy;
-	a.y = cy * sz + sx * sy * cz;
-	a.z = -(sy * cx);
-	b.x = -(cx * sz);
-	b.y = cz * cx;
-	c.x = sz * sx * cy + sy * cz;
+	a.x = Mul(cz, cy) - sx * (sz * sy);
+	a.y = Mul(cz, sy) * sx + Mul(sz, cy);
+	a.z = -Mul(sy, cx);
+	b.x = -Mul(sz, cx);
+	b.y = Mul(cz, cx);
+	c.x = Mul(sz, cy) * sx + Mul(cz, sy);
 	b.z = sx;
-	c.y = sy * sz - sx * cz * cy;
-	c.z = cy * cx;
+	c.y = sz * sy - Mul(cz, cy) * sx;
+	c.z = Mul(cy, cx);
 }
 
 // 0x00607870
 void Matrix34::FromEulersYZX(const Vector3 &e)
 {
-	float cx, cy, cz, sx, sy, sz;
+	Unrounded cx, cy, cz, sy;
+	float sx, sz;
 
 	if (e.x == 0.0f) {
 		sx = 0.0f;
 		cx = 1.0f;
 	} else {
-		SinCos(e.x, sx, cx);
+		cx = cos(e.x);
+		sx = sinf(e.x);
 	}
 	if (e.y == 0.0f) {
 		sy = 0.0f;
 		cy = 1.0f;
 	} else {
-		SinCos(e.y, sy, cy);
+		cy = cos(e.y);
+		sy = sin(e.y);
 	}
 	if (e.z == 0.0f) {
 		sz = 0.0f;
 		cz = 1.0f;
 	} else {
-		SinCos(e.z, sz, cz);
+		cz = cos(e.z);
+		sz = sinf(e.z);
 	}
 
-	a.x = cy * cz;
-	a.y = cx * sz * cy + sy * sx;
-	a.z = sz * sx * cy - cx * sy;
+	a.x = Mul(cz, cy);
+	a.y = Mul(Mul(sz, cy), cx) + Mul(sy, sx);
+	a.z = Mul(sz, cy) * sx - Mul(sy, cx);
 	b.x = -sz;
-	b.y = cx * cz;
-	b.z = cz * sx;
-	c.x = cz * sy;
-	c.y = sy * sz * cx - cy * sx;
-	c.z = cx * cy + sx * sz * sy;
+	b.y = Mul(cz, cx);
+	b.z = Mul(sx, cz);
+	c.x = Mul(cz, sy);
+	c.y = Mul(Mul(sy, sz), cx) - Mul(cy, sx);
+	c.z = Mul(sy, sz) * sx + Mul(cy, cx);
 }
 
 // 0x00607990
 void Matrix34::FromEulersZYX(const Vector3 &e)
 {
-	float cx, cy, cz, sx, sy, sz;
+	Unrounded cx, cz, sy, sz;
+	float cy, sx;
 
 	if (e.x == 0.0f) {
 		sx = 0.0f;
 		cx = 1.0f;
 	} else {
-		SinCos(e.x, sx, cx);
+		cx = cos(e.x);
+		sx = sinf(e.x);
 	}
 	if (e.y == 0.0f) {
 		sy = 0.0f;
 		cy = 1.0f;
 	} else {
-		SinCos(e.y, sy, cy);
+		cy = cosf(e.y);
+		sy = sin(e.y);
 	}
 	if (e.z == 0.0f) {
 		sz = 0.0f;
 		cz = 1.0f;
 	} else {
-		SinCos(e.z, sz, cz);
+		cz = cos(e.z);
+		sz = sin(e.z);
 	}
 
-	a.x = cy * cz;
-	a.y = sz * cx + sy * cz * sx;
-	a.z = sz * sx - cz * sy * cx;
-	b.x = -(sz * cy);
-	b.y = cx * cz - sz * sy * sx;
-	b.z = sz * sy * cx + cz * sx;
-	c.x = sy;
+	a.x = Mul(cz, cy);
+	a.y = sx * Mul(cz, sy) + Mul(sz, cx);
+	a.z = Mul(sz, sx) - Mul(Mul(cz, sy), cx);
+	b.x = -Mul(cy, sz);
+	b.y = Mul(cz, cx) - Mul(sz, sy) * sx;
+	b.z = Mul(Mul(sz, sy), cx) + Mul(cz, sx);
+	c.x = (float)sy;
 	c.y = -(cy * sx);
-	c.z = cy * cx;
+	c.z = Mul(cy, cx);
 }
 
 // 0x00607AB0
 void Matrix34::FromEulersZXY(const Vector3 &e)
 {
-	float cx, cy, cz, sx, sy, sz;
+	Unrounded cx, cy, cz;
+	float sx, sy, sz;
 
 	if (e.x == 0.0f) {
 		sx = 0.0f;
 		cx = 1.0f;
 	} else {
-		SinCos(e.x, sx, cx);
+		cx = cos(e.x);
+		sx = sinf(e.x);
 	}
 	if (e.y == 0.0f) {
 		sy = 0.0f;
 		cy = 1.0f;
 	} else {
-		SinCos(e.y, sy, cy);
+		cy = cos(e.y);
+		sy = sinf(e.y);
 	}
 	if (e.z == 0.0f) {
 		sz = 0.0f;
 		cz = 1.0f;
 	} else {
-		SinCos(e.z, sz, cz);
+		cz = cos(e.z);
+		sz = sinf(e.z);
 	}
 
-	a.x = cz * cy + sz * sx * sy;
-	a.y = sz * cx;
-	a.z = sz * sx * cy - cz * sy;
-	b.x = cz * sx * sy - sz * cy;
-	b.y = cz * cx;
-	b.z = sz * sy + cz * sx * cy;
-	c.x = cx * sy;
+	a.x = sz * sy * sx + Mul(cz, cy);
+	a.y = Mul(sz, cx);
+	a.z = Mul(sz, cy) * sx - Mul(cz, sy);
+	b.x = Mul(cz, sy) * sx - Mul(sz, cy);
+	b.y = Mul(cz, cx);
+	b.z = Mul(cz, cy) * sx + sz * sy;
+	c.x = Mul(sy, cx);
 	c.y = -sx;
-	c.z = cx * cy;
+	c.z = Mul(cy, cx);
 }
 
 
@@ -617,7 +668,7 @@ bool Matrix34::Inverse(const Matrix34 &m)
 		a.z = x * inv;
 		b.z = -(y * inv);
 		c.z = z * inv;
-		d.z = -(m.d.x * a.z + m.d.y * b.z + m.d.z * c.z);
+		d.z = -(m.d.z * c.z + m.d.y * b.z + m.d.x * a.z);
 		return true;
 	}
 	return false;
@@ -723,7 +774,7 @@ void Matrix34::LookAt(const Vector3 &from, const Vector3 &to)
 {
 	d = from;
 	c.Subtract(d, to);
-	c.Normalize();
+	c.Scale(c.InvLength());
 	if (c.x != 0.0f || c.z != 0.0f) {
 		a.Set(c.z, 0.0f, -c.x);
 		a.Normalize();
@@ -791,9 +842,9 @@ void Matrix34::Dot3x3CrossProdTranspose(const Vector3 &v)
 void Matrix34::Normalize()
 {
 	a.Cross(b, c);
-	a.Normalize();
+	a.Scale(a.InvLength());
 	b.Cross(c, a);
-	b.Normalize();
+	b.Scale(b.InvLength());
 	c.Normalize();
 }
 
@@ -1007,7 +1058,7 @@ Vector3 Matrix34::SolveSVD(const Vector3 &v) const
 		float inv = 1.0f / det;
 		Vector3 result;
 		result.x = cofactors.a.Dot(v) * inv;
-		result.y = cofactors.b.DotProduct(v) * inv;
+		result.y = cofactors.b.Dot(v) * inv;
 		result.z = cofactors.c.Dot(v) * inv;
 		return result;
 	}
@@ -1111,9 +1162,9 @@ Vector3 Matrix34::SolveSVD(const Vector3 &v) const
 void Matrix34::Transform4(const Vector3 *in, Vector4 *out, int count) const
 {
 	for (int i = count - 1; i >= 0; i--) {
-		out[i].x = in[i].x * a.x + in[i].y * b.x + in[i].z * c.x + d.x;
-		out[i].y = in[i].x * a.y + in[i].y * b.y + in[i].z * c.y + d.y;
-		out[i].z = in[i].x * a.z + in[i].y * b.z + in[i].z * c.z + d.z;
+		out[i].x = in[i].y * b.x + in[i].z * c.x + in[i].x * a.x + d.x;
+		out[i].y = in[i].y * b.y + in[i].z * c.y + in[i].x * a.y + d.y;
+		out[i].z = in[i].y * b.z + in[i].z * c.z + in[i].x * a.z + d.z;
 		out[i].w = 0.0f;
 	}
 }

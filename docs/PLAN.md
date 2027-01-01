@@ -86,7 +86,8 @@ Carried over from the Rayman ports:
 - [x] inline assembly removed
 - [x] the resource system removed (only a widget for developers sets `UseResources`; no `.rsc` or `.rnt` file ships)
 - [x] other unused parts removed (not in `gfx`, which Phase 2 replaces)
-- [ ] arithmetic bit-identical (decision 3)
+- [x] arithmetic of `src/age/vector` in the order of the original compiler
+- [ ] arithmetic of the rest: physics, cars, traffic, camera (decision 3)
 - [ ] a sweep that loads and runs all three cities at every time of day and weather, once under AddressSanitizer too
 - [ ] proof: scenarios and sweep equal retail in every field, with both compilers
 
@@ -138,15 +139,19 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** Phase 1, bit-identical arithmetic.
+- **Next:** Phase 1, arithmetic of the rest.
+- **Arithmetic:** the retail code runs the x87 in single precision, so each operation rounds as in SSE2. What differs is the order in which the original
+  compiler adds and multiplies, the quotients it turns into products, and sines and cosines that it multiplies before they are rounded (`Unrounded` in
+  `mathutil.h`). The source is written in that order where it changes nothing in the VC7 build. To find the places, each function runs on the same random
+  memory in both builds (`build/fpdiff.py`, not in git): of 1641 with arithmetic, 75 round otherwise in the clang build, 1 in the VC7 build (at 1e-23).
 - **AddressSanitizer:** preset `asan`. Beside `mc2.exe` it needs `clang_rt.asan_dynamic-i386.dll` and a copy of `binkw32.dll` with another base (retail's lies in
   its shadow memory). `ASAN_OPTIONS=continue_on_error=1` and `COE_LOG_FILE=asan.txt` put the findings into the folder of the run. What is left is open in
   `docs/BUGS.md`. Its heap places objects elsewhere, so its drives need not equal the other builds.
 - **Fixed addresses:** the modern builds link without ASLR, as retail. With it a third of the police runs differed, without it none of 24.
 - **Modern builds:** `cmake --preset msvc` or `clang`, then `cmake --build --preset` the same, with the x86 tools of Visual Studio. `tools/vc7.py` has to run
   first: it makes the import libraries and the data taken from retail. Both play all six scenarios to the end and give the same lines as each other in
-  every frame. Against retail the menu is equal; the drives part within the first frames and end elsewhere. Rounding (SSE2 instead of x87) is the likely
-  cause, not yet shown: that is the item on arithmetic.
+  every frame. Against retail the menu is equal; the drives part at frame 0 (police), 22, 23, 34 and 41, before the work on `src/age/vector` at 0, 0, 0,
+  20 and 21.
 - **Reference:** the VC7 build gives retail's lines in all six scenarios, every frame: `tools/regress.py build/vc7/mc2.exe --against=build/reference`.
   Retail's lines: `tools/regress.py build/retail/mc2.exe --save=build/reference`. If a draft is at fault, `tools/swap.py` names it: our version of a function
   in the retail program. `src/age/vector/sumorder.h` holds the products whose sums need retail's order. 16 drafts still add in another order where

@@ -58,30 +58,30 @@ void Vector3::GetVector2(int axes, Vector2 &v) const
 // 0x00609A20
 void Vector3::RotateX(float angle)
 {
-	float sine = sinf(angle);
-	float cosine = cosf(angle);
-	float ty = y * cosine - z * sine;
-	z = z * cosine + y * sine;
+	Unrounded sine = sin(angle);
+	Unrounded cosine = cos(angle);
+	float ty = Mul(y, cosine) - Mul(z, sine);
+	z = z * (float)cosine + Mul(y, sine);
 	y = ty;
 }
 
 // 0x00609A60
 void Vector3::RotateY(float angle)
 {
-	float sine = sinf(angle);
-	float cosine = cosf(angle);
-	float tz = z * cosine - x * sine;
-	x = x * cosine + z * sine;
+	Unrounded sine = sin(angle);
+	Unrounded cosine = cos(angle);
+	float tz = Mul(z, cosine) - Mul(x, sine);
+	x = x * (float)cosine + Mul(z, sine);
 	z = tz;
 }
 
 // 0x00609A90
 void Vector3::RotateZ(float angle)
 {
-	float sine = sinf(angle);
-	float cosine = cosf(angle);
-	float tx = x * cosine - y * sine;
-	y = y * cosine + x * sine;
+	Unrounded sine = sin(angle);
+	Unrounded cosine = cos(angle);
+	float tx = Mul(x, cosine) - Mul(y, sine);
+	y = y * (float)cosine + Mul(x, sine);
 	x = tx;
 }
 

@@ -21,10 +21,10 @@ inline void Swap(float &a, float &b)
 // 0x00609C20
 void FUN_00609c20(Vector4 &out, const Vector4 &v, const Matrix44 &m)
 {
-	out.x = v.x * m.a.x + v.y * m.b.x + v.z * m.c.x + v.w * m.d.x;
-	out.y = v.x * m.a.y + v.y * m.b.y + v.z * m.c.y + v.w * m.d.y;
-	out.z = v.x * m.a.z + v.y * m.b.z + v.z * m.c.z + v.w * m.d.z;
-	out.w = v.x * m.a.w + v.y * m.b.w + v.z * m.c.w + v.w * m.d.w;
+	out.x = v.y * m.b.x + v.w * m.d.x + v.z * m.c.x + v.x * m.a.x;
+	out.y = v.y * m.b.y + v.w * m.d.y + v.x * m.a.y + v.z * m.c.y;
+	out.z = v.y * m.b.z + v.w * m.d.z + v.x * m.a.z + v.z * m.c.z;
+	out.w = v.y * m.b.w + v.w * m.d.w + v.x * m.a.w + v.z * m.c.w;
 }
 
 // 0x00609CB0
@@ -94,22 +94,22 @@ void Matrix44::ToMatrix34(Matrix34 &m) const
 // 0x00609EA0
 Matrix44 &Matrix44::Dot(const Matrix44 &m)
 {
-	float ax = a.x * m.a.x + a.y * m.b.x + a.z * m.c.x + a.w * m.d.x;
-	float ay = a.x * m.a.y + a.y * m.b.y + a.z * m.c.y + a.w * m.d.y;
-	float az = a.x * m.a.z + a.y * m.b.z + a.z * m.c.z + a.w * m.d.z;
-	float aw = a.x * m.a.w + a.y * m.b.w + a.z * m.c.w + a.w * m.d.w;
-	float bx = b.x * m.a.x + b.y * m.b.x + b.z * m.c.x + b.w * m.d.x;
-	float by = b.x * m.a.y + b.y * m.b.y + b.z * m.c.y + b.w * m.d.y;
+	float ax = a.y * m.b.x + a.z * m.c.x + a.x * m.a.x + a.w * m.d.x;
+	float ay = a.y * m.b.y + a.z * m.c.y + a.w * m.d.y + a.x * m.a.y;
+	float az = a.y * m.b.z + a.z * m.c.z + a.x * m.a.z + a.w * m.d.z;
+	float aw = a.w * m.d.w + a.y * m.b.w + a.z * m.c.w + a.x * m.a.w;
+	float bx = b.y * m.b.x + b.z * m.c.x + b.w * m.d.x + b.x * m.a.x;
+	float by = b.y * m.b.y + b.z * m.c.y + b.w * m.d.y + b.x * m.a.y;
 	float bz = b.x * m.a.z + b.y * m.b.z + b.z * m.c.z + b.w * m.d.z;
-	float bw = b.x * m.a.w + b.y * m.b.w + b.z * m.c.w + b.w * m.d.w;
-	float cx = c.x * m.a.x + c.y * m.b.x + c.z * m.c.x + c.w * m.d.x;
-	float cy = c.x * m.a.y + c.y * m.b.y + c.z * m.c.y + c.w * m.d.y;
-	float cz = c.x * m.a.z + c.y * m.b.z + c.z * m.c.z + c.w * m.d.z;
-	float cw = c.x * m.a.w + c.y * m.b.w + c.z * m.c.w + c.w * m.d.w;
-	float dx = d.x * m.a.x + d.y * m.b.x + d.z * m.c.x + d.w * m.d.x;
-	float dy = d.x * m.a.y + d.y * m.b.y + d.z * m.c.y + d.w * m.d.y;
-	float dz = d.x * m.a.z + d.y * m.b.z + d.z * m.c.z + d.w * m.d.z;
-	float dw = d.x * m.a.w + d.y * m.b.w + d.z * m.c.w + d.w * m.d.w;
+	float bw = b.w * m.d.w + b.y * m.b.w + b.z * m.c.w + b.x * m.a.w;
+	float cx = c.w * m.d.x + c.x * m.a.x + c.y * m.b.x + c.z * m.c.x;
+	float cy = c.w * m.d.y + c.y * m.b.y + c.x * m.a.y + c.z * m.c.y;
+	float cz = c.w * m.d.z + c.y * m.b.z + c.z * m.c.z + c.x * m.a.z;
+	float cw = c.w * m.d.w + c.y * m.b.w + c.z * m.c.w + c.x * m.a.w;
+	float dx = d.w * m.d.x + d.x * m.a.x + d.y * m.b.x + d.z * m.c.x;
+	float dy = d.w * m.d.y + d.y * m.b.y + d.x * m.a.y + d.z * m.c.y;
+	float dz = d.y * m.b.z + d.z * m.c.z + d.w * m.d.z + d.x * m.a.z;
+	float dw = d.w * m.d.w + d.y * m.b.w + d.z * m.c.w + d.x * m.a.w;
 
 	a.Set(ax, ay, az, aw);
 	b.Set(bx, by, bz, bw);
@@ -190,6 +190,13 @@ float Matrix44::Determinant() const
 }
 
 
+// The same as Det3x3, added in another order: the retail code has both.
+static inline float Det3x3RowOrder(float ax, float ay, float az, float bx, float by, float bz, float cx, float cy, float cz)
+{
+	return ax * by * cz + ay * bz * cx + az * bx * cy
+		- ax * bz * cy - ay * bx * cz - az * by * cx;
+}
+
 // 0x0060A4A0
 void Matrix44::Inverse()
 {
@@ -199,7 +206,7 @@ void Matrix44::Inverse()
 	m.a.x = Det3x3(b.y, b.z, b.w, c.y, c.z, c.w, d.y, d.z, d.w) * det;
 	m.b.x = -(Det3x3(b.x, b.z, b.w, c.x, c.z, c.w, d.x, d.z, d.w) * det);
 	m.c.x = Det3x3(b.x, b.y, b.w, c.x, c.y, c.w, d.x, d.y, d.w) * det;
-	m.d.x = -(Det3x3(b.x, b.y, b.z, c.x, c.y, c.z, d.x, d.y, d.z) * det);
+	m.d.x = -(Det3x3RowOrder(b.x, b.y, b.z, c.x, c.y, c.z, d.x, d.y, d.z) * det);
 	m.a.y = -(Det3x3(a.y, a.z, a.w, c.y, c.z, c.w, d.y, d.z, d.w) * det);
 	m.b.y = Det3x3(a.x, a.z, a.w, c.x, c.z, c.w, d.x, d.z, d.w) * det;
 	m.c.y = -(Det3x3(a.x, a.y, a.w, c.x, c.y, c.w, d.x, d.y, d.w) * det);
@@ -209,7 +216,7 @@ void Matrix44::Inverse()
 	m.c.z = Det3x3(a.x, a.y, a.w, b.x, b.y, b.w, d.x, d.y, d.w) * det;
 	m.d.z = -(Det3x3(a.x, a.y, a.z, b.x, b.y, b.z, d.x, d.y, d.z) * det);
 	m.a.w = -(Det3x3(a.y, a.z, a.w, b.y, b.z, b.w, c.y, c.z, c.w) * det);
-	m.b.w = Det3x3(a.x, a.z, a.w, b.x, b.z, b.w, c.x, c.z, c.w) * det;
+	m.b.w = Det3x3RowOrder(a.x, a.z, a.w, b.x, b.z, b.w, c.x, c.z, c.w) * det;
 	m.c.w = -(Det3x3(a.x, a.y, a.w, b.x, b.y, b.w, c.x, c.y, c.w) * det);
 	m.d.w = Det3x3(a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z) * det;
 	Set(m);
@@ -530,10 +537,10 @@ Vector4 Matrix44::SolveSVD(const Vector4 &v) const
 			|| (maxRow == 4 && maxA > tolerance3 && maxB > tolerance3 && maxC > tolerance3))) {
 		float inv = 1.0f / det;
 		Vector4 result;
-		result.x = (cofactors.a.x * v.x + cofactors.a.y * v.y + cofactors.a.z * v.z + cofactors.a.w * v.w) * inv;
-		result.y = (cofactors.b.x * v.x + cofactors.b.y * v.y + cofactors.b.z * v.z + cofactors.b.w * v.w) * inv;
-		result.z = (cofactors.c.x * v.x + cofactors.c.y * v.y + cofactors.c.z * v.z + cofactors.c.w * v.w) * inv;
-		result.w = (cofactors.d.x * v.x + cofactors.d.y * v.y + cofactors.d.z * v.z + cofactors.d.w * v.w) * inv;
+		result.x = (cofactors.a.y * v.y + cofactors.a.w * v.w + cofactors.a.z * v.z + cofactors.a.x * v.x) * inv;
+		result.y = (cofactors.b.y * v.y + cofactors.b.w * v.w + cofactors.b.z * v.z + cofactors.b.x * v.x) * inv;
+		result.z = (cofactors.c.y * v.y + cofactors.c.w * v.w + cofactors.c.z * v.z + cofactors.c.x * v.x) * inv;
+		result.w = (cofactors.d.z * v.z + cofactors.d.w * v.w + cofactors.d.x * v.x + cofactors.d.y * v.y) * inv;
 		return result;
 	}
 

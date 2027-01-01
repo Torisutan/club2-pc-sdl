@@ -31,7 +31,7 @@ public:
 		z = (b.z - a.z) * t + a.z;
 		w = (b.w - a.w) * t + a.w;
 	}
-	float Dot(const Vector4 &v) const { return x * v.x + y * v.y + z * v.z + w * v.w; }
+	float Dot(const Vector4 &v) const { return w * v.w + z * v.z + y * v.y + x * v.x; }
 	void SubtractScaled(const Vector4 &v, float s) { x -= v.x * s; y -= v.y * s; z -= v.z * s; w -= v.w * s; }
 	float Mag3Squared() const { return Mag2(x, y, z); }	// without w, our name
 	// These three use only x, y and z, and set w to 1. Our names. The exe has a copy of Normalize3 that is not inlined at 0x00457330.

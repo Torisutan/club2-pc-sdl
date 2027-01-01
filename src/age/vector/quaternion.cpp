@@ -36,8 +36,8 @@ void Quaternion::Slerp(float t, const Quaternion &p, const Quaternion &q)
 void Quaternion::FromRotation(const Vector3 &axis, float angle)
 {
 	angle *= 0.5f;
-	float sine = sinf(angle);
-	Set(axis.x * sine, axis.y * sine, axis.z * sine, cosf(angle));
+	Unrounded sine = sin(angle);
+	Set(axis.x * (float)sine, axis.y * (float)sine, Mul(axis.z, sine), cosf(angle));
 }
 
 // 0x0060CE70

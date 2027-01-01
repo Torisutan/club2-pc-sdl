@@ -58,6 +58,19 @@ inline float Abs(float a)
 	return a < 0.0f ? -a : a;
 }
 
+// A sine or cosine that is not rounded before it is multiplied: the product is rounded once. The original
+// compiler does this with a float by itself, and rounds a double where the retail code does not. Our names.
+#if defined(_MSC_VER) && _MSC_VER < 1400
+typedef float Unrounded;
+#else
+typedef double Unrounded;
+#endif
+
+inline float Mul(Unrounded a, Unrounded b)
+{
+	return (float)(a * b);
+}
+
 inline float Lerp(float t, float a, float b)
 {
 	return a + (b - a) * t;

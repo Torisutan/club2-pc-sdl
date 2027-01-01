@@ -10,7 +10,7 @@ class Vector2;
 // The rows of a 3x3 matrix.
 inline float Det3x3(float ax, float ay, float az, float bx, float by, float bz, float cx, float cy, float cz)
 {
-	return ax * by * cz + ay * bz * cx + az * bx * cy
+	return ay * bz * cx + az * bx * cy + ax * by * cz
 		- ax * bz * cy - ay * bx * cz - az * by * cx;
 }
 
@@ -96,10 +96,10 @@ public:
 	void Dot3x3Transpose(const Vector3 &v, const Matrix34 &m);
 	void Dot3x3Transpose(const Matrix34 &m);
 	void DotTranspose(const Vector3 &v, const Matrix34 &m);
-	float Dot(const Vector3 &v) const { return x * v.x + y * v.y + z * v.z; }
+	float Dot(const Vector3 &v) const { return z * v.z + y * v.y + x * v.x; }
 	// Our name. The exe has dot products in two orders, so there was a second method. The copies of Matrix34::UnTransform use this one.
 	float DotProduct(const Vector3 &v) const { return ::DotProduct(x, y, z, v.x, v.y, v.z); }
-	float Mag2() const { return x * x + y * y + z * z; }
+	float Mag2() const { return z * z + y * y + x * x; }
 	// Our names. The same for squares: the exe has them in both orders too.
 	float Length2() const { return ::DotProduct(x, y, z, x, y, z); }
 	float Length() const { return sqrtf(Length2()); }
@@ -109,14 +109,14 @@ public:
 		float dx = x - v.x;
 		float dy = y - v.y;
 		float dz = z - v.z;
-		return dx * dx + dy * dy + dz * dz;
+		return dz * dz + dy * dy + dx * dx;
 	}
 	float Dist(const Vector3 &v) const
 	{
 		float dx = x - v.x;
 		float dy = y - v.y;
 		float dz = z - v.z;
-		return sqrtf(dx * dx + dy * dy + dz * dz);
+		return sqrtf(dz * dz + dy * dy + dx * dx);
 	}
 	float FlatDist2(const Vector3 &v) const
 	{
@@ -125,6 +125,7 @@ public:
 		return dx * dx + dz * dz;
 	}
 	float FlatDist(const Vector3 &v) const { return sqrtf(FlatDist2(v)); }
+	float InvLength() const { float length2 = Length2(); return length2 != 0.0f ? 1.0f / sqrtf(length2) : 0.0f; }	// our name
 	float InvMag() const { float mag2 = Mag2(); return mag2 != 0.0f ? 1.0f / sqrtf(mag2) : 0.0f; }
 	void Normalize() { Scale(InvMag()); }
 	void Normalize(const Vector3 &v) { Scale(v, v.InvMag()); }
