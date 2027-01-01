@@ -1,0 +1,129 @@
+# club2-pc-sdl: plan
+
+A portable engine for Midnight Club 2 (PC), hard-forked from its decompilation. Windows and Linux first, then 64-bit, macOS and ARM64.
+No game data in the repository.
+
+This file holds the decisions, the phases and the state. Boxes are ticked only when the item's proof has run.
+Findings and next steps go into **State** at the end.
+
+## Decisions (user, 2027-01-01)
+
+1. **Hard fork.** One import from [club2-pc-decomp](https://github.com/Torisutan/club2-pc-decomp) at `32692e9`, drafts included. No upstream
+   remote, no merging. A later decomp fix is ported by hand as a normal commit.
+2. **The retail program is the reference**, not the exe linked from the decompilation: 463 functions of that are drafts that nothing has proven.
+   The reference is the unpacked Steam build (MD5 `3b1816ce5e468abc138dcfbd88a32fae`). A draft that behaves differently is an error of the
+   decompilation: repaired here, with a row in `docs/DECOMP_ERRORS.md`.
+3. **Arithmetic is bit-identical to retail.** The builds use SSE2 and round where the retail code rounds. A float difference against the
+   reference is a bug, not an accepted deviation. If Phase 0 shows that this costs far more than expected, the user decides again.
+4. **A proper OpenGL renderer, early.** Written directly in `age/gfx` in place of the Direct3D 9 calls: OpenGL 3.3 core, own GLSL programs,
+   vertex and index buffers on the card, state kept by the engine's `gfxRenderState`. No SDL_GPU, no emulation of Direct3D, no driver interface,
+   function table or switch between backends. It comes directly after the modern build, before the rest of the platform work.
+5. **Consoles are left out for now.** No branches or layers in advance for them.
+6. **Public from the start:** github.com/Torisutan/club2-pc-sdl. Every commit is fit for the public.
+7. **GPL-3.0**, because the decompilation is. Code from OpenMM2, OpenMC2 and mc2hook may be used with credit.
+
+Carried over from the Rayman ports:
+
+8. **gcc, clang and MSVC** at their strictest warnings, and AddressSanitizer and UBSan to find bugs.
+9. **Oversights of the original are repaired** where the code or the data shows what was meant. Each repair is a commit of its own with its row in
+   `docs/BUGS.md`; if it changes the engine state in the scenarios, it says which lines and why.
+10. **Written as Angel Studios would have.** AGE's modules, file layout, class and method names stay. What depends on a system stands in the
+    module that owns it and calls SDL or OpenGL directly.
+11. **No traces of byte matching, no generic names.** `#line`, needless temporaries and odd forms go; `FUN_` and `Unknown..` get names: the
+    program's own, else one from Midtown Madness 2 for the same function, else one inferred. `docs/NAMES.md` lists old name, new name and
+    source. A commit that only renames proves that the compiled code is the same.
+12. **LAN first, online last.** Playing with the retail program over LAN is kept while it costs nothing.
+
+## Rules
+
+- Removed code is deleted, not fenced; the decompilation keeps the original.
+- No emulation of Win32 or Direct3D APIs, no `#define` of their names.
+- No layers, options or extension points the port does not need now.
+- The retail addresses stay in the comments.
+- A departure from retail gets a row in `docs/DEVIATIONS.md`, an original bug one in `docs/BUGS.md`, an error of the decompilation one in
+  `docs/DECOMP_ERRORS.md`, also when it is not fixed yet.
+- No game data, retail code, shader byte code or private paths in git. No leaked source code as a reference.
+- One concern per commit, with what proved it in the message.
+
+## Measured (2027-01-01)
+
+- Decompilation: 94.5 % of the functions and 74.5 % of the code bytes are exact, the rest are drafts. Linked with the original compiler it plays the intro,
+  shows the menu and loads the three cities, and opponents drive. Driving by hand, the end of a race, saving and the network are untested there.
+- Import: every function compiled with Visual C++ 7.0 has the code of the decompilation's objects, except `atBinHeap::MoveDown`, a draft that now
+  stands in its header (same text).
+- About 194,000 lines. Direct3D 9, DirectInput, Miles, DirectMusic, Bink, Winsock and Win32 are named in 69 of 750 files (drafts counted as files of their own).
+- clang-cl, syntax only, about four fifths of two halves of the sources: 216 of 222 files clean for 32-bit, 76 of 218 for 64-bit, where 139 errors come from `operator new` in `core/new.h`.
+- Data: `assets_p.dat` (32,213 files, 150 types, read field by field), `streams_pc.dat` (10,350 MP3 files), textures and vertex colours of the
+  cities in paged `.dat` files. No `.rsc` or `.rnt` file ships: the resource system, which relocates pointers in loaded images, is unused.
+- Ambience: 48 DirectMusic segments with 26 DLS banks. Videos: Bink.
+- Direct3D 9: fixed function with about 50 render states, ten shader programs in byte code, which is the game's: they are rewritten in GLSL.
+- Races run on real frame time (`datTimeManager::RealTime`), with a fixed rate by argument (`-framerate`).
+- Direct3D is created without `D3DCREATE_FPU_PRESERVE`, so retail should compute in single precision on the x87. Not measured yet.
+
+## Phases
+
+### Phase 0: import and reference
+- [x] repository, licence, notices, rules
+- [x] import with the drafts merged in; code compared with the decompilation's objects
+- [ ] the source links here with the original compiler (Direct3D 9, Miles and Bink as in the decompilation): the "VC7 build"
+- [ ] harness in the retail program: scripted input, virtual clock, fixed random seeds, one line of state digests per frame, unattended, without
+      taking focus. The same harness in our builds
+- [ ] the precision of the x87 in retail measured while it runs
+- [ ] scenarios: menu, checkpoint race, cruise, battle mode, police chase, motorcycle
+- [ ] proof: retail gives the same lines in two runs of every scenario
+- [ ] the VC7 build against retail; drafts that differ repaired until all scenarios are equal
+
+### Phase 1: modern 32-bit build
+- [ ] CMake with MSVC and clang-cl, Direct3D 9 still in place
+- [ ] inline assembly, `#line`, the resource system and other unused parts removed
+- [ ] arithmetic bit-identical (decision 3)
+- [ ] a sweep that loads and runs all three cities at every time of day and weather
+- [ ] proof: scenarios and sweep equal retail in every field, with both compilers
+
+### Phase 2: the OpenGL renderer
+- [ ] inventory of states, vertex formats, texture formats, blend modes and programs actually used (`docs/RENDERER.md`)
+- [ ] window and OpenGL context through SDL3, with the window messages it replaces
+- [ ] the renderer, on a branch until complete; the ten programs rewritten in GLSL
+- [ ] compared by screenshot with the Phase 1 exe (kept as a binary, never as a switch)
+- [ ] Direct3D 9 deleted in the same merge
+- [ ] proof: scenarios unchanged, screenshots reviewed, frame time no worse than before
+
+### Phase 3: the rest of the platform
+- [ ] keyboard, mouse, gamepads, force feedback; timers; files, settings and saves in a per-user folder
+- [ ] sound: samples, 3D sound and MP3 streams in place of Miles
+- [ ] ambience: the DirectMusic segments and DLS banks
+- [ ] videos: Bink through FFmpeg (LGPL parts only)
+- [ ] proof: scenarios unchanged; sound level per second compared with a recording from before
+
+### Phase 4: LAN
+- [ ] map of the protocol (`docs/NETWORK.md`); two instances: host, join, race to the end, leave, host quits
+- [ ] port against retail; packets recorded as test data
+- [ ] proof: an unattended LAN scenario that later phases run as a gate
+
+### Phase 5: Linux, robustness, names
+- [ ] Linux build with clang and gcc; strictest warnings as errors
+- [ ] scenarios, sweep and LAN under the sanitizers without findings
+- [ ] names and traces of byte matching (decision 11), module by module
+- [ ] packets the same on every system; everything received is checked; decoders fuzzed
+- [ ] proof: a LAN race between Windows and Linux
+
+### Phase 6: 64-bit
+- [ ] pointers in integers fixed, their warnings errors
+- [ ] Windows x64, Linux x86_64, ARM64, macOS
+- [ ] proof: scenarios and sweep against the 32-bit baseline; a LAN race between 32 and 64 bit
+
+### Phase 7: player features
+- [ ] widescreen with a correct interface, high resolutions; gamepad hotplug; port settings
+- [ ] high frame rates: what depends on the frame time beyond what the original meant
+- [ ] proof: scenarios unchanged with every feature off
+- [ ] first release, when the user says so
+
+### Phase 8: online
+- [ ] decision with the user: a server that replaces GameSpy's, or a small one of our own
+- [ ] proof: a race between two networks
+
+## State
+
+- **Next:** the VC7 build here (Phase 0), then the harness in the retail program.
+- **Open for OpenGL:** the Raspberry Pi 4 offers OpenGL 3.1 and OpenGL ES 3.1, not 3.3 core. Decide at Phase 6 with the renderer's real needs.
+- **Blocked:** nothing.
