@@ -1,7 +1,7 @@
 #ifndef DATA_UNICODE_H
 #define DATA_UNICODE_H
 
-#include <malloc.h>
+#include <stdlib.h>
 #include <string.h>
 #include <wchar.h>
 
@@ -24,11 +24,53 @@ inline char *UnicodeToAscii(char *dest, const wchar_t *src, int size)
 	return dest;
 }
 
-// A temporary wide copy of a string, on the stack of the caller, like A2W of ATL. Our names.
-#define USES_UNICODE int unicodeSize
-#define UNICODE_COPY(string) \
-	(!(string) ? 0 : (unicodeSize = strlen(string) + 1, AsciiToUnicode((wchar_t *)_alloca(unicodeSize * sizeof(wchar_t)), string, unicodeSize)))
-#define ASCII_COPY(string) \
-	(!(string) ? 0 : (unicodeSize = wcslen(string) + 1, UnicodeToAscii((char *)_alloca(unicodeSize), string, unicodeSize)))
+// Temporary copies of strings in the other width, which live as long as the function or block that says USES_UNICODE. Our names.
+// The exe puts them on the stack with _alloca, like A2W of ATL. That fails where one is made among the arguments of a call that also
+// passes an object by value: the compiler may have begun to build the arguments there.
+class datStringCopies {
+public:
+	datStringCopies() { Last = 0; }
+	~datStringCopies()
+	{
+		while (Last) {
+			Copy *previous = Last->Previous;
+			free(Last);
+			Last = previous;
+		}
+	}
+
+	wchar_t *Widen(const char *string)
+	{
+		int size = string ? (int)strlen(string) + 1 : 0;
+		return string ? AsciiToUnicode((wchar_t *)Add(size * sizeof(wchar_t)), string, size) : 0;
+	}
+	char *Narrow(const wchar_t *string)
+	{
+		int size = string ? (int)wcslen(string) + 1 : 0;
+		return string ? UnicodeToAscii((char *)Add(size), string, size) : 0;
+	}
+
+private:
+	struct Copy {
+		Copy *Previous;
+	};
+
+	void *Add(size_t size)
+	{
+		Copy *copy = (Copy *)malloc(sizeof(Copy) + size);
+		copy->Previous = Last;
+		Last = copy;
+		return copy + 1;
+	}
+
+	datStringCopies(const datStringCopies &);
+	void operator=(const datStringCopies &);
+
+	Copy *Last;
+};
+
+#define USES_UNICODE datStringCopies stringCopies
+#define UNICODE_COPY(string) stringCopies.Widen(string)
+#define ASCII_COPY(string) stringCopies.Narrow(string)
 
 #endif

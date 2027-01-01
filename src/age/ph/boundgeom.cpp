@@ -677,7 +677,7 @@ void phBoundGeometry::ComputeEdges()
 	for (int i = NumPolygons - 1; i >= 0; i--)
 		maxNew += Polygons[i].GetNumVertices() >> 2;
 	phPolyPair *newEdges = NEW phPolyPair[maxNew];
-	for (i = 0; i < NumPolygons; i++) {
+	for (int i = 0; i < NumPolygons; i++) {
 		int numVertices = Polygons[i].GetNumVertices();
 		int last = Polygons[i].GetVertexIndex(numVertices - 1);
 		for (int j = 0; j < numVertices; j++) {
@@ -690,6 +690,7 @@ void phBoundGeometry::ComputeEdges()
 	}
 	if (numNew > 0) {
 		phPolyPair *edges = NEW phPolyPair[NumEdges + numNew];
+		int i;
 		for (i = 0; i < NumEdges; i++)
 			edges[i] = Edges[i];
 		for (int j = 0; j < numNew; i++, j++)

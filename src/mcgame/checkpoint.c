@@ -187,7 +187,7 @@ void DrawGoal(const Vector3 &position, float height, float radius, bool flag, bo
 				vglEnd();
 			}
 		}
-		for (i = 0; i < IconShadows[icon].NumEdges; i++) {
+		for (int i = 0; i < IconShadows[icon].NumEdges; i++) {
 			if (IconShadows[icon].Edges[i].IsOutline) {
 				vglBegin(gfxTriangles, 3);
 				Vector3 start, end;
@@ -424,7 +424,7 @@ void mcCheckpointMarker::Draw(int player)
 		}
 		vglEnd();
 		vglBegin(gfxTriangles, IconShadows[icon].NumOutlineEdges * 3);
-		for (i = 0; i < IconShadows[icon].NumEdges; i++) {
+		for (int i = 0; i < IconShadows[icon].NumEdges; i++) {
 			if (IconShadows[icon].Edges[i].IsOutline) {
 				Vector3 start, end;
 				start = IconShadows[icon].Vertices[IconShadows[icon].Edges[i].Vertices[0]];

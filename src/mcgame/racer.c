@@ -103,7 +103,7 @@ void mcRacerList::Init()
 			Append(0);
 	}
 	mcRaceBase *race = RACEMGR->Race;
-	for (i = 0; i < OPPONENTMGR->GetNumOpponents(); i++)
+	for (int i = 0; i < OPPONENTMGR->GetNumOpponents(); i++)
 		if (race->OpponentInfo[i].Competitor)
 			Append(OPPONENTMGR->GetOpponent(i));
 }

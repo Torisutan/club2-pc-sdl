@@ -172,7 +172,7 @@ void datRegress::SaveShot(int width, int height, const void *pixels, int pitch)
 	if (!file)
 		Fail("cannot write", name);
 	unsigned int size = width * height * 4;
-	unsigned int header[13] = { 54 + size, 0, 54, 40, width, -height, 32 << 16 | 1, 0, size };
+	unsigned int header[13] = { 54 + size, 0, 54, 40, (unsigned int)width, (unsigned int)-height, 32 << 16 | 1, 0, size };
 	fwrite("BM", 2, 1, file);
 	fwrite(header, sizeof(header), 1, file);
 	for (int y = 0; y < height; y++)

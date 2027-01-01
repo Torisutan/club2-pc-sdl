@@ -1267,7 +1267,7 @@ void mcBanger::Reset()
 		if (Parts[i].LevelIndex != NoLevelIndex)
 			PHLEVEL->DeleteObject(Parts[i].LevelIndex);
 	}
-	for (i = 0; i < Model.Type->NumParticles; i++)
+	for (int i = 0; i < Model.Type->NumParticles; i++)
 		BANGERPTX->Reset();
 	Unknown0F = 0;
 }

@@ -23,6 +23,7 @@
 #include "mcaudio/mcvolumegroup.h"
 #include "mcaudio/sirensound.h"
 #include "mcfe/hostselectscreen.h"
+#include "mcfe/networkwaitforplayersscreen.h"
 #include "mcgame/const.h"
 #include "mcgame/control.h"
 #include "mcgame/mcdata.h"

@@ -33,6 +33,7 @@
 #include "ui/table.h"
 #include "ui/text.h"
 #include "ui/variable.h"
+#include <malloc.h>
 
 
 

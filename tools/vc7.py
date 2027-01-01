@@ -12,7 +12,7 @@ SRC, OUT = ROOT / "src", ROOT / "build/vc7"
 CFG = json.loads((ROOT / "local.json").read_text())
 VC, DX = pathlib.Path(CFG["vc7"]), pathlib.Path(CFG["dx9sdk"])
 EXE_MD5 = "3b1816ce5e468abc138dcfbd88a32fae"
-FLAGS = ["/nologo", "/c", "/O2", "/Ob1", "/Gy", f"/I{SRC}", f"/I{SRC / 'age'}"]
+FLAGS = ["/nologo", "/c", "/O2", "/Ob1", "/Gy", "/Zc:forScope", f"/I{SRC}", f"/I{SRC / 'age'}"]
 ENV = dict(os.environ, PATH=f"{VC / 'bin'};{os.environ['PATH']}",
            INCLUDE=f"{VC / 'include'};{VC / 'PlatformSDK/Include'};{VC / 'PlatformSDK/Include/prerelease'}",
            LIB=f"{VC / 'lib'};{VC / 'PlatformSDK/lib'};{DX / 'Lib'};{OUT / 'lib'}")

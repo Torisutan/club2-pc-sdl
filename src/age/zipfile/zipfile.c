@@ -334,7 +334,7 @@ char *PackNames(zipEntry *entries, int count, char *names, int *packedSize)
 	if (packedSize)
 		*packedSize = total;
 	char *packed = (char *)AllocateAligned(total, Alignment, __FILE__, __LINE__);
-	for (i = 0; i < count; i++) {
+	for (int i = 0; i < count; i++) {
 		total -= PackName(0, entries[i].Name);
 		PackName(packed + total, entries[i].Name);
 		entries[i].Name = packed + total;
@@ -660,7 +660,8 @@ int zipFile::Open(const char *name)
 	if (!entry)
 		return -1;
 
-	for (int i = 0; i < MaxHandles; i++) {
+	int i;
+	for (i = 0; i < MaxHandles; i++) {
 		if (!Handles[i].Entry)
 			break;
 	}

@@ -34,6 +34,7 @@ public:
 		return *this;
 	}
 	uiRef &operator=(const uiRef &ref) { return *this = ref.Widget; }
+	template <class U> uiRef &operator=(const uiRef<U> &ref) { return *this = (U *)ref; }
 
 	T *operator->() const { return Widget; }
 	T &operator*() const { return *Widget; }

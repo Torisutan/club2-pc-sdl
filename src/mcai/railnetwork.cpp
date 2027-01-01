@@ -331,7 +331,7 @@ void aiRailNetwork::InitRails()
 		if (fabsf(start->Direction.y) < 0.1f && fabsf(end->Direction.y) < 0.1f && fabsf(start->Position.y - end->Position.y) < 0.1f)
 			Rails[i].Flags |= aiRail::FLAG_FLAT;
 	}
-	for (i = 0; i < NumRoads; i++) {
+	for (int i = 0; i < NumRoads; i++) {
 		float limit = RoadLimit;
 		float curveLimit = RoadCurveLimit;
 		const aiRoad *road = RAILNETWORK->GetRoad(i);

@@ -812,7 +812,7 @@ bool phLevelSimple::CullSphere(const Vector3 &center, float radius, int types)
 				if (FUN_005880f0(center, radius, inst, matrix, types))
 					CulledActive[NumCulledActive++] = collider - Active;
 			}
-			for (collider = Rooms[room].GetFirstAsleep(Active); collider; collider = collider->GetNext(Active)) {
+			for (phLevelCollider *collider = Rooms[room].GetFirstAsleep(Active); collider; collider = collider->GetNext(Active)) {
 				const Matrix34 &matrix = *collider->Collider->Matrix;
 				const phInst *inst = collider->Collider->Inst;
 				if (FUN_005880f0(center, radius, inst, matrix, types))
@@ -863,7 +863,7 @@ bool phLevelSimple::CullCircle(const Vector3 &center, float radius, int types)
 				if (FUN_00588180(center, radius, inst, matrix, types))
 					CulledActive[NumCulledActive++] = collider - Active;
 			}
-			for (collider = Rooms[room].GetFirstAsleep(Active); collider; collider = collider->GetNext(Active)) {
+			for (phLevelCollider *collider = Rooms[room].GetFirstAsleep(Active); collider; collider = collider->GetNext(Active)) {
 				const Matrix34 &matrix = *collider->Collider->Matrix;
 				const phInst *inst = collider->Collider->Inst;
 				if (FUN_00588180(center, radius, inst, matrix, types))

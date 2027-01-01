@@ -156,7 +156,7 @@ void mcBangerManager::Update()
 			if (position.Dist2(Bangers[i].Matrix.d) <= distance2)
 				Bangers[i].Update(true);
 		}
-		for (i = 0; i < NumRaceBangers; i++)
+		for (int i = 0; i < NumRaceBangers; i++)
 			RaceBangers[i].Update(true);
 	}
 }
@@ -203,7 +203,7 @@ void mcBangerManager::Unload()
 	delete[] Gfx;
 	Gfx = 0;
 	NumGfx = 0;
-	for (i = 0; i < Types.GetCount(); i++)
+	for (int i = 0; i < Types.GetCount(); i++)
 		delete Types[i];
 	Types.Clear();
 	NumTypes = 0;

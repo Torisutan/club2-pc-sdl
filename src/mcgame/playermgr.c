@@ -114,7 +114,7 @@ mcPlayerManager::mcPlayerManager()
 		Unknown2C[i] = 0;
 		DeadPlayers[i] = 0;
 	}
-	for (i = 0; i < MaxPlayers; i++) {
+	for (int i = 0; i < MaxPlayers; i++) {
 		if (i >= NumPlayers)
 			Players[i] = 0;
 		else {

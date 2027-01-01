@@ -330,7 +330,7 @@ bool mcRaceBase::LoadHelicopters(datBaseTokenizer &tokenizer)
 	Helicopters = NEW aiCopHelicopter[count];
 	for (int i = 0; i < NumHelicopters; i++)
 		Helicopters[i].Load(tokenizer);
-	for (i = 0; i < NumHelicopters; i++)
+	for (int i = 0; i < NumHelicopters; i++)
 		aiCopMgr::AddCop(&Helicopters[i]);
 	return true;
 }
@@ -549,7 +549,7 @@ bool mcRaceBase::LoadAutoCopNodes(datBaseTokenizer &tokenizer)
 			AutoCopNodes[i].Position.Set(position);
 			AutoCopNodes[i].SetRadius(radius);
 		}
-		for (i = 0; i < NumAutoCopNodes; i++)
+		for (int i = 0; i < NumAutoCopNodes; i++)
 			aiCopMgr::AddRespawnImmuneArea(&AutoCopNodes[i]);
 	}
 	return true;
@@ -629,7 +629,8 @@ int mcRaceBase::AddShortcut(int first, int second, int source, int destination)
 	if (second >= 0)
 		shortcut->NumPoints += Shortcuts[second].NumPoints;
 	shortcut->Points = NEW aiShortcutPoint[shortcut->NumPoints];
-	for (int i = 0; i < Shortcuts[first].NumPoints; i++)
+	int i;
+	for (i = 0; i < Shortcuts[first].NumPoints; i++)
 		shortcut->Points[i] = Shortcuts[first].Points[i];
 	if (second >= 0) {
 		for (int j = 0; j < Shortcuts[second].NumPoints; j++, i++)
@@ -689,7 +690,7 @@ void mcRaceBase::PlacePlayers(const Vector4 *position)
 	signed char places[8];
 	memset(places, -1, sizeof(places));
 	int seed = CurrentRace.City * 2003 + CurrentRace.TimeOfDay * 127 + CurrentRace.Weather * 101 + 6211;
-	for (i = 0; i < count; i++) {
+	for (int i = 0; i < count; i++) {
 		int player;
 		do {
 			seed = seed * 214013 + 2531011;
@@ -992,7 +993,7 @@ void mcRaceBase::FUN_00485560()
 		} else if (progress->Finished)
 			progress->TimeLeft = 0.0f;
 	}
-	for (i = 0; i < OPPONENTMGR->GetNumOpponents(); i++) {
+	for (int i = 0; i < OPPONENTMGR->GetNumOpponents(); i++) {
 		Opponents[i].TimeLeft -= RACESTATE->GetSeconds();
 		if (Opponents[i].TimeLeft <= 0.0f)
 			Opponents[i].TimeLeft = 0.0f;
@@ -1119,7 +1120,7 @@ void mcRaceBase::UpdatePlaces()
 	Teams[1].Place = 1;
 	Teams[2].Place = 1;
 	bool drops = IsDropRace(Type);
-	for (i = 0; i < RACERS->Count; i++) {
+	for (int i = 0; i < RACERS->Count; i++) {
 		mcRaceProgress *a = Racers[i];
 		if (a->IsPlayer() && !PLAYERMGR->IsValid(i)) {
 			a->Place++;
@@ -1182,7 +1183,7 @@ void mcRaceBase::UpdatePlaces()
 		}
 	}
 	if (CurrentRace.Teams) {
-		for (i = 1; i < 3; i++) {
+		for (int i = 1; i < 3; i++) {
 			int count = Teams[i].Drops;
 			for (int j = i + 1; j < 3; j++) {
 				if (count < Teams[j].Drops)
@@ -1639,11 +1640,11 @@ void mcRaceBase::PostLoad()
 	Racers = NEW mcRaceProgress *[CurrentRace.NumPlayers + NumOpponents];
 	for (int i = 0; i < CurrentRace.NumPlayers; i++)
 		Racers[i] = &Players[i];
-	for (i = 0; i < NumOpponents; i++)
+	for (int i = 0; i < NumOpponents; i++)
 		Racers[CurrentRace.NumPlayers + i] = &Opponents[i];
 	PlacePlayers(ResetPositions);
 	if (PickUps.GetCount() != 0) {
-		for (i = 0; i < RACERS->Count; i++) {
+		for (int i = 0; i < RACERS->Count; i++) {
 			if (RACERS->Racers[i]) {
 				carNitro *nitro = RACERS->Racers[i]->GetCar()->GetSim()->Nitro;
 				if (nitro)
@@ -1651,11 +1652,11 @@ void mcRaceBase::PostLoad()
 			}
 		}
 	}
-	for (i = 0; i < CurrentRace.NumPlayers; i++) {
+	for (int i = 0; i < CurrentRace.NumPlayers; i++) {
 		if (PLAYERMGR->IsValid(i))
 			PLAYERMGR->GetPlayer(i)->GetCar()->GetAudio()->FUN_004d65b0();
 	}
-	for (i = 0; i < OPPONENTMGR->GetNumOpponents(); i++)
+	for (int i = 0; i < OPPONENTMGR->GetNumOpponents(); i++)
 		OPPONENTMGR->GetOpponent(i)->GetCar()->GetAudio()->FUN_004d65b0();
 }
 
@@ -1803,7 +1804,7 @@ void mcRaceBase::Unknown18()
 	UpdateSounds();
 	for (int i = 0; i < RACERS->Count; i++)
 		Racers[i]->ExtraTime = false;
-	for (i = 0; i < PLAYERMGR->GetNumPlayers(); i++) {
+	for (int i = 0; i < PLAYERMGR->GetNumPlayers(); i++) {
 		if (!PLAYERMGR->IsValid(i))
 			continue;
 		if (Players[i].Finished == true)
@@ -2161,7 +2162,7 @@ void mcRaceBase::Shutdown()
 	ActualHookman = 0;
 	delete[] BreakinHookman;
 	BreakinHookman = 0;
-	for (i = 0; i < NumSounds; i++) {
+	for (int i = 0; i < NumSounds; i++) {
 		for (int j = 0; j < Sounds[i].NumSounds; j++) {
 			const char *name = Sounds[j].Sounds[0];      // the exe has the indices the wrong way round
 			if (name && !strncmp(name, "Sequence:", 9))
@@ -2232,12 +2233,12 @@ void mcRaceBase::Reset()
 		progress->ExtraTime = true;
 		progress->LapsLeft = NumLaps;
 	}
-	for (i = 0; i < 3; i++)
+	for (int i = 0; i < 3; i++)
 		Teams[i].Reset();
 	ResetPickUps();
 	SetPreRaceCameras();
 	StopSounds();
-	for (i = 0; i < sizeof(Order); i++)
+	for (int i = 0; i < sizeof(Order); i++)
 		Order[i] = 0;
 	NumOrder = 0;
 	PAUSEMENU->RestoreHuds();

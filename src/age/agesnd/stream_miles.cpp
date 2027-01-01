@@ -2,7 +2,7 @@
 #include "agesnd/system_miles.h"
 #include "core/output.h"
 
-#include <prerelease/dsound.h>
+#include <dsound.h>
 #include <string.h>
 
 

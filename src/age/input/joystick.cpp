@@ -1,24 +1,10 @@
 // Names: see joystick.h. dev and dc are in the exe's messages.
 #include "joystick.h"
 #include "winpriv.h"
-#include <malloc.h>
+#include "data/unicode.h"
 #include <stdlib.h>
 #include <string.h>
 #include <wchar.h>
-
-
-// Narrows size characters. Our name.
-inline char *UnicodeToAscii(char *dest, const wchar_t *src, int size)
-{
-	for (int i = 0; i < size; i++)
-		dest[i] = (char)src[i];
-	return dest;
-}
-
-// A temporary narrow copy of a string, on the stack of the caller, like W2A of ATL. Our names; data/unicode.h has the opposite.
-#define USES_ASCII int asciiSize
-#define ASCII_COPY(string) \
-	(!(string) ? 0 : (asciiSize = wcslen(string) + 1, UnicodeToAscii((char *)_alloca(asciiSize), string, asciiSize)))
 
 int ioJoystick::StickCount;
 ioJoystick ioJoystick::STICKS[MaxSticks];
@@ -33,7 +19,7 @@ void ioJoystick::GetDeviceInfo(DIDEVICEINSTANCEW *info)
 // 0x00604990
 BOOL CALLBACK ioJoystick::EnumDeviceProc(const DIDEVICEINSTANCEW *instance, void *context)
 {
-	USES_ASCII;
+	USES_UNICODE;
 	const char *product = ASCII_COPY(instance->tszProductName);
 	const char *name = ASCII_COPY(instance->tszInstanceName);
 

@@ -648,14 +648,14 @@ float mcRaceCheckpoint::GetUnorderedDistance(mcRaceProgress *progress)
 	// From each checkpoint to the nearest one that is left.
 	int numLeft = count;
 	path[0].Set(Checkpoints[current].Position);
-	for (i = 0; i < count; i++) {
+	for (int i = 0; i < count; i++) {
 		if (left[i] == current) {
 			left[i] = left[numLeft - 1];
 			left[count - 1] = -1;
 			numLeft--;
 		}
 	}
-	for (i = 0; i < count - 1; i++) {
+	for (int i = 0; i < count - 1; i++) {
 		float nearestDist2 = FLT_MAX;
 		int nearest = -1;
 		for (int j = 0; j < numLeft; j++) {
@@ -670,7 +670,7 @@ float mcRaceCheckpoint::GetUnorderedDistance(mcRaceProgress *progress)
 		left[numLeft - 1] = -1;
 		numLeft--;
 	}
-	for (i = 0; i < count - 1; i++)
+	for (int i = 0; i < count - 1; i++)
 		distance += path[i].FlatDist(path[i + 1]);
 	if (!atLast)
 		distance += path[count - 1].FlatDist(Checkpoints[NumCheckpoints - 1].Position);
