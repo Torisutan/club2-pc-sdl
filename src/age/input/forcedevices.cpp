@@ -159,7 +159,7 @@ BOOL CALLBACK ioForceDevices::EnumAxisProc(const DIDEVICEOBJECTINSTANCEA *object
 // 0x006025D0
 bool ioForceDevices::IsConnected(int channel)
 {
-	return Devices[channel] != NULL;
+	return channel >= 0 && channel < MaxChannels && Devices[channel] != NULL;
 }
 
 // 0x006025F0

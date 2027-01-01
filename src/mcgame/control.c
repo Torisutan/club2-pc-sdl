@@ -549,7 +549,7 @@ void mcControl::SetStick(int stick)
 // 0x00467FD0
 bool mcControl::IsGasOnBrakeAxis()
 {
-	if (!ioJoystick::GetStick(SelectedStick).HasDevice())
+	if (SelectedStick < 0 || !ioJoystick::GetStick(SelectedStick).HasDevice())
 		return false;
 	if (!ioJoystick::GetStick(SelectedStick).IsWheel())
 		return false;

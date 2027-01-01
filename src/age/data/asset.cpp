@@ -76,7 +76,7 @@ void datAssetManager::SetPath(const char *path)
 // 0x00613520
 bool datAssetManager::IsRelative(const char *path)
 {
-	if (!path)
+	if (!path || !path[0])
 		return true;
 	return path[0] != '\\' && path[0] != '/' && path[1] != ':';
 }
