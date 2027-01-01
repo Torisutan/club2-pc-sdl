@@ -319,7 +319,7 @@ void mcGlow::DrawMask(const Matrix34 &matrix, float width, float height, glowSam
 	Matrix44 composite = gfxRenderState::GetComposite();
 	Vector4 corners[2];
 	corners[1].Set(matrix.d.x - right.x - up.x, matrix.d.y - right.y - up.y, matrix.d.z - right.z - up.z, 1.0f);
-	corners[0].Set(matrix.d.x + right.x + up.x, matrix.d.y + right.y + up.y, matrix.d.z + right.z + up.z, 1.0f);
+	corners[0].Set(matrix.d.x + right.x + up.x, matrix.d.y + right.y + up.y, (right.z + up.z) + matrix.d.z, 1.0f);
 	Vector4 projected[2];
 	const gfxViewport::Window &window = gfxPipeline::m_Viewport->CurrentWindow;
 	float windowWidth = window.Width;

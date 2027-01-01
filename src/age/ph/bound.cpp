@@ -242,8 +242,20 @@ bool phBound::TestSegments(phSegmentGroup &group) const
 			phSegment segment;
 			const phSegment &world = *group.Segments[i];
 			segment.Flag = world.Flag;
-			group.BoundMatrix->UnTransform(world.StartPos, segment.StartPos);
-			group.BoundMatrix->UnTransform(world.EndPos, segment.EndPos);
+			{
+				Vector3 relative;
+				relative.Subtract(world.StartPos, group.BoundMatrix->d);
+				segment.StartPos.x = (relative.x * group.BoundMatrix->a.x + relative.y * group.BoundMatrix->a.y) + relative.z * group.BoundMatrix->a.z;
+				segment.StartPos.y = (relative.y * group.BoundMatrix->b.y + relative.z * group.BoundMatrix->b.z) + relative.x * group.BoundMatrix->b.x;
+				segment.StartPos.z = (relative.y * group.BoundMatrix->c.y + relative.z * group.BoundMatrix->c.z) + relative.x * group.BoundMatrix->c.x;
+			}
+			{
+				Vector3 relative;
+				relative.Subtract(world.EndPos, group.BoundMatrix->d);
+				segment.EndPos.x = (relative.x * group.BoundMatrix->a.x + relative.y * group.BoundMatrix->a.y) + relative.z * group.BoundMatrix->a.z;
+				segment.EndPos.y = (relative.y * group.BoundMatrix->b.y + relative.z * group.BoundMatrix->b.z) + relative.x * group.BoundMatrix->b.x;
+				segment.EndPos.z = (relative.y * group.BoundMatrix->c.y + relative.z * group.BoundMatrix->c.z) + relative.x * group.BoundMatrix->c.x;
+			}
 			if (TestSegment(&segment, group.Intersections[i], group.Intersections[i]->Distance)) {
 				group.Hits[group.NumHits] = i;
 				group.NumHits++;

@@ -207,7 +207,7 @@ void phImpact::RemoveOpposite(const Vector3 &direction)
 	int i;
 	for (int best = count; best < NumContacts; best++) {
 		const Vector3 &normal = Contacts[best].Normal;
-		if (((normal.y * direction.y + normal.z * direction.z) + normal.x * direction.x) * 1.5f > Contacts[best].Depth) {
+		if (((normal.z * direction.z + normal.x * direction.x) + normal.y * direction.y) * 1.5f > Contacts[best].Depth) {
 			for (; count < best; count++) {
 				if (((normal.x * Contacts[count].Normal.x + normal.z * Contacts[count].Normal.z) + normal.y * Contacts[count].Normal.y) < -1e-6f && ((direction.x * Contacts[count].Normal.x + direction.z * Contacts[count].Normal.z) + direction.y * Contacts[count].Normal.y) < 0.0f) {
 					for (int i = count + 1; i < best; i++) {

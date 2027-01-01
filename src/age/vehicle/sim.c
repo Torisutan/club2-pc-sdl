@@ -119,7 +119,11 @@ void vehSim::SetInstMatrix(const Matrix34 &matrix)
 	if (ics) {
 		GetInst()->Matrix.Set(matrix);
 		Vector3 offset;
-		offset.Dot3x3(ModelOffset, matrix);
+		{
+			offset.x = (ModelOffset.x * matrix.a.x + ModelOffset.z * matrix.c.x) + ModelOffset.y * matrix.b.x;
+			offset.y = (ModelOffset.y * matrix.b.y + ModelOffset.z * matrix.c.y) + ModelOffset.x * matrix.a.y;
+			offset.z = (ModelOffset.y * matrix.b.z + ModelOffset.z * matrix.c.z) + ModelOffset.x * matrix.a.z;
+		}
 		Matrix34 center;
 		center.Set(matrix);
 		center.d.Subtract(offset);

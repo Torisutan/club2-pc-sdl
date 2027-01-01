@@ -988,7 +988,11 @@ void mcBanger::Update(bool addParticles)
 		mcHingeCollider *collider = (mcHingeCollider *)PHLEVEL->GetCollider(LevelIndex);
 		if (collider) {
 			Vector3 axis;
-			TransformVector(axis, Model.Type->UnknownAxis114, *collider->Matrix);
+			{
+				axis.x = (Model.Type->UnknownAxis114.y * collider->Matrix->b.x + Model.Type->UnknownAxis114.z * collider->Matrix->c.x) + Model.Type->UnknownAxis114.x * collider->Matrix->a.x;
+				axis.y = (Model.Type->UnknownAxis114.x * collider->Matrix->a.y + Model.Type->UnknownAxis114.y * collider->Matrix->b.y) + Model.Type->UnknownAxis114.z * collider->Matrix->c.y;
+				axis.z = (Model.Type->UnknownAxis114.x * collider->Matrix->a.z + Model.Type->UnknownAxis114.y * collider->Matrix->b.z) + Model.Type->UnknownAxis114.z * collider->Matrix->c.z;
+			}
 			float angle = collider->RestoreAxis.Dot(axis);
 			if (collider->Sleep->IsAsleep() && fabsf(angle) > 0.02f)
 				collider->Sleep->Reset();

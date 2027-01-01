@@ -986,7 +986,11 @@ bool phBoundTerrain::TestImpactSphere(phImpact *impact)
 	Vector3 center(positionB);
 	if (boundB->IsOffset) {
 		Vector3 worldOffset;
-		worldOffset.Dot3x3(boundB->Offset, matrixB);
+		{
+			worldOffset.x = (boundB->Offset.y * matrixB.b.x + boundB->Offset.z * matrixB.c.x) + boundB->Offset.x * matrixB.a.x;
+			worldOffset.y = (boundB->Offset.x * matrixB.a.y + boundB->Offset.z * matrixB.c.y) + boundB->Offset.y * matrixB.b.y;
+			worldOffset.z = (boundB->Offset.x * matrixB.a.z + boundB->Offset.z * matrixB.c.z) + boundB->Offset.y * matrixB.b.z;
+		}
 		center.Add(worldOffset);
 	}
 	Vector3 start;
@@ -1479,7 +1483,12 @@ void phBoundTerrain::TestSmallBound(const phBoundPolygonal *bound, const Matrix3
 			intersections->Vertex1 = pair.Vertex1;
 			intersections->Vertex2 = pair.Vertex2;
 			intersections->EdgeNormal = bound->GetEdgeNormal(i);
-			intersections->EdgeNormal.Dot3x3(matrix);
+			{
+				Vector3 before(intersections->EdgeNormal);
+				intersections->EdgeNormal.x = (before.y * matrix.b.x + before.z * matrix.c.x) + before.x * matrix.a.x;
+				intersections->EdgeNormal.y = (before.x * matrix.a.y + before.y * matrix.b.y) + before.z * matrix.c.y;
+				intersections->EdgeNormal.z = (before.x * matrix.a.z + before.y * matrix.b.z) + before.z * matrix.c.z;
+			}
 			intersections++;
 		}
 	}

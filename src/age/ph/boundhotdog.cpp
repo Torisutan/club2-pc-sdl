@@ -315,7 +315,12 @@ bool phBoundHotdog::TestImpactSphere(phImpact *impact)
 	center.Subtract(matrixA.d);
 	Vector3 movement;
 	FUN_0060f2b0(matrixA, impact->LastMatrixA, impact->LastMatrixB, center, movement);
-	movement.Dot3x3Transpose(matrixA);
+	{
+		Vector3 before(movement);
+		movement.x = (before.x * matrixA.a.x + before.y * matrixA.a.y) + before.z * matrixA.a.z;
+		movement.y = (before.y * matrixA.b.y + before.z * matrixA.b.z) + before.x * matrixA.b.x;
+		movement.z = (before.y * matrixA.c.y + before.z * matrixA.c.z) + before.x * matrixA.c.x;
+	}
 	const phBound *boundB = impact->BoundB;
 	if (boundB->IsOffset)
 		center.Add(boundB->Offset);
@@ -354,7 +359,12 @@ bool phBoundHotdog::TestImpactSphere(phImpact *impact)
 	normal.Negate();
 	matrixA.Transform(position);
 	matrixA.Transform(positionB);
-	matrixA.Transform3x3(normal);
+	{
+		Vector3 before(normal);
+		normal.x = (before.x * matrixA.a.x + before.y * matrixA.b.x) + before.z * matrixA.c.x;
+		normal.y = (before.y * matrixA.b.y + before.z * matrixA.c.y) + before.x * matrixA.a.y;
+		normal.z = (before.y * matrixA.b.z + before.z * matrixA.c.z) + before.x * matrixA.a.z;
+	}
 	impact->AddContact(position, positionB, normal, depth, 0, part, 0);
 	return true;
 }

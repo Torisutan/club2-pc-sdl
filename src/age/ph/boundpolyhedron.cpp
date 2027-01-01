@@ -326,16 +326,26 @@ bool FindSlideEdge(const phEdgeIntersection *intersection, const Vector3 &moveme
 		return false;
 	Vector3 point(intersection->Position);
 	Vector3 localMovement(movement);
-	localMovement.Dot3x3(matrix);
+	{
+		Vector3 before(localMovement);
+		localMovement.x = (before.x * matrix.a.x + before.z * matrix.c.x) + before.y * matrix.b.x;
+		localMovement.y = (before.x * matrix.a.y + before.z * matrix.c.y) + before.y * matrix.b.y;
+		localMovement.z = (before.x * matrix.a.z + before.z * matrix.c.z) + before.y * matrix.b.z;
+	}
 	point.Dot(matrix);
 	Vector3 localDirection(direction);
-	localDirection.Dot3x3(matrix);
+	{
+		Vector3 before(localDirection);
+		localDirection.x = (before.x * matrix.a.x + before.z * matrix.c.x) + before.y * matrix.b.x;
+		localDirection.y = (before.x * matrix.a.y + before.y * matrix.b.y) + before.z * matrix.c.y;
+		localDirection.z = (before.x * matrix.a.z + before.z * matrix.c.z) + before.y * matrix.b.z;
+	}
 	Vector3 slide;
-	slide.Scale(localDirection, -localDirection.Dot(localMovement));
+	slide.Scale(localDirection, -((localDirection.x * localMovement.x + localDirection.y * localMovement.y) + localDirection.z * localMovement.z));
 	slide.Add(localMovement);
 	Vector3 cross;
 	cross.Cross(localDirection, polygon->Normal);
-	float mag2 = cross.Mag2();
+	float mag2 = ((cross.x * cross.x + cross.y * cross.y) + cross.z * cross.z);
 	float cosine = fabsf(((polygon->Normal.y * localDirection.y + polygon->Normal.z * localDirection.z) + polygon->Normal.x * localDirection.x));
 	if (cosine != 0.0f) {
 		if (!(mag2 < 1e-6f)) {
@@ -391,9 +401,19 @@ bool FindSlideEdge(const phEdgeIntersection *intersection, const Vector3 &moveme
 	}
 	int side = corner > 0 ? corner - 1 : numVertices - 1;
 	Vector3 start(bound->Vertices[intersection->Polygon->GetVertexIndex(side)]);
-	start.Dot(polygonMatrix);
+	{
+		Vector3 before(start);
+		start.x = ((before.x * polygonMatrix.a.x + before.y * polygonMatrix.b.x) + before.z * polygonMatrix.c.x) + polygonMatrix.d.x;
+		start.y = ((before.x * polygonMatrix.a.y + before.y * polygonMatrix.b.y) + before.z * polygonMatrix.c.y) + polygonMatrix.d.y;
+		start.z = ((before.x * polygonMatrix.a.z + before.y * polygonMatrix.b.z) + before.z * polygonMatrix.c.z) + polygonMatrix.d.z;
+	}
 	Vector3 end(bound->Vertices[intersection->Polygon->GetVertexIndex(corner)]);
-	end.Dot(polygonMatrix);
+	{
+		Vector3 before(end);
+		end.x = ((before.y * polygonMatrix.b.x + before.z * polygonMatrix.c.x) + before.x * polygonMatrix.a.x) + polygonMatrix.d.x;
+		end.y = ((before.y * polygonMatrix.b.y + before.z * polygonMatrix.c.y) + before.x * polygonMatrix.a.y) + polygonMatrix.d.y;
+		end.z = ((before.y * polygonMatrix.b.z + before.z * polygonMatrix.c.z) + before.x * polygonMatrix.a.z) + polygonMatrix.d.z;
+	}
 	Vector3 sideDirection;
 	sideDirection.Subtract(end, start);
 	Vector3 edgeDirection(intersection->EndPos);

@@ -156,8 +156,18 @@ void DrawLightning(const Vector3 &start, const Vector3 &end, const Matrix34 &mat
 
 	Vector3 from = start;
 	Vector3 to = end;
-	from.Dot(matrix);
-	to.Dot(matrix);
+	{
+		Vector3 before(from);
+		from.x = ((before.y * matrix.b.x + before.z * matrix.c.x) + before.x * matrix.a.x) + matrix.d.x;
+		from.y = ((before.y * matrix.b.y + before.z * matrix.c.y) + before.x * matrix.a.y) + matrix.d.y;
+		from.z = ((before.x * matrix.a.z + before.y * matrix.b.z) + before.z * matrix.c.z) + matrix.d.z;
+	}
+	{
+		Vector3 before(to);
+		to.x = ((before.y * matrix.b.x + before.z * matrix.c.x) + before.x * matrix.a.x) + matrix.d.x;
+		to.y = ((before.y * matrix.b.y + before.z * matrix.c.y) + before.x * matrix.a.y) + matrix.d.y;
+		to.z = ((before.x * matrix.a.z + before.z * matrix.c.z) + before.y * matrix.b.z) + matrix.d.z;
+	}
 	Split(from, to);
 	Points[NumPoints] = to;
 	NumPoints++;

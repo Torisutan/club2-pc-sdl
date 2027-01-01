@@ -79,12 +79,12 @@ void mcExhaust::Update()
 		float t = (float)i / NumGlowDots;
 		float fade = 1.0f - t;
 		const Vector4 &color = Color;
-		Colors[i] = PackColor(color.x * GlowColorStart.x * fade, (GlowColorStart.y * fade) * color.y, color.z * GlowColorStart.z * fade,
+		Colors[i] = PackColor(color.x * GlowColorStart.x * fade, (GlowColorStart.y * fade) * color.y, (GlowColorStart.z * fade) * color.z,
 			color.w * GlowColorStart.w * fade);
 		float z = -t * GlowSpacing;
 		Dots[i].Position.Set(0.0f, 0.0f, z + DotOffset);
 		Dots[i].Size = Lerp(t, GlowStartSize, GlowEndSize) * Size.x;
-		Dots[i].Color = PackColor(color.x * GlowColorStart.x * fade, (GlowColorStart.y * fade) * color.y, color.z * GlowColorStart.z * fade,
+		Dots[i].Color = PackColor(color.x * GlowColorStart.x * fade, (GlowColorStart.y * fade) * color.y, (GlowColorStart.z * fade) * color.z,
 			(color.w * GlowColorStart.w) * fade);
 		DotFrames[i].Angle = 0;
 		DotFrames[i].Frame = 0;

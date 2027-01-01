@@ -109,7 +109,11 @@ void FUN_0057bca0()
 		turn.b.z = CameraForward.y * CameraForward.z * t + CameraForward.x * s;
 		turn.c.y = CameraForward.y * CameraForward.z * t - CameraForward.x * s;
 		TurnedAxes[i].Right.Dot3x3(CameraRight, turn);
-		TurnedAxes[i].Up.Dot3x3(CameraUp, turn);
+		{
+			TurnedAxes[i].Up.x = (CameraUp.y * turn.b.x + CameraUp.z * turn.c.x) + CameraUp.x * turn.a.x;
+			TurnedAxes[i].Up.y = (CameraUp.y * turn.b.y + CameraUp.z * turn.c.y) + CameraUp.x * turn.a.y;
+			TurnedAxes[i].Up.z = (CameraUp.y * turn.b.z + CameraUp.z * turn.c.z) + CameraUp.x * turn.a.z;
+		}
 	}
 }
 

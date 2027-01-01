@@ -558,7 +558,7 @@ void mcCarDamage::Virtual28(phImpact *impact, phInst *inst)
 		isForceField = true;
 		if (!((mcForceField *)inst)->UnknownFC)
 			return;
-		float distance = inst->Matrix.d.Dist(Car->Matrix.d);
+		float distance = sqrtf(((inst->Matrix.d.x - Car->Matrix.d.x) * (inst->Matrix.d.x - Car->Matrix.d.x) + (inst->Matrix.d.z - Car->Matrix.d.z) * (inst->Matrix.d.z - Car->Matrix.d.z)) + (inst->Matrix.d.y - Car->Matrix.d.y) * (inst->Matrix.d.y - Car->Matrix.d.y));
 		float strength = Clamp(1.0f - distance * 0.05f, 0.0f, 1.0f) * 3.2f;
 		impulse.Normalize();
 		impulse.Scale(GetMaxDamage() * GetScale(other) * strength);

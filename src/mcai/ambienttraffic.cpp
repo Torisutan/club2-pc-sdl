@@ -307,7 +307,7 @@ bool aiAmbientTraffic::IsFree(const aiRail *rail, float part, const aiAmbientVeh
 				Vector2 size;
 				float radius = obstacle->GetSize(size);
 				distance = sqrtf(position.Dist2(obstacle->GetObstacleMatrix().d));
-				if (type->Radius + radius + MinGap > distance)
+				if ((type->Radius + radius) + MinGap > distance)
 					return false;
 			}
 		}

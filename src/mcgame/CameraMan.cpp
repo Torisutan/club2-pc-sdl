@@ -266,7 +266,7 @@ bool mcCameraMan::UpdateMove()
 	float distance = sqrtf((offset.y * offset.y + offset.z * offset.z) + offset.x * offset.x);
 	if (distance > MoveDist) {
 		Vector3 position;
-		position.Scale(offset, seconds * MoveSpeed / distance);
+		position.Scale(offset, (seconds * MoveSpeed) / distance);
 		position.Add(camera.d);
 		camera.LookAt(position, Car->Matrix.d);
 		return true;

@@ -148,7 +148,7 @@ void mcSlipstreamEffect::UpdateSmoke()
 		position.Add(offset);
 		Vector3 wheelVelocity;
 		CarSim->GetICS()->GetLocalFilteredVelocity2(position, wheelVelocity);
-		TextureOffset = fmodf((datTimeManager::GetSeconds() * 0.025f) * wheelVelocity.Mag() + TextureOffset, 1.0f);
+		TextureOffset = fmodf((datTimeManager::GetSeconds() * 0.025f) * sqrtf((wheelVelocity.x * wheelVelocity.x + wheelVelocity.y * wheelVelocity.y) + wheelVelocity.z * wheelVelocity.z) + TextureOffset, 1.0f);
 		CarSim->GetICS()->GetLocalFilteredVelocity2(position, wheelVelocity);
 
 		Matrix34 leftMatrix;
@@ -179,7 +179,12 @@ void mcSlipstreamEffect::UpdateSmoke()
 			point2.Set(0.0f, -right->Radius, 0.0f);
 			if (!isBike)
 				point2.RotateX(LocalRandom.frand() * (PI * 2.0f));
-			point2.Dot(right->WheelMatrix);
+			{
+				Vector3 before(point2);
+				point2.x = ((before.x * right->WheelMatrix.a.x + before.z * right->WheelMatrix.c.x) + before.y * right->WheelMatrix.b.x) + right->WheelMatrix.d.x;
+				point2.y = ((before.y * right->WheelMatrix.b.y + before.z * right->WheelMatrix.c.y) + before.x * right->WheelMatrix.a.y) + right->WheelMatrix.d.y;
+				point2.z = ((before.y * right->WheelMatrix.b.z + before.z * right->WheelMatrix.c.z) + before.x * right->WheelMatrix.a.z) + right->WheelMatrix.d.z;
+			}
 			Smoke->Position = point2;
 			Smoke->BirthRotated(1, rightMatrix);
 			count--;

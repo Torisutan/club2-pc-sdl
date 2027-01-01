@@ -72,7 +72,7 @@ void vehGyro::Update()
 
 	if ((Flags & FLAG_DRIFT) && Drift > 0.0f && handbrake > 0.0f) {
 		float speed = -Drivetrain->AngVelocity;
-		float yaw = (((CarSim->GetGroundContact() * fabsf(steering)) * speed) * handbrake) * steering * Drift;
+		float yaw = ((((CarSim->GetGroundContact() * fabsf(steering)) * speed) * handbrake) * steering) * Drift;
 		CarSim->GetICS()->AddYawAcceleration(-yaw);
 	}
 

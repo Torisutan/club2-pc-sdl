@@ -311,7 +311,7 @@ bool phSimulator::FUN_005818a0(phImpact *impact)
 				Vector3 change;
 				impact->GetInvMassMatrix(j, matrix, i);
 				matrix.Transform3x3(impact->Contacts[j].PushA, change);
-				row[j] = impact->Contacts[i].Normal.Dot(change);
+				row[j] = ((impact->Contacts[i].Normal.x * change.x + impact->Contacts[i].Normal.z * change.z) + impact->Contacts[i].Normal.y * change.y);
 			}
 		}
 		Vector3 sizes(gradient.SolveSVD(speeds));
@@ -477,7 +477,7 @@ bool phSimulator::FUN_005818a0(phImpact *impact)
 			Vector3 velocityA, velocity;
 			impact->GetVelocities(i, velocityA, velocity);
 			velocity.Subtract(velocityA);
-			float speed = ((velocity.x * impact->Contacts[i].Normal.x + velocity.y * impact->Contacts[i].Normal.y) + velocity.z * impact->Contacts[i].Normal.z);
+			float speed = ((velocity.x * impact->Contacts[i].Normal.x + velocity.z * impact->Contacts[i].Normal.z) + velocity.y * impact->Contacts[i].Normal.y);
 			if (speed > mostSpeed) {
 				mostSpeed = speed;
 				first = i;
@@ -910,6 +910,22 @@ bool phSimulator::TryToBreak(phInstBreakable *inst, phImpact *impact, float impu
 }
 
 
+// Matrix34::Transform3x3 with the sums in the order of the retail program: the x component (TransformX231),
+// all components (Transform231) second, third, first.
+static inline void TransformX231(Vector3 &out, const Vector3 &v, const Matrix34 &m)
+{
+	out.x = (v.y * m.b.x + v.z * m.c.x) + v.x * m.a.x;
+	out.y = (v.x * m.a.y + v.y * m.b.y) + v.z * m.c.y;
+	out.z = (v.x * m.a.z + v.y * m.b.z) + v.z * m.c.z;
+}
+
+static inline void Transform231(Vector3 &out, const Vector3 &v, const Matrix34 &m)
+{
+	out.x = (v.y * m.b.x + v.z * m.c.x) + v.x * m.a.x;
+	out.y = (v.y * m.b.y + v.z * m.c.y) + v.x * m.a.y;
+	out.z = (v.y * m.b.z + v.z * m.c.z) + v.x * m.a.z;
+}
+
 // 0x00585120
 void phSimulator::FUN_00585120(phImpact *impact, bool useFriction)
 {
@@ -939,7 +955,7 @@ void phSimulator::FUN_00585120(phImpact *impact, bool useFriction)
 		product.Dot3x3(matrixAB, matrix);
 		matrix.Subtract3x3(matrixAA, product);
 		a.Impulse.Set(matrix.SolveSVD(change));
-		matrixAB.Transform3x3(a.Impulse, change);
+		TransformX231(change, a.Impulse, matrixAB);
 		change.Negate();
 		change.Add(changeB);
 		inverse.Transform3x3(change, b.Impulse);
@@ -961,12 +977,12 @@ void phSimulator::FUN_00585120(phImpact *impact, bool useFriction)
 	if (FUN_00581790(impact)) {
 		// Friction does not hold them: only along the directions that are now in PushA.
 		Vector3 changeAA, changeAB, changeBA, changeBB;
-		matrixAA.Transform3x3(a.PushA, changeAA);
+		Transform231(changeAA, a.PushA, matrixAA);
 		float a1 = changeAA.Dot(a.Normal);
-		matrixBA.Transform3x3(b.PushA, changeBA);
+		TransformX231(changeBA, b.PushA, matrixBA);
 		float b1 = changeBA.Dot(a.Normal);
 		float c1 = -changeA.DotProduct(a.Normal);
-		matrixAB.Transform3x3(a.PushA, changeAB);
+		Transform231(changeAB, a.PushA, matrixAB);
 		float a2 = changeAB.Dot(b.Normal);
 		matrixBB.Transform3x3(b.PushA, changeBB);
 		float b2 = changeBB.Dot(b.Normal);
