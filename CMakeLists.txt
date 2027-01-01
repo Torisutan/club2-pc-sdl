@@ -34,4 +34,6 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL Clang)
 	target_compile_options(mc2 PRIVATE -Wno-c++11-narrowing)  # the numbers of the events of age/ui are enumerators above INT_MAX
 endif()
 target_link_libraries(mc2 PRIVATE ${RETAIL}/lib/mss32.lib ${RETAIL}/lib/binkw32.lib d3d9 dinput8 ${DX9SDK}/Lib/dxguid.lib ws2_32 winmm)
+# The physics orders and hashes objects by address (docs/BUGS.md): without fixed addresses a run does not repeat itself.
+target_link_options(mc2 PRIVATE /DYNAMICBASE:NO)
 target_link_options(mc2 PRIVATE /SAFESEH:NO)  # dxguid.lib of the DirectX 9 SDK is older than it
