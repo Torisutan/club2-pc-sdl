@@ -207,11 +207,11 @@ void phImpact::RemoveOpposite(const Vector3 &direction)
 	int i;
 	for (int best = count; best < NumContacts; best++) {
 		const Vector3 &normal = Contacts[best].Normal;
-		if (normal.DotProduct(direction) * 1.5f > Contacts[best].Depth) {
+		if (((normal.y * direction.y + normal.z * direction.z) + normal.x * direction.x) * 1.5f > Contacts[best].Depth) {
 			for (; count < best; count++) {
-				if (normal.Dot(Contacts[count].Normal) < -1e-6f && direction.DotProduct(Contacts[count].Normal) < 0.0f) {
+				if (((normal.x * Contacts[count].Normal.x + normal.z * Contacts[count].Normal.z) + normal.y * Contacts[count].Normal.y) < -1e-6f && ((direction.x * Contacts[count].Normal.x + direction.z * Contacts[count].Normal.z) + direction.y * Contacts[count].Normal.y) < 0.0f) {
 					for (int i = count + 1; i < best; i++) {
-						if (normal.Dot(Contacts[i].Normal) >= -1e-6f) {
+						if (((normal.x * Contacts[i].Normal.x + normal.z * Contacts[i].Normal.z) + normal.y * Contacts[i].Normal.y) >= -1e-6f) {
 							Contacts[count] = Contacts[i];
 							count = i;
 						}
@@ -223,7 +223,7 @@ void phImpact::RemoveOpposite(const Vector3 &direction)
 			}
 			count++;
 			for (i = best + 1; i < NumContacts; i++) {
-				if (direction.Dot(Contacts[i].Normal) > 0.0f || normal.Dot(Contacts[i].Normal) >= -1e-6f) {
+				if (((direction.x * Contacts[i].Normal.x + direction.y * Contacts[i].Normal.y) + direction.z * Contacts[i].Normal.z) > 0.0f || ((normal.x * Contacts[i].Normal.x + normal.z * Contacts[i].Normal.z) + normal.y * Contacts[i].Normal.y) >= -1e-6f) {
 					if (count != i)
 						Contacts[count] = Contacts[i];
 					count++;

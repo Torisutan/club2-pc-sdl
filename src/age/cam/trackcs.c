@@ -421,7 +421,7 @@ void camTrackCS::UpdateTrack()
 		Vector3 &camera = Goal.d;
 		if (PHLEVEL->TestSphere(LookAtPosition, radius, &intersection, inst, flags)) {
 			intersection.Depth = radius;
-			yaw = atan2f(intersection.Normal.Dot(side) * intersection.Depth, radius) * 2.0f;
+			yaw = atan2f(((intersection.Normal.x * side.x + intersection.Normal.y * side.y) + intersection.Normal.z * side.z) * intersection.Depth, radius) * 2.0f;
 			pitch = atan2f(intersection.Normal.Dot(YAXIS) * intersection.Depth, radius) * 0.5f;
 			yaw = Clamp(yaw, -PI / 4, PI / 4);
 			camera.Subtract(LookAtPosition);

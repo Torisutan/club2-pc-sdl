@@ -365,8 +365,16 @@ void phBoundTree::TestListEdges(const phBoundPolygonal *bound, const Matrix34 &b
 		const Vector3 &start = Vertices[edge.Vertex1];
 		const Vector3 &end = Vertices[edge.Vertex2];
 		phSegment segment;
-		local.Transform(start, segment.StartPos);
-		local.Transform(end, segment.EndPos);
+		{
+			segment.StartPos.x = ((start.y * local.b.x + start.z * local.c.x) + start.x * local.a.x) + local.d.x;
+			segment.StartPos.y = ((start.x * local.a.y + start.y * local.b.y) + start.z * local.c.y) + local.d.y;
+			segment.StartPos.z = ((start.x * local.a.z + start.y * local.b.z) + start.z * local.c.z) + local.d.z;
+		}
+		{
+			segment.EndPos.x = ((end.y * local.b.x + end.z * local.c.x) + end.x * local.a.x) + local.d.x;
+			segment.EndPos.y = ((end.y * local.b.y + end.z * local.c.y) + end.x * local.a.y) + local.d.y;
+			segment.EndPos.z = ((end.y * local.b.z + end.z * local.c.z) + end.x * local.a.z) + local.d.z;
+		}
 		int numHits = bound->FindIntersections(&segment, intersections, room > 1 ? intersections + 1 : 0);
 		room -= numHits;
 		for (int j = numHits; j; j--, intersections++) {

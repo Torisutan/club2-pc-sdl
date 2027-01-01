@@ -244,8 +244,8 @@ void mcFeLogoScroll::Update()
 				float right = logo.GetRight() > other.GetRight() ? logo.GetRight() : other.GetRight();
 				float top = logo.Position.y < other.Position.y ? logo.Position.y : other.Position.y;
 				float bottom = logo.GetBottom() > other.GetBottom() ? logo.GetBottom() : other.GetBottom();
-				if (right - left < layer.ParticleBorder + other.Size.x + logo.Size.x &&
-					bottom - top < layer.ParticleBorder + logo.Size.y + other.Size.y)
+				if (right - left < (layer.ParticleBorder + logo.Size.x) + other.Size.x &&
+					bottom - top < (layer.ParticleBorder + other.Size.y) + logo.Size.y)
 					layer.NewLogoFits = false;
 			}
 			switch (logo.State) {

@@ -180,7 +180,7 @@ bool phCollider::ComputeMaxMove()
 	velocity.Abs(velocity);
 	MaxMove = (size.y + size.z) * velocity.x + (size.x + size.z) * velocity.y + (size.x + size.y) * velocity.z;
 	InertialCS->GetFilteredVelocity(velocity);
-	float speed2 = velocity.Mag2();
+	float speed2 = (velocity.x * velocity.x + velocity.y * velocity.y) + velocity.z * velocity.z;
 	if (speed2 > 0.0f)
 		MaxMove += sqrtf(speed2);
 	MaxMove *= datTimeManager::GetSeconds();

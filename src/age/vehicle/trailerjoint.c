@@ -103,7 +103,7 @@ void dgTrailerJoint::DoJointTorque(const Matrix34 &matrix1, const Matrix34 &tran
 		float spring = 40.0f / PI * mass;
 		float damping = 10.0f * mass;
 		Vector3 along;
-		if (leaning.Mag2() > 1e-12f) {
+		if (((leaning.x * leaning.x + leaning.z * leaning.z) + leaning.y * leaning.y) > 1e-12f) {
 			along.Set(leaning);
 			along.Normalize();
 		} else
@@ -121,7 +121,7 @@ void dgTrailerJoint::DoJointTorque(const Matrix34 &matrix1, const Matrix34 &tran
 		float damping = Unknown006C521C * inertia;
 		float friction = 10.0f * inertia;
 		float sign = rollVelocity > 0.00001f ? 1.0f : rollVelocity < -0.00001f ? -1.0f : 0.0f;
-		torque += matrix2.c * (damping * rollVelocity * RollFriction3 + sign * friction * RollFriction2 + spring * roll * RollFriction1);
+		torque += matrix2.c * ((sign * friction * RollFriction2 + spring * roll * RollFriction1) + (rollVelocity * RollFriction3) * damping);
 	}
 	ICS1->AddTorque(-torque);
 	ICS2->AddTorque(torque);
@@ -170,7 +170,7 @@ void dgTrailerJoint::DoJointLimits(float lean, const Vector3 &leanAxis, float ro
 
 	Vector3 push;
 	if (lean != 0.0f) {
-		float speed = velocity.Dot(leanAxis);
+		float speed = (velocity.y * leanAxis.y + velocity.z * leanAxis.z) + velocity.x * leanAxis.x;
 		if (speed > 0.0f)
 			lean += speed;
 		Vector3 pushed;
@@ -187,7 +187,7 @@ void dgTrailerJoint::DoJointLimits(float lean, const Vector3 &leanAxis, float ro
 			roll += speed;
 		Vector3 pushed;
 		pushed.Dot3x3(rollAxis, response);
-		float scale = pushed.Dot(rollAxis);
+		float scale = (pushed.y * rollAxis.y + pushed.z * rollAxis.z) + pushed.x * rollAxis.x;
 		if (scale != 0.0f)
 			scale = roll / scale;
 		push += rollAxis * (scale * (RollElasticity + 1.0f));

@@ -211,7 +211,7 @@ bool phBoundTerrainOctree::TestCellSweep(const phTerrainCell *cell, const Vector
 				polygonNormal.Set(Polygons[poly].Normal);
 				Vector3 point;
 				point.Subtract(start, Vertices[Polygons[poly].GetVertexIndex(0)]);
-				float speed = direction.Dot(polygonNormal);
+				float speed = (direction.x * polygonNormal.x + direction.y * polygonNormal.y) + direction.z * polygonNormal.z;
 				if (speed < 0.0f) {
 					speed *= length;
 					float t = -(point.Dot(polygonNormal) / speed);
@@ -1086,7 +1086,7 @@ bool phBoundTerrain::TestImpactHotdog(phImpact *impact)
 		start.Subtract(center, movement);
 		Vector3 middle;
 		middle.AddScaled(start, movement, 0.5f);
-		FindCells(middle, movement.Mag() * 0.5f + radius + halfLength);
+		FindCells(middle, sqrtf((movement.y * movement.y + movement.z * movement.z) + movement.x * movement.x) * 0.5f + radius + halfLength);
 	}
 	bool isFull = false;
 	for (i = 0; i < NumCells && !isFull; i++) {
@@ -1320,7 +1320,11 @@ void phBoundTerrain::TestSmallBound(const phBoundPolygonal *bound, const Matrix3
 	for (i = numCorners - 1; i >= 0; i--) {
 		cornerHits[i].Polygon = 0xffff;
 		cornerHits[i].Distance = 2.0f;
-		lastMatrix.Transform(bound->Vertices[i], cornerHits[i].Start);
+		{
+			cornerHits[i].Start.x = ((bound->Vertices[i].y * lastMatrix.b.x + bound->Vertices[i].z * lastMatrix.c.x) + bound->Vertices[i].x * lastMatrix.a.x) + lastMatrix.d.x;
+			cornerHits[i].Start.y = ((bound->Vertices[i].y * lastMatrix.b.y + bound->Vertices[i].z * lastMatrix.c.y) + bound->Vertices[i].x * lastMatrix.a.y) + lastMatrix.d.y;
+			cornerHits[i].Start.z = ((bound->Vertices[i].y * lastMatrix.b.z + bound->Vertices[i].z * lastMatrix.c.z) + bound->Vertices[i].x * lastMatrix.a.z) + lastMatrix.d.z;
+		}
 	}
 
 	Vector3 center;

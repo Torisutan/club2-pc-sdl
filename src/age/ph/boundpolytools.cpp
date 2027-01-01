@@ -30,17 +30,17 @@ void FUN_005bd9d0(const Vector3 &startA, const Vector3 &endA, const Vector3 &dir
 		Vector3 offset(startA);
 		offset.Subtract(startB);
 		normal.Scale(1.0f / sqrtf(length2));
-		*distance = offset.Dot(normal);
+		*distance = (offset.x * normal.x + offset.z * normal.z) + offset.y * normal.y;
 		if (*distance < 0.0f) {
 			*distance = -*distance;
 			normal.Negate();
 		}
 		Vector3 across(normal);
 		across.Cross(directionB);
-		float d0 = offset.Dot(across);
+		float d0 = (offset.x * across.x + offset.z * across.z) + offset.y * across.y;
 		Vector3 endOffset(endA);
 		endOffset.Subtract(startB);
-		float d1 = endOffset.Dot(across);
+		float d1 = (endOffset.y * across.y + endOffset.z * across.z) + endOffset.x * across.x;
 		if (IsSimilar(d0, d1)) {
 			*isHit = false;
 			return;
@@ -55,10 +55,10 @@ void FUN_005bd9d0(const Vector3 &startA, const Vector3 &endA, const Vector3 &dir
 		}
 		Vector3 acrossA;
 		acrossA.Cross(normal, directionA);
-		d0 = -offset.Dot(acrossA);
+		d0 = -((offset.z * acrossA.z + offset.x * acrossA.x) + offset.y * acrossA.y);
 		Vector3 endOffsetB;
 		endOffsetB.Subtract(endB, startA);
-		d1 = endOffsetB.Dot(acrossA);
+		d1 = (endOffsetB.x * acrossA.x + endOffsetB.z * acrossA.z) + endOffsetB.y * acrossA.y;
 		if (IsSimilar(d0, d1)) {
 			*isHit = false;
 			return;

@@ -148,7 +148,7 @@ void mcSlipstreamEffect::UpdateSmoke()
 		position.Add(offset);
 		Vector3 wheelVelocity;
 		CarSim->GetICS()->GetLocalFilteredVelocity2(position, wheelVelocity);
-		TextureOffset = fmodf(wheelVelocity.Mag() * datTimeManager::GetSeconds() * 0.025f + TextureOffset, 1.0f);
+		TextureOffset = fmodf((datTimeManager::GetSeconds() * 0.025f) * wheelVelocity.Mag() + TextureOffset, 1.0f);
 		CarSim->GetICS()->GetLocalFilteredVelocity2(position, wheelVelocity);
 
 		Matrix34 leftMatrix;

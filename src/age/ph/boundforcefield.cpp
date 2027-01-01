@@ -201,12 +201,12 @@ bool phBoundForceField::TestImpactGeometry(phImpact *impact)
 			Vector3 normal;
 			normal.Subtract(center, vertices[0]);
 			float scale;
-			float distance = normal.Dot(polygon.Normal);
+			float distance = (normal.x * polygon.Normal.x + normal.z * polygon.Normal.z) + normal.y * polygon.Normal.y;
 			if (distance <= 0.0f)
 				continue;
 			if (distance >= Radius)
 				continue;
-			if (HasDirection && direction.Dot(polygon.Normal) > 0.0f)
+			if (HasDirection && (direction.x * polygon.Normal.x + direction.z * polygon.Normal.z) + direction.y * polygon.Normal.y > 0.0f)
 				continue;
 			int j;
 			for (j = 1; j < numVertices; j++)
@@ -238,7 +238,7 @@ bool phBoundForceField::TestImpactGeometry(phImpact *impact)
 					normal.Subtract(vertices[j], position);
 					if (type == 2)
 						normal.Scale(0.5f);
-					float length2 = normal.Mag2();
+					float length2 = (normal.y * normal.y + normal.z * normal.z) + normal.x * normal.x;
 					if (length2 > distance2)
 						normal.Scale(scale = sqrtf(distance2 / length2));
 					normal.Add(position, normal);
@@ -247,9 +247,15 @@ bool phBoundForceField::TestImpactGeometry(phImpact *impact)
 				}
 				distance = 1.0f / totalWeight;
 				total.Scale(distance);
-				matrix.Transform(total, position);
-				matrix.Transform3x3(polygon.Normal, normal);
-				force = polygon.Area * ForceCoef * distance * sum * fraction;
+				position.x = ((total.x * matrix.a.x + total.y * matrix.b.x) + total.z * matrix.c.x) + matrix.d.x;
+				position.y = ((total.y * matrix.b.y + total.z * matrix.c.y) + total.x * matrix.a.y) + matrix.d.y;
+				position.z = ((total.y * matrix.b.z + total.z * matrix.c.z) + total.x * matrix.a.z) + matrix.d.z;
+				{
+					normal.x = (polygon.Normal.y * matrix.b.x + polygon.Normal.z * matrix.c.x) + polygon.Normal.x * matrix.a.x;
+					normal.y = (polygon.Normal.x * matrix.a.y + polygon.Normal.z * matrix.c.y) + polygon.Normal.y * matrix.b.y;
+					normal.z = (polygon.Normal.y * matrix.b.z + polygon.Normal.z * matrix.c.z) + polygon.Normal.x * matrix.a.z;
+				}
+				force = (((polygon.Area * ForceCoef) * distance) * fraction) * sum;
 				break;
 			}
 			case 1:
@@ -262,14 +268,23 @@ bool phBoundForceField::TestImpactGeometry(phImpact *impact)
 				normal.Normalize();
 				force = normal.Dot(polygon.Normal) * polygon.Area * ForceCoef;
 				force = ::Max(force, 0.0f);
-				matrix.Transform3x3(polygon.Normal, normal);
-				matrix.Transform(position);
+				{
+					normal.x = (polygon.Normal.y * matrix.b.x + polygon.Normal.z * matrix.c.x) + polygon.Normal.x * matrix.a.x;
+					normal.y = (polygon.Normal.x * matrix.a.y + polygon.Normal.z * matrix.c.y) + polygon.Normal.y * matrix.b.y;
+					normal.z = (polygon.Normal.y * matrix.b.z + polygon.Normal.z * matrix.c.z) + polygon.Normal.x * matrix.a.z;
+				}
+				{
+					Vector3 local(position);
+					position.x = ((local.x * matrix.a.x + local.y * matrix.b.x) + local.z * matrix.c.x) + matrix.d.x;
+					position.y = ((local.y * matrix.b.y + local.z * matrix.c.y) + local.x * matrix.a.y) + matrix.d.y;
+					position.z = ((local.y * matrix.b.z + local.z * matrix.c.z) + local.x * matrix.a.z) + matrix.d.z;
+				}
 				break;
 			}
 			Vector3 impulse;
 			impulse.Scale(normal, force);
 			if (HasDirection)
-				impulse.Scale(normal.DotProduct(Direction));
+				impulse.Scale((normal.y * Direction.y + normal.z * Direction.z) + normal.x * Direction.x);
 			impact->AddForceContact(spherePosition, position, normal, 0.0f, phImpactContact::POINT_FACE, 0, i, impulse, true);
 		}
 		impact->HasImpulses = true;

@@ -1079,10 +1079,10 @@ bool FUN_00610240(const Vector3 &pos1, const Vector3 &dir1, float width1, float 
 	zc = half2.z * c;
 	xs = half2.x * s;
 	zs = half2.z * s;
-	corners[0].Set(x + xc - zs, 0.0f, z + xs + zc);
-	corners[1].Set(x + zs + xc, 0.0f, z + xs - zc);
+	corners[0].Set((x + xc) - zs, 0.0f, (z + xs) + zc);
+	corners[1].Set((x + zs) + xc, 0.0f, z + xs - zc);
 	corners[2].Set(x - xc + zs, 0.0f, z - xs - zc);
-	corners[3].Set(x - xc - zs, 0.0f, z - xs + zc);
+	corners[3].Set((x - zs) - xc, 0.0f, z - xs + zc);
 	for (i = 0; i < 4; i++) {
 		if (corners[i].x > half1.x || corners[i].x < -half1.x || corners[i].z > half1.z || corners[i].z < -half1.z)
 			continue;
@@ -1097,8 +1097,8 @@ bool FUN_00610240(const Vector3 &pos1, const Vector3 &dir1, float width1, float 
 	zc = half1.z * c;
 	xs = half1.x * s;
 	zs = half1.z * s;
-	corners[0].Set(x + xc - zs, 0.0f, z + xs + zc);
-	corners[1].Set(x + zs + xc, 0.0f, z + xs - zc);
+	corners[0].Set(x + xc - zs, 0.0f, (z + xs) + zc);
+	corners[1].Set((x + zs) + xc, 0.0f, z + xs - zc);
 	corners[2].Set(x - xc + zs, 0.0f, z - xs - zc);
 	corners[3].Set(x - xc - zs, 0.0f, z - xs + zc);
 	for (i = 0; i < 4; i++) {
@@ -1184,7 +1184,7 @@ float FUN_00610830(const Vector3 &start, const Vector3 &dir, const Vector3 &poin
 // 0x00610870
 bool FUN_00610870(const Vector3 &a, const Vector3 &aDir, const Vector3 &b, const Vector3 &bDir, float *t1, float *t2)
 {
-	float mag2 = bDir.Mag2();
+	float mag2 = (bDir.y * bDir.y + bDir.z * bDir.z) + bDir.x * bDir.x;
 	if (mag2 > 1e-6f) {
 		float inv = 1.0f / mag2;
 		Vector3 d, e;
@@ -1193,9 +1193,9 @@ bool FUN_00610870(const Vector3 &a, const Vector3 &aDir, const Vector3 &b, const
 		d.SubtractScaled(bDir, d.DotProduct(bDir) * inv);
 		e.Set(aDir);
 		e.SubtractScaled(bDir, aDir.DotProduct(bDir) * inv);
-		float eMag2 = e.Mag2();
+		float eMag2 = (e.x * e.x + e.z * e.z) + e.y * e.y;
 		if (eMag2 > 1e-6f)
-			*t1 = -(d.DotProduct(e) / eMag2);
+			*t1 = -(((d.x * e.x + d.z * e.z) + d.y * e.y) / eMag2);
 		else
 			*t1 = 0.5f;
 

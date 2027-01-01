@@ -277,11 +277,11 @@ void aiRailNetwork::GetCurve(const aiRail *rail, Vector3 &a, Vector3 &b)
 	startDirection.Scale(start->Direction, length);
 	Vector3 endDirection;
 	endDirection.Scale(end->Direction, length);
-	a.x = start->Position.x * 2.0f - end->Position.x * 2.0f + endDirection.x + startDirection.x;
-	a.y = start->Position.y * 2.0f - end->Position.y * 2.0f + endDirection.y + startDirection.y;
-	a.z = start->Position.z * 2.0f - end->Position.z * 2.0f + endDirection.z + startDirection.z;
+	a.x = ((start->Position.x * 2.0f - end->Position.x * 2.0f) + endDirection.x) + startDirection.x;
+	a.y = ((start->Position.y * 2.0f - end->Position.y * 2.0f) + endDirection.y) + startDirection.y;
+	a.z = ((start->Position.z * 2.0f - end->Position.z * 2.0f) + endDirection.z) + startDirection.z;
 	b.x = end->Position.x * 3.0f - start->Position.x * 3.0f - startDirection.x * 2.0f - endDirection.x;
-	b.y = end->Position.y * 3.0f - start->Position.y * 3.0f - startDirection.y * 2.0f - endDirection.y;
+	b.y = ((end->Position.y * 3.0f - start->Position.y * 3.0f) - startDirection.y * 2.0f) - endDirection.y;
 	b.z = end->Position.z * 3.0f - start->Position.z * 3.0f - startDirection.z * 2.0f - endDirection.z;
 }
 

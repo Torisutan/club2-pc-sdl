@@ -21,7 +21,7 @@ void DrawWireEllipsoid(const Vector3 &radius, const Matrix34 &matrix, int segmen
 		vglBegin(gfxLineStrip, segments + 1);
 		for (j = 0; j <= segments; j++) {
 			float turn = j * (2.0f * PI) / segments;
-			vgl_VERTEX_VCT1(cosf(turn) * radius.x * sine, y, sinf(turn) * sine * radius.z);
+			vgl_VERTEX_VCT1(cosf(turn) * radius.x * sine, y, (sinf(turn) * radius.z) * sine);
 		}
 		vglEnd();
 	}

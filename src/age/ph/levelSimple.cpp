@@ -239,7 +239,13 @@ bool phLevelSimple::TestSegment(const phSegment *segment, phIntersection *inters
 					if (phCollisionPrim::SegmentSphereTest(center, radius, world)) {
 						const Matrix34 &matrix = *collider->Matrix;
 						local.Flag = world.Flag;
-						matrix.UnTransform(world.StartPos, local.StartPos);
+						{
+							Vector3 relative;
+							relative.Subtract(world.StartPos, matrix.d);
+							local.StartPos.x = (relative.x * matrix.a.x + relative.z * matrix.a.z) + relative.y * matrix.a.y;
+							local.StartPos.y = (relative.y * matrix.b.y + relative.z * matrix.b.z) + relative.x * matrix.b.x;
+							local.StartPos.z = (relative.y * matrix.c.y + relative.z * matrix.c.z) + relative.x * matrix.c.x;
+						}
 						matrix.UnTransform(world.EndPos, local.EndPos);
 						if (bound->TestSegment(&local, intersection, intersection->Distance)) {
 							intersection->Inst = collider->Inst;
@@ -259,7 +265,13 @@ bool phLevelSimple::TestSegment(const phSegment *segment, phIntersection *inters
 					float radius = bound->GetRadius();
 					if (phCollisionPrim::SegmentSphereTest(center, radius, world)) {
 						const Matrix34 &matrix = inst->Matrix;
-						matrix.UnTransform(world.StartPos, local.StartPos);
+						{
+							Vector3 relative;
+							relative.Subtract(world.StartPos, matrix.d);
+							local.StartPos.x = (relative.y * matrix.a.y + relative.z * matrix.a.z) + relative.x * matrix.a.x;
+							local.StartPos.y = (relative.y * matrix.b.y + relative.z * matrix.b.z) + relative.x * matrix.b.x;
+							local.StartPos.z = (relative.y * matrix.c.y + relative.z * matrix.c.z) + relative.x * matrix.c.x;
+						}
 						matrix.UnTransform(world.EndPos, local.EndPos);
 						if (bound->TestSegment(&local, intersection, intersection->Distance)) {
 							intersection->Inst = inst;

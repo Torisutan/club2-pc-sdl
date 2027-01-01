@@ -1091,7 +1091,12 @@ bool mcBanger::Break(phImpact *impact, phLevel *level, phBreakResult &result)
 		inverse.Inverse(matrix);
 		if (impact)
 			position = impact->Contacts[0].PositionB;
-		inverse.Transform(position);
+		{
+			Vector3 before(position);
+			position.x = ((before.x * inverse.a.x + before.y * inverse.b.x) + before.z * inverse.c.x) + inverse.d.x;
+			position.y = ((before.x * inverse.a.y + before.y * inverse.b.y) + before.z * inverse.c.y) + inverse.d.y;
+			position.z = ((before.x * inverse.a.z + before.y * inverse.b.z) + before.z * inverse.c.z) + inverse.d.z;
+		}
 		glassVelocity.Dot3x3(inverse);
 		if (!impact) {
 			glass->ImpactVelocity = Vector3(0.0f, 0.0f, 0.0f);

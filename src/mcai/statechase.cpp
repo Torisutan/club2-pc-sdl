@@ -137,7 +137,7 @@ bool aiStateChase::GetGoal(Vector3 &position, Vector3 &direction, float &speed)
 		return false;
 	Vector3 targetDirection;
 	targetDirection = target->GetVelocity();
-	float targetSpeed = targetDirection.Mag();
+	float targetSpeed = sqrtf((targetDirection.x * targetDirection.x + targetDirection.y * targetDirection.y) + targetDirection.z * targetDirection.z);
 	if (targetSpeed < 1.0f)
 		targetDirection = -target->GetObstacleMatrix().c;
 	else

@@ -161,7 +161,7 @@ void mcCarGyro::Update()
 			float thrust = sim->WheelSpeed * DriftThrust;
 			thrust *= DriftThrottle;
 			thrust *= sim->GetGroundContact();
-			float slip = Clamp(fabsf(direction.Dot(inertialCS->Matrix.a)), 0.0f, 1.0f);
+			float slip = Clamp(fabsf(((direction.y * inertialCS->Matrix.a.y + direction.z * inertialCS->Matrix.a.z) + direction.x * inertialCS->Matrix.a.x)), 0.0f, 1.0f);
 			thrust *= EaseOut(slip);
 			thrust *= CarSim->Throttle;
 			thrust *= CarSim->Drivetrains->Wheels[0]->GroundFriction;
@@ -259,7 +259,7 @@ void mcCarGyro::Update()
 				angle = LeanLimit;
 			else if (angle < -LeanLimit)
 				angle = -LeanLimit;
-			float rate = -axis.Dot(inertialCS->AngVelocity);
+			float rate = -((axis.y * inertialCS->AngVelocity.y + axis.z * inertialCS->AngVelocity.z) + axis.x * inertialCS->AngVelocity.x);
 			float lean = angle * LeanTorque - rate * LeanDamp * datTimeManager::GetInvSeconds();
 			lean = -(lean * inertialCS->AngInertia.z);
 			Vector3 torque, arm;
@@ -296,11 +296,11 @@ void mcCarGyro::Update()
 		float throttle = Input->Throttle;
 		Vector3 forward;
 		forward.Cross(axis, inertialCS->Matrix.b);
-		float target = (Input->GetPitch() + 1.0f) * (atan2f(sim->Speed * sim->Speed, -gravity) * slope * -0.79f) * 0.5f;
+		float target = ((atan2f(sim->Speed * sim->Speed, -gravity) * slope * -0.79f) * 0.5f) * (Input->GetPitch() + 1.0f);
 		Vector3 force;
 		inertialCS->GetForce(0.0f, force);
 		force.Scale(inertialCS->InvMass);
-		float push = force.Dot(forward);
+		float push = (force.x * forward.x + force.z * forward.z) + force.y * forward.y;
 		float angle = 0.0f;
 		if (push < 0.0f)
 			angle = atan2f(push, -gravity) * throttle;
@@ -677,7 +677,7 @@ void mcBikeGyro::Update()
 			inertialCS->GetForce(0.0f, force);
 			force.Scale(inertialCS->InvMass);
 			float steering = Input->GetSteering();
-			float goal = turnAngle * steering * steering;
+			float goal = (turnAngle * steering) * steering;
 			float error = asinf(inertialCS->Matrix.a.y) -
 				(atan2f(force.Dot(right) * factor, -gravity) * LeanFactor + (1.0f - LeanFactor) * goal);
 			float rate = (-inertialCS->AngVelocity).Dot(axis);

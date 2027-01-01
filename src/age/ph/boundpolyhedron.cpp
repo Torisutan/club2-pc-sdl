@@ -322,7 +322,7 @@ bool FindSlideEdge(const phEdgeIntersection *intersection, const Vector3 &moveme
 	const phPolygon *polygon = intersection->Polygon;
 	Vector3 localNormal;
 	localNormal.Dot3x3Transpose(intersection->EdgeNormal, matrix);
-	if (localNormal.Dot(polygon->Normal) > 0.0f)
+	if (localNormal.DotProduct(polygon->Normal) > 0.0f)
 		return false;
 	Vector3 point(intersection->Position);
 	Vector3 localMovement(movement);
@@ -336,11 +336,11 @@ bool FindSlideEdge(const phEdgeIntersection *intersection, const Vector3 &moveme
 	Vector3 cross;
 	cross.Cross(localDirection, polygon->Normal);
 	float mag2 = cross.Mag2();
-	float cosine = fabsf(polygon->Normal.Dot(localDirection));
+	float cosine = fabsf(((polygon->Normal.y * localDirection.y + polygon->Normal.z * localDirection.z) + polygon->Normal.x * localDirection.x));
 	if (cosine != 0.0f) {
 		if (!(mag2 < 1e-6f)) {
 			Vector3 side;
-			side.Scale(cross, -(slide.Dot(cross) / mag2));
+			side.Scale(cross, -(((slide.x * cross.x + slide.y * cross.y) + slide.z * cross.z) / mag2));
 			side.Add(slide);
 			cosine = 1.0f / cosine - 1.0f;
 			slide.AddScaled(side, cosine);
@@ -1019,7 +1019,11 @@ bool phBoundPolygonal::TestImpactSphere(phImpact *impact)
 	offset.Subtract(matrixA.d);
 	center.Dot3x3Transpose(offset, matrixA);
 	if (boundB->IsOffset) {
-		matrixB.Transform3x3(boundB->Offset, worldOffset);
+		{
+			worldOffset.x = (boundB->Offset.y * matrixB.b.x + boundB->Offset.z * matrixB.c.x) + boundB->Offset.x * matrixB.a.x;
+			worldOffset.y = (boundB->Offset.y * matrixB.b.y + boundB->Offset.z * matrixB.c.y) + boundB->Offset.x * matrixB.a.y;
+			worldOffset.z = (boundB->Offset.y * matrixB.b.z + boundB->Offset.z * matrixB.c.z) + boundB->Offset.x * matrixB.a.z;
+		}
 		matrixA.UnTransform3x3(worldOffset, localOffset);
 		center.Add(localOffset);
 	}
@@ -1051,7 +1055,7 @@ bool phBoundPolygonal::TestImpactSphere(phImpact *impact)
 			normal.Negate();
 			part = index;
 			type = phImpactContact::FACE_POINT;
-		} else if (polygonNormal.Dot(movement) < 0.0f) {
+		} else if (((polygonNormal.y * movement.y + polygonNormal.z * movement.z) + polygonNormal.x * movement.x) < 0.0f) {
 			start.Subtract(center, movement);
 			phSegment segment;
 			segment.Set(start, center);
@@ -1806,9 +1810,17 @@ bool phBoundPolygonal::TestImpactHotdog(phImpact *impact)
 		worldOffset.Add(boundOffset);
 	}
 	Vector3 center;
-	center.Dot3x3Transpose(worldOffset, matrixA);
+	{
+		center.x = (worldOffset.x * matrixA.a.x + worldOffset.y * matrixA.a.y) + worldOffset.z * matrixA.a.z;
+		center.y = (worldOffset.y * matrixA.b.y + worldOffset.z * matrixA.b.z) + worldOffset.x * matrixA.b.x;
+		center.z = (worldOffset.y * matrixA.c.y + worldOffset.z * matrixA.c.z) + worldOffset.x * matrixA.c.x;
+	}
 	Vector3 axes[2];
-	axes[1].Dot3x3Transpose(matrixB.b, matrixA);
+	{
+		axes[1].x = (matrixB.b.y * matrixA.a.y + matrixB.b.z * matrixA.a.z) + matrixB.b.x * matrixA.a.x;
+		axes[1].y = (matrixB.b.y * matrixA.b.y + matrixB.b.z * matrixA.b.z) + matrixB.b.x * matrixA.b.x;
+		axes[1].z = (matrixB.b.y * matrixA.c.y + matrixB.b.z * matrixA.c.z) + matrixB.b.x * matrixA.c.x;
+	}
 	axes[0].Negate(axes[1]);
 	float halfLength = boundB->GetLength() * 0.5f;
 	Vector3 ends[2];
@@ -1854,7 +1866,11 @@ bool phBoundPolygonal::TestImpactHotdog(phImpact *impact)
 	if (FUN_005b4080(point, direction, halfSize, radius))
 		return false;
 	Vector3 movement;
-	movement.Dot3x3Transpose(worldMovement, matrixA);
+	{
+		movement.x = (worldMovement.x * matrixA.a.x + worldMovement.y * matrixA.a.y) + worldMovement.z * matrixA.a.z;
+		movement.y = (worldMovement.y * matrixA.b.y + worldMovement.z * matrixA.b.z) + worldMovement.x * matrixA.b.x;
+		movement.z = (worldMovement.y * matrixA.c.y + worldMovement.z * matrixA.c.z) + worldMovement.x * matrixA.c.x;
+	}
 
 	bool isHit[2] = { false, false };
 	Vector3 position(ORIGIN);
@@ -1871,17 +1887,41 @@ bool phBoundPolygonal::TestImpactHotdog(phImpact *impact)
 	int count = Unknown58 ? NumListVertices : NumVertices;
 	for (i = 0; i < count; i++) {
 		int vertex = Unknown58 ? ListVertices[i] : i;
-		matrixA.Transform(Vertices[vertex], offset);
+		{
+			offset.x = ((Vertices[vertex].x * matrixA.a.x + Vertices[vertex].y * matrixA.b.x) + Vertices[vertex].z * matrixA.c.x) + matrixA.d.x;
+			offset.y = ((Vertices[vertex].x * matrixA.a.y + Vertices[vertex].y * matrixA.b.y) + Vertices[vertex].z * matrixA.c.y) + matrixA.d.y;
+			offset.z = ((Vertices[vertex].y * matrixA.b.z + Vertices[vertex].z * matrixA.c.z) + Vertices[vertex].x * matrixA.a.z) + matrixA.d.z;
+		}
 		point.Add(offset, worldMovement);
 		Vector3 segmentEnd;
-		matrixB.UnTransform(offset, segmentEnd);
-		matrixB.UnTransform(point);
+		{
+			Vector3 relative;
+			relative.Subtract(offset, matrixB.d);
+			segmentEnd.x = (relative.x * matrixB.a.x + relative.z * matrixB.a.z) + relative.y * matrixB.a.y;
+			segmentEnd.y = (relative.y * matrixB.b.y + relative.z * matrixB.b.z) + relative.x * matrixB.b.x;
+			segmentEnd.z = (relative.y * matrixB.c.y + relative.z * matrixB.c.z) + relative.x * matrixB.c.x;
+		}
+		{
+			Vector3 relative;
+			relative.Subtract(point, matrixB.d);
+			point.x = (relative.x * matrixB.a.x + relative.z * matrixB.a.z) + relative.y * matrixB.a.y;
+			point.y = (relative.y * matrixB.b.y + relative.z * matrixB.b.z) + relative.x * matrixB.b.x;
+			point.z = (relative.y * matrixB.c.y + relative.z * matrixB.c.z) + relative.x * matrixB.c.x;
+		}
 		segment.Set(point, segmentEnd);
 		phIntersection hit;
 		if (boundB->TestSegment(&segment, &hit, 2.0f)) {
 			depth = hit.Depth;
-			normal.Dot3x3(hit.Normal, matrixB);
-			matrixB.Transform(hit.Position, hitPosition);
+			{
+				normal.x = (hit.Normal.x * matrixB.a.x + hit.Normal.z * matrixB.c.x) + hit.Normal.y * matrixB.b.x;
+				normal.y = (hit.Normal.x * matrixB.a.y + hit.Normal.y * matrixB.b.y) + hit.Normal.z * matrixB.c.y;
+				normal.z = (hit.Normal.y * matrixB.b.z + hit.Normal.z * matrixB.c.z) + hit.Normal.x * matrixB.a.z;
+			}
+			{
+				hitPosition.x = ((hit.Position.x * matrixB.a.x + hit.Position.z * matrixB.c.x) + hit.Position.y * matrixB.b.x) + matrixB.d.x;
+				hitPosition.y = ((hit.Position.y * matrixB.b.y + hit.Position.z * matrixB.c.y) + hit.Position.x * matrixB.a.y) + matrixB.d.y;
+				hitPosition.z = ((hit.Position.x * matrixB.a.z + hit.Position.y * matrixB.b.z) + hit.Position.z * matrixB.c.z) + matrixB.d.z;
+			}
 			position.Set(offset);
 			index = hit.Index;
 			int redundancy;
@@ -1889,7 +1929,11 @@ bool phBoundPolygonal::TestImpactHotdog(phImpact *impact)
 				end.Set(matrixB.d);
 				if (boundB->IsOffset) {
 					Vector3 boundOffset;
-					boundOffset.Dot3x3(boundB->Offset, matrixB);
+					{
+						boundOffset.x = (boundB->Offset.x * matrixB.a.x + boundB->Offset.z * matrixB.c.x) + boundB->Offset.y * matrixB.b.x;
+						boundOffset.y = (boundB->Offset.y * matrixB.b.y + boundB->Offset.z * matrixB.c.y) + boundB->Offset.x * matrixB.a.y;
+						boundOffset.z = (boundB->Offset.y * matrixB.b.z + boundB->Offset.z * matrixB.c.z) + boundB->Offset.x * matrixB.a.z;
+					}
 					end.Add(boundOffset);
 				}
 				redundancy = 2;
@@ -1922,7 +1966,7 @@ bool phBoundPolygonal::TestImpactHotdog(phImpact *impact)
 			vertices[j].Set(Vertices[polygon.GetVertexIndex(j)]);
 		Vector3 polygonNormal(polygon.Normal);
 		for (j = 0; j < 2 && !isFull; j++) {
-			if (!(polygonNormal.Dot(axes[j]) <= 0.1f))
+			if (!(((polygonNormal.x * axes[j].x + polygonNormal.z * axes[j].z) + polygonNormal.y * axes[j].y) <= 0.1f))
 				continue;
 			end.Set(ends[j]);
 			float sphereRadius = boundB->GetHotdogRadius();
@@ -1958,7 +2002,7 @@ bool phBoundPolygonal::TestImpactHotdog(phImpact *impact)
 					index = Polygons[poly].Edges[index];
 					Vector3 buffer;
 					Vector3 edgeNormal(GetEdgeNormal(index, buffer));
-					float dot = -edgeNormal.Dot(normal);
+					float dot = -((edgeNormal.y * normal.y + edgeNormal.z * normal.z) + edgeNormal.x * normal.x);
 					if (GetEdgeCosine(index) - CosineFactor > dot)
 						continue;
 					type = phImpactContact::EDGE_EDGE;
@@ -1981,12 +2025,12 @@ bool phBoundPolygonal::TestImpactHotdog(phImpact *impact)
 		Vector3 edgeDirection;
 		edgeDirection.Subtract(vertices[1], vertices[0]);
 		normal.Cross(axes[1], edgeDirection);
-		distance = normal.Mag2();
+		distance = ((normal.x * normal.x + normal.z * normal.z) + normal.y * normal.y);
 		bool isSide = false;
 		int part;
 		int type;
 		if (distance > 1e-6f) {
-			if (normal.Dot(movement) < 0.0f)
+			if (((normal.x * movement.x + normal.z * movement.z) + normal.y * movement.y) < 0.0f)
 				normal.Negate();
 			normal.Scale(1.0f / sqrtf(distance));
 			Vector3 sideStart;
@@ -2021,7 +2065,7 @@ bool phBoundPolygonal::TestImpactHotdog(phImpact *impact)
 					index = pair.Vertex2;
 				type = phImpactContact::POINT_FACE;
 				float otherDepth = boundB->GetHotdogRadius() * 2.0f - depth;
-				float speed = normal.Dot(movement);
+				float speed = (normal.x * movement.x + normal.z * movement.z) + normal.y * movement.y;
 				if (speed * -1.5f > otherDepth) {
 					depth = otherDepth;
 					hitPosition.SubtractScaled(normal, boundB->GetHotdogRadius() * 2.0f);
@@ -2034,16 +2078,16 @@ bool phBoundPolygonal::TestImpactHotdog(phImpact *impact)
 				type = phImpactContact::EDGE_EDGE;
 				Vector3 buffer;
 				Vector3 edgeNormal(GetEdgeNormal(index, buffer));
-				if (edgeNormal.Dot(normal) > 0.0f) {
+				if (((edgeNormal.y * normal.y + edgeNormal.z * normal.z) + edgeNormal.x * normal.x) > 0.0f) {
 					depth = boundB->GetHotdogRadius() * 2.0f - depth;
 					hitPosition.SubtractScaled(normal, boundB->GetHotdogRadius() * 2.0f);
 					normal.Negate();
 				}
 				Vector3 otherBuffer;
 				edgeNormal.Set(GetEdgeNormal(index, otherBuffer));
-				if (edgeNormal.Dot(normal) > 0.0f)
+				if (((edgeNormal.y * normal.y + edgeNormal.z * normal.z) + edgeNormal.x * normal.x) > 0.0f)
 					continue;
-				float dot = -edgeNormal.Dot(normal);
+				float dot = -((edgeNormal.y * normal.y + edgeNormal.z * normal.z) + edgeNormal.x * normal.x);
 				if (GetEdgeCosine(index) - CosineFactor > dot)
 					continue;
 			}
@@ -2053,7 +2097,7 @@ bool phBoundPolygonal::TestImpactHotdog(phImpact *impact)
 		isFull = impact->AddContact(part, 2, position, hitPosition, normal, depth, type, index, 2, true, center, axes[0]);
 		Vector3 fromEnd;
 		fromEnd.Subtract(shaftPosition, ends[0]);
-		if (fromEnd.Mag2() > halfLength * halfLength)
+		if (((fromEnd.y * fromEnd.y + fromEnd.z * fromEnd.z) + fromEnd.x * fromEnd.x) > halfLength * halfLength)
 			isHit[1] = true;
 		else
 			isHit[0] = true;
@@ -2084,7 +2128,7 @@ bool phBoundPolygonal::TestImpactHotdog(phImpact *impact)
 					point.AddScaled(offset, t1);
 					offset.AddScaled(ends[0], direction, t2);
 					offset.Subtract(point);
-					distance = offset.Mag2();
+					distance = ((offset.x * offset.x + offset.z * offset.z) + offset.y * offset.y);
 					if (distance > 0.0f) {
 						distance = sqrtf(distance);
 						float scale = 1.0f / distance;

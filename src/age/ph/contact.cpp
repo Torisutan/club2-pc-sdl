@@ -240,7 +240,7 @@ bool phContact::CalcContactForce(const phImpact *impact, int index, const Vector
 		if (State != NONE) {
 			// The same length along the new plane.
 			Vector3 slide;
-			slide.Scale(Normal, -Normal.Dot(Unknown5C));
+			slide.Scale(Normal, -((Normal.y * Unknown5C.y + Normal.z * Unknown5C.z) + Normal.x * Unknown5C.x));
 			slide.Add(Unknown5C);
 			float mag2 = slide.Mag2();
 			if (mag2 == 0.0f)

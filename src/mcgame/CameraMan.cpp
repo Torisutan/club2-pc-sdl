@@ -263,7 +263,7 @@ bool mcCameraMan::UpdateMove()
 	Matrix34 &camera = View->Current->Camera;
 	Vector3 offset;
 	offset.Subtract(MoveGoal, camera.d);
-	float distance = offset.Mag();
+	float distance = sqrtf((offset.y * offset.y + offset.z * offset.z) + offset.x * offset.x);
 	if (distance > MoveDist) {
 		Vector3 position;
 		position.Scale(offset, seconds * MoveSpeed / distance);

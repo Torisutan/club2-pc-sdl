@@ -225,9 +225,9 @@ void aiAmbientVehicle::SetCurve()
 	Vector3 endDirection;
 	startDirection.Scale(start->Direction, CurveLength);
 	endDirection.Scale(end->Direction, CurveLength);
-	CurveCubic.x = 2.0f * start->Position.x - 2.0f * end->Position.x + endDirection.x + startDirection.x;
-	CurveCubic.y = 2.0f * start->Position.y - 2.0f * end->Position.y + endDirection.y + startDirection.y;
-	CurveCubic.z = 2.0f * start->Position.z - 2.0f * end->Position.z + endDirection.z + startDirection.z;
+	CurveCubic.x = ((2.0f * start->Position.x - 2.0f * end->Position.x) + endDirection.x) + startDirection.x;
+	CurveCubic.y = ((2.0f * start->Position.y - 2.0f * end->Position.y) + endDirection.y) + startDirection.y;
+	CurveCubic.z = ((2.0f * start->Position.z - 2.0f * end->Position.z) + endDirection.z) + startDirection.z;
 	CurveQuadratic.x = 3.0f * end->Position.x - 3.0f * start->Position.x - 2.0f * startDirection.x - endDirection.x;
 	CurveQuadratic.y = 3.0f * end->Position.y - 3.0f * start->Position.y - 2.0f * startDirection.y - endDirection.y;
 	CurveQuadratic.z = 3.0f * end->Position.z - 3.0f * start->Position.z - 2.0f * startDirection.z - endDirection.z;

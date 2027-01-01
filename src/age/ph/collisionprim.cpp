@@ -171,10 +171,10 @@ bool phCollisionPrim::SweptSphereToEdge(const Vector3 &center, const Vector3 &ax
 			float dot = axis.x * edge.x + axis.y * edge.y + axis.z * edge.z;
 			Vector3 offset(start);
 			offset.Subtract(center);
-			float det = edge2 * length * length - dot * dot;
+			float det = (edge2 * length) * length - dot * dot;
 			if (fabsf(det) > 1e-6f) {
 				float inv = 1.0f / det;
-				float edgeDot = offset.x * edge.x + offset.y * edge.y + offset.z * edge.z;
+				float edgeDot = (offset.y * edge.y + offset.z * edge.z) + offset.x * edge.x;
 				float b = 2.0f * (dot * edgeDot - (offset.x * axis.x + offset.y * axis.y + offset.z * axis.z) * edge2);
 				float c = (offset.x * offset.x + offset.y * offset.y + offset.z * offset.z - radius * radius) * edge2 - edgeDot * edgeDot;
 				float t;

@@ -602,13 +602,13 @@ bool Matrix34::Inverse(const Matrix34 &m)
 		Max(fabsf(m.a.x), fabsf(m.a.y), fabsf(m.a.z)),
 		Max(fabsf(m.b.x), fabsf(m.b.y), fabsf(m.b.z)),
 		Max(fabsf(m.c.x), fabsf(m.c.y), fabsf(m.c.z)));
-	float det = m.a.x * x - m.a.y * y + m.a.z * z;
+	float det = (m.a.x * x - m.a.y * y) + m.a.z * z;
 	if (fabsf(det) > largest * 3.6e-7f) {
 		float inv = 1.0f / det;
 		a.x = x * inv;
 		b.x = -(y * inv);
 		c.x = z * inv;
-		d.x = -(m.d.x * a.x + m.d.y * b.x + m.d.z * c.x);
+		d.x = -((m.d.x * a.x + m.d.y * b.x) + m.d.z * c.x);
 
 		x = m.a.y * m.c.z - m.c.y * m.a.z;
 		y = m.a.x * m.c.z - m.c.x * m.a.z;
@@ -616,7 +616,7 @@ bool Matrix34::Inverse(const Matrix34 &m)
 		a.y = -(x * inv);
 		b.y = y * inv;
 		c.y = -(z * inv);
-		d.y = -(m.d.x * a.y + m.d.y * b.y + m.d.z * c.y);
+		d.y = -((m.d.x * a.y + m.d.y * b.y) + m.d.z * c.y);
 
 		x = m.a.y * m.b.z - m.a.z * m.b.y;
 		y = m.a.x * m.b.z - m.b.x * m.a.z;
@@ -1005,7 +1005,7 @@ Vector3 Matrix34::SolveSVD(const Vector3 &v) const
 		maxCofactorRow = 3;
 	}
 
-	float det = a.Dot(cofactors.a);
+	float det = (a.y * cofactors.a.y + a.z * cofactors.a.z) + a.x * cofactors.a.x;
 	float tolerance2 = tolerance * tolerance;
 	if (fabsf(det) > tolerance2 * tolerance && fabsf(det) > maxCofactor * tolerance
 		&& ((maxRow == 1 && maxB > tolerance2 && maxC > tolerance2)
@@ -1014,7 +1014,7 @@ Vector3 Matrix34::SolveSVD(const Vector3 &v) const
 		float inv = 1.0f / det;
 		Vector3 result;
 		result.x = cofactors.a.Dot(v) * inv;
-		result.y = cofactors.b.Dot(v) * inv;
+		result.y = cofactors.b.DotProduct(v) * inv;
 		result.z = cofactors.c.Dot(v) * inv;
 		return result;
 	}
@@ -1043,7 +1043,7 @@ Vector3 Matrix34::SolveSVD(const Vector3 &v) const
 		}
 
 		result.Set(v);
-		result.SubtractScaled(normal, normal.Dot(v) / normal.Mag2());
+		result.SubtractScaled(normal, ((normal.x * v.x + normal.y * v.y) + normal.z * v.z) / ((normal.x * normal.x + normal.y * normal.y) + normal.z * normal.z));
 
 		Vector3 col1, col2;
 		float r1, r2, m11, m12, m21, m22;
@@ -1086,7 +1086,7 @@ Vector3 Matrix34::SolveSVD(const Vector3 &v) const
 			solution.Set(x1, x2, 0.0f);
 
 		normal.Cross(col1, col2);
-		solution.SubtractScaled(normal, normal.DotProduct(solution) / normal.Mag2());
+		solution.SubtractScaled(normal, normal.DotProduct(solution) / ((normal.x * normal.x + normal.y * normal.y) + normal.z * normal.z));
 		return solution;
 	}
 
@@ -1110,7 +1110,7 @@ Vector3 Matrix34::SolveSVD(const Vector3 &v) const
 		line.Set(a.z, b.z, c.z);
 		s = result.z;
 	}
-	result.Scale(line, s / line.Mag2());
+	result.Scale(line, s / line.Length2());
 	return result;
 }
 

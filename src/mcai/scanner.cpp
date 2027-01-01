@@ -37,7 +37,7 @@ void aiScanner::Update(const Matrix34 &matrix, const Vector3 &position)
 		Position.Set(0.0f, 0.0f, Offset);
 	else
 		Position.Set(sinf(Angle) * Offset, 0.0f, -(fabsf(cosf(Angle)) * Offset));
-	Position.Dot(Position, matrix);
+	Position.Dot(matrix);
 	Position.Add(position);
 	Position.Subtract(matrix.d);
 }

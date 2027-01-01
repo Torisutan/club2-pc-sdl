@@ -43,7 +43,7 @@ void snd3DControl::ComputeSound(const sndListener &listener, const Vector3 &posi
 		direction.Subtract(position, listener.Matrix.d);
 		float scale = 1.0f / distance;
 		direction.Scale(scale);
-		float side = direction.DotProduct(listener.Matrix.a);
+		float side = (direction.y * listener.Matrix.a.y + direction.z * listener.Matrix.a.z) + direction.x * listener.Matrix.a.x;
 		*pan = side;
 		if (mode == PanHalf) {
 			*pan = side * 0.5f;

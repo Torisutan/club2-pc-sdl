@@ -208,7 +208,13 @@ bool phBoundComposite::TestSegment(const phSegment *segment, phIntersection *int
 	local.Flag = segment->Flag;
 	for (int i = 0; i < NumBounds; i++) {
 		if (Bounds[i]) {
-			Matrices[i].UnTransform(segment->StartPos, local.StartPos);
+			{
+				Vector3 relative;
+				relative.Subtract(segment->StartPos, Matrices[i].d);
+				local.StartPos.x = (relative.x * Matrices[i].a.x + relative.z * Matrices[i].a.z) + relative.y * Matrices[i].a.y;
+				local.StartPos.y = (relative.y * Matrices[i].b.y + relative.z * Matrices[i].b.z) + relative.x * Matrices[i].b.x;
+				local.StartPos.z = (relative.y * Matrices[i].c.y + relative.z * Matrices[i].c.z) + relative.x * Matrices[i].c.x;
+			}
 			Matrices[i].UnTransform(segment->EndPos, local.EndPos);
 			if (Bounds[i]->TestSegment(&local, intersection, intersection->Distance)) {
 				if (isAny)
@@ -358,13 +364,21 @@ bool phBoundComposite::TestImpact(phImpact *impact)
 			Vector3 center(matrix.d);
 			if (bound->IsOffset) {
 				Vector3 offset;
-				matrix.Transform3x3(bound->Offset, offset);
+				{
+					offset.x = (bound->Offset.y * matrix.b.x + bound->Offset.z * matrix.c.x) + bound->Offset.x * matrix.a.x;
+					offset.y = (bound->Offset.x * matrix.a.y + bound->Offset.y * matrix.b.y) + bound->Offset.z * matrix.c.y;
+					offset.z = (bound->Offset.x * matrix.a.z + bound->Offset.y * matrix.b.z) + bound->Offset.z * matrix.c.z;
+				}
 				center.Add(offset);
 			}
 			center.Subtract(impact->MatrixB->d);
 			if (boundB->IsOffset) {
 				Vector3 offset;
-				impact->MatrixB->Transform3x3(boundB->Offset, offset);
+				{
+					offset.x = (boundB->Offset.y * impact->MatrixB->b.x + boundB->Offset.z * impact->MatrixB->c.x) + boundB->Offset.x * impact->MatrixB->a.x;
+					offset.y = (boundB->Offset.x * impact->MatrixB->a.y + boundB->Offset.z * impact->MatrixB->c.y) + boundB->Offset.y * impact->MatrixB->b.y;
+					offset.z = (boundB->Offset.x * impact->MatrixB->a.z + boundB->Offset.z * impact->MatrixB->c.z) + boundB->Offset.y * impact->MatrixB->b.z;
+				}
 				center.Subtract(offset);
 			}
 			float radius = bound->Radius + boundB->Radius;

@@ -72,7 +72,7 @@ void vehGyro::Update()
 
 	if ((Flags & FLAG_DRIFT) && Drift > 0.0f && handbrake > 0.0f) {
 		float speed = -Drivetrain->AngVelocity;
-		float yaw = CarSim->GetGroundContact() * fabsf(steering) * speed * handbrake * steering * Drift;
+		float yaw = (((CarSim->GetGroundContact() * fabsf(steering)) * speed) * handbrake) * steering * Drift;
 		CarSim->GetICS()->AddYawAcceleration(-yaw);
 	}
 
@@ -83,7 +83,7 @@ void vehGyro::Update()
 		else
 			spin = Reverse180;
 		float speed = -Drivetrain->AngVelocity;
-		float yaw = CarSim->AllOnGround() * speed * brakes * steering * spin;
+		float yaw = (((CarSim->AllOnGround() * speed) * brakes) * steering) * spin;
 		CarSim->GetICS()->AddYawAcceleration(-yaw);
 	}
 
@@ -93,7 +93,7 @@ void vehGyro::Update()
 			float air = 1.0f - CarSim->GetGroundContact();
 			if (!PitchSign)
 				PitchSign = (short)Sign(inertialCS->Matrix.c.y);
-			inertialCS->AddPitchAcceleration(fabsf(inertialCS->Matrix.c.y) * PitchSign * air * Pitch);
+			inertialCS->AddPitchAcceleration(((fabsf(inertialCS->Matrix.c.y) * PitchSign) * air) * Pitch);
 			if (!RollSign)
 				RollSign = (short)Sign(inertialCS->Matrix.a.y);
 			inertialCS->AddRollAcceleration(-(fabsf(inertialCS->Matrix.a.y) * Roll * RollSign * air));

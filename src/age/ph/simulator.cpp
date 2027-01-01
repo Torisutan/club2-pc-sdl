@@ -304,7 +304,7 @@ bool phSimulator::FUN_005818a0(phImpact *impact)
 			Vector3 velocityA, velocity;
 			impact->GetVelocities(i, velocityA, velocity);
 			velocity.Subtract(velocityA);
-			speeds[i] = impact->Contacts[i].Normal.Dot(velocity);
+			speeds[i] = (impact->Contacts[i].Normal.x * velocity.x + impact->Contacts[i].Normal.z * velocity.z) + impact->Contacts[i].Normal.y * velocity.y;
 			Vector3 &row = (&gradient.a)[i];
 			for (j = 0; j < 3; j++) {
 				Matrix34 matrix;
@@ -477,7 +477,7 @@ bool phSimulator::FUN_005818a0(phImpact *impact)
 			Vector3 velocityA, velocity;
 			impact->GetVelocities(i, velocityA, velocity);
 			velocity.Subtract(velocityA);
-			float speed = velocity.Dot(impact->Contacts[i].Normal);
+			float speed = ((velocity.x * impact->Contacts[i].Normal.x + velocity.y * impact->Contacts[i].Normal.y) + velocity.z * impact->Contacts[i].Normal.z);
 			if (speed > mostSpeed) {
 				mostSpeed = speed;
 				first = i;

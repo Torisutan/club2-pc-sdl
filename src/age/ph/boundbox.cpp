@@ -1064,7 +1064,11 @@ void phBoundBox::FindBoxVertexImpacts(const Vector3 &halfSize, const Vector3 &la
 			float share = 1.0f / count;
 			Vector3 local;
 			local.Set(normal);
-			b.Transform3x3(local, normal);
+			{
+				normal.x = (local.y * b.b.x + local.z * b.c.x) + local.x * b.a.x;
+				normal.y = (local.x * b.a.y + local.y * b.b.y) + local.z * b.c.y;
+				normal.z = (local.x * b.a.z + local.y * b.b.z) + local.z * b.c.z;
+			}
 			local.Scale(position, share);
 			b.Transform(local, position);
 			if (IsBetterImpact(position, normal, totalDepth * share, a, lastA, b, lastB, tolerance)) {
@@ -1128,7 +1132,7 @@ void phBoundBox::FindBoxVertexImpacts(const Vector3 &halfSize, const Vector3 &la
 			point2.Add(OtherVertices[vertex]);
 			float extent = fabsf(normal.Dot(halfSize));
 			float depth2 = extent - point2.Dot(normal);
-			float depth1 = extent - point1.Dot(normal);
+			float depth1 = extent - ((point1.x * normal.x + point1.y * normal.y) + point1.z * normal.z);
 			if (depth1 >= 0.0f) {
 				temp.Set(normal);
 				b.Transform3x3(temp, normal);
@@ -1605,7 +1609,7 @@ bool phBoundBox::TestHotdog(const Vector3 &center, const Vector3 &axis, float ra
 			if (fabsf(start[axis1]) < fabsf(position[axis1]))
 				return false;
 			moved.Subtract(position, local);
-			if (moved.Dot(axis) < 0.0f)
+			if (((moved.x * axis.x + moved.y * axis.y) + moved.z * axis.z) < 0.0f)
 				return false;
 			depth *= length;
 		} else {
@@ -1625,7 +1629,7 @@ bool phBoundBox::TestHotdog(const Vector3 &center, const Vector3 &axis, float ra
 				0.70710678f, depth, position, normal))
 				return false;
 			moved.Subtract(end, local);
-			depth = length - moved.Mag() + depth;
+			depth = length - sqrtf((moved.x * moved.x + moved.y * moved.y) + moved.z * moved.z) + depth;
 		} else {
 			float t2;
 			FUN_006114c0(start, direction, vertex, edge, &t, &t2);

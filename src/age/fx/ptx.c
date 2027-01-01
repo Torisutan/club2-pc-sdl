@@ -322,7 +322,7 @@ void fxParticles::Update()
 
 	asBirthRule *rule = BirthRule;
 	if (rule && (Time < rule->SpewTimeLimit || rule->SpewTimeLimit == 0.0f)) {
-		float spew = GetDetail(rule->Position) * rule->SpewRate * seconds + SpewCount;
+		float spew = (GetDetail(rule->Position) * rule->SpewRate) * seconds + SpewCount;
 		int count = (int)spew;
 		SpewCount = spew - count;
 		if (spew >= 1.0f)
@@ -344,7 +344,7 @@ void fxParticles::Update()
 		Vector3 velocity;
 		velocity.Add(info->Velocity, Wind);
 		Vector3 force;
-		force.Scale(velocity, -(velocity.Mag() * info->Drag));
+		force.Scale(velocity, -(sqrtf((velocity.x * velocity.x + velocity.z * velocity.z) + velocity.y * velocity.y) * info->Drag));
 		force.y += info->Gravity;
 		info->Velocity.AddScaled(force, seconds);
 		Positions[i].Position.AddScaled(info->Velocity, seconds);

@@ -122,7 +122,7 @@ bool phBoundHotdog::TestSphere(const Vector3 &center, float radius, Vector3 &pos
 	float distance2;
 	if (local.y > half) {
 		local.y -= half;
-		distance2 = local.y * local.y + local.x * local.x + local.z * local.z;
+		distance2 = (local.y * local.y + local.x * local.x) + local.z * local.z;
 		if (distance2 > Square(radius + HotdogRadius))
 			return false;
 		normal.Set(local);

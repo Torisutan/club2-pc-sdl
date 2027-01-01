@@ -1069,7 +1069,7 @@ void mcCarModel::FireGuns(bool back)
 		BulletSmoke->BirthRotated(1, matrix);
 		BulletFlash->Position = hit.Position;
 		BulletFlash->BirthRotated(1, matrix);
-		life = (position - hit.Position).Mag() / velocity.Mag();
+		life = (position - hit.Position).Mag() / sqrtf((velocity.x * velocity.x + velocity.y * velocity.y) + velocity.z * velocity.z);
 		if (LocalRandom.irand(10) == 0)
 			FUN_005052b0(10, hit.Position, Vector3(0.0f, 2.5f, 0.0f), Vector3(7.0f, 2.5f, 4.0f), Vector4(1.0f, 1.0f, 0.5f, 1.0f),
 				Vector4(1.0f, 1.0f, 0.5f, 0.0f), 1.0f, -1000.0f, 0.4f);
