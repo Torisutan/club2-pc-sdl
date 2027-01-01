@@ -24,7 +24,9 @@ Findings and next steps go into **State** at the end.
 
 Carried over from the Rayman ports:
 
-8. **gcc, clang and MSVC** at their strictest warnings, and AddressSanitizer and UBSan to find bugs.
+8. **gcc, clang and MSVC** at their strictest warnings, as errors, and AddressSanitizer and UBSan to find bugs. Each comes in when it is useful: see
+   Phases 1, 5 and 6. A finding is explained, not silenced: it is an original bug (`docs/BUGS.md`), an error of the decompilation
+   (`docs/DECOMP_ERRORS.md`) or ours.
 9. **Oversights of the original are repaired** where the code or the data shows what was meant. Each repair is a commit of its own with its row in
    `docs/BUGS.md`; if it changes the engine state in the scenarios, it says which lines and why.
 10. **Written as Angel Studios would have.** AGE's modules, file layout, class and method names stay. What depends on a system stands in the
@@ -77,6 +79,8 @@ Carried over from the Rayman ports:
 
 ### Phase 1: modern 32-bit build
 - [ ] CMake with MSVC and clang-cl, Direct3D 9 still in place
+- [ ] warnings that point at wrong drafts (uninitialised, missing return, comparison, truncation) read once with both compilers; findings recorded
+- [ ] scenarios and sweep once under AddressSanitizer; findings recorded, those of the decompilation repaired
 - [ ] inline assembly, `#line`, the resource system and other unused parts removed
 - [ ] arithmetic bit-identical (decision 3)
 - [ ] a sweep that loads and runs all three cities at every time of day and weather
@@ -103,8 +107,10 @@ Carried over from the Rayman ports:
 - [ ] proof: an unattended LAN scenario that later phases run as a gate
 
 ### Phase 5: Linux, robustness, names
-- [ ] Linux build with clang and gcc; strictest warnings as errors
-- [ ] scenarios, sweep and LAN under the sanitizers without findings
+- [ ] Linux build with clang and gcc
+- [ ] extremely strict warnings as errors, module by module until all of `src` has them: MSVC `/W4 /permissive-` and more, clang `-Weverything` and gcc
+      `-Wall -Wextra -Wpedantic -Wconversion -Wshadow` and more; each warning left off is listed with its reason
+- [ ] scenarios, sweep and LAN under AddressSanitizer and UBSan without findings; from then on a gate
 - [ ] names and traces of byte matching (decision 11), module by module
 - [ ] packets the same on every system; everything received is checked; decoders fuzzed
 - [ ] proof: a LAN race between Windows and Linux
