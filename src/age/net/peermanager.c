@@ -160,7 +160,7 @@ void netPeerManager::UpdateTraffic()
 		float sent = (Traffic.BytesSent - Traffic.LastBytesSent) * (1.0f / seconds) * 0.008f;
 		float received = (Traffic.BytesReceived - Traffic.LastBytesReceived) * (1.0f / seconds) * 0.008f;
 		for (unsigned int rate = 0; rate < TrafficRates; rate++) {
-			float weight = pow(0.5, seconds / RateTimes[rate]);
+			float weight = pow(0.1f, seconds / RateTimes[rate]);
 			weights[rate] = weight;
 			Traffic.SendRates[rate] = sent * (1.0f - weight) + Traffic.SendRates[rate] * weight;
 			Traffic.ReceiveRates[rate] = received * (1.0f - weight) + Traffic.ReceiveRates[rate] * weight;

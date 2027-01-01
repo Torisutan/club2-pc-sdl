@@ -358,8 +358,8 @@ void mcPowerUpShield::Draw(mcCar *car, const Vector3 *position)
 	world.Scale(radius);
 	float flash = Clamp(Flash, 0.0f, 1.0f);
 	Vector4 color;
-	color.x = flash * 0.35f + 0.25f;
-	color.y = flash * 0.35f + 0.25f;
+	color.x = flash * (0.6f - 0.25f) + 0.25f;
+	color.y = flash * (0.6f - 0.25f) + 0.25f;
 	color.z = flash * 0.0f + 1.0f;
 	color.w = flash;
 	gfxRenderState::SetColor(PackColor(color));

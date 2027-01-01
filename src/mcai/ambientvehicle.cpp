@@ -1800,9 +1800,9 @@ void aiAmbientVehicle::UpdateCollider(float seconds)
 	// it steers to its side of the road when it brakes
 	float angle = collider->Time - 0.75f;
 	if (angle <= 0.0f)
-		angle = collider->Time * 0.5235f;
+		angle = collider->Time * (30.0f * 0.01745f);
 	else
-		angle = 0.5235f - angle * 0.43625f;
+		angle = (30.0f * 0.01745f) - angle * (25.0f * 0.01745f);
 	if (Side)
 		angle *= Side;
 	else if (!(RAILNETWORK->Flags & aiRailNetwork::FLAG_LEFT_LANES))

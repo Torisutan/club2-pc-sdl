@@ -86,7 +86,7 @@ void aiAmbientVehicleSounds::Update()
 				float ahead = toVehicle.FlatDot(Vehicle->GetObstacleMatrix().c);
 				if (ahead > 0.0f) {
 					const Vector3 &back = Vehicle->GetObstacleMatrix().c;
-					if (ahead * ahead > (back.x * back.x * 0.9604f + back.z * back.z * 0.9604f) * toVehicle.FlatDot(toVehicle)) {
+					if (ahead * ahead > (back.x * back.x * (0.98f * 0.98f) + back.z * back.z * (0.98f * 0.98f)) * toVehicle.FlatDot(toVehicle)) {
 						float parallel = fabsf(direction.FlatDot(Vehicle->GetObstacleMatrix().c));
 						Vector2 size;
 						Vehicle->GetSize(size);

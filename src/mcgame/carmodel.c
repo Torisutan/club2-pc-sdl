@@ -737,7 +737,7 @@ void mcCarModel::UpdateEngineFire()
 		return;
 	bool fire = false;
 	bool smoke = false;
-	if (damage->Damage > damage->MaxDamage * (0.9f / 1.1f)) {
+	if (damage->Damage > damage->MaxDamage * (9.0f / 11.0f)) {
 		if (!CarSim->Fluid->IsActive())
 			fire = true;
 		smoke = true;
@@ -1520,7 +1520,7 @@ void mcCarModel::Draw(int pass)
 			}
 			left = Clamp(left * 2.0f, -1.0f, 1.0f);
 			right = Clamp(right * 2.0f, -1.0f, 1.0f);
-			float shake = (CarSim->Speed - 17.8816f) * 0.0010703f;
+			float shake = (CarSim->Speed - 17.8816f) * 0.001070304f;
 			if (shake < 0.0f)
 				shake = 0.0f;
 			left *= GetRandomFactor(shake);

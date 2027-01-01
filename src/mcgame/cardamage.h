@@ -47,7 +47,7 @@ public:
 	bool IsBurning() const                               // our name
 	{
 		float damage = Damage;
-		if (damage >= MaxDamage * (0.9f / 1.1f))
+		if (damage >= MaxDamage * (9.0f / 11.0f))
 			return true;
 		return false;
 	}

@@ -158,7 +158,7 @@ void mcCarReflection::FUN_00511e20()
 
 	Matrix44 projection;
 	if (UseMakeProjection) {
-		MakeProjection(HeadlightFov * 57.2957795f, HeadlightAspect, HeadlightNear, HeadlightFar, projection);
+		MakeProjection(HeadlightFov * 57.295776f, HeadlightAspect, HeadlightNear, HeadlightFar, projection);
 	} else {
 		float nearClip = HeadlightNear;
 		float farClip = HeadlightFar;
@@ -196,7 +196,7 @@ void mcCarReflection::FUN_00511e20()
 	bias.b.Set(0.0f, 0.5f, 0.0f, 0.0f);
 	bias.c.Set(0.0f, 0.0f, 0.5f, 0.0f);
 	bias.d.Set(0.5f, 0.5f, 0.5f, 1.0f);
-	MakeProjection(HeadlightFov * 57.2957795f, HeadlightAspect, HeadlightNear, HeadlightFar, projection);
+	MakeProjection(HeadlightFov * 57.295776f, HeadlightAspect, HeadlightNear, HeadlightFar, projection);
 	matrix.Identity();
 	matrix.Dot(camera);
 	matrix.Dot(inverse);

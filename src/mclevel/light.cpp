@@ -63,7 +63,7 @@ void mcLight::Apply(int index, const Vector3 &position, float brightness)
 	mcLightType *type = Type;
 	float intensity = type->Intensity / distance2;
 	float cosine = light.Direction.Dot(Direction);
-	float angle = acosf(cosine) * 57.29578f;
+	float angle = acosf(cosine) * 57.295776f;
 	float amount = 0.0f;
 	if (angle < 45.0f) {
 		float side = (1.0f - angle * (1.0f / 45.0f)) * 2.0f;

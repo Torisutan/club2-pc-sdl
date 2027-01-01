@@ -133,7 +133,7 @@ void FUN_004bbd10(const Vector3 &from, const Vector3 &to, const Vector3 &directi
 		tangent = direction;
 		way.InvScale(length);
 		float t = 0.02f * length;
-		tangent.Scale((t * expf(-t) * 2.71828f + 0.25f) * length * 1.25f);
+		tangent.Scale((t * expf(-t) * 2.7182818f + 0.25f) * length * 1.25f);
 	}
 	Vector3 a;
 	a.Scale(way, -2.0f * length);
@@ -145,7 +145,7 @@ void FUN_004bbd10(const Vector3 &from, const Vector3 &to, const Vector3 &directi
 	firstDirection.x = (a.x * 0.01f + b.x) * 0.0001f;
 	firstDirection.y = (a.y * 0.01f + b.y) * 0.0001f;
 	firstDirection.z = (a.z * 0.01f + b.z) * 0.0001f;
-	float mag2 = firstDirection.Mag2();
+	float mag2 = (firstDirection.x * firstDirection.x + firstDirection.y * firstDirection.y) + firstDirection.z * firstDirection.z;
 	if (mag2 > 1e-12f)
 		firstDirection.Scale(mag2 != 0.0f ? 1.0f / sqrtf(mag2) : 0.0f);
 	if (left) {
@@ -286,7 +286,7 @@ void aiCarInput::UpdateDriving()
 						throttle = 1.0f;
 				}
 			}
-			bool isFast = speed > 31.2928f;
+			bool isFast = speed > (70.0f * MPH);
 			bool isFar = Goal.Unknown34 > 10.0f;
 			bool isAcross = fabsf(Car->GetBackward().Dot(Goal.Unknown28)) < 0.91f;
 			Vector3 right(Goal.Unknown28.z, 0.0f, -Goal.Unknown28.x);

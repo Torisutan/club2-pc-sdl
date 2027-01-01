@@ -488,7 +488,7 @@ void mcCarDamage::Virtual28(phImpact *impact, phInst *inst)
 	vehCarSim *carSim = (vehCarSim *)Sim;
 	if (carSim->LandingDampFactor > 1.0f) {
 		const Vector3 &carUp = Car->Matrix.b;
-		if (onGround > 0 && -normal.Dot(carUp) > 0.78525f)
+		if (onGround > 0 && -normal.Dot(carUp) > (45.0f * 0.01745f))
 			carSim->Aero->Scale = carSim->LandingDampFactor;
 	}
 

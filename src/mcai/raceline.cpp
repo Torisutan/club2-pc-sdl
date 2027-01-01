@@ -601,7 +601,7 @@ void FUN_004b70c0(Vector2 &position, const Vector2 &place, const Vector2 &way, f
 bool aiRaceLine::FUN_004b71d0()
 {
 	if (Type == 0) {
-		float radius = Place.RightRadius * 0.707107f;
+		float radius = Place.RightRadius * 0.70710677f;
 		Vector3 offset;
 		offset.Negate(Vector3(Place.Center.x, 0.0f, Place.Center.y));
 		offset.Add(Position);
@@ -655,9 +655,9 @@ bool aiRaceLine::FUN_004b74e0()
 	Vector3 target;
 	target.AddScaled(Vector3(Place.Center.x, 0.0f, Place.Center.y), inside, Place.RightRadius);
 	if (point.Dot(inside) > 0.0f)
-		point.AddScaled(corner, point, -Place.RightRadius * 0.579828f);
+		point.AddScaled(corner, point, -Place.RightRadius * 0.57982755f);
 	else
-		point.AddScaled(corner, point, Place.RightRadius * 0.579828f);
+		point.AddScaled(corner, point, Place.RightRadius * 0.57982755f);
 	point.AddScaled(up, 60.0f);
 	Vector3 offset;
 	offset.Subtract(Position, corner);
@@ -1382,9 +1382,9 @@ bool aiRaceLine::FUN_004b99e0()
 				if (turnRadius > nextRadius)
 					turnRadius = Max(distance - nextRadius - 1.0f, nextRadius);
 				if (nextRadius + turnRadius > distance) {
-					float t = (distance - turnRadius - nextRadius) / (turnRadius * -0.66f - nextRadius * 0.34f);
+					float t = (distance - turnRadius - nextRadius) / (turnRadius * -0.66f - nextRadius * (1.0f - 0.66f));
 					turnRadius *= 1.0f - 0.66f * t;
-					nextRadius *= 1.0f - t * 0.34f;
+					nextRadius *= 1.0f - t * (1.0f - 0.66f);
 				}
 				turnRadius = Min(turnRadius, nextRadius * 1.5f);
 				GetTurnCenter(center, turnRadius, Po, Co, No);

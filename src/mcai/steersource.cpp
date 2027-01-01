@@ -533,7 +533,7 @@ void aiSteerSource::AddSpheresFromSrcNodesToDestNodes(int segment, bool skipFirs
 		if (count == 1)
 			radius = 7.0f;
 		else {
-			radius = (1.0f / (count - 1) + 1.0f) * maxDist * 0.707107f;
+			radius = (1.0f / (count - 1) + 1.0f) * maxDist * 0.70710677f;
 			if (maxDist < 0.01f && !same) {
 				Errorf("aiSteerSource:AddSpheresFromSrcNodesToDestNodes");
 				Errorf("  - maxDist very small (%f), road %d ('%s')", maxDist, RAILNETWORK->GetIndex(road), GetName(road));

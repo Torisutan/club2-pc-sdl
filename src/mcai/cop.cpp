@@ -507,7 +507,7 @@ void aiCop::UpdateState()
 	case MODE_CHASE: {
 		float distance = Pursuit.Racer->GetObstacleMatrix().d.FlatDist(GetPosition());
 		float speed = Pursuit.Racer->GetVelocity().Mag();
-		float range = (Max(speed, 160.0f * MPH) * (0.01f * MPH) + 1.0f) * AttackDistance;
+		float range = (Max(speed, 160.0f * MPH) * 0.0044704732f + 1.0f) * AttackDistance;
 		if (wrecked || hidden) {
 			StartPatrol();
 		} else if (distance > LoseDistance) {
@@ -564,7 +564,7 @@ void aiCop::UpdateState()
 	case MODE_ATTACK: {
 		float distance = Pursuit.Racer->GetObstacleMatrix().d.FlatDist(GetPosition());
 		float speed = Pursuit.Racer->GetVelocity().Mag();
-		float range = (Max(speed, 160.0f * MPH) * (0.01f * MPH) + 1.0f) * AttackDistance;
+		float range = (Max(speed, 160.0f * MPH) * 0.0044704732f + 1.0f) * AttackDistance;
 		if (hidden) {
 			StartPatrol();
 		} else if (wrecked) {

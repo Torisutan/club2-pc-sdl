@@ -254,7 +254,7 @@ void mcCarGyro::Update()
 				axis.Subtract(sim->WheelBackRight->ContactMatrix.d, sim->WheelFrontRight->ContactMatrix.d);
 				axis.InvScale(length);
 			}
-			float angle = asinf(inertialCS->Matrix.a.y) - -RollSign * TwoWheelLeanAngle * 1.5705f;
+			float angle = asinf(inertialCS->Matrix.a.y) - -RollSign * TwoWheelLeanAngle * (90.0f * 0.01745f);
 			if (angle > LeanLimit)
 				angle = LeanLimit;
 			else if (angle < -LeanLimit)
@@ -727,10 +727,10 @@ void mcBikeGyro::Update()
 			float target = EaseOut(amount) * 2.0f - 1.0f;
 			if (PitchSign == 99)
 				target = -1.0f;
-			target = target * WheelieAngle * -1.5705f;
+			target = target * WheelieAngle * -(90.0f * 0.01745f);
 			float pitch = asinf(inertialCS->Matrix.c.y);
-			if (pitch < -1.047f)
-				target = -2.094f;
+			if (pitch < -(60.0f * 0.01745f))
+				target = -(120.0f * 0.01745f);
 			float lift = (pitch - target) * WheelieTorque - axis.Dot(inertialCS->AngVelocity) * datTimeManager::GetInvSeconds() * 0.1f;
 			arm.Subtract(wheels[1].ContactMatrix.d, inertialCS->Matrix.d);
 			torque.Scale(axis, lift * inertialCS->AngInertia.x);
@@ -767,10 +767,10 @@ void mcBikeGyro::Update()
 			vehWheel *wheels = CarSim->Wheels;
 			Vector3 axis, torque, arm;
 			axis.Set(wheels[0].ContactMatrix.a);
-			float target = EaseIn((1.0f - Input->GetPitch()) * 0.5f) * Input->Brakes * WheelieAngle * 1.5705f;
+			float target = EaseIn((1.0f - Input->GetPitch()) * 0.5f) * Input->Brakes * WheelieAngle * (90.0f * 0.01745f);
 			float pitch = asinf(inertialCS->Matrix.c.y);
-			if (pitch > 1.047f)
-				target = 2.094f;
+			if (pitch > (60.0f * 0.01745f))
+				target = (120.0f * 0.01745f);
 			else if (!(Input->Flags & mcInput::FLAG_WEIGHT_TRANSFER) || !onGround)
 				target = 0.0f;
 			float lift = (pitch - target) * WheelieTorque - axis.Dot(inertialCS->AngVelocity) * datTimeManager::GetInvSeconds() * 0.1f;

@@ -401,28 +401,28 @@ void mcRaceEditor::MovePoint(int direction, Vector2 position)
 			Vector2 way(Points[i].ScreenPosition.x - position.x, Points[i].ScreenPosition.y - position.y);
 			way.Normalize();
 			distance = position.Dist(Points[i].ScreenPosition);
-			angle = asinf(way.y) * 57.29578f;
+			angle = asinf(way.y) * 57.295776f;
 		} else if (direction == MOVE_RIGHT) {
 			if ((int)x <= (int)position.x)
 				continue;
 			Vector2 way(Points[i].ScreenPosition.x - position.x, Points[i].ScreenPosition.y - position.y);
 			way.Normalize();
 			distance = position.Dist(Points[i].ScreenPosition);
-			angle = asinf(way.y) * 57.29578f;
+			angle = asinf(way.y) * 57.295776f;
 		} else if (direction == MOVE_UP) {
 			if ((int)y >= (int)position.y)
 				continue;
 			Vector2 way(Points[i].ScreenPosition.x - position.x, Points[i].ScreenPosition.y - position.y);
 			way.Normalize();
 			distance = position.Dist(Points[i].ScreenPosition);
-			angle = asinf(way.x) * 57.29578f;
+			angle = asinf(way.x) * 57.295776f;
 		} else if (direction == MOVE_DOWN) {
 			if ((int)y <= (int)position.y)
 				continue;
 			Vector2 way(Points[i].ScreenPosition.x - position.x, Points[i].ScreenPosition.y - position.y);
 			way.Normalize();
 			distance = position.Dist(Points[i].ScreenPosition);
-			angle = asinf(way.x) * 57.29578f;
+			angle = asinf(way.x) * 57.295776f;
 		} else {
 			continue;
 		}
@@ -1804,7 +1804,7 @@ void mcRaceEditor::DrawPoints()
 		position.Scale(512.0f / MapSize);
 		position.Subtract(zoom);
 		if (position.x < size && position.x > 0.0f && position.y < size && position.y > 0.0f) {
-			int half = (int)(width * (Zoom * 0.333333f + 1.0f)) / 2;
+			int half = (int)(width * (Zoom * (1.0f / 3.0f) + 1.0f)) / 2;
 			int x = (int)(position.x * Zoom) + ZoomLeft;
 			int y = (int)(position.y * Zoom) + ZoomTop;
 			if (point.DifferentHeight)
@@ -1894,7 +1894,7 @@ void mcRaceEditor::DrawPoints()
 		position.Scale(512.0f / MapSize);
 		position.Subtract(zoom);
 		if (position.x < size && position.x > 0.0f && position.y < size && position.y > 0.0f) {
-			float textScale = Zoom * 0.333333f + 1.0f;
+			float textScale = Zoom * (1.0f / 3.0f) + 1.0f;
 			float iconWidth = (float)textureWidth;
 			int half = (int)(textScale * iconWidth) / 2;
 			int x = (int)(position.x * Zoom) + ZoomLeft;
