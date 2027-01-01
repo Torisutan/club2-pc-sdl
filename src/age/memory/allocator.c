@@ -729,6 +729,15 @@ static void *CheckWatchList(void *block)
 	return block;
 }
 
+// AddressSanitizer has to see each block, so a build with it does without the heap of the game.
+#ifdef __SANITIZE_ADDRESS__
+#include <stdlib.h>
+
+void *operator new(unsigned int size) { return malloc(size); }
+void *operator new(unsigned int size, const char *, int) { return malloc(size); }
+void operator delete(void *block) { free(block); }
+void operator delete[](void *block) { free(block); }
+#else
 // 0x005772D0
 void *operator new(unsigned int size)
 {
@@ -766,6 +775,7 @@ void operator delete[](void *block)
 			memMemoryAllocator::FindHeap(block)->Free(block, true);
 	}
 }
+#endif
 
 // 0x005773B0
 void HeapSanityCheck()

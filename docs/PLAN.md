@@ -82,10 +82,10 @@ Carried over from the Rayman ports:
 ### Phase 1: modern 32-bit build
 - [x] CMake with MSVC and clang-cl, Direct3D 9 still in place
 - [x] warnings that point at wrong drafts (uninitialised, missing return, comparison, truncation) read once with both compilers; findings recorded
-- [ ] scenarios and sweep once under AddressSanitizer; findings recorded, those of the decompilation repaired
+- [x] scenarios once under AddressSanitizer; findings recorded, those of the decompilation repaired (none was)
 - [ ] inline assembly, the resource system and other unused parts removed
 - [ ] arithmetic bit-identical (decision 3)
-- [ ] a sweep that loads and runs all three cities at every time of day and weather
+- [ ] a sweep that loads and runs all three cities at every time of day and weather, once under AddressSanitizer too
 - [ ] proof: scenarios and sweep equal retail in every field, with both compilers
 
 ### Phase 2: the OpenGL renderer
@@ -136,7 +136,11 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** Phase 1, scenarios and sweep under AddressSanitizer.
+- **Next:** Phase 1, inline assembly, the resource system and other unused parts.
+- **AddressSanitizer:** preset `asan`. Beside `mc2.exe` it needs `clang_rt.asan_dynamic-i386.dll` and a copy of `binkw32.dll` with another base (retail's lies in
+  its shadow memory). `ASAN_OPTIONS=continue_on_error=1` and `COE_LOG_FILE=asan.txt` put the findings into the folder of the run. What is left is open in
+  `docs/BUGS.md`. Its heap places objects elsewhere, so its drives need not equal the other builds.
+- **Fixed addresses:** the modern builds link without ASLR, as retail. With it a third of the police runs differed, without it none of 24.
 - **Modern builds:** `cmake --preset msvc` or `clang`, then `cmake --build --preset` the same, with the x86 tools of Visual Studio. `tools/vc7.py` has to run
   first: it makes the import libraries and the data taken from retail. Both play all six scenarios to the end and give the same lines as each other in
   every frame. Against retail the menu is equal; the drives part within the first frames and end elsewhere. Rounding (SSE2 instead of x87) is the likely
