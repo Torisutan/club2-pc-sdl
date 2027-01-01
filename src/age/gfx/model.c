@@ -8,7 +8,6 @@
 #include "core/output.h"
 #include "data/asset.h"
 #include "data/hash.h"
-#include "data/resource.h"
 #include "data/stream.h"
 #include "data/tokenizer.h"
 #include <malloc.h>
@@ -615,15 +614,12 @@ gfxModel *CreateModel(const char *dir, const char *name, unsigned int flags, uns
 gfxModel *gfxGetModel(const char *folder, const char *name, int flags, unsigned int fvf)
 {
 	gfxModel *model = 0;
-	model = (gfxModel *)FUN_00614ef0(name, MAKE_MAGIC('M', 'O', 'D', '0'));
-	if (!model) {
-		if (!ModelHash.Access(name, (const void **)&model)) {
-			model = CreateModel(folder, name, flags, fvf);
-			ModelHash.Insert(name, model);
-		}
-		else if (model)
-			model->RefCount++;
+	if (!ModelHash.Access(name, (const void **)&model)) {
+		model = CreateModel(folder, name, flags, fvf);
+		ModelHash.Insert(name, model);
 	}
+	else if (model)
+		model->RefCount++;
 	return model;
 }
 
@@ -631,8 +627,6 @@ gfxModel *gfxGetModel(const char *folder, const char *name, int flags, unsigned 
 void gfxReleaseModel(gfxModel *model)
 {
 	if (!model)
-		return;
-	if (model->RefCount > 15000 && model->RefCount < 25000)
 		return;
 	HashPosition position;
 	if (ModelHash.GetFirstEntry(position)) {

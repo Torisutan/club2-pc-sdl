@@ -4,7 +4,6 @@
 #include "ph/materialmgr.h"
 #include "ph/mathinertia.h"
 #include "data/tokenizer.h"
-#include "data/resource.h"
 #include "vector/mathutil.h"
 #include "vector/geometry.h"
 #include "vector/sumorder.h"
@@ -57,12 +56,6 @@ void phBoundHotdog::SetMaterial(phMaterial *material)
 phMaterial *phBoundHotdog::GetMaterial(int index, int part) const
 {
 	return Material;
-}
-
-// 0x005CA980
-phBoundHotdog::phBoundHotdog(datResource &resource) : phBound(resource)
-{
-	Material = (phMaterial *)resource.Translate((int)Material, MAKE_MAGIC('P', 'M', 'T', '0'));
 }
 
 // 0x005CA9F0

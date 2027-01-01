@@ -1,7 +1,6 @@
 // The file name is from the exe. The tree itself is in ph/polytree.h, names: see boundoctree.h.
 #include "ph/boundoctree.h"
 #include "core/output.h"
-#include "data/resource.h"
 #include "data/tokenizer.h"
 #include "ph/collisionprim.h"
 #include "ph/impact.h"
@@ -420,15 +419,6 @@ bool phBoundQuadtree::TestHotdog(const Vector3 &start, const Vector3 &axis, floa
 			true);
 	return phCollisionPrim::HotdogToPolygonal(start, axis, radius, length, this, position, normal, depth, isSweep);
 }
-
-// 0x005C06B0
-phBoundQuadtree::phBoundQuadtree(datResource &resource) : phBoundTree(resource)
-{
-	resource.Place(Quadtree);
-	new (Quadtree) phPolytree<phQuadtreeCell>(resource);
-	Quadtree->Bound = this;
-}
-
 
 // 0x005C0810
 bool phBoundQuadtree::TestImpactHotdog(phImpact *impact)

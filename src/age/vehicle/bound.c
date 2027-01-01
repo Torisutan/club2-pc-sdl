@@ -3,12 +3,10 @@
 #include "core/new.h"
 #include "core/output.h"
 #include "data/asset.h"
-#include "data/resource.h"
 #include "data/stream.h"
 #include "data/tokenizer.h"
 #include "ph/material.h"
 #include "ph/polygon.h"
-#include <new.h>
 #include <string.h>
 
 
@@ -16,12 +14,6 @@
 vehBound::vehBound()
 {
 	Material = NEW lvlMaterial;
-}
-
-// 0x0056CD70
-vehBound::vehBound(datResource &resource) : phBoundGeometry(resource)
-{
-	resource.Place(Material);
 }
 
 // 0x0056CE30
@@ -135,24 +127,9 @@ bool vehBound::LoadFile(const char *name)
 	return loaded;
 }
 
-// 0x0056CE10
-static void PlaceBound(datResource &resource)
-{
-	phPolygon::IsLoading = true;
-	new (resource.Data) vehBound(resource);
-	phPolygon::IsLoading = false;
-}
-
-static datResourceType BoundType(MAKE_MAGIC('V', 'B', 'N', '0'), PlaceBound);
-
 // 0x0056D050
 vehBound *vehBound::Load(const char *name)
 {
-	vehBound *resource = (vehBound *)FUN_00614ef0(name, MAKE_MAGIC('V', 'B', 'N', '0'));
-	if (resource) {
-		return NEW vehBound(*resource);
-	}
-
 	vehBound *bound = NEW vehBound;
 	if (bound->LoadFile(name))
 		return bound;

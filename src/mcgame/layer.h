@@ -15,15 +15,12 @@ public:
 	virtual bool IsLoaded();
 	virtual void Load();
 	virtual void Unload();
-	virtual void Reload();
 	virtual void PreLoad();                              // "PostLoad" in the community list, but it runs before Load
 	virtual void PostUnLoad();
 	virtual const char *GetName() = 0;
 	virtual void DisplayUnloadingScreen() {}
 	virtual void DisplayLoadingScreen(char text, bool nextRace);
 	virtual void DisplayLoadingText(char text);
-
-	void LogResourceForShiplist(const char *name);
 
 protected:
 	bool Loaded;                                         // +0x04

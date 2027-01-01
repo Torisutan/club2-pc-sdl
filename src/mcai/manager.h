@@ -16,7 +16,7 @@ public:
 	static aiOpponentManager *Create();
 	static void Destroy();
 
-	void Init(bool useResources);
+	void Init();
 	void Shutdown();
 	void Update();
 	void Reset();

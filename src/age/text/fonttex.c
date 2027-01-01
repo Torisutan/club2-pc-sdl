@@ -7,7 +7,6 @@
 #include "data/asset.h"
 #include "data/callback.h"
 #include "data/hash.h"
-#include "data/resource.h"
 #include "data/stream.h"
 #include "data/string.h"
 #include "gfx/image.h"
@@ -16,7 +15,6 @@
 #include "gfx/viewport.h"
 #include "vector/vector3.h"
 #include "vector/vector4.h"
-#include <new.h>
 #include <stdio.h>
 #include <string.h>
 #include "gfx/dx9pipe.h"
@@ -626,28 +624,6 @@ void txtFontTex::Measure(int &width, int &height, const wchar_t *text, float sca
 	height = measured.Height;
 }
 
-// 0x005E0EA0
-txtFontTex::txtFontTex(datResource &resource)
-{
-	RefCount = 10000000;
-	int i;
-	for (i = 0; i < NumTextures; i++)
-		Textures[i] = (gfxTexture *)resource.Translate((int)Textures[i], MAKE_MAGIC('T', 'E', 'X', '0'));
-	for (i = 0; i < NumTextures; i++)
-		ShadowTextures[i] = (gfxTexture *)resource.Translate((int)ShadowTextures[i], MAKE_MAGIC('T', 'E', 'X', '0'));
-	resource.Place(Glyphs);
-	resource.Place(Name);
-}
-
-// 0x005E0FA0
-static void PlaceFontTex(datResource &resource)
-{
-	if (resource.Data)
-		new (resource.Data) txtFontTex(resource);
-}
-
-static datResourceType FontTexType(MAKE_MAGIC('F', 'N', 'T', '0'), PlaceFontTex);
-
 // 0x005E0FC0
 txtFontTex::~txtFontTex()
 {
@@ -748,11 +724,7 @@ txtFontTex *txtGetFontTex(const char *name, bool verbose)
 		}
 	}
 
-	txtFontTex *font = (txtFontTex *)FUN_00614ef0(file, MAKE_MAGIC('F', 'N', 'T', '0'));
-	if (font)
-		return font;
-
-	font = (txtFontTex *)FontHash.Access(file);
+	txtFontTex *font = (txtFontTex *)FontHash.Access(file);
 	if (font) {
 		font->RefCount++;
 		return font;

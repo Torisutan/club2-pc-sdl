@@ -12,7 +12,6 @@ public:
 	virtual ~phMaterialMgr();
 	virtual phMaterial *Load(datBaseTokenizer &tokenizer);
 	virtual phMaterial *Load(Stream *stream);
-	virtual void Place(datResource &resource);	// our name
 
 	phMaterial *Find(const char *name) const;
 	void AddToTable(phMaterial *material);

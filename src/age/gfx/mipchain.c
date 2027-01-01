@@ -2,8 +2,6 @@
 #include "gfx/copy.h"
 #include "gfx/dx9pipe.h"
 #include "core/new.h"
-#include "data/resource.h"
-#include <new.h>
 #include <string.h>
 
 
@@ -14,10 +12,6 @@ static const D3DFORMAT TextureFormats[] = {              // 0x00675450
 };
 
 gfxMipChain *gfxMipChain::First;                         // 0x0085AE88
-
-static void PlaceMipChain(datResource &resource);
-
-static datResourceType MipChainType(MAKE_MAGIC('M', 'I', 'P', '0'), PlaceMipChain);
 
 // 0x005F5180
 gfxMipChain::gfxMipChain(int width, int height, gfxImage::gfxImageFormat type, int mipmaps, IDirect3DTexture9 *texture)
@@ -30,12 +24,6 @@ gfxMipChain::gfxMipChain(int width, int height, gfxImage::gfxImageFormat type, i
 	Height = height;
 	Type = type;
 	Mipmaps = mipmaps;
-}
-
-// 0x005F51C0
-gfxMipChain::gfxMipChain(datResource &)
-{
-	RefCount = 1000000000;                               // never freed
 }
 
 // 0x005F51D0
@@ -173,12 +161,6 @@ void gfxMipChain::Load(gfxImage *image)
 		if (++level > gfxLastMipmap)
 			break;
 	}
-}
-
-// 0x005F5550
-static void PlaceMipChain(datResource &resource)
-{
-	new (resource.Data) gfxMipChain(resource);
 }
 
 // 0x005F5570

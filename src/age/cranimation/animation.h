@@ -8,7 +8,6 @@
 class crAnimFrame;
 class HashTable;
 class Stream;
-struct datResource;
 
 // The poses of a skeleton over time.
 class crAnimation {
@@ -16,7 +15,6 @@ public:
 	enum { FLAG_LOOP = 1, FLAG_SHARED_TABLE = 4 };		// the second one says in which table the name is
 
 	crAnimation();
-	crAnimation(datResource &resource);
 	~crAnimation();
 
 	bool Load(Stream *stream);

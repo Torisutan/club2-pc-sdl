@@ -17,7 +17,6 @@
 #include "mcgame/cardriver.h"
 #include "mcgame/carmodel.h"
 #include "mcgame/mcdata.h"
-#include "mcgame/mcresource.h"
 #include "mcgame/racebase.h"
 #include "mcgame/racemgr.h"
 #include "ph/bound.h"
@@ -178,18 +177,9 @@ aiOpponent::aiOpponent()
 }
 
 // 0x004B0140
-bool aiOpponent::Init(int index, const char *name, const mcRaceOpponent *data, int paint, bool useResources)
+bool aiOpponent::Init(int index, const char *name, const mcRaceOpponent *data, int paint)
 {
 	Displayf("aiOpponent:Init, %d %s", index, name);
-
-	char boundName[128];
-	formatf(boundName, sizeof(boundName), "%s_bound", name);
-	if (CurrentRace.UseResources && !datArgParser::Get("noraceresources") && !(useResources && FUN_00614ef0(boundName, '0NBV'))) {
-		char path[256];
-		formatf(path, sizeof(path), "%s/vehicle/%s_ai", "resource_x", name);
-		Resources = GetResourceLoader()->FUN_00614fc0(path, RESOURCE_RACE);
-		ResourceNames = FUN_006150a0(path, Resources);
-	}
 
 	aiOpponentFactory factory(name, index, this);
 	Car = factory.Make();

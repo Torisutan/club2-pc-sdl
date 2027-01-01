@@ -6,7 +6,6 @@
 #include "vector/matrix34.h"
 
 class datBaseTokenizer;
-struct datResource;
 class phBoundGeometry;
 template <class Cell> class phPolytree;	// ph/polytree.h
 
@@ -74,7 +73,6 @@ inline bool IsPointInBox(const Vector3 &point, const Vector3 &min, const Vector3
 class phOctreeCell {
 public:
 	phOctreeCell();
-	phOctreeCell(datResource &resource);
 	~phOctreeCell();
 
 	bool IsParent() const { return !IsLeaf; }
@@ -162,7 +160,6 @@ private:
 class phQuadtreeCell {
 public:
 	phQuadtreeCell();
-	phQuadtreeCell(datResource &resource);
 	~phQuadtreeCell();
 
 	bool IsParent() const { return !IsLeaf; }

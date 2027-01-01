@@ -6,7 +6,6 @@
 #include "core/new.h"
 #include "core/output.h"
 #include "data/asset.h"
-#include "data/resource.h"
 #include "data/stream.h"
 #include "data/timemgr.h"
 #include "gfx/pipeline.h"
@@ -221,10 +220,7 @@ mcPVS::mcPVS()
 mcPVS::~mcPVS()
 {
 	FreeCells();
-	if (!CurrentRace.UseResources) {
-		if (CellData)
-			delete CellData;
-	}
+	delete CellData;
 	delete Rows[0];
 }
 
@@ -345,33 +341,25 @@ bool mcPVS::Load()
 {
 	char folder[256];
 	formatf(folder, sizeof(folder), "city/%s", LEVEL->GetName());
-	if (CurrentRace.UseResources) {
-		CellData = (unsigned char **)FUN_00614ef0(folder, MAKE_MAGIC('P', 'V', 'S', '0'));
-		if (!CellData)
-			return false;
-		HasHeights = *(char *)CellData == '9';
-		CellData += 2;
-	} else {
-		Stream *file = ASSETP->Open(folder, LEVEL->GetName(), "pvc", false, true);
-		if (!file) {
-			Warningf("could not load pvs %s.pvc\n", LEVEL->GetName());
-			return false;
-		}
-		int size = file->Size() - 8;
-		CellData = (unsigned char **)NEW char[size];
-		char version;
-		file->Read(&version, 1);
-		HasHeights = version == '9';
-		file->Read(CellData, 3);
-		file->Read(CellData, 4);
-		file->Read(CellData, size);
-		file->Close();
-		unsigned char **cell = CellData;
-		for (int i = 0; i < LEVEL->NumCells; i++) {
-			if (*cell)
-				*cell = (unsigned char *)CellData + (int)*cell;
-			cell++;
-		}
+	Stream *file = ASSETP->Open(folder, LEVEL->GetName(), "pvc", false, true);
+	if (!file) {
+		Warningf("could not load pvs %s.pvc\n", LEVEL->GetName());
+		return false;
+	}
+	int size = file->Size() - 8;
+	CellData = (unsigned char **)NEW char[size];
+	char version;
+	file->Read(&version, 1);
+	HasHeights = version == '9';
+	file->Read(CellData, 3);
+	file->Read(CellData, 4);
+	file->Read(CellData, size);
+	file->Close();
+	unsigned char **cell = CellData;
+	for (int i = 0; i < LEVEL->NumCells; i++) {
+		if (*cell)
+			*cell = (unsigned char *)CellData + (int)*cell;
+		cell++;
 	}
 	Loaded = true;
 	InitCells();

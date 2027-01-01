@@ -1,25 +1,13 @@
 #include "ph/materialmgr.h"
 #include "core/new.h"
-#include <new.h>
 #include "core/output.h"
 #include "data/hash.h"
-#include "data/resource.h"
 
 
 phMaterial *phMaterialMgr::Default;
 int phMaterialMgr::NumInstances;
 phMaterialMgr *phMaterialMgr::Instance;
 HashTable phMaterialMgr::Table(101);                     // 0x006CE228
-
-// 0x005D2880
-static void PlaceMaterial(datResource &resource)
-{
-	Displayf("Material Base = %p", resource.Data);
-	if (phMaterialMgr::Instance)
-		phMaterialMgr::Instance->Place(resource);
-}
-
-static datResourceType MaterialType(MAKE_MAGIC('P', 'M', 'T', '0'), PlaceMaterial);
 
 // 0x005D2AB0
 phMaterialMgr *phMaterialMgr::CreateInstance(phMaterial *defaultMaterial, int maxMaterials)
@@ -121,22 +109,4 @@ phMaterial *phMaterialMgr::Load(Stream *stream)
 	AddToTable(material);
 	Materials[NumMaterials++] = material;
 	return material;
-}
-
-// 0x005D2810
-void phMaterialMgr::Place(datResource &resource)
-{
-	phMaterial *material = 0;
-	switch (((phMaterial *)resource.Data)->Type) {
-	case phMaterial::BASE:
-		material = new (resource.Data) phMaterial(resource);
-		break;
-	case phMaterial::SOUND:
-		material = new (resource.Data) phMaterialSound(resource);
-		break;
-	default:
-		Errorf("Material type %d\n", ((phMaterial *)resource.Data)->Type);
-		break;
-	}
-	material->CopyFromMgr();
 }

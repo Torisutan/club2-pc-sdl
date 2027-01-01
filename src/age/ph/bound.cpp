@@ -33,12 +33,6 @@ int phBound::Release(bool deleteThis)
 	return RefCount;
 }
 
-// 0x005A3B90
-phBound::phBound(datResource &resource)
-{
-	RefCount = 65000;
-}
-
 // 0x005A3BB0
 void phBound::CalculateSpheres()
 {

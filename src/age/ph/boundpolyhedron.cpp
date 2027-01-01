@@ -1,7 +1,6 @@
 // The file name is a guess: a message of the exe calls the class phBoundPolyhedron. Names: see bound.h.
 #include "ph/bound.h"
 #include "core/output.h"
-#include "data/resource.h"
 #include "ph/collisionprim.h"
 #include "ph/impact.h"
 #include "ph/intersection.h"
@@ -1013,21 +1012,6 @@ float phBoundPolygonal::ComputeDistance(const Vector3 &point, int index, Vector3
 	}
 	return fabsf(distance);
 }
-
-// 0x005B75C0
-phBoundPolygonal::phBoundPolygonal(datResource &resource) : phBound(resource)
-{
-	resource.Place(Vertices);
-	resource.Place(Polygons);
-	resource.Place(Edges);
-	ListPolygons = 0;
-	NumListPolygons = -1;
-	ListEdges = 0;
-	NumListEdges = -1;
-	ListVertices = 0;
-	NumListVertices = -1;
-}
-
 
 // 0x005B7620
 bool phBoundPolygonal::TestImpactSphere(phImpact *impact)

@@ -2,7 +2,6 @@
 
 #include "core/new.h"
 #include "data/memory.h"
-#include "data/resource.h"
 #include "mcai/manager.h"
 #include "mcai/opponent.h"
 #include "mceffects/slipstream.h"
@@ -20,8 +19,6 @@ mcRacerList *RACERS;
 mcRacer::mcRacer()
 {
 	StartPosition.Zero();
-	Resources = 0;
-	ResourceNames = 0;
 	Team = 0;
 	Unknown28 = 0;
 }
@@ -32,12 +29,6 @@ mcRacer::~mcRacer()
 	if (RAILNETWORK)
 		RAILNETWORK->Obstacles->Remove(this);
 	delete Car;
-	if (ResourceNames)
-		ResourceNames->FUN_00614d90();
-	ResourceNames = 0;
-	if (Resources)
-		FreeAligned(Resources);
-	Resources = 0;
 }
 
 // 0x00469F40

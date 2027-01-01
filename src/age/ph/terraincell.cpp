@@ -1,10 +1,8 @@
 // The file name is ours.
 #include "ph/boundterrain.h"
-#include "data/resource.h"
 #include "ph/intersection.h"
 #include "ph/octree.h"
 #include "vector/geometry.h"
-#include <new.h>
 #include "ph/polygon.h"
 #include "vector/vector4.h"
 #include <malloc.h>
@@ -228,15 +226,4 @@ phTerrainCell *phTerrainCell::FindNextCell(const phTerrainCell *cell, const Vect
 	if (!IsInside(point))
 		return 0;
 	return FindCell(point);
-}
-
-// 0x005CDA40
-phTerrainCell::phTerrainCell(datResource &resource)
-{
-	resource.Place(Children);
-	if (Children) {
-		for (int i = 0; i < 8; i++)
-			new (&Children[i]) phTerrainCell(resource);
-	}
-	resource.Place(Polys);
 }

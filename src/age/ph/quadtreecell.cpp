@@ -1,13 +1,11 @@
 // The file name is from the exe, the names are ours: see octree.h.
 #include "ph/octree.h"
 #include "core/new.h"
-#include "data/resource.h"
 #include "data/tokenizer.h"
 #include "ph/bound.h"
 #include "ph/polygon.h"
 #include "vector/geometry.h"
 #include "vector/mathutil.h"
-#include <new.h>
 #include <string.h>
 
 
@@ -357,18 +355,4 @@ phQuadtreeCell *phQuadtreeCell::FindNextCell(const Vector3 &start, const Vector3
 	BoxMax[0] = max;
 	CurrentTime = t;
 	return FindCell(position);
-}
-
-// 0x0059D750
-phQuadtreeCell::phQuadtreeCell(datResource &resource)
-{
-	if (IsParent()) {
-		resource.Place(Children);
-		phQuadtreeCell *children[4];
-		GetChildren(children);
-		for (int i = 0; i < 4; i++) {
-			if (children[i])
-				new (children[i]) phQuadtreeCell(resource);
-		}
-	}
 }

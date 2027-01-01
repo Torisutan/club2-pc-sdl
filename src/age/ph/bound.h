@@ -16,7 +16,6 @@ class phSegment;
 class phSegmentGroup;
 class Stream;
 class Vector4;
-struct datResource;
 
 // Class names: the exe. phBound in OpenMM2, code/midtown2/ph/phbound.h (GPL-3.0), is an older version with another layout.
 // The members have our names. The VirtualNN keep the functions we have not named in place.
@@ -34,7 +33,6 @@ public:
 		COMPOSITE = 16, HOLDER = 17, NONE = 255 };
 
 	phBound();
-	phBound(datResource &resource);
 	virtual ~phBound();
 
 	virtual void Reset() {}	// our name
@@ -81,8 +79,6 @@ public:
 	static phBound *Create(int type);	// our name, 0x0059D7E0, in boundloader.cpp
 	static phBound *LoadASCII(datBaseTokenizer &tokenizer);
 	static bool SaveASCII(datBaseTokenizer &tokenizer, phBound *bound, int version);	// our name, 0x0059DDE0
-	// Calls the constructor for the bound at this offset in a loaded resource. 0x0059DE80, our name.
-	static void PlaceBound(datResource &resource, int offset);
 
 	bool LoadBinaryData(datBaseTokenizer &tokenizer, int version);	// our name, as is the next
 	bool LoadASCIIData(datBaseTokenizer &tokenizer, int version);
@@ -121,7 +117,6 @@ public:
 class phBoundHotdog : public phBound {
 public:
 	phBoundHotdog();                                     // 0x005CC730
-	phBoundHotdog(datResource &resource);                // 0x005CA980
 	virtual ~phBoundHotdog();
 
 	virtual void SetOffset(const Vector3 &offset);
@@ -205,7 +200,6 @@ struct phEdgeNormal {
 class phBoundPolygonal : public phBound {
 public:
 	phBoundPolygonal();                                  // 0x005B3D10
-	phBoundPolygonal(datResource &resource);             // 0x005B75C0
 
 	virtual bool IsPolygonal(int part) const { return true; }
 	virtual float GetVolume() const;
@@ -313,7 +307,6 @@ public:
 class phBoundGeometry : public phBoundPolygonal {
 public:
 	phBoundGeometry();
-	phBoundGeometry(datResource &resource);
 	virtual ~phBoundGeometry();
 
 	virtual void SetOffset(const Vector3 &offset);
@@ -365,7 +358,6 @@ public:
 class phBoundComposite : public phBound {
 public:
 	phBoundComposite(int count);
-	phBoundComposite(datResource &resource);
 	virtual ~phBoundComposite();
 
 	virtual int GetNumMaterials() const;

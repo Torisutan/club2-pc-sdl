@@ -35,7 +35,6 @@
 #include "mcgame/const.h"
 #include "mcgame/gamestate.h"
 #include "mcgame/layermgr.h"
-#include "mcgame/mcresource.h"
 #include "mcgame/memcard.h"
 #include "mcgame/movieplayer.h"
 #include "mcgame/netmgr.h"
@@ -97,7 +96,6 @@ mcGame::~mcGame()
 {
 	vehWheelPtx::DestroyClass();
 	mcCarManager::Destroy();
-	DestroyResourceLoader();
 	mcBangerManager::Destroy();
 	mcForceFieldManager::Destroy();
 	mcAudioMgr::Destroy();
@@ -128,7 +126,6 @@ void mcGame::Init()
 	mcCarManager::Create(19);
 	vehWheelPtx::ConstructClass(0);
 	PausePending = false;
-	CreateResourceLoader();
 	mcBangerManager::Create();
 	mcForceFieldManager::Create();
 	mcRaceStateDerived::Create();

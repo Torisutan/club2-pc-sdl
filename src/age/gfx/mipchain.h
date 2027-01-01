@@ -5,13 +5,11 @@
 #include "gfx/image.h"
 
 struct IDirect3DTexture9;
-struct datResource;
 
 // The pixels of a texture with its mipmaps. Several textures can use the same.
 class gfxMipChain {
 public:
 	gfxMipChain(int width, int height, gfxImage::gfxImageFormat type, int mipmaps, IDirect3DTexture9 *texture);
-	gfxMipChain(datResource &resource);
 	~gfxMipChain();
 
 	static gfxMipChain *Create(int width, int height, gfxImage::gfxImageFormat type, int mipmaps);

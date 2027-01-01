@@ -12,7 +12,6 @@ template <class Cell> class phPolytree;	// ph/polytree.h
 class phBoundTree : public phBoundGeometry {
 public:
 	phBoundTree();                                       // 0x005CD1D0
-	phBoundTree(datResource &resource);                  // 0x005CD200
 	virtual ~phBoundTree();                              // 0x005CD1F0
 
 protected:
@@ -24,7 +23,6 @@ protected:
 class phBoundOctree : public phBoundTree {
 public:
 	phBoundOctree();                                     // 0x005C0C00
-	phBoundOctree(datResource &resource);                // 0x005C3360
 	virtual ~phBoundOctree();                            // 0x005C33B0
 
 	virtual bool TestPoint(const Vector3 &point, phIntersection *intersection) const { return false; }
@@ -62,7 +60,6 @@ public:
 class phBoundQuadtree : public phBoundTree {
 public:
 	phBoundQuadtree();                                   // 0x005BE030
-	phBoundQuadtree(datResource &resource);              // 0x005C06B0
 	virtual ~phBoundQuadtree();                          // 0x005C06A0
 
 	virtual bool TestPoint(const Vector3 &point, phIntersection *intersection) const { return false; }

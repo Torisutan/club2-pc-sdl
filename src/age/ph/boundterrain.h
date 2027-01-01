@@ -17,7 +17,6 @@ struct phTerrainCellPolys {
 
 class phTerrainCell {
 public:
-	phTerrainCell(datResource &resource);
 
 	bool IsInside(const Vector3 &point) const;
 	bool IsTouched(const Vector3 &center, float radius) const;
@@ -117,7 +116,6 @@ public:
 class phBoundTerrainOctree : public phBoundGeometry {
 public:
 	phBoundTerrainOctree();                              // 0x005C3510
-	phBoundTerrainOctree(datResource &resource);         // 0x005C5490
 	virtual ~phBoundTerrainOctree();                     // 0x005C3540
 
 	virtual bool TestSegment(const phSegment *segment, phIntersection *intersection, float maxDistance) const;	// 0x005C3F10
@@ -159,7 +157,6 @@ protected:
 class phBoundTerrainOctree8 : public phBoundTerrainOctree {
 public:
 	phBoundTerrainOctree8();                             // 0x005C3490
-	phBoundTerrainOctree8(datResource &resource);        // 0x005C34B0
 };
 
 #endif

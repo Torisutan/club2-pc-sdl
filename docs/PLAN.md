@@ -84,7 +84,7 @@ Carried over from the Rayman ports:
 - [x] warnings that point at wrong drafts (uninitialised, missing return, comparison, truncation) read once with both compilers; findings recorded
 - [x] scenarios once under AddressSanitizer; findings recorded, those of the decompilation repaired (none was)
 - [x] inline assembly removed
-- [ ] the resource system removed (only a widget for developers sets `UseResources`; no `.rsc` or `.rnt` file ships)
+- [x] the resource system removed (only a widget for developers sets `UseResources`; no `.rsc` or `.rnt` file ships)
 - [ ] other unused parts removed
 - [ ] arithmetic bit-identical (decision 3)
 - [ ] a sweep that loads and runs all three cities at every time of day and weather, once under AddressSanitizer too
@@ -138,7 +138,7 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** Phase 1, the resource system.
+- **Next:** Phase 1, other unused parts (`docs/RESTORE.md`, "Unused").
 - **AddressSanitizer:** preset `asan`. Beside `mc2.exe` it needs `clang_rt.asan_dynamic-i386.dll` and a copy of `binkw32.dll` with another base (retail's lies in
   its shadow memory). `ASAN_OPTIONS=continue_on_error=1` and `COE_LOG_FILE=asan.txt` put the findings into the folder of the run. What is left is open in
   `docs/BUGS.md`. Its heap places objects elsewhere, so its drives need not equal the other builds.
@@ -155,7 +155,8 @@ Carried over from the Rayman ports:
   What it commits after that is ported the same way, by function, each finished one checked against the retail code.
 - **Linux:** the retail harness runs under Wine (`"launcher": ["wine"]` in `local.json`, with a virtual desktop) and gives the lines of Windows in all six
   scenarios, every frame. So the slow tests can run there.
-- **Retail:** `build/retail/mc2.exe` is a copy that imports `hook.dll`. The DLL holds the same two sources as our builds; the names of the engine get their
+- **Retail:** make it in a checkout of `bfbf74c`: since the resource system went, our classes lie differently from retail's, and the harness reads retail's
+  objects by our headers. The same holds for `tools/swap.py`. `build/retail/mc2.exe` is a copy that imports `hook.dll`. The DLL holds the same two sources as our builds; the names of the engine get their
   addresses from the operands of our functions that have the retail code. All six scenarios give the same lines in two runs.
 - **Races by argument:** `-nofe -level=CITY -race=NAME`. Main reads `NAME.rinf` before the archive is open, so the runner puts it into the folder of the run;
   without it every race is of type roam, in retail too. `tools/archive.py` lists the 255 races.

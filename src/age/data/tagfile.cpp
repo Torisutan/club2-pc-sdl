@@ -1,7 +1,6 @@
 #include "data/tagfile.h"
 #include "core/output.h"
 #include "data/asset.h"
-#include "data/resource.h"
 #include "data/stream.h"
 
 

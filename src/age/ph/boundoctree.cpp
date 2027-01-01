@@ -1,7 +1,6 @@
 // The file name is from the exe. The tree itself is in ph/polytree.h, names: see boundoctree.h.
 #include "ph/boundoctree.h"
 #include "core/output.h"
-#include "data/resource.h"
 #include "data/tokenizer.h"
 #include "ph/collisionprim.h"
 #include "ph/impact.h"
@@ -397,14 +396,6 @@ bool phBoundOctree::TestImpactSphere(phImpact *impact)
 	if (!NumListPolygons)
 		return false;
 	return phBoundPolygonal::TestImpactSphere(impact);
-}
-
-// 0x005C3360
-phBoundOctree::phBoundOctree(datResource &resource) : phBoundTree(resource)
-{
-	resource.Place(Octree);
-	new (Octree) phPolytree<phOctreeCell>(resource);
-	Octree->Bound = this;
 }
 
 // 0x005C3180

@@ -9,7 +9,6 @@ class gfxTexture;
 class Stream;
 class txtDrawBuffer;
 class Vector3;
-struct datResource;
 struct txtFormat;
 
 // One character of a font.
@@ -32,7 +31,6 @@ public:
 	static int MissingMode;                              // our name, what Draw does if the font lacks a character
 
 	txtFontTex();
-	txtFontTex(datResource &resource);
 	~txtFontTex();
 
 	bool Load(const char *name, bool verbose);

@@ -249,7 +249,6 @@ void mcConfig::InitRace()
 		NextRace.Unknown168 = true;
 	if (datArgParser::Get("preracesnapshotquit"))
 		NextRace.FlythroughScreenShot = true;
-	NextRace.UseResources = false;
 	if (datArgParser::Get("devmenus"))
 		NextRace.Unknown167 = true;
 	if (datArgParser::Get("nocpvs")) {
@@ -613,8 +612,8 @@ void mcRaceConfig::Print()
 	Displayf("  RaceName=%s  RaceType=%s  TeamMode=%s  WeaponMode=%s", RaceType == TYPE_HOOKMEN ? "(invalid)" : RaceName[0] ? RaceName : "(none)",
 		RaceTypeNames[RaceType], TeamModeNames[Teams], WeaponModeNames[WeaponMode]);
 	Displayf("  Traffic=%d  Peds=%d  Cops=%s  Layout=%s", AmbientDensity, PedestrianDensity, CopNames[Cops], LayoutNames[Layout]);
-	Displayf("  Props %s, Traffic %s, AI %s, Peds %s, CPVs %s, Resources %s", Unknown161 ? "on" : "off", Unknown162 ? "on" : "off",
-		Unknown163 ? "on" : "off", Unknown164 ? "on" : "off", UseCpvs ? "on" : "off", UseResources ? "on" : "off");
+	Displayf("  Props %s, Traffic %s, AI %s, Peds %s, CPVs %s", Unknown161 ? "on" : "off", Unknown162 ? "on" : "off",
+		Unknown163 ? "on" : "off", Unknown164 ? "on" : "off", UseCpvs ? "on" : "off");
 	for (int i = 0; i < NumPlayers; i++) {
 		Displayf("  Player #%d: %s  Palette: %d  Team: %s  Controller: %d  Local Controller: %d  View: %d", i + 1, CarNames[Players[i].Car],
 			Players[i].Paint, Players[i].Team == 0 ? "undecided" : Players[i].Team == 1 ? "red" : "blue", Players[i].Controller,
@@ -654,7 +653,6 @@ mcRaceConfig::mcRaceConfig()
 	Unknown159 = false;
 	Unknown15C = -1;
 	Unknown160 = false;
-	UseResources = false;
 	Unknown167 = false;
 	Unknown168 = false;
 	FlythroughScreenShot = false;

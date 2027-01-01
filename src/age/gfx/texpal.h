@@ -5,7 +5,6 @@
 #include <windows.h>
 #undef GetClassName	// it would rename the virtual functions of the classes that follow
 
-struct datResource;
 
 // The same layout as PALETTEENTRY.
 struct gfxPaletteColor {
@@ -16,7 +15,6 @@ struct gfxPaletteColor {
 class gfxTexturePalette {
 public:
 	gfxTexturePalette();
-	gfxTexturePalette(datResource &resource);
 	~gfxTexturePalette();
 
 	static gfxTexturePalette *Create(int bitsPerPixel, int colors);

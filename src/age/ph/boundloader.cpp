@@ -4,7 +4,6 @@
 #include "core/output.h"
 #include "data/asset.h"
 #include "data/hash.h"
-#include "data/resource.h"
 #include "data/stream.h"
 #include "data/string.h"
 #include "data/tokenizer.h"
@@ -16,7 +15,6 @@
 #include "ph/boundsphere.h"
 #include "ph/boundterrain.h"
 #include "ph/polygon.h"
-#include <new.h>
 #include <string.h>
 
 
@@ -165,43 +163,6 @@ void AddBound(const char *name, phBound *bound)
 	Bounds->Insert(name, bound);
 }
 
-// 0x0059DE80
-void phBound::PlaceBound(datResource &resource, int offset)
-{
-	switch (((phBound *)(resource.Data + offset))->GetType()) {
-	case SPHERE:
-		new (resource.Data + offset) phBoundSphere(resource);
-		break;
-	case HOTDOG:
-		new (resource.Data + offset) phBoundHotdog(resource);
-		break;
-	case BOX:
-		new (resource.Data + offset) phBoundBox(resource);
-		break;
-	case GEOMETRY:
-		new (resource.Data + offset) phBoundGeometry(resource);
-		break;
-	case OCTREE:
-		new (resource.Data + offset) phBoundOctree(resource);
-		break;
-	case QUADTREE:
-		new (resource.Data + offset) phBoundQuadtree(resource);
-		break;
-	case OTGRID:
-		new (resource.Data + offset) phBoundOTGrid(resource);
-		break;
-	case TERRAINOCTREE:
-		new (resource.Data + offset) phBoundTerrainOctree(resource);
-		break;
-	case TERRAINOCTREE8:
-		new (resource.Data + offset) phBoundTerrainOctree8(resource);
-		break;
-	case COMPOSITE:
-		new (resource.Data + offset) phBoundComposite(resource);
-		break;
-	}
-}
-
 // 0x0059DF50
 phBound *LoadBoundFile(const char *name)
 {
@@ -313,16 +274,6 @@ phBound *LoadBoundFile(const char *name)
 	return bound;
 }
 
-// 0x0059E540
-void PlaceBoundResource(datResource &resource)
-{
-	phPolygon::IsLoading = true;
-	phBound::PlaceBound(resource, 0);
-	phPolygon::IsLoading = false;
-}
-
-static datResourceType BoundType(MAKE_MAGIC('B', 'N', 'D', '0'), PlaceBoundResource);
-
 // 0x0059E560
 phBound *LoadBound(const char *name)
 {
@@ -330,10 +281,7 @@ phBound *LoadBound(const char *name)
 	phBound *found;
 	if (Bounds && FindBound(name, &found))
 		return found;
-	phBound *bound = (phBound *)FUN_00614ef0(name, MAKE_MAGIC('B', 'N', 'D', '0'));
-	if (bound)
-		return bound;
-	bound = LoadBoundFile(name);
+	phBound *bound = LoadBoundFile(name);
 	if (Bounds && bound)
 		AddBound(name, bound);
 	return bound;

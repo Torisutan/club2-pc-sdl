@@ -4,18 +4,11 @@
 #include "core/output.h"
 #include "data/asset.h"
 #include "data/hash.h"
-#include "data/resource.h"
 #include "data/stream.h"
 #include "data/tokenizer.h"
-#include <new.h>
 #include <stdio.h>
 #include <string.h>
 
-
-
-static void PlaceSkeletonData(datResource &resource);
-
-static datResourceType SkeletonDataType(MAKE_MAGIC('S', 'K', 'E', '0'), PlaceSkeletonData);
 
 HashTable crSkeletonData::Table(101, false, 32, true, false);
 
@@ -161,20 +154,6 @@ bool crSkeletonData::Load(Stream *stream, const char *name)
 	return loaded;
 }
 
-// 0x005DED30
-crSkeletonData::crSkeletonData(datResource &resource)
-{
-	resource.Place(Bones);
-	for (int i = 0; i < BoneCount; i++)
-		new (&Bones[i]) crBoneData(resource);
-}
-
-// 0x005DED80
-static void PlaceSkeletonData(datResource &resource)
-{
-	new (resource.Data) crSkeletonData(resource);
-}
-
 // 0x005DEDA0
 bool crSkeletonData::Load(const char *dir, const char *name)
 {
@@ -189,10 +168,7 @@ bool crSkeletonData::Load(const char *dir, const char *name)
 // 0x005DEDF0
 crSkeletonData *crSkeletonData::Create(const char *dir, const char *name)
 {
-	crSkeletonData *data = (crSkeletonData *)FUN_00614ef0(name, MAKE_MAGIC('S', 'K', 'E', '0'));
-	if (data)
-		return data;
-	data = (crSkeletonData *)Table.Access(name);
+	crSkeletonData *data = (crSkeletonData *)Table.Access(name);
 	if (!data) {
 		data = NEW crSkeletonData;
 		data->Load(dir, name);

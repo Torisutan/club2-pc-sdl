@@ -8,7 +8,6 @@
 #include "gfx/shader.h"
 #include "gfx/texture.h"
 #include "data/random.h"
-#include "data/resource.h"
 #include "data/string.h"
 #include "mcgame/mcdata.h"
 #include "model/getpivot.h"
@@ -562,14 +561,10 @@ void mcCarModelType::LoadPaints(gfxModel *model, int)
 	gfxShader **shaders = model->Shaders;
 	for (int i = 0; i < model->ShaderCount; i++) {
 		gfxTexture *texture = shaders[i]->Texture0;
-		bool palettized = false;
 		if (!texture)
 			continue;
-		int magic;
-		const char *name;
-		if (CurrentRace.UseResources && (name = FUN_00615130(texture, &magic)) != 0)
-			palettized = true;
-		else if ((name = texture->Name) == 0)
+		const char *name = texture->Name;
+		if (!name)
 			continue;
 
 		char buffer[64];
@@ -593,14 +588,7 @@ void mcCarModelType::LoadPaints(gfxModel *model, int)
 		for (paint = 0; paint < MaxPaints; paint++) {
 			char paintName[256];
 			sprintf(paintName, "%s-%c", buffer, 'a' + paint);
-			if (palettized) {
-				if (FUN_00614ef0(paintName, MAKE_MAGIC('P', 'A', 'L', '0')))
-					PaintTextures[NumPaintTextures][paint] = gfxLoadPalettizedTexture(paintName, true, true);
-				else
-					PaintTextures[NumPaintTextures][paint] = 0;
-			} else {
-				PaintTextures[NumPaintTextures][paint] = gfxGetTexture(paintName, true, true);
-			}
+			PaintTextures[NumPaintTextures][paint] = gfxGetTexture(paintName, true, true);
 			if (!PaintTextures[NumPaintTextures][paint])
 				break;
 			PaintTextures[NumPaintTextures][paint]->Unknown00 = NumPaintTextures + 1;

@@ -61,7 +61,7 @@ public:
 	virtual int Virtual14() { return 1; }
 	virtual void Reset();
 
-	bool Init(int index, const char *name, const mcRaceOpponent *data, int paint, bool useResources);
+	bool Init(int index, const char *name, const mcRaceOpponent *data, int paint);
 	void Update();
 	void UpdateBeforeStart();
 	void Respawn();                                      // with a repaired car

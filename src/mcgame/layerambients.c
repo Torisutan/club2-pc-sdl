@@ -4,7 +4,6 @@
 #include "core/output.h"
 #include "data/args.h"
 #include "data/memory.h"
-#include "data/resource.h"
 #include "gfx/model.h"
 #include "gfx/texture.h"
 #include "mcai/ambienttraffic.h"
@@ -15,7 +14,6 @@
 #include "mcbanger/forcefield.h"
 #include "mceffects/glass.h"
 #include "mcgame/mcdata.h"
-#include "mcgame/mcresource.h"
 #include "mcped/pedmgr.h"
 #include "model/getpivot.h"
 #include "ph/archmgr.h"
@@ -28,8 +26,6 @@ mcLayerAmbients::mcLayerAmbients()
 {
 	Texture = 0;
 	Bank = 0;
-	Resources = 0;
-	ResourceNames = 0;
 }
 
 // 0x0040A4F0
@@ -46,24 +42,6 @@ mcLayerAmbients::~mcLayerAmbients()
 // 0x0040A510
 void mcLayerAmbients::Load()
 {
-	if (CurrentRace.UseResources && !datArgParser::Get("tunelights") && !datArgParser::Get("noambientresources")) {
-		char path[256];
-		formatf(path, sizeof(path), "%s\\%s\\ambients_%s", "resource_x", CityNames[CurrentRace.City], TimeOfDayNames[CurrentRace.TimeOfDay]);
-		LogResourceForShiplist(path);
-		formatf(path, sizeof(path), "%s\\%s\\ambients_%s_notraffic", "resource_x", CityNames[CurrentRace.City], TimeOfDayNames[CurrentRace.TimeOfDay]);
-		LogResourceForShiplist(path);
-		formatf(path, sizeof(path), "%s\\%s\\ambients_%s_nopeds", "resource_x", CityNames[CurrentRace.City], TimeOfDayNames[CurrentRace.TimeOfDay]);
-		LogResourceForShiplist(path);
-		formatf(path, sizeof(path), "%s\\%s\\ambients_%s_notraffic_nopeds", "resource_x", CityNames[CurrentRace.City], TimeOfDayNames[CurrentRace.TimeOfDay]);
-		LogResourceForShiplist(path);
-
-		// Only a network game may be without traffic or pedestrians.
-		formatf(path, sizeof(path), "%s\\%s\\ambients_%s%s%s", "resource_x", CityNames[CurrentRace.City], TimeOfDayNames[CurrentRace.TimeOfDay],
-			CurrentRace.Unknown159 && !CurrentRace.Unknown162 ? "_notraffic" : "", CurrentRace.Unknown159 && !CurrentRace.Unknown164 ? "_nopeds" : "");
-		Resources = GetResourceLoader()->FUN_00614fc0(path, 2);
-		ResourceNames = FUN_006150a0(path, Resources);
-	}
-
 	RAGDOLLMGR->InitTypes(5);
 	RAGDOLLMGR->Init(12, 1, 0, 0, 10, 9);
 	Texture = gfxGetTexture("fx_smoke_particle", true, false);
@@ -108,14 +86,6 @@ void mcLayerAmbients::Unload()
 	mcTrainManager::Destroy();
 	aiAmbientCollider::ClearFree();
 	phArchetypeMgr::GetInstance()->RemoveUnused(false);
-	if (ResourceNames) {
-		ResourceNames->FUN_00614d90();
-		ResourceNames = 0;
-	}
-	if (Resources) {
-		FreeAligned(Resources);
-		Resources = 0;
-	}
 	if (Bank)
 		BANKMGR->Unload(Bank->GetName());
 	Bank = 0;

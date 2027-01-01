@@ -8,7 +8,6 @@
 #include "data/asset.h"
 #include "data/memory.h"
 #include "data/replay.h"
-#include "data/resource.h"
 #include "data/stream.h"
 #include "data/tokenizer.h"
 #include "fx/ptx.h"
@@ -26,7 +25,6 @@
 #include "mceffects/mceffects.h"
 #include "mceffects/swptx.h"
 #include "mcgame/mcdata.h"
-#include "mcgame/mcresource.h"
 #include "mcgame/options.h"
 #include "mclevel/cullable.h"
 #include "mclevel/level.h"
@@ -48,9 +46,6 @@
 // 0x0040AEA0
 mcLayerCity::mcLayerCity()
 {
-	Resources = 0;
-	TextureResources = 0;
-	TextureNames = 0;
 	PhysLevel = 0;
 	Simulator = 0;
 	Ground = 0;
@@ -83,23 +78,6 @@ void mcLayerCity::LoadOctreeLimits(int &maxVerts, int &maxPolys, int &maxEdges)
 	tokenizer.MatchToken("maxOtVerts:");
 	maxVerts = tokenizer.GetInt();
 	stream->Close();
-}
-
-// 0x0040AFD0
-void mcLayerCity::Reload()
-{
-	if (CurrentRace.UseResources && TextureResources) {
-		char path[256];
-		formatf(path, sizeof(path), "%s/%s/textures_%s_%s", "resource_x", CurrentRace.GetCityName(), TimeOfDayNames[Options.TimeOfDay], CurrentRace.GetWeatherName());
-		GetResourceLoader()->Reload(TextureResources, path, 3);
-
-		// Only so that the reads are the same as in Load.
-		Stream *stream = ASSETP->Open(path, "rnt", false, true);
-		if (stream)
-			stream->Close();
-		else
-			Warningf("mcLayerCity::Reload -- dummy nametable open didn't work right?");
-	}
 }
 
 // 0x0040B0B0
@@ -162,7 +140,6 @@ void mcLayerCity::InitPhys()
 void mcLayerCity::Load()
 {
 	datDisplayUsed("first");
-	datResourceNames *names = 0;
 	int maxVerts = 0;
 	int maxPolys = 0;
 	int maxEdges = 0;
@@ -172,20 +149,6 @@ void mcLayerCity::Load()
 	lvlMaterialMgr::CreateInstance(100);
 
 	char path[256];
-	if (CurrentRace.UseResources) {
-		formatf(path, sizeof(path), "%s/%s/textures_%s_%s", "resource_x", CurrentRace.GetCityName(), TimeOfDayNames[Options.TimeOfDay], CurrentRace.GetWeatherName());
-		TextureResources = GetResourceLoader()->FUN_00614fc0(path, RESOURCE_CITY);
-		formatf(path, sizeof(path), "%s/%s/textures_original", "resource_x", CurrentRace.GetCityName());
-		if (!TextureResources)
-			TextureResources = GetResourceLoader()->FUN_00614fc0(path, RESOURCE_CITY);
-		TextureNames = FUN_006150a0(path, TextureResources);
-		datDisplayUsed("third");
-		formatf(path, sizeof(path), "%s/%s/%s", "resource_x", CurrentRace.GetCityName(), CurrentRace.GetCityName());
-		Resources = GetResourceLoader()->FUN_00614fc0(path, RESOURCE_CITY2);
-		names = FUN_006150a0(path, Resources);
-		datDisplayUsed("fourth");
-	}
-
 	coreFileMethods *methods = CurrentFileMethods;
 	if (methods == zipFile::GetMethods()) {
 		const char *root = 0;
@@ -241,8 +204,6 @@ void mcLayerCity::Load()
 	RAILNETWORK->Load(CurrentRace.GetCityName(), true, traffic);
 	LoadPickups();
 
-	if (names)
-		names->FUN_00614d90();
 	gfxPruneTextures();
 	gfxPruneModels();
 
@@ -292,21 +253,9 @@ void mcLayerCity::Unload()
 	delete LEVEL;
 	DestroyNeonGlow();
 
-	if (TextureNames) {
-		TextureNames->FUN_00614d90();
-		TextureNames = 0;
-	}
-	if (TextureResources) {
-		FreeAligned(TextureResources);
-		TextureResources = 0;
-	}
 	if (TextureArchive) {
 		delete TextureArchive;
 		TextureArchive = 0;
-	}
-	if (Resources) {
-		FreeAligned(Resources);
-		Resources = 0;
 	}
 
 	char bank[256];

@@ -34,8 +34,6 @@ public:
 	unsigned short GetEdge(int side) const { return Edges[side]; }	// our name, not inlined at 0x0059C750
 	unsigned short GetMaterial() const { return Material; }	// our name, not inlined at 0x005AEB90
 
-	static bool IsLoading;               // our name
-
 	Vector3 Normal;                      // +0x00
 	union {
 		float Area;                      // +0x0C

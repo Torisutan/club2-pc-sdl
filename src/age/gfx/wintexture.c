@@ -5,19 +5,12 @@
 #include "gfx/texpal.h"
 #include "core/new.h"
 #include "data/hash.h"
-#include "data/resource.h"
 #include "data/string.h"
 #include "vector/mathutil.h"
-#include <new.h>
-
 
 
 extern int CurrentHeap;
 extern HashTable TexHash;
-
-static void PlaceTexture(datResource &resource);
-
-static datResourceType TextureType(MAKE_MAGIC('T', 'E', 'X', '0'), PlaceTexture);
 
 // Textures with mipmaps are drawn with them. Our name.
 bool gfxUseMipmaps = true;								// 0x006754FC
@@ -37,18 +30,6 @@ gfxTexture::gfxTexture(gfxMipChain *mipChain)
 	Unknown00 = 0;
 	sm_First = this;
 }
-
-// 0x005F9EF0
-gfxTexture::gfxTexture(datResource &resource)
-{
-	Name = 0;
-	RefCount = 1000000000;                               // never freed
-	Next = 0;
-	MipChain = (gfxMipChain *)resource.Translate((int)MipChain, MAKE_MAGIC('M', 'I', 'P', '0'));
-	if (Palette)
-		Palette = (gfxTexturePalette *)resource.Translate((int)Palette, MAKE_MAGIC('P', 'A', 'L', '0'));
-}
-
 
 // 0x005F9FA0
 gfxTexture *gfxTexture::CreateFromMipChain(gfxMipChain *mipChain, gfxTexturePalette *palette)
@@ -92,12 +73,6 @@ void gfxTexture::SetName(const char *name)
 {
 	delete[] Name;
 	Name = StringDuplicate(name, __FILE__, __LINE__);
-}
-
-// 0x005FA090
-static void PlaceTexture(datResource &resource)
-{
-	new (resource.Data) gfxTexture(resource);
 }
 
 // 0x005FA0B0

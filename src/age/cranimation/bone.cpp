@@ -1,7 +1,6 @@
 // The code sits after skeldata.cpp in the exe. The file name is ours.
 #include "cranimation/bone.h"
 #include "core/output.h"
-#include "data/resource.h"
 #include "data/tokenizer.h"
 #include <string.h>
 
@@ -160,12 +159,4 @@ bool crBoneData::Load_v101(datBaseTokenizer &tokenizer, crBoneData *&next, int &
 	if (Dofs == DOF_ROTATE)
 		Dofs = DOF_ROTATE | DOF_UNLIMITED;
 	return true;
-}
-
-// 0x005DF4E0
-crBoneData::crBoneData(datResource &resource)
-{
-	resource.Place(Next);
-	resource.Place(Child);
-	resource.Place(Parent);
 }

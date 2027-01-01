@@ -3,7 +3,6 @@
 #include "core/output.h"
 #include "data/asset.h"
 #include "data/hash.h"
-#include "data/resource.h"
 #include "data/stream.h"
 #include "vector/matrix34.h"
 #include <string.h>
@@ -18,12 +17,6 @@ bool GetPivot(const char *dir, Matrix34 &pivot, const char *baseName, const char
 {
 	char name[64];
 	formatf(name, sizeof(name), "%s_%s", baseName, pivotName);
-
-	Matrix34 *resource = (Matrix34 *)FUN_00614ef0(name, MAKE_MAGIC('P', 'I', 'V', '0'));
-	if (resource) {
-		pivot.Set(*resource);
-		return true;
-	}
 
 	const void *data;
 	if (PivotHash.Access(name, &data) == true) {
@@ -57,8 +50,6 @@ bool PivotExists(const char *dir, const char *baseName, const char *pivotName)
 	const void *data = 0;
 	if (PivotHash.Access(name, &data) == true)
 		return data != 0;
-	if (FUN_00614ef0(name, MAKE_MAGIC('P', 'I', 'V', '0')))
-		return true;
 	if (ASSETP->Exists(dir, name, "mtx"))
 		return true;
 	PivotHash.Insert(name, 0);

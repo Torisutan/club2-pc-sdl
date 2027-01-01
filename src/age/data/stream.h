@@ -1,6 +1,9 @@
 #ifndef DATA_STREAM_H
 #define DATA_STREAM_H
 
+// The first four bytes of many files.
+#define MAKE_MAGIC(a, b, c, d) ((a) | (b) << 8 | (c) << 16 | (d) << 24)
+
 struct coreFileMethods;
 
 // Member names: Stream in OpenMM2, code/midtown2/stream/stream.h (GPL-3.0). The inline functions have our names.

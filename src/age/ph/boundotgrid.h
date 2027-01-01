@@ -12,7 +12,6 @@ public:
 	enum { GRID = 11 };
 
 	phBoundOTGrid();
-	phBoundOTGrid(datResource &resource);
 	virtual ~phBoundOTGrid();
 
 	virtual phMaterial *GetMaterialByIndex(int index) const;

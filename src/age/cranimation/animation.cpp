@@ -5,20 +5,14 @@
 #include "core/output.h"
 #include "data/asset.h"
 #include "data/hash.h"
-#include "data/resource.h"
 #include "data/stream.h"
 #include "data/string.h"
 #include "vector/mathutil.h"
 #include <malloc.h>
 #include <math.h>
-#include <new.h>
 
-
-
-static void PlaceAnimation(datResource &resource);
 
 float crAnimation::TranslationRange = 50.0f;
-static datResourceType AnimationType(MAKE_MAGIC('A', 'N', 'I', '0'), PlaceAnimation);
 
 HashTable crAnimation::Table(101);
 HashTable crAnimation::SharedTable(101);
@@ -205,27 +199,9 @@ bool crAnimation::Load(const char *dir, const char *name, bool binary)
 	return true;
 }
 
-// 0x005DD1B0
-crAnimation::crAnimation(datResource &resource)
-{
-	resource.Place(Frames);
-	for (int i = 0; i < FrameCount; i++)
-		new (&Frames[i]) crAnimFrame(resource);
-}
-
-// 0x005DD1F0
-static void PlaceAnimation(datResource &resource)
-{
-	new (resource.Data) crAnimation(resource);
-}
-
 // 0x005DD210
 crAnimation *crAnimation::Create(const char *dir, const char *name, bool binary)
 {
-	crAnimation *resource = (crAnimation *)FUN_00614ef0(name, MAKE_MAGIC('A', 'N', 'I', '0'));
-	if (resource)
-		return resource;
-
 	crAnimation *animation = (crAnimation *)Table.Access(name);
 	if (!animation) {
 		animation = NEW crAnimation;

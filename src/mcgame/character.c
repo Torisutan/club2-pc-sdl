@@ -9,7 +9,6 @@
 #include "cranimation/ragdolltype.h"
 #include "cranimation/skeldata.h"
 #include "cranimation/skeleton.h"
-#include "data/resource.h"
 #include "data/string.h"
 #include "gfx/model.h"
 #include "gfx/pipeline.h"
@@ -277,7 +276,6 @@ void mcRider::LoadPaints(gfxModel *model, const char *name, bool isPlayer)
 	PlayerTexture = gfxGetTexture(playerName, true, false);
 	for (int i = 0; i < model->ShaderCount; i++) {
 		gfxTexture *texture = shaders[i]->Texture0;
-		bool palettized = false;
 		if (!texture)
 			continue;
 		OwnTexture = texture;
@@ -287,11 +285,8 @@ void mcRider::LoadPaints(gfxModel *model, const char *name, bool isPlayer)
 		}
 		if (!texture)
 			continue;
-		int magic;
-		const char *textureName;
-		if (CurrentRace.UseResources && (textureName = FUN_00615130(texture, &magic)) != 0)
-			palettized = true;
-		else if ((textureName = texture->Name) == 0)
+		const char *textureName = texture->Name;
+		if (!textureName)
 			continue;
 
 		char buffer[64];
@@ -303,14 +298,7 @@ void mcRider::LoadPaints(gfxModel *model, const char *name, bool isPlayer)
 		for (paint = 0; paint < MaxPaints; paint++) {
 			char paintName[256];
 			formatf(paintName, sizeof(paintName), "%s-%c", buffer, 'a' + paint);
-			if (palettized) {
-				if (FUN_00614ef0(paintName, MAKE_MAGIC('P', 'A', 'L', '0')))
-					Paints[paint] = gfxLoadPalettizedTexture(paintName, true, true);
-				else
-					Paints[paint] = 0;
-			} else {
-				Paints[paint] = gfxGetTexture(paintName, true, true);
-			}
+			Paints[paint] = gfxGetTexture(paintName, true, true);
 			if (!Paints[paint])
 				break;
 			Paints[paint]->Unknown00 = 1;

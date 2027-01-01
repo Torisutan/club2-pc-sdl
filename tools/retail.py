@@ -3,7 +3,7 @@
     python -I tools/retail.py
 
 The DLL holds the sources of the harness as they are in the program. What they use of the engine gets its retail address from the objects of the VC7
-build (tools/vc7.py first): where a function of ours has the code of the retail program, its operands there are the addresses of what it names.
+build (tools/vc7.py first; in a checkout of bfbf74c, the harness needs classes that lie as retail's): where a function of ours has the code of the retail program, its operands there are the addresses of what it names.
 """
 import collections, pathlib, re, struct, sys
 

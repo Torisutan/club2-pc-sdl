@@ -179,7 +179,6 @@ void mcFEHub::SetDevOptions()
 	NextRace.Unknown162 = widgets->DevTraffic->GetInteger() != 0;
 	NextRace.Unknown163 = widgets->DevAI->GetInteger() != 0;
 	NextRace.UseCpvs = widgets->DevCPVs->GetInteger() != 0;
-	NextRace.UseResources = widgets->DevResources->GetInteger() != 0;
 	NextRace.Unknown167 = widgets->DevMenus->GetInteger() != 0;
 	DevPeds = widgets->DevPeds->GetInteger() != 0;
 	DevProps = widgets->DevProps->GetInteger() != 0;
@@ -462,7 +461,6 @@ void mcFEHub::CreateVariables()
 	widgets->DevTraffic = NEW uiVariable(mcFeNames::DevTrafficVar, 1, 0);
 	widgets->DevAI = NEW uiVariable(mcFeNames::DevAIVar, 1, 0);
 	widgets->DevCPVs = NEW uiVariable(mcFeNames::DevCPVsVar, 1, 0);
-	widgets->DevResources = NEW uiVariable(mcFeNames::DevResourcesVar, 1, 0);
 	widgets->DevMenus = NEW uiVariable(mcFeNames::DevMenusVar, 1, 0);
 }
 // 0x0041C630
@@ -620,7 +618,6 @@ void mcFEHub::WriteSettings()
 	widgets->DevTraffic->SetInteger(DevTraffic);
 	widgets->DevAI->SetInteger(DevAI);
 	widgets->DevCPVs->SetInteger(DevCpvs);
-	widgets->DevResources->SetInteger(NextRace.UseResources);
 	widgets->DevMenus->SetInteger(NextRace.Unknown167);
 }
 
@@ -1662,7 +1659,6 @@ void mcFEHub::Update()
 {
 	mcFEHubWidgets *widgets = Widgets;
 	StartChange();
-	widgets->AsyncIo->Update();
 	mcFeInternet::Update();
 	Base->Update();
 	int current = Screens.back();

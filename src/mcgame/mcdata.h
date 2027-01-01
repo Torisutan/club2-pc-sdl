@@ -125,7 +125,6 @@ public:
 	bool Unknown163;                                     // +0x163
 	bool Unknown164;                                     // +0x164
 	bool UseCpvs;                                        // +0x165
-	bool UseResources;                                   // +0x166
 	bool Unknown167;                                     // +0x167, more items in the pause menu, for tests
 	bool Unknown168;                                     // +0x168
 	bool FlythroughScreenShot;                           // +0x169, takes one of the start of the race and quits, a guess

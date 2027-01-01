@@ -1,13 +1,11 @@
 // Names: see boundotgrid.h.
 #include "ph/boundotgrid.h"
 #include "core/new.h"
-#include "data/resource.h"
 #include "data/tokenizer.h"
 #include "ph/impact.h"
 #include "ph/intersection.h"
 #include "vector/mathutil.h"
 #include <float.h>
-#include <new.h>
 #include <malloc.h>
 #include <string.h>
 
@@ -550,12 +548,4 @@ bool phBoundOTGrid::SaveBinary_v110(datBaseTokenizer &tokenizer)
 		}
 	}
 	return true;
-}
-
-// 0x005A5BA0
-phBoundOTGrid::phBoundOTGrid(datResource &resource) : phBound(resource)
-{
-	resource.Place(Octrees);
-	for (int i = 0; i < Width * Depth; i++)
-		new (&Octrees[i]) phBoundOctree(resource);
 }

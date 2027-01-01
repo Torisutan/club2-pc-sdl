@@ -1,6 +1,5 @@
 // The file name is in the style of the others. Names: see boundsphere.h and bound.h.
 #include "ph/boundsphere.h"
-#include "data/resource.h"
 #include "data/tokenizer.h"
 #include "ph/impact.h"
 #include "ph/intersection.h"
@@ -43,12 +42,6 @@ void phBoundSphere::SetMaterial(phMaterial *material)
 phMaterial *phBoundSphere::GetMaterial(int index, int part) const
 {
 	return Material;
-}
-
-// 0x005A0F60
-phBoundSphere::phBoundSphere(datResource &resource) : phBound(resource)
-{
-	Material = (phMaterial *)resource.Translate((int)Material, MAKE_MAGIC('P', 'M', 'T', '0'));
 }
 
 // 0x005A0FD0

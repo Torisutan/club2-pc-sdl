@@ -5,7 +5,6 @@
 #include "vector/matrix34.h"
 
 class datBaseTokenizer;
-struct datResource;
 
 struct crBone {
 	crBone();
@@ -47,7 +46,6 @@ enum {
 class crBoneData {
 public:
 	crBoneData();
-	crBoneData(datResource &resource);
 
 	void AddChild(crBoneData *child);
 

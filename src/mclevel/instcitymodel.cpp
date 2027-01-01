@@ -4,7 +4,6 @@
 #include "core/output.h"
 #include "data/args.h"
 #include "data/asset.h"
-#include "data/resource.h"
 #include "data/stream.h"
 #include "data/string.h"
 #include "data/tokenizer.h"
@@ -210,10 +209,6 @@ mcInstCityModelType::~mcInstCityModelType()
 // 0x005273A0
 void mcInstCityModelType::Load(const char *folder, const char *name, const char *extension)
 {
-	if (CurrentRace.UseResources) {
-		Data = (mcCityModelData *)FUN_00614ef0(name, MAKE_MAGIC('C', 'M', 'I', '0'));
-		return;
-	}
 	int modelHeap = gfxModelHeap;
 	int imageHeap = gfxImageHeap;
 	gfxModelHeap = 9;
@@ -336,11 +331,9 @@ const Vector3 &mcInstCityModel::GetCenter()
 bool mcInstCityModel::Init(const char *city, const char *name, const char *owner, const char *extension)
 {
 	Unlink();
-	if (!CurrentRace.UseResources) {
-		char cpvName[256];
-		formatf(cpvName, sizeof(cpvName), "%s_%s%s", owner, name, extension);
-		CpvName = StringDuplicate(cpvName, __FILE__, __LINE__);
-	}
+	char cpvName[256];
+	formatf(cpvName, sizeof(cpvName), "%s_%s%s", owner, name, extension);
+	CpvName = StringDuplicate(cpvName, __FILE__, __LINE__);
 	int underscores = 0;
 	LoadingAlpha = false;
 	int i = 0;

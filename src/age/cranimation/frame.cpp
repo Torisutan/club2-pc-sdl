@@ -4,7 +4,6 @@
 #include "cranimation/skeleton.h"
 #include "cranimation/skeldata.h"
 #include "core/new.h"
-#include "data/resource.h"
 #include <math.h>
 #include <stdlib.h>
 
@@ -192,12 +191,6 @@ crTempAnimFrame::crTempAnimFrame(int count, short *values)
 crTempAnimFrame::~crTempAnimFrame()
 {
 	Values = 0;
-}
-
-// 0x005DDFA0
-crAnimFrame::crAnimFrame(datResource &resource)
-{
-	resource.Place(Values);
 }
 
 // 0x005DDFC0

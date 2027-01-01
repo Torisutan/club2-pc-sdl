@@ -7,8 +7,6 @@
 #include "vector/vector2.h"
 #include "vector/vector4.h"
 
-class datResourceHeader;
-class datResourceNames;
 class mcCar;
 
 // Someone who drives a car in the race: a player or an opponent.
@@ -35,8 +33,6 @@ public:
 	Vector4 StartPosition;                               // +0x14, w is the heading
 	int Team;                                            // +0x24, 1 or 2
 	int Unknown28;                                       // +0x28
-	datResourceHeader *Resources;                        // +0x2C, a resource file with the car
-	datResourceNames *ResourceNames;                     // +0x30
 };
 
 // Everyone who drives in the race: the players and the opponents.

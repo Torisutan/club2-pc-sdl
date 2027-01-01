@@ -12,8 +12,3 @@ phBoundTree::phBoundTree()
 phBoundTree::~phBoundTree()
 {
 }
-
-// 0x005CD200
-phBoundTree::phBoundTree(datResource &resource) : phBoundGeometry(resource)
-{
-}

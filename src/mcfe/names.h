@@ -102,7 +102,6 @@ namespace mcFeNames {
 	extern const char *DevTrafficVar;    // 0x006624F8
 	extern const char *DevAIVar;         // 0x006624FC
 	extern const char *DevCPVsVar;       // 0x00662500
-	extern const char *DevResourcesVar;  // 0x00662504
 	extern const char *DevMenusVar;      // 0x00662508
 
 	extern const int VolumeSteps;        // 0x00630F64, 10: how far the sliders for the volumes go

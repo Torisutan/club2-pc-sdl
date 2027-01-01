@@ -8,7 +8,6 @@
 #include "core/output.h"
 #include "data/asset.h"
 #include "data/hash.h"
-#include "data/resource.h"
 #include "data/stream.h"
 #include "data/string.h"
 #include <string.h>
@@ -70,10 +69,6 @@ gfxTexture *gfxLoadPalettizedTexture(const char *name, bool mipmaps, bool quiet)
 gfxTexture *gfxGetTexture(const char *name, bool mipmaps, bool quiet)
 {
 	gfxTexture *texture = 0;
-	texture = (gfxTexture *)FUN_00614ef0(name, MAKE_MAGIC('T', 'E', 'X', '0'));
-	if (texture)
-		return texture;
-
 	int heap = CurrentHeap;
 	CurrentHeap = gfxImageHeap;
 	char file[128];
@@ -126,39 +121,35 @@ void gfxReleaseTexture(gfxTexture *texture)
 // 0x005EEED0
 gfxTexture *gfxLoadPalettizedTexture(const char *name, bool mipmaps, bool quiet)
 {
-	Stream *stream = 0;
 	unsigned char version = 0;
 	unsigned short count = 0;
-	gfxTexturePalette *palette = (gfxTexturePalette *)FUN_00614ef0(name, MAKE_MAGIC('P', 'A', 'L', '0'));
-	if (!palette) {
-		stream = ASSETP->Open(TextureFolder, name, "pal", quiet, true);
-		if (!stream)
-			return 0;
-		int magic;
-		stream->Read(&magic, 4);
-		if (magic != MAKE_MAGIC('R', 'I', 'F', 'F')) {
-			Errorf("%s - not a RIFF PAL file", name);
-			stream->Close();
-			return 0;
-		}
-		stream->Read(&magic, 4);
-		stream->Read(&magic, 4);
-		if (magic != MAKE_MAGIC('P', 'A', 'L', ' ')) {
-			Errorf("%s - not a PAL file (form not PAL)", name);
-			stream->Close();
-			return 0;
-		}
-		stream->Read(&magic, 4);
-		if (magic != MAKE_MAGIC('d', 'a', 't', 'a')) {
-			Errorf("%s - not a PAL file (no data chunk)", name);
-			stream->Close();
-			return 0;
-		}
-		stream->ReadInt(&magic, 1);
-		stream->Read(&version, 1);
-		stream->Read(&version, 1);
-		stream->Read(&count, 2);
+	Stream *stream = ASSETP->Open(TextureFolder, name, "pal", quiet, true);
+	if (!stream)
+		return 0;
+	int magic;
+	stream->Read(&magic, 4);
+	if (magic != MAKE_MAGIC('R', 'I', 'F', 'F')) {
+		Errorf("%s - not a RIFF PAL file", name);
+		stream->Close();
+		return 0;
 	}
+	stream->Read(&magic, 4);
+	stream->Read(&magic, 4);
+	if (magic != MAKE_MAGIC('P', 'A', 'L', ' ')) {
+		Errorf("%s - not a PAL file (form not PAL)", name);
+		stream->Close();
+		return 0;
+	}
+	stream->Read(&magic, 4);
+	if (magic != MAKE_MAGIC('d', 'a', 't', 'a')) {
+		Errorf("%s - not a PAL file (no data chunk)", name);
+		stream->Close();
+		return 0;
+	}
+	stream->ReadInt(&magic, 1);
+	stream->Read(&version, 1);
+	stream->Read(&version, 1);
+	stream->Read(&count, 2);
 
 	char base[256];
 	strcpy(base, name);
@@ -174,22 +165,20 @@ gfxTexture *gfxLoadPalettizedTexture(const char *name, bool mipmaps, bool quiet)
 	gfxTexture *texture = gfxGetTexture(base, mipmaps, quiet);
 	if (texture) {
 		if (texture->Palette) {
-			if (!palette) {
-				palette = gfxTexturePalette::Create(32, texture->Palette->Colors);
-				for (int i = 0; i < count; i++) {
-					int red = stream->GetCh();
-					int green = stream->GetCh();
-					int blue = stream->GetCh();
-					int alpha = stream->GetCh();
-					if (version == 3)
-						alpha = i || red || green || blue ? 255 : 0;
-					gfxPaletteColor color;
-					color.Red = red;
-					color.Green = green;
-					color.Blue = blue;
-					color.Alpha = alpha;
-					palette->SetColor(i, color);
-				}
+			gfxTexturePalette *palette = gfxTexturePalette::Create(32, texture->Palette->Colors);
+			for (int i = 0; i < count; i++) {
+				int red = stream->GetCh();
+				int green = stream->GetCh();
+				int blue = stream->GetCh();
+				int alpha = stream->GetCh();
+				if (version == 3)
+					alpha = i || red || green || blue ? 255 : 0;
+				gfxPaletteColor color;
+				color.Red = red;
+				color.Green = green;
+				color.Blue = blue;
+				color.Alpha = alpha;
+				palette->SetColor(i, color);
 			}
 			palette->Update();
 			gfxTexture *original = texture;
@@ -205,7 +194,6 @@ gfxTexture *gfxLoadPalettizedTexture(const char *name, bool mipmaps, bool quiet)
 	}
 	else
 		texture = 0;                                     // the exe has this assignment, and the same one in gfxGetTexture
-	if (stream)
-		stream->Close();
+	stream->Close();
 	return texture;
 }

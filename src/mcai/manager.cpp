@@ -128,7 +128,7 @@ void aiOpponentManager::Destroy()
 }
 
 // 0x004AA0A0
-void aiOpponentManager::Init(bool useResources)
+void aiOpponentManager::Init()
 {
 	Displayf("aiOpponentManager:Init");
 	if (CurrentRace.Unknown163) {
@@ -139,7 +139,7 @@ void aiOpponentManager::Init(bool useResources)
 			int numPlayers = CurrentRace.NumPlayers;
 			Opponents = NEW aiOpponent[NumOpponents];
 			for (int i = 0; i < NumOpponents; i++) {
-				Opponents[i].Init(i, CarNames[race->OpponentInfo[i].Car], &race->OpponentInfo[i], i, useResources);
+				Opponents[i].Init(i, CarNames[race->OpponentInfo[i].Car], &race->OpponentInfo[i], i);
 				Opponents[i].Unknown60 = false;
 				int team;
 				switch (NextRace.Teams) {

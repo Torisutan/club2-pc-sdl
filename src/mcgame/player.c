@@ -6,7 +6,6 @@
 #include "core/output.h"
 #include "data/args.h"
 #include "data/asset.h"
-#include "data/resource.h"
 #include "data/stream.h"
 #include "data/string.h"
 #include "fx/billboard.h"
@@ -34,7 +33,6 @@
 #include "mcgame/factory.h"
 #include "mcgame/input.h"
 #include "mcgame/mcdata.h"
-#include "mcgame/mcresource.h"
 #include "mcgame/netmgr.h"
 #include "mcgame/pausemenu.h"
 #include "mcgame/playercamera.h"
@@ -81,36 +79,6 @@ mcPlayer::mcPlayer(int index, const char *carName, int controller, bool hasView)
 	else
 		HandOfGod = 0;
 
-	bool medium = false;
-	if (CurrentRace.UseResources && !datArgParser::Get("noplayerresources")) {
-		if (!CurrentRace.Unknown159 && CurrentRace.NumViews >= 3)
-			medium = true;
-
-		// The files are only opened and closed again here.
-		char path[256];
-		Stream *stream;
-		formatf(path, sizeof(path), "%s/vehicle/%s", "resource_x", carName);
-		if (stream = ASSETP->Open(path, "rsc", false, true))
-			stream->Close();
-		if (stream = ASSETP->Open(path, "rnt", false, true))
-			stream->Close();
-		formatf(path, sizeof(path), "%s/vehicle/%s_med", "resource_x", carName);
-		if (stream = ASSETP->Open(path, "rsc", false, true))
-			stream->Close();
-		if (stream = ASSETP->Open(path, "rnt", false, true))
-			stream->Close();
-		formatf(path, sizeof(path), "%s/vehicle/%s_ai", "resource_x", carName);
-		if (stream = ASSETP->Open(path, "rsc", false, true))
-			stream->Close();
-		if (stream = ASSETP->Open(path, "rnt", false, true))
-			stream->Close();
-
-		formatf(path, sizeof(path), "%s_bound", carName);
-		formatf(path, sizeof(path), "%s/vehicle/%s%s", "resource_x", carName, medium ? "_med" : "");
-		Resources = GetResourceLoader()->FUN_00614fc0(path, RESOURCE_RACE);
-		ResourceNames = FUN_006150a0(path, Resources);
-	}
-
 	mcPlayerFactory factory(carName, 0, index, controller);
 	Car = factory.Make();
 	if (!CurrentRace.Unknown159)
@@ -119,11 +87,6 @@ mcPlayer::mcPlayer(int index, const char *carName, int controller, bool hasView)
 		Camera = NEW mcPlayerCamera(index, this, carName);
 	else
 		Camera = 0;
-
-	if (CurrentRace.UseResources && !datArgParser::Get("noplayerresources")) {
-		ResourceNames->FUN_00614d90();
-		ResourceNames = 0;
-	}
 
 	ShowPosition = false;
 	Unknown54 = true;

@@ -28,3 +28,4 @@ What the retail program does wrong by itself. Repaired only where the code or th
 | `mcPedPath` (0x00546D90, 0x00546DA0) | starts at the second node, also for a pedestrian who has only one | position and direction of the next node come from behind the array (police scenario) | open, what was meant is not clear |
 | `gfxGeometry::Create` (0x005F8F90) | models of cars ask for texture coordinates that some files do not have | the coordinates come from behind an empty array | open, until the renderer |
 | `mcVolumeGroup::SetPaused` (0x0052BE70) | takes every group of the list for an `mcVolumeGroup`, plain `sndVolumeGroup` are in it too | reads `Option` behind the object | open |
+| `mcPowerUp::DrawBolt` (0x004E0E00) | draws four bolts from an array of three points | the fourth goes to whatever lies behind the array | open |

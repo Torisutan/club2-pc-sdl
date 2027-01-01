@@ -4,7 +4,6 @@
 
 #include "gfx/image.h"
 
-struct datResource;
 class gfxMipChain;
 class gfxTexturePalette;
 
@@ -20,7 +19,6 @@ enum {
 class gfxTexture {
 public:
 	gfxTexture(gfxMipChain *mipChain);
-	gfxTexture(datResource &resource);
 	~gfxTexture();
 
 	static gfxTexture *Create(int width, int height, gfxImage::gfxImageFormat type, int mipmaps);
@@ -58,7 +56,7 @@ private:
 };
 
 gfxTexture *gfxGetTexture(const char *name, bool mipmaps, bool quiet);
-gfxTexture *gfxLoadPalettizedTexture(const char *name, bool mipmaps, bool quiet);	// 0x005EEED0, from a resource file
+gfxTexture *gfxLoadPalettizedTexture(const char *name, bool mipmaps, bool quiet);	// 0x005EEED0, with a palette file
 void gfxReleaseTexture(gfxTexture *texture);
 
 // A texture to draw on. The flags choose the format. The last parameter is not used. Our names.

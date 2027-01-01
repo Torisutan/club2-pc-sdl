@@ -102,12 +102,6 @@ void mcLayer::Unload()
 	}
 }
 
-// 0x00409210
-void mcLayer::Reload()
-{
-	Errorf("mcLayer::Reload() - not implemented");
-}
-
 // 0x00409220
 void mcLayer::DisplayLoadingText(char text)
 {
@@ -151,21 +145,6 @@ void mcLayer::DisplayLoadingText(char text)
 	FUN_005c3560();
 	txtFreeFontTex(font);
 	STRINGTABLE.Kill();
-}
-
-// 0x00409460
-void mcLayer::LogResourceForShiplist(const char *name)
-{
-	Stream *stream = ASSETP->Open(name, "rsc", false, true);
-	if (!stream)
-		Warningf("mcLayer::LogResourceForShiplist(%s.rsc) failed", name);
-	else
-		stream->Close();
-	stream = ASSETP->Open(name, "rnt", false, true);
-	if (!stream)
-		Warningf("mcLayer::LogResourceForShiplist(%s.rnt) failed", name);
-	else
-		stream->Close();
 }
 
 // 0x004094D0

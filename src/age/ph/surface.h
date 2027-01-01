@@ -11,7 +11,6 @@ public:
 	virtual ~lvlMaterialMgr();
 	virtual phMaterial *Load(datBaseTokenizer &tokenizer);
 	virtual phMaterial *Load(Stream *stream);
-	virtual void Place(datResource &resource);
 
 	lvlMaterial *Find(const char *name) const;
 

@@ -119,6 +119,5 @@ namespace mcFeNames {
 	const char *DevTrafficVar = "DevTrafficVar";                              // 0x006624F8
 	const char *DevAIVar = "DevAIVar";                                        // 0x006624FC
 	const char *DevCPVsVar = "DevCPVsVar";                                    // 0x00662500
-	const char *DevResourcesVar = "DevResourcesVar";                          // 0x00662504
 	const char *DevMenusVar = "DevMenusVar";                                  // 0x00662508
 }

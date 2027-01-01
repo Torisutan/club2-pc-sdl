@@ -4,7 +4,6 @@
 #include "core/output.h"
 #include "data/args.h"
 #include "data/asset.h"
-#include "data/resource.h"
 #include "data/stream.h"
 #include "data/string.h"
 #include "data/tokenizer.h"
@@ -145,10 +144,6 @@ const char *FUN_005261d0(int part)
 // 0x00526210
 void mcCityModelType::Load(const char *folder, const char *name, const char *extension)
 {
-	if (CurrentRace.UseResources) {
-		Data = (mcCityModelData *)FUN_00614ef0(name, MAKE_MAGIC('C', 'M', 'I', '0'));
-		return;
-	}
 	bool hasCpvs = false;
 	int geometryHeap = gfxGeometryHeap;
 	gfxGeometryHeap = 8;
@@ -377,9 +372,7 @@ void mcCityModel::AddToEnvMap()
 // 0x00526B10
 mcCityModelType::mcCityModelType()
 {
-	if (!CurrentRace.UseResources) {
-		Data = NEW mcCityModelData;
-	}
+	Data = NEW mcCityModelData;
 	Manager = mcCityModelManager::GetInstance();
 }
 
@@ -398,8 +391,7 @@ float mcCityModelType::GetRadius()
 // 0x00526BA0
 mcCityModelType::~mcCityModelType()
 {
-	if (!CurrentRace.UseResources)
-		delete Data;
+	delete Data;
 }
 
 // 0x00526BE0

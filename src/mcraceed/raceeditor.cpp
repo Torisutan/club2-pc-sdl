@@ -3382,7 +3382,6 @@ mcRaceEditorMenu::mcRaceEditorMenu()
 void mcRaceEditor::Update()
 {
 	mcRaceEditorMenu *menu = Menu;
-	menu->AsyncIo->Update();
 	switch (State) {
 	case STATE_SETTINGS:
 		if (!menu->Input->IsActive()) {

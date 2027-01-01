@@ -1,6 +1,5 @@
 // The file name is in the style of the others. Names: see boundbox.h and bound.h.
 #include "ph/boundbox.h"
-#include "data/resource.h"
 #include "data/tokenizer.h"
 #include "ph/impact.h"
 #include "ph/intersection.h"
@@ -1762,14 +1761,6 @@ phBoundBox::phBoundBox()
 		BoxPolygons[i].Material = 0;
 	}
 	Offset.Zero();
-	CalculateExtents();
-}
-
-// 0x005AD850
-phBoundBox::phBoundBox(datResource &resource) : phBoundPolygonal(resource)
-{
-	Material = (phMaterial *)resource.Translate((int)Material, MAKE_MAGIC('P', 'M', 'T', '0'));
-	Edges = EdgeVertices;
 	CalculateExtents();
 }
 

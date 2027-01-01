@@ -8,7 +8,6 @@
 class phBoundBox : public phBoundPolygonal {
 public:
 	phBoundBox();
-	phBoundBox(datResource &resource);
 	virtual ~phBoundBox();
 
 	virtual void SetOffset(const Vector3 &offset);

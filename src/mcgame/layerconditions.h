@@ -3,8 +3,6 @@
 
 #include "mcgame/layer.h"
 
-class datResourceHeader;
-class datResourceNames;
 
 // The class name is ours.
 class mcLayerConditions : public mcLayer {
@@ -17,8 +15,6 @@ public:
 	virtual const char *GetName();
 
 private:
-	datResourceHeader *Resources;                        // +0x14
-	datResourceNames *ResourceNames;                     // +0x18
 };
 
 #endif

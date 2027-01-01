@@ -1,11 +1,9 @@
 // The file name is ours, after the class in the messages of the exe.
 #include "ph/boundterrain.h"
 #include "core/output.h"
-#include "data/resource.h"
 #include "ph/impact.h"
 #include "ph/intersection.h"
 #include "ph/polygon.h"
-#include <new.h>
 #include <string.h>
 
 
@@ -20,11 +18,6 @@ static int NumSegmentTests;              // 0x006CE1FC
 phBoundTerrainOctree8::phBoundTerrainOctree8()
 {
 	Type = TERRAINOCTREE8;
-}
-
-// 0x005C34B0
-phBoundTerrainOctree8::phBoundTerrainOctree8(datResource &resource) : phBoundTerrainOctree(resource)
-{
 }
 
 // 0x005C34D0
@@ -211,13 +204,4 @@ bool phBoundTerrainOctree::TestHotdog(const Vector3 &center, const Vector3 &axis
 		}
 	}
 	return isHit;
-}
-
-// 0x005C5490
-phBoundTerrainOctree::phBoundTerrainOctree(datResource &resource) : phBoundGeometry(resource)
-{
-	resource.Place(Root);
-	resource.Place(PolyBits);
-	resource.Place(Unknown98);
-	new (Root) phTerrainCell(resource);
 }

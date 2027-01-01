@@ -4,7 +4,6 @@
 #include "core/output.h"
 #include "data/args.h"
 #include "data/memory.h"
-#include "data/resource.h"
 #include "data/shiplist.h"
 #include "gfx/model.h"
 #include "gfx/texture.h"
@@ -18,7 +17,6 @@
 #include "mcgame/checkpoint.h"
 #include "mcgame/game.h"
 #include "mcgame/mcdata.h"
-#include "mcgame/mcresource.h"
 #include "mcgame/opponenticon.h"
 #include "mcgame/pausemenu.h"
 #include "mcgame/pickupmgr.h"
@@ -48,7 +46,6 @@ static const char *RaceFontNames[NumRaceFonts] = { "criminal", "digital", "cryst
 // 0x00409F00
 mcLayerRace::mcLayerRace()
 {
-	Resources = 0;
 }
 
 // 0x00409F20
@@ -65,54 +62,6 @@ mcLayerRace::~mcLayerRace()
 // 0x00409F40
 void mcLayerRace::Load()
 {
-	datShiplist::SetSection(":RL_RESOURCES");
-	datResourceNames *names = 0;
-	if (CurrentRace.UseResources && !datArgParser::Get("noraceresources")) {
-		char path[256];
-		if (!CurrentRace.Unknown159) {
-			// Network games use the file of one race of each city.
-			const char *network = 0;
-			switch (CurrentRace.City) {
-			case mcRaceConfig::CITY_LA:
-				network = "lamauro_arcade_net";
-				break;
-			case mcRaceConfig::CITY_PARIS:
-				network = "paris_arcade_net";
-				break;
-			case mcRaceConfig::CITY_TOKYO:
-				network = "tokyoarcade_arcade_net";
-				break;
-			}
-			formatf(path, sizeof(path), "%s/%s/race/%s", "resource_x", CityNames[CurrentRace.City], network);
-			LogResourceForShiplist(path);
-
-			formatf(path, sizeof(path), "%s/%s/race/%s", "resource_x", CityNames[CurrentRace.City], CurrentRace.RaceName);
-			Resources = GetResourceLoader()->FUN_00614fc0(path, 3);
-			names = FUN_006150a0(path, Resources);
-		}
-		if (!Resources) {
-			const char *network;
-			switch (CurrentRace.City) {
-			case mcRaceConfig::CITY_LA:
-				network = "lamauro_arcade_net";
-				break;
-			case mcRaceConfig::CITY_PARIS:
-				network = "paris_arcade_net";
-				break;
-			case mcRaceConfig::CITY_TOKYO:
-				network = "tokyoarcade_arcade_net";
-				break;
-			default:
-				Warningf("No '_net' race resource file for %s", CityNames[CurrentRace.City]);
-				network = CityNames[CurrentRace.City];
-				break;
-			}
-			formatf(path, sizeof(path), "%s/%s/race/%s", "resource_x", CityNames[CurrentRace.City], network);
-			Resources = GetResourceLoader()->FUN_00614fc0(path, 3);
-			names = FUN_006150a0(path, Resources);
-		}
-	}
-
 	datShiplist::SetSection(":RL_AUDIO");
 	AUDIOMGR->LoadBanks();
 
@@ -154,7 +103,7 @@ void mcLayerRace::Load()
 
 	datShiplist::SetSection(":RL_OPPONENTS");
 	aiOpponentManager::Create();
-	OPPONENTMGR->Init(names != 0);
+	OPPONENTMGR->Init();
 
 	datShiplist::SetSection(":RL_TRAFFICLIGHTS");
 	RAILNETWORK->LoadTrafficControls();
@@ -164,8 +113,6 @@ void mcLayerRace::Load()
 
 	datShiplist::SetSection(":RL_PAUSEMENU");
 	mcPauseMenu::Create();
-	if (names)
-		names->FUN_00614d90();
 
 	datShiplist::SetSection(":RL_PLAYERMANAGER");
 	mcPlayerManager::Create();
@@ -223,9 +170,6 @@ void mcLayerRace::Unload()
 		txtFreeFontTex(Fonts[i]);
 	delete[] Fonts;
 	STRINGTABLE.Kill();
-	if (Resources)
-		FreeAligned(Resources);
-	Resources = 0;
 	FUN_005c3560();
 	AUDIOMGR->UnloadRace();
 	if (datArgParser::Get("memsummary"))

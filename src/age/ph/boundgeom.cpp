@@ -4,7 +4,6 @@
 #include "core/output.h"
 #include "data/asset.h"
 #include "data/memory.h"
-#include "data/resource.h"
 #include "data/stream.h"
 #include "data/tokenizer.h"
 #include "memory/allocator.h"
@@ -12,7 +11,6 @@
 #include "ph/polygon.h"
 #include <float.h>
 #include <malloc.h>
-#include <new.h>
 #include <string.h>
 
 
@@ -390,17 +388,6 @@ void phBoundGeometry::Init(int numVertices, int numMaterials, int numEdges, int 
 }
 
 #pragma optimize("", off)
-
-// 0x005AFF60
-phBoundGeometry::phBoundGeometry(datResource &resource) : phBoundPolygonal(resource)
-{
-	resource.Place(Materials);
-	for (int i = 0; i < GetNumMaterials(); i++)
-		Materials[i] = (phMaterial *)resource.Translate((int)Materials[i], MAKE_MAGIC('P', 'M', 'T', '0'));
-	resource.Place(EdgeNormals);
-	if (GetNumVertices() <= 0)
-		GetNumEdges();	// the result is not used: probably what is left of a test
-}
 
 // The edges of a polygon stand before its material here, but SaveBinary_v110 writes them after it.
 // 0x005B0010

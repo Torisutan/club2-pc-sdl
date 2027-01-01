@@ -128,7 +128,7 @@ int Main()
 
 	mcConfig::InitRace();
 	bool runForever = datArgParser::Get("runforever");
-	if (datArgParser::Get("shiplist") && !datArgParser::Get("noresources") && !datArgParser::Get("noraceresources") && !datArgParser::Get("archive"))
+	if (datArgParser::Get("shiplist") && !datArgParser::Get("archive"))
 		datShiplist::Init("mc2_xbox.shiplist", NEW char[0x30000], 0x30000);
 	LogOtherFiles();
 	FUN_005c3560();

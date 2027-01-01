@@ -3,14 +3,7 @@
 #include "gfx/d3d9.h"
 #include "gfx/dx9pipe.h"
 #include "core/new.h"
-#include "data/resource.h"
-#include <new.h>
 
-
-
-static void PlacePalette(datResource &resource);
-
-static datResourceType PaletteType(MAKE_MAGIC('P', 'A', 'L', '0'), PlacePalette);
 
 enum { SlotCount = 2048 };
 
@@ -63,12 +56,6 @@ gfxTexturePalette *gfxTexturePalette::Create(int bitsPerPixel, int colors)
 	return palette;
 }
 
-// 0x005FC3E0
-gfxTexturePalette::gfxTexturePalette(datResource &)
-{
-	RefCount = 30000;                                    // never freed
-}
-
 // 0x005FC3F0
 void gfxTexturePalette::SetColor(int index, gfxPaletteColor color)
 {
@@ -82,12 +69,6 @@ void gfxTexturePalette::SetColor(int index, gfxPaletteColor color)
 void gfxTexturePalette::Update()
 {
 	lpD3DDevice->SetPaletteEntries(Slot, Entries);
-}
-
-// 0x005FC430
-static void PlacePalette(datResource &resource)
-{
-	new (resource.Data) gfxTexturePalette(resource);
 }
 
 // 0x005FC450

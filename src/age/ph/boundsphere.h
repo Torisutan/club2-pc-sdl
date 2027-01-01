@@ -7,7 +7,6 @@
 class phBoundSphere : public phBound {
 public:
 	phBoundSphere(float radius);
-	phBoundSphere(datResource &resource);
 	virtual ~phBoundSphere();
 
 	virtual void SetOffset(const Vector3 &offset) { phBound::SetOffset(offset); CalculateExtents(); }	// not inlined at 0x005CAAB0

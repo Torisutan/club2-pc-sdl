@@ -7,7 +7,7 @@
 
 class gfxModel;
 
-// The models and lights of an object, from a text file or a resource (PRP0).
+// The models and lights of an object, from a text file.
 struct mcPropData {
 	enum { NUM_LODS = 2 };
 

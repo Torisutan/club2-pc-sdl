@@ -3,7 +3,6 @@
 
 #include "mcgame/layer.h"
 
-class datResourceHeader;
 class mcFEHub;
 
 // The class name is ours.
@@ -21,7 +20,6 @@ public:
 
 private:
 	mcFEHub *Hub;                                        // +0x14
-	datResourceHeader *Resources;                        // +0x18
 };
 
 #endif

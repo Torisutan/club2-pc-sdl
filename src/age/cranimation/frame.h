@@ -6,14 +6,12 @@
 class crSkeleton;
 class crSkeletonData;
 class Vector3;
-struct datResource;
 
 // One pose of a skeleton: the position of the root, then three angles for each bone.
 // 32767 stands for crAnimation::TranslationRange or for PI.
 class crAnimFrame {
 public:
 	crAnimFrame();
-	crAnimFrame(datResource &resource);
 	~crAnimFrame();
 	crAnimFrame &operator=(const crAnimFrame &frame);
 

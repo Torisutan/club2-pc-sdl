@@ -1,7 +1,6 @@
 // Names: datReplay in the Midtown Madness 2 linker map (replay.obj). The packing of a frame is new here, and so are its names.
 #include "data/replay.h"
 #include "data/memstream.h"
-#include "data/resource.h"
 #include <string.h>
 
 

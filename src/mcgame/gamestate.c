@@ -350,11 +350,6 @@ void mcGameState::DoChangeConditions()
 // 0x004034A0
 void mcGameState::DoReloadCity()
 {
-	mcLayerMgr *layers = mcLayerMgr::Get();
-	if (layers->GetLayer(mcLayerMgr::LAYER_CPVS)->IsLoaded()) {
-		layers->GetLayer(mcLayerMgr::LAYER_CPVS)->Reload();
-		layers->GetLayer(mcLayerMgr::LAYER_CITY)->Reload();
-	}
 	EnterState(STATE_GAME);
 }
 

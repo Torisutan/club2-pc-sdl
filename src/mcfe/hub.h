@@ -126,7 +126,6 @@ public:
 	uiRef<uiVariable> DevTraffic;                       // +0x144
 	uiRef<uiVariable> DevAI;                            // +0x148
 	uiRef<uiVariable> DevCPVs;                          // +0x14C
-	uiRef<uiVariable> DevResources;                     // +0x150
 	uiRef<uiVariable> DevMenus;                         // +0x154
 };
 

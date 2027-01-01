@@ -4,18 +4,15 @@
 
 #include "core/new.h"
 #include "core/output.h"
-#include "data/resource.h"
 #include "data/tokenizer.h"
 #include "ph/bound.h"
 #include "ph/octree.h"
 #include "vector/geometry.h"
-#include <new.h>
 
 // Cell is phQuadtreeCell or phOctreeCell. Two addresses: the function for quadtrees and the one for octrees.
 template <class Cell> class phPolytree {
 public:
 	phPolytree();
-	phPolytree(datResource &resource);
 	~phPolytree();
 
 	// Values that are not above 0 stand for the default.
@@ -247,20 +244,6 @@ template <class Cell> void phPolytree<Cell>::LoadASCII(datBaseTokenizer &tokeniz
 	tokenizer.MatchToken("otMinCellSize:");
 	MinCellSize = tokenizer.GetFloat();
 	Root->LoadASCII(tokenizer, numCells);
-}
-
-// 0x005C00A0, 0x005C28C0
-template <class Cell> phPolytree<Cell>::phPolytree(datResource &resource)
-{
-	resource.Place(Root);
-	new (Root) Cell(resource);
-	resource.Place(Bound);
-	resource.Place(PolyIndices);
-	Cell::CurrentBound = 0;
-	Cell::Level = -1;
-	Cell::NextIndex = 0;
-	Cell::PolyIndices = PolyIndices;
-	Cell::NumPolyIndices = NumPolyIndices;
 }
 
 // 0x005C0120, 0x005C2940

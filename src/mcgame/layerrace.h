@@ -3,7 +3,6 @@
 
 #include "mcgame/layer.h"
 
-class datResourceHeader;
 class txtFontTex;
 
 // The class name is ours.
@@ -17,7 +16,6 @@ public:
 	virtual const char *GetName();
 
 private:
-	datResourceHeader *Resources;                        // +0x14
 	txtFontTex **Fonts;                                  // +0x18
 };
 

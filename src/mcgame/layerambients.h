@@ -3,8 +3,6 @@
 
 #include "mcgame/layer.h"
 
-class datResourceHeader;
-class datResourceNames;
 class gfxTexture;
 class sndBank;
 
@@ -21,8 +19,6 @@ public:
 private:
 	gfxTexture *Texture;                                 // +0x14
 	sndBank *Bank;                                       // +0x18
-	datResourceHeader *Resources;                        // +0x1C
-	datResourceNames *ResourceNames;                     // +0x20
 };
 
 #endif

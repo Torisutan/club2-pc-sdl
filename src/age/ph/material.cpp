@@ -8,11 +8,6 @@
 static const char *BaseType = "BASE";
 static const char *SoundType = "SOUND";
 
-// 0x005CE560
-phMaterial::phMaterial(datResource &)
-{
-}
-
 // 0x005CE590
 phMaterial::phMaterial()
 {
@@ -141,15 +136,6 @@ void phMaterial::SaveBinary(Stream *stream)
 	stream->Write(&friction, sizeof(friction));
 }
 
-// Takes the values of the material with this name.
-// 0x005CE420
-void phMaterial::CopyFromMgr()
-{
-	phMaterial *material = phMaterialMgr::GetInstance()->Find(Name);
-	if (material)
-		Copy(*material);
-}
-
 // 0x005CE460
 void phMaterial::SetElasticity(float elasticity)
 {
@@ -160,11 +146,6 @@ void phMaterial::SetElasticity(float elasticity)
 void phMaterial::SetFriction(float friction)
 {
 	Friction = (int)((friction + 0.005f) * 100.0f) * 0.01f;
-}
-
-// 0x005CE570
-phMaterialSound::phMaterialSound(datResource &resource) : phMaterial(resource)
-{
 }
 
 // 0x005CE6D0

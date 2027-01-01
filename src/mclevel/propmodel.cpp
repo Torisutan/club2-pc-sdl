@@ -8,7 +8,6 @@
 #include "core/output.h"
 #include "data/args.h"
 #include "data/asset.h"
-#include "data/resource.h"
 #include "data/stream.h"
 #include "data/timemgr.h"
 #include "data/tokenizer.h"
@@ -174,12 +173,7 @@ const Vector3 &mcPropModel::GetCenter()
 // 0x00521440
 void mcPropModelType::Load(const char *folder, const char *name, const char *extension)
 {
-	if (CurrentRace.UseResources && !datArgParser::Get("tunelights"))
-		Data = (mcPropData *)FUN_00614ef0(name, MAKE_MAGIC('P', 'R', 'P', '0'));
-	else
-		Data = 0;
-	if (Data)
-		return;
+	Data = 0;
 	int numLights = 0;
 	Stream *file = ASSETP->Open(folder, name, extension, false, true);
 	if (!file) {
@@ -430,10 +424,8 @@ float mcPropModelType::GetRadius()
 // 0x00521E60
 mcPropModelType::~mcPropModelType()
 {
-	if (!CurrentRace.UseResources || datArgParser::Get("tunelights")) {
-		Data->Free();
-		memMemoryAllocator::GetCurrent()->Free(Data, true);
-	}
+	Data->Free();
+	memMemoryAllocator::GetCurrent()->Free(Data, true);
 }
 
 // 0x00521EB0

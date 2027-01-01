@@ -7,12 +7,10 @@
 
 class HashTable;
 class Stream;
-struct datResource;
 
 class crSkeletonData {
 public:
 	crSkeletonData();
-	crSkeletonData(datResource &resource);
 	~crSkeletonData();
 
 	bool Load(const char *name);

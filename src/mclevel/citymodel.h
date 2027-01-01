@@ -7,7 +7,7 @@
 class gfxCPVChannel;
 class gfxModel;
 
-// The models of a part of the city, from a text file or a resource (CMI0).
+// The models of a part of the city, from a text file.
 struct mcCityModelData {
 	enum { NUM_LODS = 2 };
 	enum { PART_MAIN, PART_WIND, PART_REFLECTION, PART_EMISSIVE, NUM_PARTS };	// main, wind, refl and emissive in the files

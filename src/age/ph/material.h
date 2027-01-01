@@ -3,7 +3,6 @@
 
 class Stream;
 class datBaseTokenizer;
-struct datResource;
 
 // Names of phMaterial, phMaterialMgr and their methods: OpenMM2, code/midtown2/ph/phmaterial.h and phmaterialmgr.h (GPL-3.0).
 // lvlMaterial is from code/midtown2/lvl/lvlmaterial.h, whose members are in the same order. Elasticity, Friction and the type
@@ -21,7 +20,6 @@ public:
 	enum { BASE, SOUND, SURFACE };
 
 	phMaterial();
-	phMaterial(datResource &resource);
 	virtual ~phMaterial();
 
 	virtual void Copy(const phMaterial &material);
@@ -36,7 +34,6 @@ public:
 	static int LoadType(datBaseTokenizer &tokenizer);	// our name
 
 	void SetName(const char *name);
-	void CopyFromMgr();	// our name
 
 	float GetFriction() const { return Friction; }
 	float GetElasticity() const { return Elasticity; }
@@ -53,7 +50,6 @@ public:
 class phMaterialSound : public phMaterial {
 public:
 	phMaterialSound();
-	phMaterialSound(datResource &resource);
 	virtual ~phMaterialSound();
 
 	virtual void Copy(const phMaterial &material);
@@ -72,7 +68,6 @@ public:
 	enum { TYPE = SURFACE };
 
 	lvlMaterial();
-	lvlMaterial(datResource &resource);
 	virtual ~lvlMaterial();
 
 	virtual void Copy(const phMaterial &material);

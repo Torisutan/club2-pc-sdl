@@ -1,7 +1,6 @@
 // Names: see bound.h.
 #include "ph/bound.h"
 #include "core/new.h"
-#include "data/resource.h"
 #include "data/tokenizer.h"
 #include "ph/impact.h"
 #include "ph/intersection.h"
@@ -431,21 +430,6 @@ phBoundComposite::~phBoundComposite()
 		SetBound(i, 0);
 	delete [] Bounds;
 	delete [] FirstMatrices;
-}
-
-// 0x005A7450
-phBoundComposite::phBoundComposite(datResource &resource) : phBound(resource)
-{
-	resource.Place(WholeBound);
-	resource.Place(Bounds);
-	for (int i = 0; i < MaxBounds; i++) {
-		if (Bounds[i])
-			phBound::PlaceBound(resource, (int)Bounds[i]);
-		resource.Place(Bounds[i]);
-	}
-	resource.Place(FirstMatrices);
-	resource.Place(Matrices);
-	resource.Place(LastMatrices);
 }
 
 // 0x005A7500

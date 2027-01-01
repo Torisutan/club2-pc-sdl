@@ -1,7 +1,5 @@
 #include "ph/surface.h"
 #include "core/new.h"
-#include <new.h>
-#include "data/resource.h"
 #include "data/tokenizer.h"
 #include <string.h>
 
@@ -24,11 +22,6 @@ lvlMaterial::lvlMaterial()
 	PtxThreshold[1] = 0.5f;
 	SndFx = 0;
 	Unknown52 = 0;
-}
-
-// 0x005CE020
-lvlMaterial::lvlMaterial(datResource &resource) : phMaterialSound(resource)
-{
 }
 
 // 0x005CDB10
@@ -182,17 +175,4 @@ phMaterial *lvlMaterialMgr::Load(Stream *stream)
 		Materials[NumMaterials++] = material;
 	}
 	return material;
-}
-
-// 0x005CE040
-void lvlMaterialMgr::Place(datResource &resource)
-{
-	switch (((phMaterial *)resource.Data)->Type) {
-	case phMaterial::SURFACE:
-		(new (resource.Data) lvlMaterial(resource))->CopyFromMgr();
-		break;
-	default:
-		phMaterialMgr::Place(resource);
-		break;
-	}
 }
