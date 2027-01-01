@@ -65,7 +65,8 @@ Carried over from the Rayman ports:
 ### Phase 0: import and reference
 - [x] repository, licence, notices, rules
 - [x] import with the drafts merged in; code compared with the decompilation's objects
-- [ ] the source links here with the original compiler (Direct3D 9, Miles and Bink as in the decompilation): the "VC7 build"
+- [x] the source links here with the original compiler (Direct3D 9, Miles and Bink as in the decompilation): the "VC7 build", `tools/vc7.py`
+- [ ] the VC7 build runs: menu and a race
 - [ ] harness in the retail program: scripted input, virtual clock, fixed random seeds, one line of state digests per frame, unattended, without
       taking focus. The same harness in our builds
 - [ ] the precision of the x87 in retail measured while it runs
@@ -124,6 +125,9 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** the VC7 build here (Phase 0), then the harness in the retail program.
+- **Next:** the harness (Phase 0), first in the VC7 build, then in the retail program.
+- **VC7 build:** it links, with the same 11,691 functions as the link of the decompilation. It has not been run here yet.
+- **Test runs need a real desktop:** on a hidden one Direct3D 9 has no adapter (`GetDeviceCaps` gives `D3DERR_NOTAVAILABLE`) and the program crashes in
+  `ListAdapters`. So the harness keeps the window behind the others, without focus, mouse or sound, until OpenGL replaces Direct3D.
 - **Open for OpenGL:** the Raspberry Pi 4 offers OpenGL 3.1 and OpenGL ES 3.1, not 3.3 core. Decide at Phase 6 with the renderer's real needs.
 - **Blocked:** nothing.
