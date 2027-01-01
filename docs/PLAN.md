@@ -80,10 +80,10 @@ Carried over from the Rayman ports:
 - [x] the VC7 build against retail; drafts that differ repaired until all scenarios are equal
 
 ### Phase 1: modern 32-bit build
-- [ ] CMake with MSVC and clang-cl, Direct3D 9 still in place
+- [x] CMake with MSVC and clang-cl, Direct3D 9 still in place
 - [ ] warnings that point at wrong drafts (uninitialised, missing return, comparison, truncation) read once with both compilers; findings recorded
 - [ ] scenarios and sweep once under AddressSanitizer; findings recorded, those of the decompilation repaired
-- [ ] inline assembly, `#line`, the resource system and other unused parts removed
+- [ ] inline assembly, the resource system and other unused parts removed
 - [ ] arithmetic bit-identical (decision 3)
 - [ ] a sweep that loads and runs all three cities at every time of day and weather
 - [ ] proof: scenarios and sweep equal retail in every field, with both compilers
@@ -136,7 +136,11 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** Phase 1, CMake with MSVC and clang-cl.
+- **Next:** Phase 1, the warnings of both compilers.
+- **Modern builds:** `cmake --preset msvc` or `clang`, then `cmake --build --preset` the same, with the x86 tools of Visual Studio. `tools/vc7.py` has to run
+  first: it makes the import libraries and the data taken from retail. Both play all six scenarios to the end and give the same lines as each other in
+  every frame. Against retail the menu is equal; the drives part within the first frames and end elsewhere. Rounding (SSE2 instead of x87) is the likely
+  cause, not yet shown: that is the item on arithmetic.
 - **Reference:** the VC7 build gives retail's lines in all six scenarios, every frame: `tools/regress.py build/vc7/mc2.exe --against=build/reference`.
   Retail's lines: `tools/regress.py build/retail/mc2.exe --save=build/reference`. If a draft is at fault, `tools/swap.py` names it: our version of a function
   in the retail program. `src/age/vector/sumorder.h` holds the products whose sums need retail's order. 16 drafts still add in another order where

@@ -1,0 +1,37 @@
+cmake_minimum_required(VERSION 3.24)
+project(club2 C CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_MSVC_RUNTIME_LIBRARY MultiThreaded)
+if(NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
+	message(FATAL_ERROR "only 32-bit for now: cmake -A Win32, or the x86 tools of Visual Studio")
+endif()
+
+# The DirectX 9 SDK, only for DirectMusic, which newer SDKs have no header for.
+file(READ local.json LOCAL)
+string(JSON DX9SDK GET ${LOCAL} dx9sdk)
+file(TO_CMAKE_PATH ${DX9SDK} DX9SDK)
+foreach(name dmusici dmusicc dmusbuff dmplugin dmerror dls1 dls2)  # without the rest, which would hide the headers of the current SDK
+	configure_file(${DX9SDK}/Include/${name}.h dmusic/${name}.h COPYONLY)
+endforeach()
+
+# tools/vc7.py makes these from the files of the game: the import libraries of Miles and Bink, the shader programs and the font.
+set(RETAIL ${PROJECT_SOURCE_DIR}/build/vc7)
+if(NOT EXISTS ${RETAIL}/retail_data.cpp)
+	message(FATAL_ERROR "run python -I tools/vc7.py first")
+endif()
+
+file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.c src/*.cpp)
+set(ENGINE ${SOURCES})
+list(FILTER ENGINE EXCLUDE REGEX "/src/zlib/")
+set_source_files_properties(${ENGINE} PROPERTIES LANGUAGE CXX)  # the .c files of the game are C++ too
+set_source_files_properties(src/age/agesnd/song_dx.cpp src/mcaudio/musicscript.c PROPERTIES INCLUDE_DIRECTORIES ${CMAKE_BINARY_DIR}/dmusic)
+
+add_executable(mc2 WIN32 ${SOURCES} ${RETAIL}/retail_data.cpp)
+target_include_directories(mc2 PRIVATE src src/age)
+target_compile_definitions(mc2 PRIVATE _CRT_SECURE_NO_WARNINGS _CRT_NONSTDC_NO_WARNINGS _WINSOCK_DEPRECATED_NO_WARNINGS)
+if(CMAKE_CXX_COMPILER_ID STREQUAL Clang)
+	target_compile_options(mc2 PRIVATE -Wno-c++11-narrowing)  # the numbers of the events of age/ui are enumerators above INT_MAX
+endif()
+target_link_libraries(mc2 PRIVATE ${RETAIL}/lib/mss32.lib ${RETAIL}/lib/binkw32.lib d3d9 dinput8 ${DX9SDK}/Lib/dxguid.lib ws2_32 winmm)
+target_link_options(mc2 PRIVATE /SAFESEH:NO)  # dxguid.lib of the DirectX 9 SDK is older than it
