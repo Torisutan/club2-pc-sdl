@@ -180,6 +180,23 @@ static void ReplaceArgs()
 	Fail("the arguments of Main");
 }
 
+// Our versions of some functions, linked by tools/swap.py: two counts, pairs of addresses (retail's, ours), the code.
+static void LoadSwaps(const char *name)
+{
+	FILE *file = fopen(name, "rb");
+	unsigned int counts[2], pair[2];
+	if (!file || fread(counts, sizeof(counts), 1, file) != 1)
+		Fail(name);
+	for (unsigned int i = 0; i < counts[0]; i++) {
+		fread(pair, sizeof(pair), 1, file);
+		Replace(pair[0], (void *)pair[1]);
+	}
+	void *code = VirtualAlloc((void *)0x60000000, counts[1], MEM_RESERVE | MEM_COMMIT, PAGE_EXECUTE_READWRITE);
+	if (!code || fread(code, counts[1], 1, file) != 1)
+		Fail("cannot place the code");
+	fclose(file);
+}
+
 BOOL WINAPI DllMain(HINSTANCE, DWORD reason, LPVOID)
 {
 	if (reason != DLL_PROCESS_ATTACH)
@@ -187,6 +204,8 @@ BOOL WINAPI DllMain(HINSTANCE, DWORD reason, LPVOID)
 	if (!datRegress::IsActive())
 		Fail("MC2_REGRESS_OUT is not set");
 	ReplaceArgs();
+	if (getenv("MC2_REGRESS_SWAP"))
+		LoadSwaps(getenv("MC2_REGRESS_SWAP"));
 	Replace(0x00611C60, GetTicks);                       // Timer::QuickTicks
 	Replace(0x00611C80, Sleep_);                         // Timer::Sleep
 	Replace(0x00618780, datRegress::GetMilliseconds);    // coreGetTime

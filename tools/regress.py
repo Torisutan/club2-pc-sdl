@@ -27,9 +27,10 @@ def game_data():
     done.touch()
 
 
-def start(exe, name, k, shots):
+def start(exe, name, k, shots, frames=None, more={}):
     lines = (SCENARIOS / f"{name}.txt").read_text().splitlines()
     setting = lambda key: next(l.split(":", 1)[1].strip() for l in lines if l.startswith(key + ":"))
+    frames = frames or int(setting("frames"))
     folder = ROOT / f"build/run/{exe.parent.name}/{name}.{k}"
     if folder.exists():
         shutil.rmtree(folder)
@@ -50,10 +51,10 @@ def start(exe, name, k, shots):
         (folder / info).parent.mkdir(parents=True, exist_ok=True)
         (folder / info).write_bytes(Archive(DATA / "assets_p.dat").read(info))
     (folder / "input.txt").write_text("\n".join(l for l in lines if not l.startswith(("args:", "frames:"))))
-    env = dict(os.environ, MC2_REGRESS_OUT="lines.txt", MC2_REGRESS_INPUT="input.txt", MC2_REGRESS_FRAMES=setting("frames"),
-               MC2_REGRESS_ARGS="-window -novblank -width=640 -height=480 -noaudio " + setting("args"), MC2_REGRESS_SHOTS=shots)
+    env = dict(os.environ, MC2_REGRESS_OUT="lines.txt", MC2_REGRESS_INPUT="input.txt", MC2_REGRESS_FRAMES=str(frames),
+               MC2_REGRESS_ARGS="-window -novblank -width=640 -height=480 -noaudio " + setting("args"), MC2_REGRESS_SHOTS=shots, **more)
     with open(folder / "log.txt", "w") as log:
-        return folder, int(setting("frames")), subprocess.Popen([str(folder / exe.name)], cwd=folder, env=env, stdin=subprocess.DEVNULL,
+        return folder, frames, subprocess.Popen([str(folder / exe.name)], cwd=folder, env=env, stdin=subprocess.DEVNULL,
                                                                  stdout=log, stderr=log, creationflags=IDLE)
 
 

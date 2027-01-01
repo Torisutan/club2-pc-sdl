@@ -58,7 +58,7 @@ void vehWheel::CalcSuspensionForce(float disp, bool hit, float cosAngle, float b
 
 	SuspensionRate = (SuspensionDisp - oldDisp) * datTimeManager::GetInvSeconds();
 	float stiffening = SuspensionDisp * SuspensionStiffening + 1.0f;
-	SuspensionForce = SuspensionDisp * SuspensionSpring * stiffening + (SuspensionRate + bumpRate) * SuspensionDamp + NormalLoad;
+	SuspensionForce = (SuspensionDisp * SuspensionSpring) * stiffening + (SuspensionRate + bumpRate) * SuspensionDamp + NormalLoad;
 	if (SuspensionForce < 0.0f) {
 		SuspensionForce = 0.0f;
 		float rate = datTimeManager::GetSeconds() * SuspensionSpring;
@@ -99,7 +99,7 @@ void vehWheel::CalcSuspensionForce(float disp, bool hit, float cosAngle, float b
 			SuspensionDisp = SuspensionLimit;
 		stiffening = SuspensionDisp * SuspensionStiffening + 1.0f;
 		SuspensionRate = (SuspensionDisp - oldDisp) * datTimeManager::GetInvSeconds();
-		SuspensionForce = disp * SuspensionSpring * stiffening + SuspensionRate * SuspensionDamp + NormalLoad;
+		SuspensionForce = (disp * SuspensionSpring) * stiffening + SuspensionRate * SuspensionDamp + NormalLoad;
 	}
 	if (limited || hanging) {
 		PushRate = 0.0f;
