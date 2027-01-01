@@ -15,3 +15,8 @@ What the retail program does wrong by itself. Repaired only where the code or th
 | `phBoundPolygonal::AddVertexContact` (0x005B52E0) | takes the distance of the start from itself | its last test is always false | open |
 | `mcFeGameCredits::Load` (0x00442E90) | a buffer of 16 is filled with a limit of 64 | none with the data of the game | open |
 | `aiRailNetwork::GetDistance` (0x004FA0F0) | before the start of a rail it returns the square of the distance, elsewhere the distance | rails that begin ahead of a car count as far away | open |
+| `FUN_00610aa0` (0x00610AA0, two edges that meet) | `t < 0 && t > 1` can never be true, meant is `\|\|` | the test that the edges meet within their length is missing | open |
+| `aiCarInput` (`carinput.cpp`, riding on the rear wheel above 50 m/s) | `fabsf(Steering < 0.075f)`: the bracket stands in the wrong place | any steering to one side (negative) counts as straight ahead | open |
+| `mcRaceBase::ShowUnlockedCars` (0x004850A0) | room for two cars, no limit | a race that unlocks three writes past the array; not seen with the data of the game | open |
+| `mcRaceBase::ShowUnlockedCars` (0x004850A0) | `1 << 31` is negative and so also stands for the bits above it | none, there are 32 cars | open |
+| `gfxPipeline` (`dx9pipe.c`, start values of the texture stages) | a condition that can never be true | the device keeps its own values | goes with Direct3D 9 |

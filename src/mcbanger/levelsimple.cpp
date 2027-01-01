@@ -397,11 +397,11 @@ void mcSimulator::Virtual04(phImpact *impact)
 			inst = impact->ColliderA->Inst;
 	} else if (impact->ColliderB)
 		inst = impact->ColliderB->Inst;
-		if (inst && inst->Archetype->TypeFlags & 0x200 && inst->Flags & 0x18) {
-			mcBanger *banger = inst->Flags & 8 ? (mcBanger *)inst : ((mcBangerPart *)inst)->Parent;
-			if (banger)
-				banger->PlayImpactSound(impact, inst);
-		}
+	if (inst && inst->Archetype->TypeFlags & 0x200 && inst->Flags & 0x18) {
+		mcBanger *banger = inst->Flags & 8 ? (mcBanger *)inst : ((mcBangerPart *)inst)->Parent;
+		if (banger)
+			banger->PlayImpactSound(impact, inst);
+	}
 	phSimulator::Virtual04(impact);
 }
 

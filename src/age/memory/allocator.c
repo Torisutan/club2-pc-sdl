@@ -264,7 +264,7 @@ void memMemoryAllocator::SanityCheck()
 			n->IsChecked = true;
 	}
 	if (errors)
-		*(int *)0 = 0;
+		*(volatile int *)0 = 0;    // without volatile, clang leaves it out
 
 	for (int bucket = 3; bucket < BucketCount; bucket++)
 		for (freenode *f = Buckets[bucket]; f; f = f->NextFree)

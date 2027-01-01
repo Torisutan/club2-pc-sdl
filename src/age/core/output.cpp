@@ -232,6 +232,6 @@ void Abortf(const char *format, ...)
 		if (ageExternalDebugHandler)
 			ageExternalDebugHandler();
 		DebugBreak();
-		*(int *)0 = 0;
+		*(volatile int *)0 = 0;    // without volatile, clang leaves it out
 	}
 }

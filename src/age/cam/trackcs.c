@@ -256,11 +256,12 @@ void camTrackCS::Collide(Vector3 position)
 			&& intersection.Normal.Dot(direction) < -0.00001f) {
 			HitFrames = 2;
 			float t = (distance - intersection.Depth) / distance;
-			if (0.0f <= t && t <= 1.0f)
+			if (0.0f <= t && t <= 1.0f) {
 				distance = t * distance;
 				Camera.d.x = direction.x * distance + LookAtPosition.x;
 				Camera.d.y = direction.y * distance + LookAtPosition.y;
 				Camera.d.z = direction.z * distance + LookAtPosition.z;
+			}
 		}
 	} else if (CollideType == 2) {
 		direction.Subtract(Camera.d, LookAtPosition);

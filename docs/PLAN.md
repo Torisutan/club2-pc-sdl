@@ -81,7 +81,7 @@ Carried over from the Rayman ports:
 
 ### Phase 1: modern 32-bit build
 - [x] CMake with MSVC and clang-cl, Direct3D 9 still in place
-- [ ] warnings that point at wrong drafts (uninitialised, missing return, comparison, truncation) read once with both compilers; findings recorded
+- [x] warnings that point at wrong drafts (uninitialised, missing return, comparison, truncation) read once with both compilers; findings recorded
 - [ ] scenarios and sweep once under AddressSanitizer; findings recorded, those of the decompilation repaired
 - [ ] inline assembly, the resource system and other unused parts removed
 - [ ] arithmetic bit-identical (decision 3)
@@ -136,7 +136,7 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** Phase 1, the warnings of both compilers.
+- **Next:** Phase 1, scenarios and sweep under AddressSanitizer.
 - **Modern builds:** `cmake --preset msvc` or `clang`, then `cmake --build --preset` the same, with the x86 tools of Visual Studio. `tools/vc7.py` has to run
   first: it makes the import libraries and the data taken from retail. Both play all six scenarios to the end and give the same lines as each other in
   every frame. Against retail the menu is equal; the drives part within the first frames and end elsewhere. Rounding (SSE2 instead of x87) is the likely
