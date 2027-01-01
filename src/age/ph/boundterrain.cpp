@@ -10,6 +10,7 @@
 #include <string.h>
 #include "ph/octree.h"
 #include "vector/vector4.h"
+#include "vector/sumorder.h"
 #include <malloc.h>
 
 
@@ -340,11 +341,11 @@ bool phBoundTerrain6::TestImpactHotdog(phImpact *impact)
 	Vector3 worldCenter(worldOffset);
 	if (boundB->IsOffset) {
 		Vector3 boundOffset;
-		boundOffset.Dot3x3(boundB->Offset, matrixB);
+		Transform231(boundOffset, boundB->Offset, matrixB);
 		worldCenter.Add(worldOffset, boundOffset);
 	}
 	Vector3 center;
-	matrixA.UnTransform3x3(worldCenter, center);
+	UnTransformX123YZ231(center, worldCenter, matrixA);
 	float halfLength = boundB->GetLength() * 0.5f;
 	Vector3 ends[2];
 	int i;

@@ -12,6 +12,7 @@
 #include <float.h>
 #include "vector/geometry.h"
 #include "vector/matrix44.h"
+#include "vector/sumorder.h"
 
 
 enum { MaxBrokenColliders = 10 };
@@ -310,7 +311,7 @@ bool phSimulator::FUN_005818a0(phImpact *impact)
 				Matrix34 matrix;
 				Vector3 change;
 				impact->GetInvMassMatrix(j, matrix, i);
-				matrix.Transform3x3(impact->Contacts[j].PushA, change);
+				Transform132(change, impact->Contacts[j].PushA, matrix);
 				row[j] = ((impact->Contacts[i].Normal.x * change.x + impact->Contacts[i].Normal.z * change.z) + impact->Contacts[i].Normal.y * change.y);
 			}
 		}
@@ -514,7 +515,7 @@ bool phSimulator::FUN_005818a0(phImpact *impact)
 		int third = -1;
 		least = FLT_MAX;
 		across.Cross(fastest, opposite);
-		bool isPlane = across.Mag2() > 0.1f ? true : false;
+		bool isPlane = Dot132(across, across) > 0.1f ? true : false;
 		for (i = 0; i < count; i++) {
 			if (i != first && i != second) {
 				if (isA)
@@ -579,7 +580,7 @@ bool phSimulator::FUN_005818a0(phImpact *impact)
 			Matrix34 matrix;
 			Vector3 change;
 			impact->GetInvMassMatrix(j, matrix, i);
-			matrix.Transform3x3(impact->Contacts[j].PushA, change);
+			TransformX231YZ132(change, impact->Contacts[j].PushA, matrix);
 			(&row.x)[j] = change.Dot(impact->Contacts[i].Normal);
 		}
 	}
@@ -910,22 +911,6 @@ bool phSimulator::TryToBreak(phInstBreakable *inst, phImpact *impact, float impu
 }
 
 
-// Matrix34::Transform3x3 with the sums in the order of the retail program: the x component (TransformX231),
-// all components (Transform231) second, third, first.
-static inline void TransformX231(Vector3 &out, const Vector3 &v, const Matrix34 &m)
-{
-	out.x = (v.y * m.b.x + v.z * m.c.x) + v.x * m.a.x;
-	out.y = (v.x * m.a.y + v.y * m.b.y) + v.z * m.c.y;
-	out.z = (v.x * m.a.z + v.y * m.b.z) + v.z * m.c.z;
-}
-
-static inline void Transform231(Vector3 &out, const Vector3 &v, const Matrix34 &m)
-{
-	out.x = (v.y * m.b.x + v.z * m.c.x) + v.x * m.a.x;
-	out.y = (v.y * m.b.y + v.z * m.c.y) + v.x * m.a.y;
-	out.z = (v.y * m.b.z + v.z * m.c.z) + v.x * m.a.z;
-}
-
 // 0x00585120
 void phSimulator::FUN_00585120(phImpact *impact, bool useFriction)
 {
@@ -955,7 +940,7 @@ void phSimulator::FUN_00585120(phImpact *impact, bool useFriction)
 		product.Dot3x3(matrixAB, matrix);
 		matrix.Subtract3x3(matrixAA, product);
 		a.Impulse.Set(matrix.SolveSVD(change));
-		TransformX231(change, a.Impulse, matrixAB);
+		TransformX231YZ123(change, a.Impulse, matrixAB);
 		change.Negate();
 		change.Add(changeB);
 		inverse.Transform3x3(change, b.Impulse);
@@ -979,7 +964,7 @@ void phSimulator::FUN_00585120(phImpact *impact, bool useFriction)
 		Vector3 changeAA, changeAB, changeBA, changeBB;
 		Transform231(changeAA, a.PushA, matrixAA);
 		float a1 = changeAA.Dot(a.Normal);
-		TransformX231(changeBA, b.PushA, matrixBA);
+		TransformX231YZ123(changeBA, b.PushA, matrixBA);
 		float b1 = changeBA.Dot(a.Normal);
 		float c1 = -changeA.DotProduct(a.Normal);
 		Transform231(changeAB, a.PushA, matrixAB);

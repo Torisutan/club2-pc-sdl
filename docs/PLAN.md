@@ -77,7 +77,7 @@ Carried over from the Rayman ports:
 - [x] the precision of the x87 in retail measured while it runs
 - [x] scenarios: menu, checkpoint race, cruise, battle mode, police chase, motorcycle
 - [x] proof: retail gives the same lines in two runs of every scenario
-- [ ] the VC7 build against retail; drafts that differ repaired until all scenarios are equal
+- [x] the VC7 build against retail; drafts that differ repaired until all scenarios are equal
 
 ### Phase 1: modern 32-bit build
 - [ ] CMake with MSVC and clang-cl, Direct3D 9 still in place
@@ -136,8 +136,11 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** the VC7 build against retail (Phase 0). Menu, battle and motorcycle are equal in every frame; checkpoint until frame 777, police until 1582, cruise until 1669. `tools/swap.py` names the drafts at fault: our version of a function in the retail program. Retail's lines:
-  `tools/regress.py build/retail/mc2.exe --save=build/reference`, ours against them with `--against=build/reference`.
+- **Next:** Phase 1, CMake with MSVC and clang-cl.
+- **Reference:** the VC7 build gives retail's lines in all six scenarios, every frame: `tools/regress.py build/vc7/mc2.exe --against=build/reference`.
+  Retail's lines: `tools/regress.py build/retail/mc2.exe --save=build/reference`. If a draft is at fault, `tools/swap.py` names it: our version of a function
+  in the retail program. `src/age/vector/sumorder.h` holds the products whose sums need retail's order. 16 drafts still add in another order where
+  no scenario shows it (`docs/DECOMP_ERRORS.md`); the sweep of Phase 1 may.
 - **Decompilation:** ported up to `7bf2771`: 22 finished functions and 20 better drafts. 423 drafts are left.
   What it commits after that is ported the same way, by function, each finished one checked against the retail code.
 - **Linux:** the retail harness runs under Wine (`"launcher": ["wine"]` in `local.json`, with a virtual desktop) and gives the lines of Windows in all six

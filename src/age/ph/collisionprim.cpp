@@ -4,6 +4,7 @@
 #include "ph/intersection.h"
 #include "ph/polygon.h"
 #include "vector/geometry.h"
+#include "vector/sumorder.h"
 #include "ph/phmath.h"
 
 
@@ -49,7 +50,7 @@ bool phCollisionPrim::SweptSphereToPoint(const Vector3 &center, const Vector3 &a
 			float end2 = toEnd.Mag2();
 			float back2 = radius2 - side2;
 			float back = back2 > 1e-6f ? sqrtf(back2) : 0.0f;
-			if (toEnd.Dot(axis) > 0.0f) {
+			if (Dot132(toEnd, axis) > 0.0f) {
 				float side = end2 - side2;
 				if (side > 1e-6f)
 					back += sqrtf(side);

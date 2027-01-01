@@ -7,6 +7,7 @@
 #include "data/resource.h"
 #include "vector/mathutil.h"
 #include "vector/geometry.h"
+#include "vector/sumorder.h"
 #include "ph/swap.h"
 #include "ph/impact.h"
 #include "ph/collisionprim.h"
@@ -420,7 +421,7 @@ bool phBoundHotdog::TestImpactHotdog(phImpact *impact)
 		if (depth < 0.0f)
 			return false;
 		normal.InvScale(distance);
-		if (normal.Dot(movement) < -distance) {
+		if (Dot123(normal, movement) < -distance) {
 			normal.Negate();
 			depth = reach * 2.0f - depth;
 		}
@@ -522,7 +523,7 @@ bool phBoundHotdog::TestImpactHotdog(phImpact *impact)
 		mag2 = normal.Mag2();
 		if (mag2 > 1e-6f) {
 			normal.InvScale(sqrtf(mag2));
-			if (normal.DotProduct(movement) < 0.0f)
+			if (Dot123(normal, movement) < 0.0f)
 				normal.Negate();
 		} else {
 			mag2 = movement.Length2();
@@ -536,7 +537,7 @@ bool phBoundHotdog::TestImpactHotdog(phImpact *impact)
 		partB = 2;
 	}
 	matrixA.Transform(position);
-	matrixA.Transform3x3(normal);
+	Transform231(normal, matrixA);
 	positionB.SubtractScaled(position, normal, HotdogRadius - depth);
 	position.SubtractScaled(normal, HotdogRadius);
 	impact->AddContact(position, positionB, normal, depth, 0, partA, partB);

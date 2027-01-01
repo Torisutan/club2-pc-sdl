@@ -13,6 +13,7 @@
 #include "vector/geometry.h"
 #include "vector/mathutil.h"
 #include "vector/vector4.h"
+#include "vector/sumorder.h"
 #include <float.h>
 #include <malloc.h>
 #include "data/timemgr.h"
@@ -1969,7 +1970,7 @@ bool phBoundPolygonal::TestImpactHotdog(phImpact *impact)
 	Vector3 lastEnds[2];
 	const Matrix34 &lastMatrixA = impact->LastMatrixA;
 	const Matrix34 &lastMatrixB = impact->LastMatrixB;
-	offset.Dot3x3Transpose(lastMatrixB.b, lastMatrixA);
+	UnTransform231(offset, lastMatrixB.b, lastMatrixA);
 	lastEnds[0].Scale(offset, -halfLength);
 	lastEnds[1].Negate(lastEnds[0]);
 	offset.Subtract(center, movement);

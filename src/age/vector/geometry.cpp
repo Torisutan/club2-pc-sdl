@@ -6,6 +6,7 @@
 #include <float.h>
 #include "vector/geometry.h"
 #include "vector/matrix34.h"
+#include "vector/sumorder.h"
 
 
 // Ritter's bounding sphere: starts with the pair of extreme points that is farthest apart and grows it over the others.
@@ -1184,15 +1185,15 @@ float FUN_00610830(const Vector3 &start, const Vector3 &dir, const Vector3 &poin
 // 0x00610870
 bool FUN_00610870(const Vector3 &a, const Vector3 &aDir, const Vector3 &b, const Vector3 &bDir, float *t1, float *t2)
 {
-	float mag2 = (bDir.y * bDir.y + bDir.z * bDir.z) + bDir.x * bDir.x;
+	float mag2 = (bDir.y * bDir.y + bDir.x * bDir.x) + bDir.z * bDir.z;
 	if (mag2 > 1e-6f) {
 		float inv = 1.0f / mag2;
 		Vector3 d, e;
 		d.Set(a);
 		d.Subtract(b);
-		d.SubtractScaled(bDir, d.DotProduct(bDir) * inv);
+		d.SubtractScaled(bDir, Dot123(d, bDir) * inv);
 		e.Set(aDir);
-		e.SubtractScaled(bDir, aDir.DotProduct(bDir) * inv);
+		e.SubtractScaled(bDir, Dot123(aDir, bDir) * inv);
 		float eMag2 = (e.x * e.x + e.z * e.z) + e.y * e.y;
 		if (eMag2 > 1e-6f)
 			*t1 = -(((d.x * e.x + d.z * e.z) + d.y * e.y) / eMag2);
