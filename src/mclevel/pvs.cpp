@@ -376,8 +376,6 @@ void mcPVS::UpdateCameraPosition(int view, const Vector3 &position)
 		return;
 	int x, z;
 	LEVEL->GetCell(position, x, z);
-	CameraX[view] = x;
-	CameraZ[view] = z;
 	const unsigned short *data;
 	float height = GetCellData(x, z, data);
 	if ((height + Unknown0008 < position.y && Unknown000C) || !Unknown0005)

@@ -85,7 +85,7 @@ Carried over from the Rayman ports:
 - [x] scenarios once under AddressSanitizer; findings recorded, those of the decompilation repaired (none was)
 - [x] inline assembly removed
 - [x] the resource system removed (only a widget for developers sets `UseResources`; no `.rsc` or `.rnt` file ships)
-- [ ] other unused parts removed
+- [x] other unused parts removed (not in `gfx`, which Phase 2 replaces)
 - [ ] arithmetic bit-identical (decision 3)
 - [ ] a sweep that loads and runs all three cities at every time of day and weather, once under AddressSanitizer too
 - [ ] proof: scenarios and sweep equal retail in every field, with both compilers
@@ -138,7 +138,7 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** Phase 1, other unused parts (`docs/RESTORE.md`, "Unused").
+- **Next:** Phase 1, bit-identical arithmetic.
 - **AddressSanitizer:** preset `asan`. Beside `mc2.exe` it needs `clang_rt.asan_dynamic-i386.dll` and a copy of `binkw32.dll` with another base (retail's lies in
   its shadow memory). `ASAN_OPTIONS=continue_on_error=1` and `COE_LOG_FILE=asan.txt` put the findings into the folder of the run. What is left is open in
   `docs/BUGS.md`. Its heap places objects elsewhere, so its drives need not equal the other builds.

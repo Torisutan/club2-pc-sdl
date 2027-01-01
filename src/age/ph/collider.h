@@ -30,7 +30,6 @@ public:
 	virtual void GetInvMassMatrix(const Vector3 &position, Matrix34 &matrix, bool isA) const;
 	virtual void GetInvMassMatrix(const phImpactContact &contact, Matrix34 &matrix, bool isA) const;
 	virtual void GetInvMassMatrix(const phImpactContact &contact, const Vector3 &pushPosition, Matrix34 &matrix, bool isA) const;
-	virtual bool IsConstrained() const { return false; }
 	virtual void UpdateSample(float seconds);
 	virtual void UpdateContacts(float seconds);
 

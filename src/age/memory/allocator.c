@@ -620,20 +620,6 @@ void memMemoryAllocator::Free(void *block, bool isArray)
 	Link(n);
 }
 
-// 0x005770D0
-void *memMemoryAllocator::Reallocate(void *block, unsigned int size)
-{
-	void *result = Allocate(size, false, 0, 0);
-	if (block && result) {
-		if (NoSmallocator)
-			memcpy(result, block, GetNode(block)->Size);
-		else
-			memcpy(result, block, size);
-		Free(block, false);
-	}
-	return result;
-}
-
 // 0x00577130
 bool memSmallocator::Free(void *block, memMemoryAllocator *heap)
 {

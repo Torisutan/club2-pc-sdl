@@ -31,7 +31,6 @@ void (*sDefaultPrinter)(int level, const char *format, va_list args) = DefaultPr
 static int HistoryFirst;
 static int HistoryLast;
 static char History[HistoryLines][HistoryWidth];
-static bool FatalMessageSent;
 void (*gFatalMessageHandler)(const char *message);
 static bool ShowPopupErrors;
 static Stream *LogFile;
@@ -137,10 +136,8 @@ static void DefaultPrinter(int level, const char *format, va_list args)
 		fprintf(LogFile, "%s%s%s", Prefixes[level], message, Suffixes[level]);
 		LogFile->Flush();
 	}
-	if (level == LEVEL_FATAL && gFatalMessageHandler) {
-		FatalMessageSent = true;
+	if (level == LEVEL_FATAL && gFatalMessageHandler)
 		gFatalMessageHandler(message);
-	}
 	datOutput::OutputSent = true;
 }
 

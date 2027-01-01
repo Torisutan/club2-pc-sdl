@@ -74,7 +74,6 @@ int mcGame::FrameCount;
 int mcGame::TransitionStart;
 
 bool DisclaimerShown = true;
-bool OverFrame = true;                                   // cleared by -nooverframe
 bool DrawNothing;                                        // set by -drawnothing
 static const char *TextureMovieFolder = "texture_x";
 
@@ -111,8 +110,6 @@ void mcGame::Init()
 	LoadAllCityData();
 	mcProgressManager::Create();
 	mcMemCard::Create();
-	if (datArgParser::Get("nooverframe"))
-		OverFrame = false;
 	if (datArgParser::Get("drawnothing"))
 		DrawNothing = true;
 	if (!datArgParser::Get("noaudio"))

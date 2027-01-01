@@ -60,7 +60,7 @@ private:
 	bool IsWayStraight();                                // long enough for the slipstream turbo
 
 	static bool CanBlock(const Vector3 &position, const Vector3 &velocity, const Vector3 &otherPosition, const Vector3 &otherVelocity);
-	static bool CanAttackCop(const Vector3 &toCop, const Vector3 &toRacer, const Vector3 &direction, const Vector3 &, const Vector3 &,
+	static bool CanAttackCop(const Vector3 &toCop, const Vector3 &toRacer, const Vector3 &direction,
 		const Vector3 &velocity, const Vector3 &, const Vector3 &copVelocity);
 
 	static float LastRamTime;                            // 0x00699080

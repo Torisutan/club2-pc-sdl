@@ -21,13 +21,6 @@ inline void SinCos(float angle, float &sine, float &cosine)
 	sine = sinf(angle);
 }
 
-// The determinant of a 3x3 matrix.
-// 0x00606410
-float FUN_00606410(float a, float b, float c, float d, float e, float f, float g, float h, float i)
-{
-	return a * e * i + b * f * g + c * d * h - a * f * h - b * d * i - c * e * g;
-}
-
 // 0x00606470
 void Matrix34::FUN_00606470(const Matrix34 &m)
 {

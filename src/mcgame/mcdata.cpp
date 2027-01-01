@@ -48,7 +48,6 @@ bool AllVehiclesOpen;                                    // 0x006C2C68
 bool AllCustomizationOpen;                               // 0x006C2C69
 bool AllAbilitiesOpen;                                   // 0x006C2C6A
 bool DifficultyOpen;                                     // 0x006C2C6B
-bool AutoProgress;                                       // 0x006C3248
 bool CycleGameFrontEnd;                                  // 0x006C3249
 mcGameStateBase *GAMESTATE;                              // 0x006C3890
 mcGameStateBase *GameStateOwner;                         // 0x006C3894
@@ -319,9 +318,6 @@ void mcConfig::InitRace()
 		NextRace.Layout = mcRaceConfig::LAYOUT_TOPANDBOTTOM;
 	else if (players > 2)
 		NextRace.Layout = mcRaceConfig::LAYOUT_QUAD;
-	// The number of views does not matter any more: the PC version has one.
-	int views = 0;
-	datArgParser::Get("numviews", 0, views);
 	for (int i = 0; i < mcRaceConfig::MaxPlayers; i++) {
 		if (i < 1)
 			NextRace.Players[i].View = i;
@@ -362,8 +358,6 @@ void mcConfig::InitRace()
 	else if (datArgParser::Get("car", 0, &car))
 		NextRace.Players[3].SetCar(car);
 
-	if (datArgParser::Get("autoprogress"))
-		AutoProgress = true;
 	if (datArgParser::Get("cyclegamefe"))
 		CycleGameFrontEnd = true;
 	StartRace();

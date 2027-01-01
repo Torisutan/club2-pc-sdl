@@ -300,7 +300,6 @@ mcUiIconMenu::Layout::Layout()
 {
 	Count = 0;
 	Current = 0;
-	OptionCount = 0;
 }
 
 // 0x00464330
@@ -376,7 +375,6 @@ void mcUiIconMenu::SetLayout(Layout *layout, const mcUiFlowControl::Path *path, 
 		layout->Icons[i].Extra = false;
 	}
 	layout->Count = shown;
-	layout->OptionCount = shown;
 	layout->Icons[shown].Texture = StrokeTexture;
 	layout->Icons[shown].Index = INDEX_CURSOR;
 	if (!hideCursor && selected)

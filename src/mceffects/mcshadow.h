@@ -67,7 +67,6 @@ public:
 	int NumEdges;                                        // +0x14
 	Edge *Edges;                                         // +0x18
 	int NumOutlineEdges;                                 // +0x1C
-	int NumFrontTriangles;                               // +0x20
 	Matrix34 Matrix;                                     // +0x24
 };
 

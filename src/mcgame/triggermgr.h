@@ -45,7 +45,6 @@ private:
 	atArray<mcTrigger *> Triggers;                       // +0x08
 	atArray<mcTrigger *> Timers;                         // +0x10, triggers that start with the race
 	atArray<mcTrigger *> Active;                         // +0x18
-	bool SomeDone;                                       // +0x20, a trigger was done in the last frame
 };
 
 #endif

@@ -285,7 +285,6 @@ void mcLobby::HandleNickError(PEER peer, int type, const char *badNick)
 	Errorf("Nickname error - '%s' probably already taken", Nick);
 	if (strlen(Nick) > 100)
 		Nick[0] = 0;
-	NumNickErrors++;
 	datRandom random;
 	random.SetSeed(current_time());
 	int digit = random.irand() % 10 + '0';

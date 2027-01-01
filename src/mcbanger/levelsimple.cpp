@@ -28,7 +28,6 @@
 // 0x006973B0
 lvlMaterial *SavedMaterials[500];
 // 0x00697B80
-int NumSavedMaterials;
 swPtxPool *BANGERPTX;                                    // 0x00697B84
 
 // 0x004791A0
@@ -117,7 +116,6 @@ void mcLevelSimple::FUN_00479420()
 			}
 		}
 	}
-	NumSavedMaterials = saved;
 }
 
 // 0x00479680

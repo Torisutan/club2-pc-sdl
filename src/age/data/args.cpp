@@ -17,13 +17,11 @@ struct datArgValues {
 
 const char datArgParser::CMD_OPTION_PREFIX = '-';
 char **datArgParser::Argv;
-int datArgParser::Argc;
 HashTable datArgParser::ArgHash(101, false, 32, true, false);
 
 // 0x00612940
 void datArgParser::Init(int argc, char **argv)
 {
-	Argc = argc;
 	Argv = argv;
 	int i = 0;
 	while (Argv && i < argc) {
@@ -62,7 +60,6 @@ void datArgParser::Init(int argc, char **argv)
 // 0x00612AB0
 void datArgParser::RestoreFromArchive(char *archive)
 {
-	Argc = 0;
 	Argv = 0;
 
 	char *s = archive;
@@ -81,7 +78,6 @@ void datArgParser::RestoreFromArchive(char *archive)
 		while (*s && *s != CMD_OPTION_PREFIX)
 			s++;
 		if (*s == CMD_OPTION_PREFIX) {
-			Argc++;
 			char *end = s;
 			while (*end && *end != '=' && *end != ' ')
 				end++;

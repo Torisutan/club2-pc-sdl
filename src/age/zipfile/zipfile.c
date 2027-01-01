@@ -16,12 +16,9 @@ enum { MaxHandles = 16, BufferSize = 4096, SectorShift = 11, SectorSize = 1 << S
 // The key of an encrypted directory. All zero in this build: nothing is encrypted.
 static GUID DirectoryKey;
 
-int zipFile::sm_SeekCount;
 bool zipFile::s_8to6CompressNameHeap;
-float zipFile::sm_SeekTime;
 bool zipFile::s_PrefixCompressNameHeap;
 static zipHandle Handles[MaxHandles];
-float zipFile::sm_ReadTime;
 bool zipFile::sm_LogOpen;
 zipFile *zipFile::sm_First;
 static coreFileMethods *PreviousMethods;
@@ -92,12 +89,9 @@ zipFile::~zipFile()
 int zipFile::internalSeek(int offset)
 {
 	if (CurrentOffset != offset) {
-		sm_SeekCount++;
-		Timer timer;
 		CurrentOffset = offset;
 		if (Methods)
 			Methods->Seek(FileHandle, offset, SEEK_SET);
-		sm_SeekTime += timer.Time();
 	}
 	return CurrentOffset;
 }
@@ -118,10 +112,8 @@ int zipFile::internalRead(void *data, int size, bool)
 		return size;
 	}
 	if (size > 0) {
-		Timer timer;
 		if (Methods->Read(FileHandle, data, size) != size)
 			ReadError();
-		sm_ReadTime += timer.Time();
 		CurrentOffset += size;
 	}
 	return size;

@@ -54,7 +54,6 @@ mcShadowModel::mcShadowModel()
 	NumTriangles = 0;
 	NumEdges = 0;
 	NumOutlineEdges = 0;
-	NumFrontTriangles = 0;
 	Neighbors = 0;
 }
 
@@ -81,7 +80,6 @@ void mcShadowModel::Free()
 	NumTriangles = 0;
 	NumEdges = 0;
 	NumOutlineEdges = 0;
-	NumFrontTriangles = 0;
 }
 
 // 0x0050BA50
@@ -102,7 +100,6 @@ void mcShadowModel::DrawOutline()
 void mcShadowModel::FindOutline(const Vector3 &position)
 {
 	NumOutlineEdges = 0;
-	NumFrontTriangles = 0;
 	Matrix34 inverse;
 	inverse.Inverse(Matrix);
 	Vector3 eye = position;
@@ -118,12 +115,10 @@ void mcShadowModel::FindOutline(const Vector3 &position)
 		float dotB = toB.Dot(Triangles[Edges[i].Triangles[1]].Normal);
 		if (dotA >= 0.0f) {
 			Triangles[Edges[i].Triangles[0]].FacesCamera = 1;
-			NumFrontTriangles++;
 		} else
 			Triangles[Edges[i].Triangles[0]].FacesCamera = 0;
 		if (dotB >= 0.0f) {
 			Triangles[Edges[i].Triangles[1]].FacesCamera = 1;
-			NumFrontTriangles++;
 		} else
 			Triangles[Edges[i].Triangles[1]].FacesCamera = 0;
 		if ((dotA < 0.0f && dotB > 0.0f) || (dotA > 0.0f && dotB < 0.0f)) {

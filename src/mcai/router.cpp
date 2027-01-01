@@ -21,7 +21,6 @@ static unsigned short WayNodes[20];                         // 0x0069C808, of th
 static int NumNearRails;                                 // 0x0069C830
 static int WayDepth;                                        // 0x0069C834
 static int NumWayBranches;                                  // 0x0069C838
-static Vector3 WayFrom;                                     // 0x0069C840
 static Vector3 WayTo;                                       // 0x0069C84C
 
 // 0x004FEAA0
@@ -131,7 +130,6 @@ bool aiRouter::FindWay(unsigned short index, const Vector3 &position, int maxBra
 	}
 	MaxWayBranches = maxBranches;
 	MaxWayDistance = maxDistance;
-	WayFrom = node->Position;
 	WayTo = position;
 	BestWayDistance = FLT_MAX;
 	WayDepth = 0;
@@ -158,7 +156,6 @@ float aiRouter::FindWayDistance(const aiRail *rail, const Vector3 &position, int
 		BestWayDistance = FLT_MAX;
 		WayDepth = 0;
 		NumWayBranches = 0;
-		WayFrom = end->Position;
 		WayTo = position;
 		FindWay(next, 0.0f);
 		if (BestWayDistance < nearest)

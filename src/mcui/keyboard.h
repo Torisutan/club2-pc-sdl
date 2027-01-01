@@ -96,7 +96,6 @@ private:
 	void LoadSavedTexts();
 	void SaveText(const char *text, int index);
 	unsigned char GetLastRow() const { if (Rows) return Rows - 1; return 0; }
-	void SetCursorToAccept() { Column = 4; Row = GetLastRow(); CurrentKey = AcceptKey; InSavedTexts = false; }
 	void PressKey(mcUiKey *key);
 	void PressBackspace(mcUiKey *key);
 	void PressSavedTextKey(mcUiKey *key);

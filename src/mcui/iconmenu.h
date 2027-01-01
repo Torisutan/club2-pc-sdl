@@ -65,7 +65,6 @@ private:
 		Icon Icons[MaxIcons];                                // +0x000
 		int Count;                                           // +0x270
 		int Current;                                         // +0x274
-		int OptionCount;                                     // +0x278, without the cursor
 	};
 
 	static bool IsBehind(const Icon *a, const Icon *b);  // 0x004639E0

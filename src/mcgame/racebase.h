@@ -411,7 +411,6 @@ public:
 	int ResetPosition;                                   // +0x77C
 	mcPopup *Popup;                                      // +0x780, with the results
 	camPointCS Cameras[8];                               // +0x784
-	camPointCS OtherCameras[8];                          // +0xC24
 	unsigned char Order[12];                             // +0x10C4, the finished racers, the fastest first
 	unsigned char NumOrder;                              // +0x10D0
 	unsigned char SaveError;                             // +0x10D1, 1 or 2 after a save that failed

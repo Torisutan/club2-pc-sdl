@@ -451,7 +451,6 @@ void mcFeQuickMatchScreen::HandleEvent(const uiRef<uiWidget> &sender, unsigned i
 	} else if ((event == uiInputAccept || event == uiInputStart) && AcceptsInput()) {
 		int match = Match;
 		if (match < mcFeInternet::GetNumMatches()) {
-			mcFeInternet::ChosenMatch = match;
 			uiRef<uiVariable> role = static_cast<uiVariable *>((uiWidget *)uiBase::Get()->Find(mcFeNames::InternetRoleVar, "uiVariable"));
 			role->SetInteger(INTERNET_JOIN);
 			hub->GetMainMenu()->SelectFromVariables();

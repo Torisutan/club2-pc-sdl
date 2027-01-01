@@ -246,7 +246,6 @@ public:
 
 	PEER Peer;                                           // +0x004
 	char Nick[256];                                      // +0x008
-	int NumNickErrors;                                   // +0x108
 	int Unknown10C;                                      // 0
 	char Title[32];                                      // +0x110, of the game, for GameSpy, and its key
 	char SecretKey[16];                                  // +0x130

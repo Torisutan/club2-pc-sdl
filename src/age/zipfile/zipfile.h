@@ -53,10 +53,7 @@ public:
 	static int zipSize(int handle);
 	static bool zipPaging(const char *name, corePagingInfo *info, int *handle);
 
-	static int sm_SeekCount;
 	static bool sm_LogOpen;
-	static float sm_ReadTime;
-	static float sm_SeekTime;
 	static bool s_8to6CompressNameHeap;
 	static bool s_PrefixCompressNameHeap;
 	static coreFileMethods sm_ZipMethods;

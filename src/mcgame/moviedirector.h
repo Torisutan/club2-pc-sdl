@@ -33,7 +33,6 @@ public:
 	void Update(float seconds);
 	void Reset();
 	void SetVisible(bool visible) { Visible = visible; }
-	void SetTimes(float min, float max) { MinTime = min; MaxTime = max; }
 
 	float MaxDist2;                                      // +0x00
 	float MinDist2;                                      // +0x04

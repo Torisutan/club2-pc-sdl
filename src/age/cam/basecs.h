@@ -20,7 +20,6 @@ public:
 	virtual void Update() = 0;
 	virtual void MakeActive() {}
 	virtual void ForceMatrixDelta(const Vector3 &delta);
-	virtual void SetST(float *) {}
 
 	int IsViewCSInTransition() const;
 

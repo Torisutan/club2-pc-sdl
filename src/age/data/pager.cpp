@@ -24,37 +24,10 @@ struct datPagerRequest {
 	int PageCount;                       // +0x18
 };
 
-static int FreeRequests = MaxRequests;
 static int CurrentRequest = -1;
 static datPagerRequest Requests[MaxRequests];
-static HANDLE DiscHandle;
-static int BytesScheduled;
 static OVERLAPPED Overlapped;
 static unsigned int DiscPage;
-static bool UsesFiles;
-
-// 0x006164C0
-void datPager::Init()
-{
-	FreeRequests = MaxRequests;
-	DWORD drives = GetLogicalDrives();
-	char device[] = "\\\\.\\A:\\";
-	while (drives) {
-		if (GetDriveType(device + 4) == DRIVE_CDROM)
-			break;
-		drives >>= 1;
-		device[4]++;
-	}
-	device[6] = 0;
-	Displayf("First CDROM is drive '%s'", device);
-	DiscHandle = CreateFile(device, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, 0, OPEN_EXISTING,
-		FILE_ATTRIBUTE_NORMAL | FILE_FLAG_NO_BUFFERING | FILE_FLAG_OVERLAPPED, 0);
-	if (DiscHandle == INVALID_HANDLE_VALUE)
-		Errorf("Cannot open CDROM drive (Not NT or 2000?).");
-	DiscPage = 0;
-	CurrentRequest = -1;
-	UsesFiles = false;
-}
 
 // The Paging method for a plain file.
 // 0x00616580
@@ -90,10 +63,6 @@ bool datPager::FindFile(const char *name, datPager &pager, const coreFileMethods
 			pager.PageCount = (info.Size + PageSize - 1) / PageSize;
 			pager.Handle = (void *)handle;
 			pager.Name = info.Name;
-			if (handle == -1)
-				UsesFiles = true;
-			else if (UsesFiles)
-				Quitf("Cannot mix CD and local assets with pager!");
 			return true;
 		}
 		Errorf("datPager::FindFind - file '%s' cannot be compressed", name);
@@ -121,11 +90,9 @@ bool FUN_006166b0(void *dest, datPager *pager, int firstPage, int pageCount, con
 	request.Pager = pager;
 	request.FirstPage = firstPage;
 	request.PageCount = pageCount;
-	BytesScheduled += pageCount << datPager::PageShift;
 	request.Dest = dest;
 	request.Callback = callback;
 	request.Parameter = parameter;
-	FreeRequests--;
 	return true;
 }
 
@@ -150,16 +117,6 @@ void datPager::FindNearest()
 	CurrentRequest = nearest;
 }
 
-// 0x00616980
-void datPager::Reset()
-{
-	for (int i = 0; i < MaxRequests; i++) {
-		Requests[i].State = REQUEST_DONE;
-		Requests[i].Dest = 0;
-	}
-	FreeRequests = MaxRequests;
-}
-
 // Finishes the current read and starts the next. False when there is nothing left to read.
 // 0x006169B0
 bool datPager::Update()
@@ -171,26 +128,17 @@ bool datPager::Update()
 		if (request.State == REQUEST_WAITING) {
 			DWORD read;
 			datPager *pager = request.Pager;
-			if (pager->Handle == INVALID_HANDLE_VALUE) {
-				Overlapped.Offset = (request.Pager->FirstPage + request.FirstPage) << PageShift;
-				Overlapped.OffsetHigh = 0;
-				ReadFile(DiscHandle, request.Dest, request.PageCount << PageShift, &read, &Overlapped);
-				request.State = REQUEST_READING;
-				return true;
-			} else {
-				if (pager->FirstPage == 0)
-					pager->Handle = CreateFile(pager->Name, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, 0, OPEN_EXISTING,
-						FILE_ATTRIBUTE_NORMAL | FILE_FLAG_NO_BUFFERING | FILE_FLAG_OVERLAPPED, 0);
-				Overlapped.Offset = (request.Pager->FirstPage + request.FirstPage) << PageShift;
-				Overlapped.OffsetHigh = 0;
-				ReadFile(request.Pager->Handle, request.Dest, request.PageCount << PageShift, &read, &Overlapped);
-				request.State = REQUEST_READING;
-				return true;
-			}
+			if (pager->FirstPage == 0)
+				pager->Handle = CreateFile(pager->Name, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, 0, OPEN_EXISTING,
+					FILE_ATTRIBUTE_NORMAL | FILE_FLAG_NO_BUFFERING | FILE_FLAG_OVERLAPPED, 0);
+			Overlapped.Offset = (pager->FirstPage + request.FirstPage) << PageShift;
+			Overlapped.OffsetHigh = 0;
+			ReadFile(pager->Handle, request.Dest, request.PageCount << PageShift, &read, &Overlapped);
+			request.State = REQUEST_READING;
+			return true;
 		} else if (request.State == REQUEST_READING) {
-			HANDLE file = request.Pager->Handle == INVALID_HANDLE_VALUE ? DiscHandle : request.Pager->Handle;
 			DWORD read = 0;
-			int status = GetOverlappedResult(file, &Overlapped, &read, FALSE) ? READ_DONE : READ_BUSY;
+			int status = GetOverlappedResult(request.Pager->Handle, &Overlapped, &read, FALSE) ? READ_DONE : READ_BUSY;
 			if (status != READ_DONE && GetLastError() != ERROR_IO_PENDING && GetLastError() != ERROR_IO_INCOMPLETE) {
 				Errorf("Dammit, GetLastError = %d, retrying", GetLastError());
 				request.State = REQUEST_WAITING;
@@ -203,7 +151,6 @@ bool datPager::Update()
 					request.Callback->Function(request.Dest, request.Parameter);
 				request.State = REQUEST_DONE;
 				request.Dest = 0;
-				FreeRequests++;
 				FindNearest();
 			} else if (status == READ_BUSY) {
 				return true;
@@ -211,11 +158,4 @@ bool datPager::Update()
 		}
 	}
 	return false;
-}
-
-// 0x00616B70
-void datPager::Shutdown()
-{
-	Reset();
-	CloseHandle(DiscHandle);
 }

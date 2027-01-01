@@ -521,8 +521,6 @@ static unsigned int WorstLoadTime;                       // 0x00692E98
 
 static unsigned int BestLoadTime = 99999;                // 0x006622B4
 
-void DisplayHeap();
-
 // 0x00403B80
 void mcGameState::LoadRace(bool newRace)
 {
@@ -531,7 +529,6 @@ void mcGameState::LoadRace(bool newRace)
 		TestLeaks();
 		exit(0);
 	}
-	DisplayHeap();
 	if (NETMGR->IsActive())
 		NETMGR->Virtual70();
 
@@ -933,10 +930,4 @@ mcGameState::mcGameState()
 void mcGameState::Create()
 {
 	GAMESTATE = GameStateOwner = NEW mcGameState;
-}
-
-// LINK merged what follows with functions of other files.
-// 0x005C3560
-void DisplayHeap()
-{
 }

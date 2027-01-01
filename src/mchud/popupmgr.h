@@ -40,7 +40,6 @@ private:
 	void Add(mcPopup *popup, mcPopup **list, bool front);
 
 	int Count;                                           // +0x0C, of all popups
-	int UsedCount;                                       // +0x10
 	mcPopup *OpenList;                                   // +0x14, the one on top first
 	mcPopup *FreeList;                                   // +0x18
 	mcPopup *ClosedList;                                 // +0x1C, someone has them, but they are not on the screen

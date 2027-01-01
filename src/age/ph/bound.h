@@ -282,7 +282,6 @@ public:
 	int GetNumPolygons() const { return NumPolygons; }
 	// Our names, not inlined at 0x0053B350, 0x005AEBD0, 0x0050C8D0, 0x004B5020 and 0x005AEBE0.
 	int GetNumVertices() const { return NumVertices; }
-	int GetNumEdges() const { return NumEdges; }
 	const Vector3 &GetVertex(int index) const { return Vertices[index]; }
 	const phPolygon &GetPolygon(int index) const { return Polygons[index]; }
 	const phPolyPair &GetEdge(int index) const { return Edges[index]; }

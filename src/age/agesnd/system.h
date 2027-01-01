@@ -35,7 +35,6 @@ public:
 	static void SetReverbType(int core, int type, int delay, int feedback);
 	static void SetOutputMode(int mode);
 	static void SetListener(int listener, const Matrix34 &matrix);
-	static void SetDebugLevel(int level);
 
 	static void LoadBank(int bank, int type, const char *name);
 	static void UnloadBank(int bank);

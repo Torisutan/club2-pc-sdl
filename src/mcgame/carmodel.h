@@ -108,7 +108,6 @@ public:
 	float Unknown96C8;
 	Vector4 Unknown96CC;
 	bool HasWeapons;                                     // +0x96DC
-	datCallback *RainCallback;                           // +0x96E0
 	Vector4 Unknown96E4;
 	Vector4 Unknown96F4;
 	mcRipples Ripples;                                   // +0x9704

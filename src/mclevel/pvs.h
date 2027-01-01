@@ -43,8 +43,6 @@ public:
 	float Unknown0028;                                   // +0x0028, 40
 	float Unknown002C;                                   // +0x002C, 10
 	Cell *Cells;                                         // +0x0030, for each cell of the level
-	int CameraX[1];                                      // +0x0034, the cell of the camera of each view
-	int CameraZ[1];                                      // +0x0038
 	// What each view sees. The enum has the numbers that the messages have.
 	int NumCityModels[1];                                // +0x003C
 	mcCityModel *VisibleCityModels[1][MAX_ACTIVE_CITY_MODELS];	// +0x0040

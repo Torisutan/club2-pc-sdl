@@ -994,7 +994,6 @@ mcCarModel::~mcCarModel()
 		SWPTX->Remove(BulletSmoke);
 		SWPTX->Remove(BulletFlash);
 	}
-	delete RainCallback;
 	txtFreeFontTex(Font);
 	mcCarModelManager::Free();
 }
@@ -1893,7 +1892,6 @@ mcCarModel::mcCarModel()
 	VisibleInOwnView = 1;
 	Unknown96E4.Set(1.0f, 1.0f, 1.0f, 0.25f);
 	Unknown96F4.Set(1.0f, 1.0f, 1.0f, 0.0f);
-	RainCallback = NEW datCallback((void (datBase::*)())&mcCarModel::ComputeRainRadius, this);
 	UnknownA180 = 2.5f;
 	Unknown96C4 = 1.0f;
 	Unknown96C8 = 0.8f;

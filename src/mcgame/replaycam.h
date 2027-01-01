@@ -52,7 +52,6 @@ public:
 	bool Unknown2C;
 	int Unknown30;
 	Vector3 Points[MaxPoints];                           // +0x34, where the car was
-	int PointWheels[MaxPoints];                          // +0x40, the wheels that were off the ground since the point before
 	int Wheels;                                          // +0x44, the same since the last point, a bit for each
 	bool Unknown48;
 	bool Unknown49;

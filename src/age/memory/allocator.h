@@ -47,7 +47,6 @@ public:
 	void Kill();
 	void *Allocate(unsigned int size, bool isArray, const char *file, int line);
 	void Free(void *block, bool isArray);
-	void *Reallocate(void *block, unsigned int size);
 	void GetStats(memMemStats *stats, bool display);
 	int GetUsed(int bucket);
 	void SanityCheck();

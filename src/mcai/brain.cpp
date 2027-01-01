@@ -33,7 +33,6 @@ float aiBrain::DefaultBehindMaxDist = 11000.0f;
 float aiBrain::DefaultBehindMaxThrottle = 1.0f;
 float aiBrain::DefaultMinSpeed = 223.69f;                // 0x00662968, 500 miles per hour would be 223.52
 
-bool aiBrain::DrawSpheres;
 
 // 0x004B2880
 void aiBrain::ResetRubberBand()
@@ -696,7 +695,6 @@ void aiBrain::FUN_004b3980()
 void aiBrain::SetState(int state, int param)
 {
 	EnterState(state, param);
-	StateParam = param;
 	StateIndex = state;
 }
 
@@ -727,8 +725,6 @@ aiBrain::aiBrain(aiOpponent *opponent, aiPathGraph *pathGraph, aiShortcut *preRa
 	Block = NEW aiStateBlock(this);
 	AvoidSST = NEW aiStateAvoidSST(this);
 	State = Idle;
-	if (datArgParser::Get("brainspheres"))
-		DrawSpheres = true;
 	PushToLine = false;
 	PushScale = 2.0f;
 	RaceLine = DefaultRaceLine;
@@ -943,7 +939,6 @@ void aiBrain::UpdatePersonality()
 		TryBurnout();
 }
 
-static int NumGoalUpdates;                               // 0x00699068, nothing reads it
 
 // 0x004B4C60
 void aiBrain::UpdateGoal()
@@ -990,7 +985,6 @@ void aiBrain::UpdateGoal()
 	}
 	ApplyDifficulty();
 	UpdateUnknown377();
-	NumGoalUpdates++;
 	if (Line.Valid && Line.GetDistance(GetPosition()) >= 0.0f) {
 		Unknown02C = true;
 		LastMatrix.Set(GetMatrix());

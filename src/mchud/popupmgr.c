@@ -141,7 +141,6 @@ mcPopup *mcPopupMgr::Allocate(char player)
 	mcPopup *popup = FreeList;
 	Remove(popup, &FreeList);
 	Add(popup, &ClosedList, true);
-	UsedCount++;
 	popup->SelectFirst();
 	popup->Player = player;
 	popup->Used = true;
@@ -185,7 +184,6 @@ void mcPopupMgr::Free(mcPopup *popup, mcPopup **list)
 			OpenList->Active = true;
 		Add(popup, &FreeList, true);
 		popup->Reset();
-		UsedCount--;
 	}
 }
 
@@ -208,7 +206,6 @@ void mcPopupMgr::Draw(bool unknown)
 // 0x00498AC0
 mcPopupMgr::mcPopupMgr(int count)
 {
-	UsedCount = 0;
 	OpenList = 0;
 	FreeList = 0;
 	ClosedList = 0;

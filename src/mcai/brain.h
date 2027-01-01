@@ -146,7 +146,6 @@ public:
 	float PushScale;                                     // +0x388
 	aiState *State;                                      // +0x38C
 	int StateIndex;                                      // +0x390
-	int StateParam;                                      // +0x394
 	aiStateIdle *Idle;                                   // +0x398
 	aiStateRace *Race;                                   // +0x39C
 	aiStateShortcut *Shortcut;                           // +0x3A0
@@ -172,7 +171,6 @@ public:
 	static float DefaultBehindMaxThrottle;
 	static float DefaultMinSpeed;
 
-	static bool DrawSpheres;                             // 0x00699065, the option brainspheres
 
 	float GetLineDistance(const Vector3 &position) { return Line.GetDistance(position); }	// our name
 

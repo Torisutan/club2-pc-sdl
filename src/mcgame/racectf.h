@@ -90,8 +90,6 @@ private:
 	int NumDrops;                                        // +0x1144, to win, or 0
 	float NearestDist;                                   // +0x1148, from the flag to the closest two opponents
 	int NearestOpponent;                                 // +0x114C, or -1
-	float SecondDist;                                    // +0x1150
-	int SecondOpponent;                                  // +0x1154
 	bool WaitForNet;                                     // +0x1158, for the answer to a message about the flag
 	bool WaitForPickup;                                  // +0x1159, the same for the pickup
 	mcCheckpointMarker *Markers;                         // +0x115C, one for each route

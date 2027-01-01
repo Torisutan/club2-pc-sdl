@@ -37,15 +37,12 @@ private:
 	static float SampleStep;
 	static float ClampMax;
 	static float ClampMin;
-	static unsigned int OverSamples;
 	static bool FirstFrame;
 	static float TimeWarp;
 	static float UnwarpedSeconds;
 	static float PrevUnwarpedSeconds;
-	static float PrevElapsedTime;
 	static float SavedSeconds;
 	static float ElapsedTime;
-	static int TempOverSamples;
 	static unsigned int FrameCount;
 	static bool PrintFrameCount;
 	static bool FrameStep;

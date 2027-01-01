@@ -34,8 +34,6 @@ enum { MaxSparks = 1024, MaxBatch = 32 };
 static mcSpark *VisibleSparks[MaxSparks];                // 0x0069E4B0
 static mcSpark *ActiveSparks[MaxSparks];                 // 0x0069F4B0
 static gfxTexture *SparkTexture;                         // 0x006A04B0
-static bool AreSparksUpdated;                            // 0x006A04B4
-static int NumSparkUpdates;                              // 0x006A04B8
 static int NumActiveSparks;                              // 0x006A04BC
 static int NextSpark;                                    // 0x006A04C0
 static mcSpark Sparks[MaxSparks];                        // 0x006A04C8
@@ -169,8 +167,6 @@ void UpdateSparks()
 			}
 		}
 	}
-	NumSparkUpdates++;
-	AreSparksUpdated = true;
 }
 
 
@@ -207,7 +203,6 @@ static float GetAngle(float y, float x)
 void StopSparks()
 {
 	NumActiveSparks = 0;
-	AreSparksUpdated = false;
 }
 
 // 0x00506D30
@@ -355,7 +350,6 @@ void DrawSparks()
 	Matrix44 composite = gfxRenderState::GetComposite();
 	int numDrawn = 0;
 	bool isMultiplayer = CurrentRace.NumViews > 1;
-	AreSparksUpdated = false;
 	if (!NumActiveSparks)
 		return;
 

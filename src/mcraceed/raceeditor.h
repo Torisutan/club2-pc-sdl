@@ -323,7 +323,6 @@ public:
 	int Unknown494;
 	int Unknown498;
 	bool Unknown49C;
-	bool HasTextures;                                    // +0x49D
 	int State;                                           // +0x4A0
 	int PreviousState;                                   // +0x4A4
 	int Dialog;                                          // +0x4A8

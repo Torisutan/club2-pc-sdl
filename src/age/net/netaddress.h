@@ -26,7 +26,6 @@ public:
 		Port = SwapBytes(port);
 	}
 
-	void SetPort(unsigned short port) { Port = SwapBytes(port); }
 
 	unsigned int GetIP() const { return SwapBytes(IP); }
 	unsigned short GetPort() const { return SwapBytes(Port); }

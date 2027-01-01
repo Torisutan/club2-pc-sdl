@@ -162,7 +162,7 @@ enum { SKU_USA, SKU_EUROPE1, SKU_EUROPE2, SKU_JAPAN };
 extern bool AllRacesOpen, AllCitiesOpen, AllVehiclesOpen, AllCustomizationOpen, AllAbilitiesOpen;	// 0x006C2C66 to 0x006C2C6A
 extern bool DifficultyOpen;                               // 0x006C2C6B, by -unlockinsanity or -unlockdifficulty. Our name.
 extern bool AttractMode;
-extern bool AutoProgress, CycleGameFrontEnd;              // 0x006C3248 and 0x006C3249, by -autoprogress and -cyclegamefe. Our names.
+extern bool CycleGameFrontEnd;                            // 0x006C3249, by -cyclegamefe. Our names.
 extern bool DevProps, DevTraffic, DevAI, DevPeds, DevCpvs;	// 0x00663154 to 0x00663158, for Unknown161 to UseCpvs of every race
 extern bool KeepConditions;                               // 0x006957AD, the weather and the time of day for the next race, a guess
 

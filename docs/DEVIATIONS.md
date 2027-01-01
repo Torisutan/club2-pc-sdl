@@ -8,4 +8,6 @@ What the engine does differently on purpose. Repaired bugs of the original stand
 | `memMemoryAllocator` (0x00575F00, 0x005772A0) | a lock count and a list of watched blocks that nothing ever sets | removed | none |
 | `memMemoryAllocator::SanityCheck` (0x00576240), only with `-checkalloc` | names the function that allocated a damaged block by its address | names the file and the line | messages for developers |
 | `datResource` and all that read it (0x00614FC0), the widget `DevResources`, `-noresources`, `-noraceresources`, `-noambientresources`, `-tunelights`, `-noplayerresources`, `-noferesources`, `-logresources` | could load images of objects from `.rsc` and `.rnt` files, in the menus in the background | removed; the menus load their cars and pictures at the start, as retail does without these files | none, no such file ships |
+| `datPager` (0x006164C0, 0x006169B0) | could read pages straight from a disc drive, which only the menus with resource files switched on | reads from archives and files | none |
+| `-debugsnd`, `-brainspheres`, `-nooverframe`, `-autoprogress`, `-numviews`, `-languageselect` | set values that nothing reads | not known | none |
 | `DefaultPrinter` (0x006184D0) | saves and restores the control word of the x87 unit | does not | none, nothing in between changes it |

@@ -220,7 +220,6 @@ void SelectEditorRace(unsigned char index)
 // 0x0040BF80
 void mcRaceEditor::LoadTextures()
 {
-	HasTextures = true;
 	BorderTexture = gfxGetTexture("ui_re_border", false, false);
 	CheckpointTexture = gfxGetTexture("ui_re_checkpoint", false, false);
 	SelectTexture = gfxGetTexture("ui_re_select", false, false);
@@ -255,7 +254,6 @@ void mcRaceEditor::FreeTextures()
 		gfxReleaseTexture(DotTexture);
 	if (CursorTexture)
 		gfxReleaseTexture(CursorTexture);
-	HasTextures = false;
 }
 
 // 0x0040C130
@@ -2183,7 +2181,6 @@ mcRaceEditor::mcRaceEditor()
 	PedestrianDensity = 0;
 	AmbientDensity = 0;
 	Unknown498 = 0;
-	HasTextures = false;
 	HasMenu = false;
 	MenuItem = 0;
 	ErrorItem = 0;

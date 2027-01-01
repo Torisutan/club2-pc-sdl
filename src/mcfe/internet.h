@@ -96,7 +96,6 @@ public:
 	static bool MatchActive;                             // 0x00695704, our game is in the list, or should be
 	static bool MatchReported;                           // 0x00695705
 	static int LoginState;                               // 0x00695708
-	static int ChosenMatch;                              // 0x0069570C, of the quick match screen. Nothing reads it
 	static mcLobby *Lobby;                               // 0x00695710
 	static int NatState;                                 // 0x0069571C
 	static unsigned int PublicIP;                        // 0x006622D4, all bits set if it is not known yet

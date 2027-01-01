@@ -172,13 +172,6 @@ int sndSystem::GetBankStatus(int bank)
 	return Status->BankStatus[bank];
 }
 
-// 0x005D7DC0
-void sndSystem::SetDebugLevel(int level)
-{
-	Parameters.Int[0] = level;
-	AddCommand(SYSTEM_COMMAND, SYSTEM_SET_DEBUG_LEVEL, Parameters.Int);
-}
-
 // 0x005D7DE0
 void sndSystem::Init(int sfxCount, int songCount, int streamCount, int memory)
 {
@@ -197,10 +190,6 @@ void sndSystem::Init(int sfxCount, int songCount, int streamCount, int memory)
 	}
 
 	AddCommand(SYSTEM_COMMAND, SYSTEM_INIT, Parameters.Int);
-
-	int level = 0;
-	if (datArgParser::Get("debugsnd", 0, level))
-		SetDebugLevel(level);
 
 	sndSong::Init(songCount);
 	sndStream::Init(streamCount);

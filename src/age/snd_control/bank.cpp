@@ -158,7 +158,6 @@ void sndBank::RemoveUser()
 // 0x005D4520
 void sndBankMgr::Reserve(int count)
 {
-	BankCount = count;
 	if (count && Banks.GetCount() < count)
 		Banks.Resize(count);
 }
@@ -332,7 +331,6 @@ sndBank::~sndBank()
 sndBankMgr::sndBankMgr()
 {
 	UsedSlots = 0;
-	BankCount = 0;
 }
 
 // 0x005D4F90

@@ -71,7 +71,6 @@ private:
 	sndBank *Create(const char *name, int type);
 
 	unsigned __int64 UsedSlots;          // +0x08, one bit for each. The last is for a permanent bank
-	int BankCount;                       // +0x10
 	atMap<atString, sndBank *> Banks;    // +0x14
 };
 

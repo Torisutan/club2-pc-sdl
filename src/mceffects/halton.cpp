@@ -57,19 +57,3 @@ void SampleSphere(float u, float v, Vector3 &point)
 	point.y = 1.0f - v * 2.0f;
 	point.z = sinf(angle) * radius * 2.0f;
 }
-
-// 0x00515270
-rtRandom::rtRandom()
-{
-	Seed = 1;
-	Last = 0;
-	for (int i = NumShuffled + 7; i >= 0; i--) {
-		int k = Seed / 127773;
-		Seed = 16807 * (Seed - k * 127773) - 2836 * k;
-		if (Seed < 0)
-			Seed += 0x7fffffff;
-		if (i < NumShuffled)
-			Shuffled[i] = Seed;
-	}
-	Last = Shuffled[0];
-}

@@ -11,7 +11,6 @@
 static int NumHits;                      // 0x006CE1EC
 static int NumPolyTests;                 // 0x006CE1F0
 static int NumCellTests;                 // 0x006CE1F4
-static int NumMisses;                    // 0x006CE1F8
 static int NumSegmentTests;              // 0x006CE1FC
 
 // 0x005C3490
@@ -79,10 +78,8 @@ bool phBoundTerrainOctree::TestSegment(const phSegment *segment, phIntersection 
 		start.Set(segment->StartPos);
 	} else {
 		Vector3 normal;
-		if (!Root->FindEntry(*segment, start, normal)) {
-			NumMisses++;
+		if (!Root->FindEntry(*segment, start, normal))
 			return false;
-		}
 		Vector3 point;
 		point.AddScaled(start, normal, phTerrainCell::MinSize * 0.5f);
 		cell = Root->FindCell(point);

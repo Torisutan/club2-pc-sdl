@@ -15,14 +15,15 @@ behind a setting that is off at first.
 | Developer items of the pause menu | `-devmenus` | no menu entry | small |
 | Debug drawing of the AI | flags that are read and never set: `raceline.cpp`, `steersource.cpp`, `pathfind.cpp`, `statesteer.cpp`, `raceeditor.cpp` | no switch | small |
 | Neon glow | settings for each city, time and weather are loaded; the drawing is gone | `cullable.cpp` switches it off | the effect has to be written |
+| Water that wheels throw up on a wet road | each car has eight sprays, their settings and picture are loaded; nothing moves or draws them | the code for it is gone | the effect has to be written |
 | City `test2` | level, AI and 58 races are there, its textures are not | not in the menu | unknown whether it loads |
 
 Only names without geometry: qualcomm, testphysics, stunt1 to 3, arena1 to 3, bangertest.
 
 ## Unused
 
-- Nobody calls these, though they are in the retail program, so a call may be missing in our source: `memMemoryAllocator::Reallocate` (0x005770D0),
-  `Vector4::Dot` (0x0060A170), `FUN_00606410`, and the constructors 0x00515270, 0x004016E0, 0x005FC3E0, 0x004660B0, 0x00451090.
-- Written and never read: `MysteryPowerUp`, `ResetOnLap`, `HookmanWasBeaten`, `IsWheel`, `IsJoystick`, `IsGamepad`; the arguments `-numviews` and
-  `-languageselect`; `AmbientDensity`, `PedDensity` and `ForcedCar` of a race.
+- In the files and never used: `MysteryPowerUp` and `ResetOnLap` of a power-up, `PedDensity` and `ForcedCar` of a race. Kept in the source for the first
+  two, in case they come back.
+- Written and never read, kept: `HookmanWasBeaten`, `IsWheel`, `IsJoystick`, `IsGamepad`, `DifficultyOpen` (`-unlockdifficulty`, belongs to the
+  difficulty above).
 - Files that no code opens: 51 loading screens as video (`.bik`), `unlockingrules_demo.csv`, three `.pedlist`.

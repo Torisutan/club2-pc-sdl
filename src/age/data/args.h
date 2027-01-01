@@ -19,7 +19,6 @@ public:
 
 	static const char CMD_OPTION_PREFIX;
 	static char **Argv;
-	static int Argc;
 
 private:
 	static HashTable ArgHash;

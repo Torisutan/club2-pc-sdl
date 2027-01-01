@@ -8,7 +8,6 @@
 
 
 mcSwPtx *SWPTX;                                          // 0x0069C858
-static int BirthPhase;                                   // 0x0069C85C
 static int BirthFrame;                                   // 0x0069C860
 
 // 0x00503140
@@ -49,7 +48,6 @@ void mcSwPtx::Update()
 {
 	int phase = ++BirthFrame % (int)((datTimeManager::GetInvSeconds() > 45.0f ? 60.0f : 30.0f) * (1.0f / 30.0f));
 	Birth = phase == 0;
-	BirthPhase = phase;
 	for (int i = 0; i < Count; i++)
 		Systems[i]->Update();
 }

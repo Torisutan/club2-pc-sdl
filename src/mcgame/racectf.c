@@ -72,9 +72,7 @@ void mcRaceCTF::Unknown14()
 	UpdatePlaces();
 	mcRaceBase::Unknown14();
 	NearestOpponent = -1;
-	SecondOpponent = -1;
 	NearestDist = 9999.0f;
-	SecondDist = 9999.0f;
 	for (int i = 0; i < OPPONENTMGR->GetNumOpponents(); i++) {
 		mcRacer *racer = OPPONENTMGR->GetOpponent(i);
 		if (!racer)
@@ -83,13 +81,8 @@ void mcRaceCTF::Unknown14()
 		delta.Subtract(racer->GetMatrix().d, FlagPosition);
 		float dist = delta.Mag();
 		if (dist < NearestDist) {
-			SecondDist = NearestDist;
-			SecondOpponent = NearestOpponent;
 			NearestDist = dist;
 			NearestOpponent = i;
-		} else if (dist < SecondDist) {
-			SecondDist = dist;
-			SecondOpponent = i;
 		}
 	}
 }
@@ -130,8 +123,6 @@ void mcRaceCTF::Reset()
 	Finished = false;
 	NearestDist = 9999.0f;
 	NearestOpponent = -1;
-	SecondDist = 9999.0f;
-	SecondOpponent = -1;
 }
 
 // 0x0048FC90

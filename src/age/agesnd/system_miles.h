@@ -99,7 +99,6 @@ private:
 	static void SetMasterVolume(int left, int right);
 	static void SetStreamVolume(int left, int right);
 	static void SetReverbVolume(int left, int right);
-	static void SetDebugLevel(int level);
 	static void StopAll();
 	static int HandleCommand(unsigned short command, int *parameters);
 	static int HandleCommands();
@@ -109,7 +108,6 @@ private:
 	static int __stdcall SeekFile(unsigned int handle, int offset, unsigned int type);
 	static unsigned int __stdcall ReadFile(unsigned int handle, void *buffer, unsigned int size);
 
-	static int DebugLevel;
 	static sAgeSndStatus *Status;
 	static bool Started;
 	static int ReverbVolume;             // in hundredths of a decibel

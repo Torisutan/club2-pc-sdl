@@ -13,7 +13,6 @@
 
 float milesSystem::MasterVolume = 1.0f;
 HDIGDRIVER milesSystem::Driver;
-int milesSystem::DebugLevel;
 sAgeSndStatus *milesSystem::Status;
 bool milesSystem::Started;
 milesBank milesSystem::Banks[MAX_BANKS];
@@ -30,7 +29,6 @@ void milesSystem::GetCaps(int memory, sndCaps *caps)
 	caps->Doppler = false;
 	caps->ListenerCount = 0;
 	Driver = 0;
-	DebugLevel = 1;
 }
 
 // 0x005D8B90
@@ -118,12 +116,6 @@ void milesSystem::StopAll()
 void milesSystem::SetStreamVolume(int left, int right)
 {
 	milesStream::SetMasterVolume((left + 5000.0f) * 0.0002f, (right + 5000.0f) * 0.0002f);
-}
-
-// 0x005D8E20
-void milesSystem::SetDebugLevel(int level)
-{
-	DebugLevel = level + 1;
 }
 
 // 0x005D8E30
@@ -375,9 +367,6 @@ int milesSystem::HandleCommand(unsigned short command, int *parameters)
 		return 1;
 	case SYSTEM_SET_REVERB_VOLUME:
 		SetReverbVolume(parameters[1], parameters[2]);
-		return 1;
-	case SYSTEM_SET_DEBUG_LEVEL:
-		SetDebugLevel(parameters[0]);
 		return 1;
 	case SYSTEM_SET_ZIPFILE:
 		return SetZipFile((char *)&parameters[2]);

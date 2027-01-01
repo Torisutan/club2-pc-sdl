@@ -2073,7 +2073,6 @@ void mcFeMainMenu::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	items->Options->AddOption("CM_Audio", "ui_icon_opt_audio", -1, items->MusicVolume, OPTIONS_AUDIO, true);
 	items->Options->AddOption("CM_Video", "ui_icon_opt_video", -1, items->Resolution, OPTIONS_VIDEO, true);
 	items->Options->AddOption("CM_Credits", "ui_icon_option_credits", -1, 0, OPTIONS_CREDITS, true);
-	datArgParser::Get("languageselect");             // the result is not used
 	items->Options->AddOption("CM_Language_Select", "ui_icon_language_select", -1, 0, OPTIONS_LANGUAGE, true);
 	items->Options->AddOption("CM_Cheat_Codes", "ui_icon_option_cheat", -1, 0, OPTIONS_CHEATS, true);
 	items->Options->FastArrows = true;

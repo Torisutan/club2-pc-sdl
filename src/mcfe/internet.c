@@ -30,7 +30,6 @@ int mcFeInternet::CreateMatchResult;
 bool mcFeInternet::MatchActive;
 bool mcFeInternet::MatchReported;
 int mcFeInternet::LoginState;
-int mcFeInternet::ChosenMatch;                           // 0x0069570C
 mcLobby *mcFeInternet::Lobby;
 static bool WasInitialized;                              // 0x00695714, when the front end was left
 static int NatCookie;                                    // 0x00695718, a random number, the same on both sides

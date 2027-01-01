@@ -59,15 +59,12 @@ void mcTriggerMgr::FUN_00515430()
 // 0x00515450
 bool mcTriggerMgr::UpdateActive()
 {
-	SomeDone = false;
 	if (Active.GetCount() == 0)
 		return true;
 	int count = Active.GetCount();
 	int i = 0;
 	while (i < count) {
 		Active[i]->Update();
-		if (Active[i]->State == mcTrigger::STATE_DONE)
-			SomeDone = true;
 		if (Active[i]->State != mcTrigger::STATE_ACTIVE) {
 			Active[i] = Active[count - 1];
 			Active.RemoveLast();
@@ -148,7 +145,6 @@ void mcTriggerMgr::Init()
 // 0x00515630
 void mcTriggerMgr::Shutdown()
 {
-	SomeDone = true;
 	Enabled = true;
 	DeleteAll(Triggers);
 	DeleteAll(Timers);

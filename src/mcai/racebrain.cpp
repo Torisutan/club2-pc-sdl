@@ -261,7 +261,7 @@ bool aiRaceBrain::TryFishtail(mcRacer *racer)
 }
 
 // 0x004BEE50
-bool aiRaceBrain::CanAttackCop(const Vector3 &toCop, const Vector3 &toRacer, const Vector3 &direction, const Vector3 &, const Vector3 &,
+bool aiRaceBrain::CanAttackCop(const Vector3 &toCop, const Vector3 &toRacer, const Vector3 &direction,
 	const Vector3 &velocity, const Vector3 &, const Vector3 &copVelocity)
 {
 	Printf("considering attack: ");
@@ -286,15 +286,12 @@ bool aiRaceBrain::TryAttackCop(mcRacer *racer)
 	for (int i = 0; i < OPPONENTMGR->GetNumOpponents(); i++) {
 		aiOpponent *opponent = OPPONENTMGR->GetOpponent(i);
 		if (opponent->Kind == aiOpponent::KIND_COP && opponent->Brain->GetTarget() == racer) {
-			Vector3 toCop, toRacer, direction, copDirection, racerDirection;
+			Vector3 toCop, toRacer, direction;
 			mcCar *car = opponent->Car;
 			toCop.Subtract(car->Matrix.d, GetPosition());
 			toRacer.Subtract(racer->GetObstacleMatrix().d, GetPosition());
 			direction.Scale(GetBackward(), -1.0f);
-			// The two directions are not used, and nothing sets the vectors for them.
-			const Vector3 &copBackward = opponent->Brain->GetBackward();
-			const Vector3 &racerBackward = racer->GetObstacleMatrix().c;
-			if (CanAttackCop(toCop, toRacer, direction, copDirection, racerDirection, GetVelocity(), racer->GetVelocity(), opponent->Velocity)) {
+			if (CanAttackCop(toCop, toRacer, direction, GetVelocity(), racer->GetVelocity(), opponent->Velocity)) {
 				Displayf("I'll take out that cop");
 				EnterPersonality(mcRaceOpponent::ATTACK_COPS, 0.5f, opponent);
 				return true;

@@ -77,7 +77,6 @@ void mcReplayCam::Record()
 		position.Set(car->Sim->GetMatrix().d);
 		position.y += PointHeight;
 		if (NumPoints < MaxPoints) {
-			PointWheels[NumPoints] = Wheels;
 			Points[NumPoints++].Set(position);
 			Unknown24 = NumPoints;
 			Wheels = 0;

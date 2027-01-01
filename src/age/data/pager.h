@@ -8,21 +8,18 @@ struct datPagerCallback {
 	void (*Function)(void *data, int parameter);
 };
 
-// A page file, which is read in pages of 2 KB while the game runs, from the disc or from a file on the hard disk.
+// A page file, which is read in pages of 2 KB while the game runs, from an archive or a file of its own.
 class datPager {
 public:
 	enum { PageShift = 11 };
 
 	static bool FindFile(const char *name, datPager &pager, const coreFileMethods *methods);
 
-	static void Init();
-	static void Reset();
-	static void Shutdown();
 	static bool Update();
 
 	int FirstPage;                                       // +0x00, 0 for a file of its own
 	unsigned int PageCount;                              // +0x04
-	void *Handle;                                        // +0x08, -1 for the disc
+	void *Handle;                                        // +0x08
 	char *Name;                                          // +0x0C
 
 private:

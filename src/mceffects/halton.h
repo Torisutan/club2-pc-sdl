@@ -24,17 +24,4 @@ void SampleDisk(float u, float v, Vector2 &point);       // 0x005151F0
 // The same for a point of the unit sphere.
 void SampleSphere(float u, float v, Vector3 &point);     // 0x00515220
 
-// Random numbers after Park and Miller, mixed with a table ("ran1" of Numerical Recipes).
-class rtRandom {
-public:
-	enum { NumShuffled = 32 };
-
-	rtRandom();                                          // 0x00515270
-
-private:
-	int Seed;                                            // +0x00
-	int Last;                                            // +0x04
-	int Shuffled[NumShuffled];                           // +0x08
-};
-
 #endif
