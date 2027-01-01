@@ -134,6 +134,22 @@ void datRegress::GetKeys(unsigned char *keys)
 	}
 }
 
+int datRegress::GetPresses(char *codes, int size)
+{
+	static unsigned int next;
+	int length = 0;
+	if (Frame < next)
+		return 0;
+	next = Frame + 1;
+	for (int i = 0; i < NumLines; i++) {
+		for (int j = 0; Lines[i].First == Frame && j < Lines[i].NumKeys; j++) {
+			if (length < size)
+				codes[length++] = Lines[i].Keys[j];
+		}
+	}
+	return length;
+}
+
 const char *datRegress::GetArgs()
 {
 	const char *args = getenv("MC2_REGRESS_ARGS");

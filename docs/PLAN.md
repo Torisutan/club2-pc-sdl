@@ -75,8 +75,8 @@ Carried over from the Rayman ports:
       (`src/age/data/regress.h`, `src/mcgame/regress.cpp`, `tools/regress.py`)
 - [x] the same harness in the retail program, at the same functions (`tools/retail.py`, `tools/retail/hook.cpp`)
 - [x] the precision of the x87 in retail measured while it runs
-- [ ] scenarios: menu, checkpoint race, cruise, battle mode, police chase, motorcycle
-- [ ] proof: retail gives the same lines in two runs of every scenario
+- [x] scenarios: menu, checkpoint race, cruise, battle mode, police chase, motorcycle
+- [x] proof: retail gives the same lines in two runs of every scenario
 - [ ] the VC7 build against retail; drafts that differ repaired until all scenarios are equal
 
 ### Phase 1: modern 32-bit build
@@ -134,13 +134,12 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** the scenarios (Phase 0). First check what `race` really plays: the log says "race file not found" for the first attempt, before the archive is
-  open, and `RaceType=roam` also later, though there is a countdown and five opponents.
+- **Next:** the VC7 build against retail (Phase 0). The menu is equal in all 1,300 frames; the five drives depart in frames 21 to 26, before the start and with no
+  key pressed, in `cars` and `active` first. That looks like one cause. Retail's lines: `--save` from a run of `build/retail/mc2.exe`, then `--against`.
 - **Retail:** `build/retail/mc2.exe` is a copy that imports `hook.dll`. The DLL holds the same two sources as our builds; the names of the engine get their
-  addresses from the operands of our functions that have the retail code. Menu (900 frames) and race (1,800) give the same lines in two runs.
-- **VC7 build against retail:** the menu is equal in all 900 lines, and its picture in frame 800. The race is equal up to frame 20; in frame 21 `cars` and
-  `active` differ (before the start, no key pressed), camera and player from frame 609, random numbers from 636.
-- **Races by argument:** `-nofe -level=CITY -race=NAME`; without `-level` the race is not found and the program crashes in `no_city`.
+  addresses from the operands of our functions that have the retail code. All six scenarios give the same lines in two runs.
+- **Races by argument:** `-nofe -level=CITY -race=NAME`. Main reads `NAME.rinf` before the archive is open, so the runner puts it into the folder of the run;
+  without it every race is of type roam, in retail too. `tools/archive.py` lists the 255 races.
 - **Not in the digests yet:** pedestrians, trains, traffic that is not an active object, police, the menus beyond the number of the screen. Runs are made with
   `-noaudio`, so waits for speech are not covered.
 - **Test runs need a real desktop:** on a hidden one Direct3D 9 has no adapter (`GetDeviceCaps` gives `D3DERR_NOTAVAILABLE`) and the program crashes in

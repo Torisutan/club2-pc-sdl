@@ -1,0 +1,8 @@
+args: -nofe -level=losangeles -race=lawing_hector_losethecops
+frames: 1800
+600 1800 UP
+760 800 LEFT
+900 960 RIGHT
+1050 1080 SPACE,LEFT
+1300 1360 DOWN
+1450 1500 RIGHT

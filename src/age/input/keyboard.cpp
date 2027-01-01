@@ -263,7 +263,9 @@ void ioKeyboard::Update()
 // 0x00603A90
 int ioKeyboard::GetBufferedInput(char *buffer, int size)
 {
-	if (!g_keybDev || datRegress::IsActive())
+	if (datRegress::IsActive())
+		return datRegress::GetPresses(buffer, size);
+	if (!g_keybDev)
 		return 0;
 
 	DIDEVICEOBJECTDATA data[32];

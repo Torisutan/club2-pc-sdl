@@ -1,2 +1,17 @@
 args: -skipintro
-frames: 900
+frames: 1300
+# a new saved game by the name of "acs"; the box takes letters once it has faded in
+240 245 ENTER
+400 402 A
+420 422 C
+440 442 S
+480 485 ENTER
+# the main menu: the career and its vehicle, then the arcade page and its settings
+650 655 DOWN
+690 695 RIGHT
+730 735 UP
+770 775 RIGHT
+830 835 RIGHT
+890 895 LEFT
+950 955 LEFT
+1010 1015 ENTER

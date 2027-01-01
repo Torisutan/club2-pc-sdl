@@ -1,0 +1,3 @@
+args: -nofe -level=losangeles -race=lamauro_maria_checkpoint_one
+frames: 1800
+600 1800 UP

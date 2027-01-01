@@ -93,7 +93,6 @@ static void UpdateKeyboard()
 	datRegress::GetKeys(ioKeyboard::m_Keys[ioKeyboard::m_Active]);
 }
 
-static int GetBufferedInput(char *, int) { return 0; }
 static void UpdateMouse() {}
 
 static LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam)
@@ -192,7 +191,7 @@ BOOL WINAPI DllMain(HINSTANCE, DWORD reason, LPVOID)
 	Replace(0x00611C80, Sleep_);                         // Timer::Sleep
 	Replace(0x00618780, datRegress::GetMilliseconds);    // coreGetTime
 	Replace(0x00603A10, UpdateKeyboard);                 // ioKeyboard::Update
-	Replace(0x00603A90, GetBufferedInput);               // ioKeyboard::GetBufferedInput
+	Replace(0x00603A90, datRegress::GetPresses);         // ioKeyboard::GetBufferedInput
 	Replace(0x006046D0, UpdateMouse);                    // ioMouse::Update
 	Replace(0x00605860, WindowProc);                     // InputWindowProc
 	Replace(0x005ED250, WantsToQuit);                    // gfxWantsToQuit

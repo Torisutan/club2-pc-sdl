@@ -22,6 +22,7 @@ public:
 	static unsigned int GetMilliseconds();
 	static void Sleep(int milliseconds);                 // moves the time on
 	static void GetKeys(unsigned char *keys);            // 256, 0x80 for those that are down
+	static int GetPresses(char *codes, int size);           // the keys that go down in this frame, for the first who asks
 	static const char *GetArgs();
 	static bool IsShotFrame();                           // the picture of this frame is wanted
 	static void SaveShot(int width, int height, const void *pixels, int pitch);	// 32 bits each: blue, green, red

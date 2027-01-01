@@ -6,7 +6,10 @@ A scenario is tools/scenarios/NAME.txt: "args:" and "frames:", then the script (
 of its own, build/run/BUILD/NAME.K, with the data of the game from a copy in build/game and without the user's settings. The runs are compared with
 each other, and with DIR/NAME.txt; --save keeps the lines there. Pictures: FRAME.bmp in the run's folder.
 """
-import json, os, pathlib, shutil, subprocess, sys, time
+import json, os, pathlib, re, shutil, subprocess, sys, time
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from archive import Archive
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCENARIOS, DATA = ROOT / "tools/scenarios", ROOT / "build/game"
@@ -40,6 +43,12 @@ def start(exe, name, k, shots):
     shutil.copy(exe, folder / exe.name)
     for dll in exe.parent.glob("*.dll"):
         shutil.copy(dll, folder / dll.name)
+    race = re.search(r"-level=(\w+) -race=(\w+)", setting("args"))
+    if race:
+        # Main reads the settings of the race before it opens the archive; without them every race is of type roam.
+        info = f"tune/race/{race[1]}/{race[2]}.rinf"
+        (folder / info).parent.mkdir(parents=True, exist_ok=True)
+        (folder / info).write_bytes(Archive(DATA / "assets_p.dat").read(info))
     (folder / "input.txt").write_text("\n".join(l for l in lines if not l.startswith(("args:", "frames:"))))
     env = dict(os.environ, MC2_REGRESS_OUT="lines.txt", MC2_REGRESS_INPUT="input.txt", MC2_REGRESS_FRAMES=setting("frames"),
                MC2_REGRESS_ARGS="-window -novblank -width=640 -height=480 -noaudio " + setting("args"), MC2_REGRESS_SHOTS=shots)
