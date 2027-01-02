@@ -299,10 +299,12 @@ bool gfxModel::Read(datBaseTokenizer &t, unsigned int flags, unsigned int fvf, b
 		t.MatchVector("c", color);
 		colors[i] = PackColor(color);
 	}
-	Vector2 *tex1s = NEW Vector2[tex1Count];
+	Vector2 *tex1s = NEW Vector2[tex1Count ? tex1Count : 1];	// the vertices ask for the first one even if there is none
+	tex1s[0].Zero();
 	for (int i = 0; i < tex1Count; i++)
 		t.MatchVector("t1", tex1s[i]);
-	Vector2 *tex2s = NEW Vector2[tex2Count];
+	Vector2 *tex2s = NEW Vector2[tex2Count ? tex2Count : 1];
+	tex2s[0].Zero();
 	for (int i = 0; i < tex2Count; i++)
 		t.MatchVector("t2", tex2s[i]);
 	LeaveStringHeap();
