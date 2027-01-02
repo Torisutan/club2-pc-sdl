@@ -264,8 +264,7 @@ void mcNetManagerDerived::PeerLeft(int peer, int reason, const wchar_t *name, bo
 			}
 			DisplayMessage(ASCII_COPY(text), 0, 0);
 		} else {
-			// The original passes 0 for the reason.
-			Displayf("Peer with index %d just quit or got ejected.  Reason='%s'.", peer, 0);
+			Displayf("Peer with index %d just quit or got ejected.", peer);
 			if (reason == QUIT_LEFT)
 				WStringFormat(text, STRINGTABLE.Get("peer_left")->GetText(), name);
 			else if (reason == QUIT_EJECTED)
@@ -423,7 +422,7 @@ void mcNetManagerDerived::HandlePause(mcPausePacket *packet, int peer)
 	if (MyIndex == 0) {
 		mcPausePacket relay(MCNET_PAUSE_SIMULATION);
 		relay.Player = (unsigned char)peer;
-		SendRel(&relay, -2);
+		SendRel(&relay, ~1u);
 	}
 	GAMESTATE->Post(mcGameStateBase::REQUEST_PAUSE_SIMULATION);
 	PAUSEMENU->OpenPause(packet->Player);
@@ -436,7 +435,7 @@ void mcNetManagerDerived::HandleResume(mcPausePacket *packet, int peer)
 	if (MyIndex == 0) {
 		mcPausePacket relay(MCNET_RESUME_SIMULATION);
 		relay.Player = (unsigned char)peer;
-		SendRel(&relay, -2);
+		SendRel(&relay, ~1u);
 	}
 	GAMESTATE->Post(mcGameStateBase::REQUEST_RESUME_SIMULATION);
 	mcPopup::MenuHeight = 50;
@@ -470,7 +469,7 @@ void mcNetManagerDerived::HandleGameState(mcStatePacket *packet, int peer)
 	if (MyIndex == 0) {
 		mcStatePacket relay(MCNET_GAME_STATE);
 		relay.State = packet->State;
-		SendRel(&relay, -2);
+		SendRel(&relay, ~1u);
 	}
 	GAMESTATE->Post(packet->State);
 }
@@ -481,7 +480,7 @@ void mcNetManagerDerived::HandleRaceState(mcStatePacket *packet, int peer)
 	if (MyIndex == 0) {
 		mcStatePacket relay(MCNET_RACE_STATE);
 		relay.State = packet->State;
-		SendRel(&relay, -2);
+		SendRel(&relay, ~1u);
 	}
 	RACESTATE->SetState(packet->State);
 }
@@ -499,7 +498,7 @@ void mcNetManagerDerived::HandleCheckpoint(mcCheckpointPacket *packet, int peer)
 		relay.Checkpoint = packet->Checkpoint;
 		relay.Time = packet->Time;
 		relay.Clock = Clock;
-		SendRel(&relay, -2);
+		SendRel(&relay, ~1u);
 	}
 	((mcRaceCheckpoint *)RACEMGR->Race)->HitPlayerCheckpointLocal(packet->Checkpoint, packet->Player, packet->Time);
 }
@@ -518,7 +517,7 @@ void mcNetManagerDerived::HandleResetFlag(mcResetFlagPacket *packet, int peer)
 			relay.Unknown1D = 255;
 			relay.Time = packet->Time;
 			relay.Clock = Clock;
-			SendRel(&relay, -2);
+			SendRel(&relay, ~1u);
 		}
 		ctf->SetRoute(route);
 	} else if (race->GetType() == mcRaceConfig::TYPE_DETONATE) {
@@ -533,7 +532,7 @@ void mcNetManagerDerived::HandleResetFlag(mcResetFlagPacket *packet, int peer)
 			relay.Unknown1D = 255;
 			relay.Time = packet->Time;
 			relay.Clock = Clock;
-			SendRel(&relay, -2);
+			SendRel(&relay, ~1u);
 		} else {
 			detonate->SetRoute(route);
 			detonate->ResetCarsLocal();
@@ -563,7 +562,7 @@ void mcNetManagerDerived::HandlePickupFlag(mcPickupFlagPacket *packet, int peer)
 		relay.Time = packet->Time;
 		relay.Clock = Clock;
 		if (taken)
-			SendRel(&relay, -2);
+			SendRel(&relay, ~1u);
 		else
 			SendRel(&relay, 1 << packet->Player);
 	}
@@ -587,7 +586,7 @@ void mcNetManagerDerived::HandleReturnFlag(mcReturnFlagPacket *packet, int peer)
 		relay.Delivered = packet->Delivered;
 		relay.Time = packet->Time;
 		relay.Clock = Clock;
-		SendRel(&relay, -2);
+		SendRel(&relay, ~1u);
 	}
 	mcRaceBase *race = RACEMGR->Race;
 	int type = race->GetType();
@@ -618,7 +617,7 @@ void mcNetManagerDerived::HandleDropFlag(mcDropFlagPacket *packet, int peer)
 		relay.Position = packet->Position;
 		relay.Time = packet->Time;
 		relay.Clock = Clock;
-		SendRel(&relay, -2);
+		SendRel(&relay, ~1u);
 	}
 	mcRaceBase *race = RACEMGR->Race;
 	if (race->GetType() == mcRaceConfig::TYPE_CTF)
@@ -641,7 +640,7 @@ void mcNetManagerDerived::HandleSwapFlag(mcSwapFlagPacket *packet, int peer)
 		relay.HoldTime = packet->HoldTime;
 		relay.Time = packet->Time;
 		relay.Clock = Clock;
-		SendRel(&relay, -2);
+		SendRel(&relay, ~1u);
 	}
 	mcRaceBase *race = RACEMGR->Race;
 	if (race->GetType() == mcRaceConfig::TYPE_CTF)
@@ -664,7 +663,7 @@ void mcNetManagerDerived::HandleSwapAndTriggerPickup(mcSwapAndTriggerPacket *pac
 		relay.Powerup = packet->Powerup;
 		relay.Time = packet->Time;
 		relay.Clock = Clock;
-		SendRel(&relay, -2);
+		SendRel(&relay, ~1u);
 	}
 	PLAYERMGR->GetPlayer(packet->Target)->GetCar()->Pickups->SwapAndTriggerPickup(packet->Player, packet->Target, packet->Powerup);
 }
@@ -731,7 +730,7 @@ void mcNetManagerDerived::HandleChat(mcChatPacket *packet, int peer)
 		relay.To = packet->To;
 		relay.Length = packet->Length;
 		strncpy(relay.Text, packet->Text, relay.Length + 1);
-		SendRel(&relay, -2);
+		SendRel(&relay, ~1u);
 	}
 	DisplayMessage(packet->Text, packet->Player, ASCII_COPY(GetPeerName(packet->Player)));
 }
@@ -764,7 +763,7 @@ void mcNetManagerDerived::HandleShootPlayer(mcShootPlayerPacket *packet, int pee
 		relay.Powerup = packet->Powerup;
 		relay.Time = packet->Time;
 		relay.Clock = Clock;
-		SendRel(&relay, -2);
+		SendRel(&relay, ~1u);
 	}
 	mcRacer *racer = RACERS->Racers[packet->Player];
 	mcRacer *target = RACERS->Racers[packet->Target];
@@ -814,7 +813,7 @@ void mcNetManagerDerived::HandlePickup(mcPickupPacket *packet, int peer)
 		relay.Player = (unsigned char)peer;
 		relay.PickUp = packet->PickUp;
 		relay.Powerup = packet->Powerup;
-		SendRel(&relay, -2);
+		SendRel(&relay, ~1u);
 	}
 	mcRacer *racer = RACERS->Racers[packet->Player];
 	if (racer)

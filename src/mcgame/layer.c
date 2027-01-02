@@ -55,7 +55,7 @@ void mcLayer::PreLoad()
 	memMemoryAllocator::GetCurrent()->GetStats(&stats, false);
 	FreeMemory = memMemoryAllocator::GetCurrent()->GetAvailable() + stats.FreeBytes;
 	if (datArgParser::Get("lockheap")) {
-		Displayf("Setting the heap water mark to 0x%08x", HeapTop);
+		Displayf("Setting the heap water mark to %p", HeapTop);
 		OldLowWater = memMemoryAllocator::GetCurrent()->GetLowWater();
 		memMemoryAllocator::GetCurrent()->SetLowWater(HeapTop);
 	}
@@ -68,7 +68,7 @@ void mcLayer::PostUnLoad()
 	bool leaks = false;
 	if (!datArgParser::Get("noleakcheck")) {
 		if (top != HeapTop) {
-			Errorf("mcLayer::PostUnLoad() - Top of Heap does not match prior to layer\n                               loading. 0x%08x vs. 0x%08x", HeapTop, top);
+			Errorf("mcLayer::PostUnLoad() - Top of Heap does not match prior to layer\n                               loading. %p vs. %p", HeapTop, top);
 			memMemoryAllocator::GetCurrent()->ReportLeaks(HeapTop);
 			leaks = true;
 		} else {

@@ -1772,10 +1772,10 @@ void mcRaceEditor::DrawPoints()
 			if (ShowPointIds) {
 				char text[25];
 				formatf(text, sizeof(text), "Id: %d", point.Intersection);
-				gfxDrawFont(30, 30, text, -1);
+				gfxDrawFont(30, 30, text, 0xffffffff);
 				if (!point.Placed) {
 					formatf(text, sizeof(text), "Rad: %d", (int)RAILNETWORK->GetRoad(point.GetIntersection())->LeftRadius);
-					gfxDrawFont(100, 30, text, -1);
+					gfxDrawFont(100, 30, text, 0xffffffff);
 				}
 			}
 		} else if (point.Placed) {
@@ -1853,10 +1853,10 @@ void mcRaceEditor::DrawPoints()
 			if (ShowPointIds) {
 				char info[25];
 				formatf(info, sizeof(info), "Id: %d", point.Intersection);
-				gfxDrawFont(30, 30, info, -1);
+				gfxDrawFont(30, 30, info, 0xffffffff);
 				if (!point.Placed) {
 					formatf(info, sizeof(info), "Rad: %d", (int)RAILNETWORK->GetRoad(point.GetIntersection())->LeftRadius);
-					gfxDrawFont(100, 30, info, -1);
+					gfxDrawFont(100, 30, info, 0xffffffff);
 				}
 			}
 		} else {

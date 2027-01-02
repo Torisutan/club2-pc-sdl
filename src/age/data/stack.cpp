@@ -123,9 +123,9 @@ long __stdcall datStack::ExceptionFilter(_EXCEPTION_POINTERS *exception)
 	CONTEXT *context = exception->ContextRecord;
 	char buffer[512];
 	LookupAddress(buffer, context->Eip);
-	Displayf("EAX=%08x EBX=%08x ECX=%08x EDX=%08x\nESI=%08x EDI=%08x EBP=%08x ESP=%08x", context->Eax, context->Ebx, context->Ecx, context->Edx,
+	Displayf("EAX=%08lx EBX=%08lx ECX=%08lx EDX=%08lx\nESI=%08lx EDI=%08lx EBP=%08lx ESP=%08lx", context->Eax, context->Ebx, context->Ecx, context->Edx,
 		context->Esi, context->Edi, context->Ebp, context->Esp);
-	Displayf("Exception %x at EIP=%s", exception->ExceptionRecord->ExceptionCode, buffer);
+	Displayf("Exception %lx at EIP=%s", exception->ExceptionRecord->ExceptionCode, buffer);
 	DoTraceback(16, (StackFrame *)context->Ebp, 0, "\n");
 	Displayf("ExceptMain: Abnormal exit.");
 	return EXCEPTION_EXECUTE_HANDLER;

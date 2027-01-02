@@ -62,7 +62,7 @@ private:
 	int BufferSize;                      // +0x18
 };
 
-void fprintf(Stream *stream, const char *format, ...);
+[[gnu::format(printf, 2, 3)]] void fprintf(Stream *stream, const char *format, ...);
 int fgets(char *buffer, int size, Stream *stream);
 
 #endif

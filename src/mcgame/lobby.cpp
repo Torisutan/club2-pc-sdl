@@ -253,7 +253,7 @@ static void NegotiateProgressCallback(NegotiateState state, void *userdata)
 // 0x00538060
 void NegotiateCompletedCallback(NegotiateResult result, unsigned int gamesocket, sockaddr_in *remoteaddr, void *userdata)
 {
-	Displayf("Got NegotiateCompletedCallback - result=%d  gamesocket=%d  param=0x%08X", result, gamesocket, userdata);
+	Displayf("Got NegotiateCompletedCallback - result=%d  gamesocket=%d  param=%p", result, gamesocket, userdata);
 	if (p_mcLobby && userdata == p_mcLobby) {
 		((mcLobby *)userdata)->HandleNatCompleted(result, gamesocket, remoteaddr);
 	} else {

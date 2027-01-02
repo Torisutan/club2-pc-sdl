@@ -1065,7 +1065,7 @@ void mcNetManager::SendEditorRace(const mcEditorRace *race)
 {
 	mcCustomRacePacket packet;
 	packet.Race = *race;
-	SendRel(&packet, ~1);
+	SendRel(&packet, ~1u);
 }
 
 // 0x00537140
@@ -1073,7 +1073,7 @@ void mcNetManager::SendStartCountdown()
 {
 	if (MyIndex == 0) {
 		netPacket packet(MCNET_START_COUNTDOWN, sizeof(netPacket));
-		SendRel(&packet, ~1);
+		SendRel(&packet, ~1u);
 	}
 }
 
@@ -1082,7 +1082,7 @@ void mcNetManager::SendStopCountdown()
 {
 	if (MyIndex == 0) {
 		netPacket packet(MCNET_STOP_COUNTDOWN, sizeof(netPacket));
-		SendRel(&packet, ~1);
+		SendRel(&packet, ~1u);
 	}
 }
 
@@ -1125,7 +1125,7 @@ void mcNetManager::SendAmbientEvents(bool now)
 		Ambients->Size = (unsigned short)(sizeof(*Ambients) - sizeof(Ambients->Events) + NumAmbientEvents * sizeof(mcAmbientEvent));
 		Ambients->Clock = Clock;
 		NumAmbientEvents = 0;
-		SendRel(Ambients, ~1);
+		SendRel(Ambients, ~1u);
 	}
 }
 

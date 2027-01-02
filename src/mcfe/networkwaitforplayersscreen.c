@@ -1281,7 +1281,7 @@ void mcFeNetworkWaitForPlayersScreen::ReceivedNewRaceConfig()
 // 0x00424860
 void mcFeNetworkWaitForPlayersScreen::NetworkingPostQuit(int peer, int reason, bool wasHost)
 {
-	Displayf("mcFeNetworkWaitForPlayersScreen::NetworkingPostQuit - playerIndex=%d  reason=%s  stoppedHosting=%s", peer, 0, wasHost ? "true" : "false");
+	Displayf("mcFeNetworkWaitForPlayersScreen::NetworkingPostQuit - playerIndex=%d  stoppedHosting=%s", peer, wasHost ? "true" : "false");
 	if (wasHost)
 		return;
 	if (peer) {

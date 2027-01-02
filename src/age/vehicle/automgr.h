@@ -84,7 +84,7 @@ template <class T> int vehAutoMgr::DelElement(T **list, int &count, T *element)
 			list[i - 1] = list[i];
 		count--;
 	} else
-		Warningf("vehAutoMgr::DelElement(list=0x%x, num=%d, element=0x%x)", list, count, element);
+		Warningf("vehAutoMgr::DelElement(list=%p, num=%d, element=%p)", list, count, element);
 	return index;
 }
 

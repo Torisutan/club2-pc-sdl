@@ -81,7 +81,7 @@ public:
 	virtual bool PutDelimiter(const char *delimiter) = 0;
 	virtual bool PutByte(int value) = 0;
 	virtual bool PutShort(int value) = 0;
-	bool PutStr(const char *format, ...);
+	[[gnu::format(printf, 2, 3)]] bool PutStr(const char *format, ...);
 
 	static int CommentChar;
 

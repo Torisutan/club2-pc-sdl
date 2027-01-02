@@ -43,17 +43,19 @@ set_target_properties(mc2 PROPERTIES COMPILE_WARNING_AS_ERROR ON)  # a newer com
 # to be zero; methods of a base class hidden by others of the same name, as AGE's Init and Load; structs without a name in a union. gcc and MSVC: what
 # they guess about values that are not set, arrays and code that is never reached, wrong in every case here (AddressSanitizer looks instead), and strncpy. clang: members nobody has understood yet.
 # Numbers that are cut down need a cast. clang alone watches over it: the others cannot tell that from an int in a formula of floats, as in width * 0.5f.
-# To come: numbers with and without sign (/wd4245), and with 64 bit the casts of functions.
+# To come with 64 bit: the casts of functions. Of clang's -Weverything the rest is style (override, C casts, int as size_t) or found nothing but what docs/BUGS.md has.
 if(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
-	target_compile_options(mc2 PRIVATE /W4 /permissive- /wd4100 /wd4200 /wd4201 /wd4244 /wd4245 /wd4701 /wd4702)
+	target_compile_options(mc2 PRIVATE /W4 /permissive- /wd4100 /wd4200 /wd4201 /wd4244 /wd4701 /wd4702
+		/wd5030)  # [[gnu::format]], by which clang and gcc compare formats with their arguments
 else()
-	target_compile_options(mc2 PRIVATE $<IF:$<BOOL:${MSVC}>,/W4,-Wall> -Wextra -Wshadow -Wimplicit-fallthrough
+	target_compile_options(mc2 PRIVATE $<IF:$<BOOL:${MSVC}>,/W4,-Wall> -Wextra -Wshadow -Wimplicit-fallthrough -Wformat-security
 		-Wno-unused-parameter -Wno-missing-field-initializers -Wno-overloaded-virtual -Wno-cast-function-type)
 	if(CMAKE_CXX_COMPILER_ID STREQUAL GNU)
-		target_compile_options(mc2 PRIVATE -Wno-maybe-uninitialized -Wno-array-bounds -Wno-stringop-truncation)
+		target_compile_options(mc2 PRIVATE -Wno-maybe-uninitialized -Wno-array-bounds -Wno-stringop-truncation -Wno-format-overflow -Wlogical-op -Wduplicated-cond)
 	else()
 		target_compile_options(mc2 PRIVATE -Wno-unused-private-field
-			-Wimplicit-int-conversion -Wimplicit-float-conversion -Wfloat-conversion -Wshorten-64-to-32 -Wno-implicit-int-float-conversion)
+			-Wimplicit-int-conversion -Wimplicit-float-conversion -Wfloat-conversion -Wshorten-64-to-32 -Wno-implicit-int-float-conversion
+			-Wunreachable-code -Wcomma)
 	endif()
 endif()
 if(CMAKE_CXX_COMPILER_ID STREQUAL Clang)

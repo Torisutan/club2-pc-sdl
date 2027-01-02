@@ -3,15 +3,15 @@
 
 #include <math.h>
 
-void Printf(const char *format, ...);
-void Messagef(const char *format, ...);
-void Displayf(const char *format, ...);
-void Warningf(const char *format, ...);
-void Errorf(const char *format, ...);
-void Quitf(const char *format, ...);
-void Abortf(const char *format, ...);
+[[gnu::format(printf, 1, 2)]] void Printf(const char *format, ...);
+[[gnu::format(printf, 1, 2)]] void Messagef(const char *format, ...);
+[[gnu::format(printf, 1, 2)]] void Displayf(const char *format, ...);
+[[gnu::format(printf, 1, 2)]] void Warningf(const char *format, ...);
+[[gnu::format(printf, 1, 2)]] void Errorf(const char *format, ...);
+[[gnu::format(printf, 1, 2)]] void Quitf(const char *format, ...);
+[[gnu::format(printf, 1, 2)]] void Abortf(const char *format, ...);
 
-char *formatf(char *buffer, int size, const char *format, ...);
+[[gnu::format(printf, 3, 4)]] char *formatf(char *buffer, int size, const char *format, ...);
 
 // For a number that is printed: what lies exactly between two decimals goes away from zero, as in the C library of the original. Others
 // take the even one. The smallest step of a double is enough, and no other float is so near to the middle. Our name.

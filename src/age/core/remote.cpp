@@ -148,7 +148,7 @@ bool IsNothingReceived()
 #ifdef _WIN32
 	return WSAGetLastError() == WSAEWOULDBLOCK;
 #else
-	return errno == EAGAIN || errno == EWOULDBLOCK;
+	return errno == EWOULDBLOCK;
 #endif
 }
 

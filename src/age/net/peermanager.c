@@ -487,11 +487,11 @@ void netPeerManager::PeerLeft(int peer, int reason, const wchar_t *name, bool wa
 {
 	USES_UNICODE;
 	if (wasHost)
-		Displayf("I (%s) was host and I left successfully - Reason: %s", ASCII_COPY(name), 0);
+		Displayf("I (%s) was host and I left successfully", ASCII_COPY(name));
 	else if (peer == 0)
-		Displayf("Host (%s) quit, I got ejected, or I quit successfully - Reason: %s", ASCII_COPY(name), 0);
+		Displayf("Host (%s) quit, I got ejected, or I quit successfully", ASCII_COPY(name));
 	else
-		Displayf("Peer %d (%s) quit successfully - Reason: %s", peer, ASCII_COPY(name), 0);
+		Displayf("Peer %d (%s) quit successfully", peer, ASCII_COPY(name));
 }
 
 // 0x005E4CF0
@@ -526,7 +526,7 @@ bool netPeerManager::HostPhaseGo(int phase)
 	}
 	netPhasePacket packet(PEER_PHASE_GO);
 	packet.Phase = (unsigned char)phase;
-	bool sent = SendRel(&packet, ~1);
+	bool sent = SendRel(&packet, ~1u);
 	PhaseGone(phase);
 	return sent;
 }
@@ -694,7 +694,7 @@ void netPeerManager::HandleQuit(netQuitPacket *packet, int peer)
 			quit.Command = PEER_QUIT;
 			quit.PeerIndex = packet->PeerIndex;
 			quit.Reason = packet->Reason;
-			SendRel(&quit, ~1);
+			SendRel(&quit, ~1u);
 			PeerLeft(packet->PeerIndex, packet->Reason, name, false);
 		} else if (packet->PeerIndex == MyIndex) {
 			Reset();
@@ -879,7 +879,7 @@ void netPeerManager::Quit(int reason)
 	packet.Reason = (unsigned char)reason;
 	bool sent;
 	if (MyIndex == 0)
-		sent = Send(&packet, ~1);
+		sent = Send(&packet, ~1u);
 	else
 		sent = Send(&packet, 1);
 	if (!sent)
@@ -910,7 +910,7 @@ void netPeerManager::Eject(int peer, int reason)
 	netQuitPacket packet;
 	packet.PeerIndex = (unsigned char)peer;
 	packet.Reason = (unsigned char)reason;
-	if (!Send(&packet, ~1)) {
+	if (!Send(&packet, ~1u)) {
 		for (int i = 0; i < MaxPeers; i++) {
 			if (ValidMask & (1 << i)) {
 				if (!Send(&packet, 1 << i)) {
@@ -948,7 +948,7 @@ bool netPeerManager::StartPhase(int phase, unsigned int readyTimeout, unsigned i
 	}
 	netPhasePacket packet(PEER_PHASE_STARTING);
 	packet.Phase = (unsigned char)phase;
-	bool sent = SendRel(&packet, ~1);
+	bool sent = SendRel(&packet, ~1u);
 	PhaseStarted(phase);
 	return sent;
 }

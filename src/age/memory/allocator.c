@@ -49,7 +49,7 @@ memMemoryAllocator *memMemoryAllocator::FindHeap(void *block)
 	for (memMemoryAllocator *heap = First; heap; heap = heap->Next)
 		if (block >= heap->Heap && block < heap->Heap + heap->HeapSize)
 			return heap;
-	Abortf("memMemoryAllocator::FindHeap failed on ptr %x", block);
+	Abortf("memMemoryAllocator::FindHeap failed on ptr %p", block);
 	return 0;
 }
 
@@ -102,7 +102,7 @@ void memMemoryAllocator::Kill()
 static int HeapAssert(int condition, const unsigned char *block, const char *what, const char *file, int line)
 {
 	if (!condition) {
-		Errorf("Heap node @ 0x%08x: %s (allocated by %s, line %d).", block, what, file, line);
+		Errorf("Heap node @ %p: %s (allocated by %s, line %d).", block, what, file, line);
 
 		const unsigned char *data = block - 64;
 		int left = 144;
@@ -115,7 +115,7 @@ static int HeapAssert(int condition, const unsigned char *block, const char *wha
 			for (int j = 0; j < 16; j++)
 				text[48 + j] = data[j] < ' ' || data[j] >= 127 ? '.' : data[j];
 			text[64] = 0;
-			Displayf(isBlock ? "[%08x]: %s" : " %08x : %s", data, text);
+			Displayf(isBlock ? "[%p]: %s" : " %p : %s", data, text);
 			left -= 16;
 			data += 16;
 		} while (left);
@@ -375,9 +375,9 @@ void memMemoryAllocator::ReportLeaks()
 			if (!(n->Line & node::IsReported)) {
 				if (ShowLeaks) {
 					if (UseAllocIds)
-						Displayf("%d bytes at 0x%08X from -allocid=%d", n->Size, block, n->AllocId);
+						Displayf("%d bytes at %p from -allocid=%d", n->Size, block, n->AllocId);
 					else
-						Displayf("%d bytes at 0x%08X from %s, line %d", n->Size, block, n->File, n->Line & ~node::Flags);
+						Displayf("%d bytes at %p from %s, line %d", n->Size, block, n->File, n->Line & ~node::Flags);
 					DumpBlock(block, n->Size);
 				}
 				n->Line |= node::IsReported;
@@ -412,11 +412,11 @@ void memMemoryAllocator::ReportLeaks(const void *start)
 		if (n->IsUsed && block >= start) {
 			if (!(n->Line & node::IsReported)) {
 				if (UseAllocIds)
-					Displayf("-allocid=%d leaked %d bytes at 0x%08X", n->AllocId, n->Size, block);
+					Displayf("-allocid=%d leaked %d bytes at %p", n->AllocId, n->Size, block);
 				else if (n->File)
-					Displayf("%s(%d): leaked %d bytes at 0x%08X", n->File, n->Line & ~node::Flags, n->Size, block);
+					Displayf("%s(%d): leaked %d bytes at %p", n->File, n->Line & ~node::Flags, n->Size, block);
 				else
-					Displayf("%d bytes leaked at 0x%08X", n->Size, block);
+					Displayf("%d bytes leaked at %p", n->Size, block);
 				DumpBlock(block, n->Size);
 				n->Line |= node::IsReported;
 			} else {

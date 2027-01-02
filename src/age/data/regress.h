@@ -37,7 +37,7 @@ public:
 	static void Begin(const char *name);
 	static void Add(const void *data, int size);
 	static void End();
-	static void Note(const char *format, ...);           // for people to read, part of the line but not of the hash
+	[[gnu::format(printf, 1, 2)]] static void Note(const char *format, ...);           // for people to read, part of the line but not of the hash
 
 	static void EndFrame();
 

@@ -1036,7 +1036,7 @@ void mcFEHub::AddChatMessage(const char *text, int player, const wchar_t *name)
 // 0x0041E030
 void mcFEHub::NetworkingPostQuit(int peer, int reason, bool wasHost)
 {
-	Displayf("mcFeHUB::NetworkingPostQuit: index: %d  reason: %s", peer, 0);
+	Displayf("mcFeHUB::NetworkingPostQuit: index: %d", peer);
 	switch (GetCurrentScreen()) {
 		case ScreenWaitForPlayers:
 			Widgets->WaitForPlayers->NetworkingPostQuit(peer, reason, wasHost);
