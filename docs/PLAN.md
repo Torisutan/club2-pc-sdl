@@ -158,7 +158,11 @@ Carried over from the Rayman ports:
 
 ### Phase 7: player features
 - [ ] what the original has but cannot be reached: list in `docs/RESTORE.md`, the user decides what comes back, each behind a setting
-- [ ] widescreen with a correct interface, high resolutions; gamepad hotplug; port settings
+- [ ] widescreen with a correct interface, high resolutions; port settings
+- [ ] gamepads (user, 2027-01-02): the layout of the original Xbox version as default, from a source that can be named (its manual), changeable as before; a device plugged in or out
+      while the game runs is taken or let go, and the race pauses if it was the one in use
+- [ ] the help in menus and HUD names the keys of the device used last: Xbox buttons after the gamepad, keys after keyboard or mouse, changed at once. The PC data still has pictures for it
+      (`texture_x/ui_icon_a`, `ui_icon_b`, `ui_controller*`, `pm_controller`): look first at what they show and what the program still does with them
 - [ ] high frame rates: what depends on the frame time beyond what the original meant
 - [ ] proof: scenarios unchanged with every feature off
 - [ ] first release, when the user says so
