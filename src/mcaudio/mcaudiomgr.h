@@ -71,7 +71,7 @@ public:
 	void FUN_0052b2b0(int opponent);
 	void FUN_0052b2c0(int opponent);
 	void CountDown(int player, int seconds);
-	void PlayerArrested(int player);     // empty, merged with others at 0x004069C0
+	void PlayerArrested(int player);     // empty, 0x004069C0
 	void FUN_0052b2e0(int, int opponent);
 	void FUN_0052b2f0(int player);
 	void FUN_0052b300(int opponent);

@@ -32,7 +32,7 @@ public:
 	~ioPad() {}
 
 	static void BeginAll();
-	static void EndAll();                                // empty, one of many at 0x005C3560
+	static void EndAll();                                // empty, 0x005C3560
 	static void UpdateAll();
 
 	// Our names from here on.

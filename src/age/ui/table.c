@@ -5,9 +5,6 @@
 #include "core/output.h"
 #include "data/parser.h"
 
-
-// PlaceCell and PlaceCells are in docs/wip/ui_table.c.
-
 // 0x00564380
 void uiTable::ArrangeLines()
 {

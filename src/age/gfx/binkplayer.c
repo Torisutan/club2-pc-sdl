@@ -244,7 +244,6 @@ binkPlayer::~binkPlayer()
 	Stop();
 }
 
-// LINK merged what follows with functions of other files.
 // 0x005ECFF0
 void binkPlayer::Close()
 {

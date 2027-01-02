@@ -126,7 +126,6 @@ void mcUiBigIcons::AddPicture(int pictures, const char *name, int displayType, i
 	IconCount++;
 }
 
-// Merged by LINK with the one of vehicle3d.c at 0x004577F0.
 static bool IsLess(const mcUiBigIcons::BigIconId &a, const mcUiBigIcons::BigIconId &b)
 {
 	if (a.Pictures != b.Pictures)
@@ -168,7 +167,7 @@ void mcUiBigIcons::DisplayType::FileIO(datParser &parser, const char *prefix, co
 	parser.AddValue(key, &Scale);
 }
 
-// At 0x004660B0. match.py can not tell it from the copy constructor, so it has no tag. It was compared by hand.
+// 0x004660B0
 mcUiBigIcons::BigIconId::BigIconId()
 {
 	Name[0] = 0;
@@ -233,7 +232,6 @@ void mcUiBigIcons::PrepareForUsage()
 	std::sort(Icons, Icons + IconCount, IsLess);
 }
 
-// LINK merged what follows with functions of other files.
 // 0x004575D0
 void mcUiBigIcons::Update()
 {

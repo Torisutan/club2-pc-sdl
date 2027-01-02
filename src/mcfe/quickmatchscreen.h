@@ -39,7 +39,6 @@ private:
 
 	void UpdatePerimeter();
 	void Search();
-	static void Unknown5C3560();                         // empty, one of many at 0x005C3560
 
 	int Match;                           // +0x60, the one that is on the screen
 	bool Visible;                        // +0x64

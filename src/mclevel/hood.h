@@ -8,7 +8,7 @@ class mcInstCityModel;
 // A part of the city.
 class mcHood {
 public:
-	mcHood();                                            // 0x00599B80, merged by LINK with phLinkedBody's
+	mcHood();                                            // 0x00599B80
 	~mcHood();                                           // 0x005248E0
 
 	void Init(const char *name);                         // 0x005246B0

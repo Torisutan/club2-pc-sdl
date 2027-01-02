@@ -88,7 +88,6 @@ int mcRaceConfig::Player::GetSpeedometer()
 	return Options.Speedometer[Unknown20];
 }
 
-// LINK merged what follows with functions of other files.
 // 0x005D8290
 int mcCameraChoice::Get()
 {

@@ -1468,7 +1468,6 @@ void mcPauseMenu::OpenPause(int player)
 				Popup->SetItem("GE_EXIT_TO_RE", item++, 0, MENU_CALLBACK1(Confirm, ACTION_RACE_EDITOR), mcPopup::ITEM_BUTTON, NullCallback);
 			Popup->SetItem("GE_EXIT_TO_FE", item++, 0, MENU_CALLBACK1(Confirm, ACTION_FRONT_END), mcPopup::ITEM_BUTTON, NullCallback);
 			Popup->SetItem("PM_Quit", item++, 0, MENU_CALLBACK1(Confirm, ACTION_QUIT), mcPopup::ITEM_BUTTON, NullCallback);
-			RACEMGR->Race->Unknown8C(Popup);
 		}
 		POPUPMGR->Open(Popup, true);
 		PLAYERMGR->EnableInput(false, false);

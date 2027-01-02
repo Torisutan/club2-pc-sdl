@@ -577,7 +577,6 @@ mcAutoCopNode::mcAutoCopNode()
 	Position.Zero();
 }
 
-// LINK merged what follows with functions of other files.
 // 0x005C3560
 mcAutoCopNode::~mcAutoCopNode()
 {

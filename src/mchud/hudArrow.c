@@ -45,7 +45,6 @@ void hudArrow::Init(int player)
 	Load();
 }
 
-// LINK merged this with the same function of the classes of the HUD.
 // 0x004A24E0
 const char *hudArrow::GetDirName()
 {

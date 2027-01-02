@@ -6,7 +6,7 @@ class mcPCOptions {
 public:
 	mcPCOptions();
 
-	void Init();                                         // empty, one of many at 0x005C3560, our name
+	void Init();                                         // empty, 0x005C3560, our name
 	void SetDefaults();
 	bool Load();
 	bool Save();

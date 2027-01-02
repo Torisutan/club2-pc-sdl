@@ -581,7 +581,6 @@ gfxEdgeModel *gfxEdgeModel::Create(const char *name)
 	return model;
 }
 
-// LINK merged what follows with functions of other files.
 // 0x005E26A0
 gfxPlainModel::gfxPlainModel()
 {

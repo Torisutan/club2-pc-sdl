@@ -188,7 +188,6 @@ bool mcPowerUpReverseSteer::Activate(mcCar *car, int)
 	return true;
 }
 
-// LINK merged this with the one of mcPowerUpIce.
 // 0x004DFBF0
 void mcPowerUpReverseSteer::Deactivate(mcCar *car)
 {
@@ -526,7 +525,6 @@ bool mcPowerUpGo::Activate(mcCar *car, int)
 	return true;
 }
 
-// LINK merged this with the one of mcPowerUpIce.
 // 0x004DFBF0
 void mcPowerUpGo::Deactivate(mcCar *car)
 {
@@ -547,7 +545,6 @@ bool mcPowerUpStop::Activate(mcCar *car, int)
 	return true;
 }
 
-// LINK merged this with the one of mcPowerUpIce.
 // 0x004DFBF0
 void mcPowerUpStop::Deactivate(mcCar *car)
 {
@@ -750,10 +747,4 @@ void mcPowerUpSwapPosition::Deactivate(mcCar *car)
 	ics->Matrix = matrix;
 	ics->SetVelocity(velocity);
 	ics->SetAngVelocity(angVelocity);
-	mcHandOfGod *handOfGod = PLAYERMGR->GetPlayer(car->Player)->HandOfGod;
-	if (handOfGod && !car->IsOpponent)
-		handOfGod->Unknown5C3560();
-	mcPlayer *player = PLAYERMGR->GetPlayer(other->Player);
-	if (!other->IsOpponent)
-		player->HandOfGod->Unknown5C3560();
 }

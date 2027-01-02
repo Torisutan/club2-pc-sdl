@@ -42,7 +42,7 @@ public:
 	void Copy(const phContact &contact);
 	void Init(const phImpact &impact, int index);
 	bool IsSame(const phImpact &impact, int index) const;
-	// 0x00590630, not matched yet. CalcContactForce in the map. Returns whether the contact holds.
+	// 0x00590630. CalcContactForce in the map. Returns whether the contact holds.
 	bool CalcContactForce(const phImpact *impact, int index, const Vector3 &velocity, const Vector3 &velocityA, const Vector3 &velocityB,
 		bool isFirst, Vector3 &force, Matrix34 &gradient, float *, float seconds, float invSeconds);
 

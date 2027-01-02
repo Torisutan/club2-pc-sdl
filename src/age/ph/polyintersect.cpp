@@ -174,7 +174,7 @@ void SetSingleResult(int type)
 	Results[0].IndexB = IndexB;
 }
 
-void AddVertex(bool ofB);	// 0x005D2E30, not exact yet: docs/wip/polyintersect.cpp
+void AddVertex(bool ofB);	// 0x005D2E30
 
 
 // 0x005D2EE0

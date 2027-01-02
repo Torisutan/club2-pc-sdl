@@ -46,7 +46,7 @@ public:
 class mcCheckpointMarker {
 public:
 	mcCheckpointMarker();
-	~mcCheckpointMarker();                               // merged with others at 0x005C3560
+	~mcCheckpointMarker();                               // 0x005C3560
 
 	void SetPosition(const Vector3 &position) { Matrix.Identity(); Matrix.d.Set(position); FindGround(); }
 	void FindGround();

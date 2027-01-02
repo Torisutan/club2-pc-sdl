@@ -2772,12 +2772,6 @@ bool mcRaceBase::Load(datBaseTokenizer &tokenizer, mcRaceBase *parent)
 	return true;
 }
 
-// LINK merged what follows with functions of other files.
-// 0x005C3560
-void mcRaceBase::Unknown1C()
-{
-}
-
 // 0x004069C0
 void mcRaceBase::PlayerFinished(int)
 {
@@ -2785,16 +2779,6 @@ void mcRaceBase::PlayerFinished(int)
 
 // 0x004069C0
 void mcRaceBase::OpponentFinished(int)
-{
-}
-
-// 0x004069C0
-void mcRaceBase::Unknown88(int)
-{
-}
-
-// 0x004069C0
-void mcRaceBase::Unknown8C(mcPopup *)
 {
 }
 

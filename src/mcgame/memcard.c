@@ -491,7 +491,6 @@ bool mcMemCard::ListSaves(int, int)
 	return true;
 }
 
-// LINK merged what follows with functions of other files.
 // 0x004BD000
 bool mcMemCard::Format()
 {

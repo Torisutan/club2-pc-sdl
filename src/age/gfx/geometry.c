@@ -518,7 +518,7 @@ void gfxGeometry::End()
 		EndPackets();
 }
 
-// 0x00482D30, merged by LINK with others
+// 0x00482D30
 gfxPacket::gfxPacket()
 {
 	Matrices = 0;

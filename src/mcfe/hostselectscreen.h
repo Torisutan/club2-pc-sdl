@@ -61,7 +61,6 @@ private:
 	void SelectMatch(int match);
 	void UpdatePerimeter();
 	void Search();
-	static void Unknown5C3560();                         // empty, one of many at 0x005C3560
 
 	datRef<mcFeHostSelectWidgets> Items; // +0x60
 	unsigned int SearchTime;             // +0x64, when the search began

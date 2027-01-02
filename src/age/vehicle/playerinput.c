@@ -222,7 +222,7 @@ void vehPlayerInput::Playback()
 }
 
 // Rounds a value from 0 to 1 to what a byte of a recording can hold, and gives the byte too. Our name. The input class of the game has
-// the same two functions, and LINK merged them.
+// the same two functions.
 // 0x0046AB20
 static float RoundToByte(float value, unsigned char *byte)
 {

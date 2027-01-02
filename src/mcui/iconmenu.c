@@ -1,5 +1,4 @@
-// The file name is in the exe, next to the allocations. For the other names see the header. Blend for one icon (0x00463670)
-// and Draw (0x004656C0) are in docs/wip/mcui_iconmenu.c.
+// The file name is in the exe, next to the allocations. For the other names see the header.
 #include "mcui/iconmenu.h"
 #include "mcui/mouse.h"
 #include "mcaudio/mcaudiomgr.h"

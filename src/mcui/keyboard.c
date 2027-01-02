@@ -28,8 +28,6 @@
 #include <string.h>
 
 
-// Create (0x0044E7D0) and MoveCursor (0x0044EF50) are in docs/wip/mcui_keyboard.c.
-
 txtFontTex *mcUiKeyboard::Font;                          // 0x006957E8
 
 // 0x0044D560

@@ -89,7 +89,6 @@ void mcTurboBlur::Draw(int view)
 	gfxRenderState::SetCull(cull);
 }
 
-// LINK merged what follows with functions of other files.
 // 0x005C3560
 mcTurboBlur::~mcTurboBlur()
 {

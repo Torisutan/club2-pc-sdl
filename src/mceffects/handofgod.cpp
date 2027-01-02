@@ -101,9 +101,3 @@ mcHandOfGod::mcHandOfGod()
 	Sound = NEW sndControl("HUD:hand_of_god");
 	Sound->SetGroup(AUDIOMGR->HudGroup);
 }
-
-// LINK merged what follows with functions of other files.
-// 0x005C3560
-void mcHandOfGod::Unknown5C3560()
-{
-}

@@ -188,9 +188,6 @@ void mcFeSavegameSelect::Hide(bool fade)
 // 0x00440A40
 void mcFeSavegameSelect::GoBack()
 {
-	uiRef<mcFeMemCard> memCard = HUB->GetMemCard();
-	if (State == StateWaiting)
-		memCard->Unknown5C3560();
 	State = StateBack;
 }
 
@@ -211,8 +208,6 @@ void mcFeSavegameSelect::Update()
 			} else if (State == StateLoad) {
 				memCard->Load(Selected, true);
 				State = StateLoading;
-			} else if (State == StateKeyboard) {
-				memCard->Unknown4069C0(true);
 			} else if (State == StateCreate) {
 				char name[40];
 				mcUiTrimText(name, sizeof(name), Items->Keyboard->GetText());
@@ -230,7 +225,6 @@ void mcFeSavegameSelect::Update()
 				hub->Back();
 				State = StateDone;
 			} else if (State == StateList || State == StateWaiting) {
-				memCard->Unknown4069C0(true);
 				State = StateWaiting;
 			}
 		}
@@ -294,7 +288,6 @@ void mcFeSavegameSelect::CardFinished(int result)
 			case -20:
 			case -10:
 				memCard->ShowNoCard();
-				memCard->Unknown4069C0(true);
 				State = StateWaiting;
 				break;
 			case -19:
@@ -304,7 +297,6 @@ void mcFeSavegameSelect::CardFinished(int result)
 				break;
 			case -17:
 				memCard->ShowNoSpace();
-				memCard->Unknown4069C0(true);
 				State = StateWaiting;
 				break;
 			case 0:
@@ -385,8 +377,6 @@ void mcFeSavegameSelect::HandleEvent(const uiRef<uiWidget> &sender, unsigned int
 				Selected = (int)items->List->GetCursorKey();
 				bool logOut = false;         // another player has another account
 				if (Selected >= 0) {
-					if (State == StateWaiting)
-						memCard->Unknown5C3560();
 					State = StateLoad;
 					logOut = true;
 				} else if (Selected == ItemNewGame) {
@@ -401,8 +391,6 @@ void mcFeSavegameSelect::HandleEvent(const uiRef<uiWidget> &sender, unsigned int
 					Input->SetActive(false);
 					logOut = true;
 				} else if (Selected == ItemNoCard) {
-					if (State == StateWaiting)
-						memCard->Unknown5C3560();
 					State = StateWithoutSaving;
 					memCard->NewGame();
 					memCard->GetCard()->ClearName();
@@ -434,9 +422,7 @@ void mcFeSavegameSelect::HandleEvent(const uiRef<uiWidget> &sender, unsigned int
 			hub->GetColors()->SetMessageMode(false, true);
 			if (event == mcUiKeyboardAccepted) {
 				State = StateCreate;
-				memCard->Unknown5C3560();
 			} else if (!MEMCARD->Unknown4BB570()) {
-				memCard->Unknown5C3560();
 				State = StateUpdateList;
 			} else {
 				State = StateWaiting;

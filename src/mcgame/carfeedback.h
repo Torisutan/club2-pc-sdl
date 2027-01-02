@@ -20,7 +20,6 @@ public:
 	virtual int Reset(bool stopMotors);
 	virtual void UpdateGear();
 
-	void Unknown004069C0(bool);                          // empty, merged by LINK with many others
 	void Init(mcCar *car);                               // 0x004DF430
 
 private:

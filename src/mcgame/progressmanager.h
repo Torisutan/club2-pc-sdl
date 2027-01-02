@@ -63,7 +63,7 @@ public:
 	void ResetState();
 	void Reset();                                        // 0x0053C340
 
-	int GetCity();                                       // 0x005D82A0, merged by LINK with others
+	int GetCity();                                       // 0x005D82A0
 	int GetRace();                                       // 0x004B2AD0, the same
 
 	int State;                                           // +0x04

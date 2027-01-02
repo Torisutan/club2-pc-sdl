@@ -158,7 +158,7 @@ public:
 	bool IsInView();                                     // 0x005172C0
 	int GetVisibility(float distance);                   // 0x00517340
 	bool IsShown() const;                                // 0x005177F0
-	void Unlink();                                       // 0x004BA580, the linker merged it with others. Our name.
+	void Unlink();                                       // 0x004BA580. Our name.
 	void Show();                                         // 0x005178D0
 	void Hide();                                         // 0x005178E0
 	void SetVisible(bool visible);                       // 0x00517A70

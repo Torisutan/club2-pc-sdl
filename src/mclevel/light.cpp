@@ -142,7 +142,6 @@ mcLight::mcLight(const Matrix34 &matrix, mcLightType *type, mcLight *next, short
 	Flickers = LocalRandom.irand() % 50 == 0;
 }
 
-// LINK merged what follows with functions of other files.
 // 0x005C3560
 mcLight::~mcLight()
 {

@@ -588,7 +588,6 @@ mcCameraMan::mcCameraMan()
 	Reset();
 }
 
-// LINK merged what follows with functions of other files.
 // 0x004BD000
 bool mcCameraMan::FUN_004bd000() const
 {

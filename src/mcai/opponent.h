@@ -29,7 +29,7 @@ public:
 	}
 	virtual int Virtual14() { return 7; }
 
-	void SetMatrix(const Matrix34 &matrix) { Matrix.Set(matrix); }	// merged by LINK with the one of phInst
+	void SetMatrix(const Matrix34 &matrix) { Matrix.Set(matrix); }
 
 	Matrix34 Matrix;                                     // +0x10
 	Vector2 Size;                                        // +0x40

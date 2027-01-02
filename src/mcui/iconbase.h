@@ -59,7 +59,7 @@ public:
 
 	void Move(int direction, mcUiFlowControl::Path *lastPath, mcUiFlowControl::Path *path);
 	void SetFlowControl(const datRef<mcUiFlowControl> &flowControl);
-	int GetCurrent();                                    // 0x0055E970, merged by LINK with others
+	int GetCurrent();                                    // 0x0055E970
 
 protected:
 	enum { STATE_IDLE, STATE_ENTER, STATE_EXIT };

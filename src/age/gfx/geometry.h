@@ -67,7 +67,7 @@ public:
 	void DrawSkinned(const Matrix34 *matrices) const;
 	void DrawSkinned(const Matrix44 *matrices) const;
 
-	const gfxPacket *GetFirstPacket() const;             // 0x005D82A0, merged by LINK with others
+	const gfxPacket *GetFirstPacket() const;             // 0x005D82A0
 
 	int FindVertex(int vertex) const;                    // where it is among all of the model
 

@@ -5,7 +5,7 @@
 #include "mcai/traincontroller.h"
 
 
-// 0x004F5A70, merged with aiAmbientTable::GetEntry
+// 0x004F5A70
 mcTrainSegment *mcTrain::GetSegment(int index)
 {
 	return &Segments[index];

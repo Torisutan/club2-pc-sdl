@@ -215,7 +215,7 @@ static int UnpackName(char *dest, const unsigned char *src, int bit)
 	return length;
 }
 
-// At 0x005FCA60, still open: docs/wip/zipfile.c. Returns the packed size. dest can be 0.
+// 0x005FCA60. Returns the packed size. dest can be 0.
 int PackName(char *dest, const char *name);
 
 

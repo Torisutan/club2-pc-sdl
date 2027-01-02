@@ -228,9 +228,3 @@ void DrawHeadlights()
 		beam->Draw();
 	FirstBeam = 0;
 }
-
-// LINK merged what follows with functions of other files.
-// 0x005C3560
-void mcSpotlightBeam::Unknown5C3560()
-{
-}

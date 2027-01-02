@@ -15,7 +15,7 @@ static const float MaxAngle = 0.5f;
 // What the largest value in the animations of the camera stands for.
 static const float CameraRange = 400.0f;
 
-// 0x00496EA0, a picture of the start of the flight with the name of the race. It is in docs/wip/preracecam.cpp.
+// 0x00496EA0, a picture of the start of the flight with the name of the race.
 void TakeScreenShot();
 
 static bool ScreenShotTaken;                             // 0x00698494

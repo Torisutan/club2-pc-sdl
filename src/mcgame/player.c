@@ -370,7 +370,6 @@ void mcPlayer::Draw()
 	for (int i = 0; i < RACERS->Count; i++)
 		if (RACERS->Racers[i] && RACERS->Racers[i]->GetCar()->Pickups)
 			RACERS->Racers[i]->GetCar()->Pickups->Draw();
-	RACEMGR->Race->Unknown1C();
 	if (HandOfGod)
 		HandOfGod->Draw();
 	if (CurrentRace.Players[Index].Unknown20 >= 0)

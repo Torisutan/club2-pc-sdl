@@ -1,5 +1,4 @@
 // The file name is in the exe; the class and its members have our names.
-// Everything here gives the retail code for netSendQueue. MoveDown (0x005E5E80) is in docs/wip/binheap.h.
 #ifndef ATL_BINHEAP_H
 #define ATL_BINHEAP_H
 

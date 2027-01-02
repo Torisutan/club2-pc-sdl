@@ -17,7 +17,7 @@ public:
 	void SetRotationLimit(float limit, const Matrix34 *start);	// 0x00596BB0, from its matrix now without a start
 
 	virtual void MoveICS();
-	virtual void GetLocalAcceleration(const Vector3 &position, Vector3 &acceleration);	// 0x00597700, not matched yet
+	virtual void GetLocalAcceleration(const Vector3 &position, Vector3 &acceleration);	// 0x00597700
 	// 0x00597DE0, 0x005984E0, 0x00598C30 and 0x00596BF0.
 	virtual void GetInvMassMatrix(const phImpactContact &contact, Matrix34 &matrix, bool isA) const;
 	virtual void GetInvMassMatrix(const phImpactContact &contact, const Vector3 &pushPosition, Matrix34 &matrix, bool isA) const;

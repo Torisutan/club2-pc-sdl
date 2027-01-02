@@ -568,7 +568,6 @@ void mcProgressManager::ReportRaceResult(int result)
 	}
 }
 
-// LINK merged what follows with functions of other files.
 // 0x005D82A0
 int mcProgressManager::GetCity()
 {

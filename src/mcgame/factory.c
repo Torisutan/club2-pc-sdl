@@ -236,7 +236,6 @@ void mcPlayerFactory::MakeFeedback()
 		break;
 	case 1:
 		feedback->Enable(true);
-		feedback->Unknown004069C0(true);
 		break;
 	default:
 		Quitf("mcPlayerFactory::MakeFeedback(): unhandled force feedback type: %d", CurrentRace.Players[Player].GetFeedbackType());

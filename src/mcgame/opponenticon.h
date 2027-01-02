@@ -30,7 +30,7 @@ public:
 class mcOpponentIcon {
 public:
 	mcOpponentIcon();
-	~mcOpponentIcon();                                   // empty, merged by LINK with others at 0x005C3560
+	~mcOpponentIcon();                                   // empty, 0x005C3560
 
 	void FileIO(datParser &parser);
 

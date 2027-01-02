@@ -50,7 +50,7 @@ char *StringDuplicate(const char *string, const char *file, int line)
 	return (char *)memcpy(new(file, line) char[size], string, size);
 }
 
-// True for a string that never needs a copy. No string is one in this build, and LINK merged the function with others at 0x004BD000.
+// True for a string that never needs a copy. No string is one in this build. 0x004BD000
 bool FUN_004bd000(const char *string)
 {
 	return false;

@@ -32,7 +32,7 @@ public:
 	bool TestSegment(const phSegment *segment, phIntersection *intersection, float maxDistance) const;	// 0x005C0150, 0x005C2970
 	bool TestSegments(phSegmentGroup &group) const;	// 0x005C0480, 0x005C2CA0
 
-	// The cell where a ray enters the tree, 0 if it misses. Our name. Only TestSegment uses it, which is in docs/wip/polytree.h.
+	// The cell where a ray enters the tree, 0 if it misses. Our name. Only TestSegment uses it.
 	Cell *FindFirstCell(const Vector3 &start, const Vector3 &direction, Cell *root) const;
 
 	Cell *Root;                          // +0x00

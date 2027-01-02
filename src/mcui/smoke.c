@@ -1,5 +1,4 @@
-// The file name is in the exe, next to the allocations. Cell::Move (0x0045CB40) and DrawVelocities (0x0045D9F0) are in
-// docs/wip/mcui_smoke.c. The names of the functions are ours.
+// The file name is in the exe, next to the allocations. The names of the functions are ours.
 #include "mcui/smoke.h"
 #include "core/new.h"
 #include "core/output.h"

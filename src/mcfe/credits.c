@@ -287,8 +287,6 @@ void mcFeGameCredits::HandleEvent(const uiRef<uiWidget> &sender, unsigned int ev
 	}
 }
 
-// 0x00444100, Draw, is in docs/wip/mcfe_credits.c.
-
 // 0x00444100
 void mcFeGameCredits::Draw()
 {

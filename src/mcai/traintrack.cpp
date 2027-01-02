@@ -98,7 +98,7 @@ aiRail *GetNextRail(const aiRail *rail)
 	return count > 0 ? rails : 0;
 }
 
-// 0x004E5AD0, merged with others
+// 0x004E5AD0
 void mcTrackPiece::Reset()
 {
 	Rail = 0;

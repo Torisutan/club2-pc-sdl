@@ -46,7 +46,7 @@ public:
 class mcLight {
 public:
 	mcLight(const Matrix34 &matrix, mcLightType *type, mcLight *next, short cell);	// 0x005232C0
-	~mcLight();                                          // 0x005C3560, empty, merged by LINK with others
+	~mcLight();                                          // 0x005C3560, empty
 
 	void SetMatrix(const Matrix34 &matrix);              // 0x00522C90
 	void Apply(int index, const Vector3 &position, float intensity);	// 0x00522D40, as light number index for what is there

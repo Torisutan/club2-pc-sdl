@@ -147,7 +147,7 @@ public:
 	void Init(sndVolumeGroup *group);                    // 0x004D5C70
 	void Reset();                                        // 0x004D5CC0
 	void Update();                                       // 0x004D5CD0
-	void SetPosition(const Vector3 &position);           // 0x004D5D50, merged with that of mcFireSound
+	void SetPosition(const Vector3 &position);           // 0x004D5D50
 	void FileIO(datParser &parser);                      // 0x004D5CF0
 
 	snd3DControl *Control;                               // +0x04

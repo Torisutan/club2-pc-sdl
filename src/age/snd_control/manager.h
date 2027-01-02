@@ -1,5 +1,4 @@
 // The class name is that of the community's symbol list; the file name and the members' names are ours.
-// The constructor (0x005D39D0) is in docs/wip/manager.cpp.
 #ifndef SND_CONTROL_MANAGER_H
 #define SND_CONTROL_MANAGER_H
 

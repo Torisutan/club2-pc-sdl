@@ -1292,7 +1292,6 @@ mcRaceBanger::~mcRaceBanger()
 {
 }
 
-// LINK merged what follows with functions of other files.
 // 0x0055B790
 mcBangerPartType::~mcBangerPartType()
 {

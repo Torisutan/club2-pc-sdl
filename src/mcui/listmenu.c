@@ -24,9 +24,6 @@
 
 
 
-
-// 0x00462430, the constructor, is in docs/wip/mcui_listmenu.c.
-
 // 0x00461370
 mcUiListMenu::~mcUiListMenu()
 {

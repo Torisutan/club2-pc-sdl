@@ -313,7 +313,7 @@ const Vector3 &aiTrafficLight::GetPosition()
 	return GetMatrix().d;
 }
 
-// 0x004FE0F0, merged with GetPosition
+// 0x004FE0F0
 const Vector3 &aiTrafficLight::GetCenter()
 {
 	return GetMatrix().d;
@@ -477,7 +477,7 @@ aiTrafficLight::aiTrafficLight()
 	Reset();
 }
 
-// 0x00546D60, merged with mcPedPath::GetDirection
+// 0x00546D60
 const Matrix34 &aiTrafficLight::GetMatrix() const
 {
 	return Matrix;

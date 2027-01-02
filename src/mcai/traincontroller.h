@@ -13,7 +13,7 @@ class mcTrackPiece {
 public:
 	mcTrackPiece();                                      // 0x004F9AB0
 
-	void Reset();                                        // 0x004E5AD0, merged with others
+	void Reset();                                        // 0x004E5AD0
 	void Set(aiRail *rail, mcTrackPiece *previous, mcTrackPiece *next);	// 0x004F9A10
 	const Vector3 &GetStart() const;                     // 0x004F9A30
 	const Vector3 &GetEnd() const;                       // 0x004F9A50

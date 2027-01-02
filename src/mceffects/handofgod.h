@@ -13,7 +13,6 @@ public:
 	void Reset();                                        // 0x00503BD0
 	void Draw();                                         // 0x00503BF0
 	void Start();                                        // 0x00503DB0
-	void Unknown5C3560();                                // empty, one of many at 0x005C3560
 
 	float StartTime;                                     // +0x00
 	int Unknown04;

@@ -8,7 +8,6 @@
 
 
 
-// The linker merged it with an equal function.
 // 0x004F5800
 txtDrawBuffer::txtDrawBuffer()
 {

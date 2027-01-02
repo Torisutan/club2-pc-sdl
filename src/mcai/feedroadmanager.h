@@ -54,7 +54,7 @@ public:
 	FeedRoadManager(int kind);                           // 0x005018A0
 	virtual ~FeedRoadManager();                          // 0x00501660
 	virtual void FindAll();                              // 0x005016E0, those that the players see too
-	virtual void Update() { FindNext(); }                // 0x006157B0, the linker merged it with others
+	virtual void Update() { FindNext(); }                // 0x006157B0
 	virtual void FindFreeways();                         // 0x005015D0, which players are on one
 	virtual void FindNext();                             // 0x005017D0, a few for each call
 	virtual void Test(const aiRoad *road, bool &isVisible, bool &, bool &, bool &isTested);	// 0x00501510

@@ -1,4 +1,4 @@
-// The file name is in the exe, next to the allocations. Update (0x0045BAE0) is in docs/wip/mcui_perimeter.c. Nearly all names of functions here are ours.
+// The file name is in the exe, next to the allocations. Nearly all names of functions here are ours.
 #include "mcui/perimeter.h"
 #include "core/new.h"
 #include "core/output.h"

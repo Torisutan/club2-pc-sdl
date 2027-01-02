@@ -19,7 +19,7 @@ public:
 	mcCarPickups();
 	virtual ~mcCarPickups();
 
-	void Init(int player, mcCar *car, const char *name); // 0x004CEBA0, merged by LINK with carNitro::Init
+	void Init(int player, mcCar *car, const char *name); // 0x004CEBA0
 	void Reset();                                        // 0x004CEF20
 	void Update();                                       // 0x004CEF70
 	bool CanLoseFlag() const { return FlagRace && FlagDelay <= 0.0f; }	// 0x004687A0

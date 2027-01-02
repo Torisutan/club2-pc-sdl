@@ -41,7 +41,7 @@ SineTableInit::SineTableInit()
 		SineTable[i] = (float)sin(i * (double)(2.0f * PI / SineSteps));
 }
 
-// The empty constructor of the exe is at 0x0040BD60, because LINK merged it with others.
+// 0x0040BD60
 // 0x0040BD60
 crAnimFrame::crAnimFrame()
 {

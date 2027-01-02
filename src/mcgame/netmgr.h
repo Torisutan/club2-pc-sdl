@@ -221,7 +221,7 @@ public:
 	const netAddress &GetPeerAddress(int peer);          // 0x005360D0
 	int GetConnection(int peer);                         // 0x00536100
 	void SendAmbientEvents(bool now);                    // 0x00537290, without now only if there is no room for more
-	static void KillAll();                               // empty, one of many at 0x005C3560, our name
+	static void KillAll();                               // empty, 0x005C3560, our name
 
 	static int TeamRequest;                              // 0x006C2C4C, the number of the last MCNET_TEAM_REQUEST from here
 

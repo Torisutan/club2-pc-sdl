@@ -745,24 +745,7 @@ void mcFeInternet::ChooseAllowedCar(int cars)
 	HUB->GetMainMenu()->SelectFromVariables();
 }
 
-// Empty functions of the screens. In their own files the code of their callers would be different, so they stood in another one; that it was this
-// one is a guess.
-// 0x005C3560
-void mcFeHostSelectScreen::Unknown5C3560()
-{
-}
-
 // 0x005C3560
 void mcFEHub::LanGameHosted()
-{
-}
-
-// 0x005C3560
-void mcFeNetworkWaitForPlayersScreen::Unknown5C3560()
-{
-}
-
-// 0x005C3560
-void mcFeQuickMatchScreen::Unknown5C3560()
 {
 }

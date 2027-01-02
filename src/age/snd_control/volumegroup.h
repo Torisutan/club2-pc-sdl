@@ -32,7 +32,7 @@ public:
 	}
 
 	static void Init();
-	static void Quit();                  // empty, one of many at 0x005C3560
+	static void Quit();                  // empty, 0x005C3560
 	static void PauseAll(bool paused);
 	static void ClearChanges();
 

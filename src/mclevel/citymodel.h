@@ -31,7 +31,7 @@ public:
 	mcCityModel();                                       // 0x00526C30
 	virtual ~mcCityModel();                              // 0x00526800
 	virtual void Draw(int pass);                         // 0x00526A10
-	virtual float GetRadius() { return Radius; }         // merged by LINK with sndControl's at 0x005D5C50
+	virtual float GetRadius() { return Radius; }         // 0x005D5C50
 	virtual bool Init(const char *city, const char *name);	// 0x00526850
 	virtual void LoadCpvs(const char *path, int *unknown);	// 0x005268B0, the colors of the vertices
 	virtual void AddToEnvMap();                          // 0x00526A50

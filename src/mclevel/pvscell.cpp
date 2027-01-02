@@ -348,7 +348,6 @@ bool mcOccluderSystem::LoadDataset(const char *city, const char *path)
 	return loaded;
 }
 
-// LINK merged what follows with functions of other files.
 // 0x005D8860
 void mcOccluderSystem::SetView(int view)
 {

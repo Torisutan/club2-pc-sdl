@@ -84,7 +84,6 @@ void hudElement::Update()
 {
 }
 
-// LINK merged what follows with functions of other files.
 // 0x0044D4C0
 void hudElement::GetPosition(int &x, int &y)
 {

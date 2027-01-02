@@ -279,7 +279,6 @@ mcRaceMgr *mcRaceMgr::Create()
 	return RACEMGR;
 }
 
-// LINK merged what follows with functions of other files.
 // 0x005C3560
 void mcRaceMgr::Draw()
 {

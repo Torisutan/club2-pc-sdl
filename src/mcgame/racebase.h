@@ -181,7 +181,7 @@ struct mcRaceOpponent {
 // Where a cop may come from. The radius is squared.
 struct mcAutoCopNode {
 	mcAutoCopNode();                                     // 0x004AF2F0
-	~mcAutoCopNode();                                    // empty, merged with others at 0x005C3560
+	~mcAutoCopNode();                                    // empty, 0x005C3560
 
 	void SetRadius(float radius) { Radius2 = radius * radius; }
 	bool IsInside(const Vector3 &position) const { return Radius2 > Position.FlatDist2(position); }	// our name
@@ -234,7 +234,6 @@ public:
 	virtual void Start();
 	virtual void Unknown14();
 	virtual void Unknown18();
-	virtual void Unknown1C();
 	virtual void KillPlayer(int player);                 // or all others, for 0
 	virtual void UpdateDistance(int checkpoint, mcRaceProgress *progress);	// checkpoint: the next one before this update
 	virtual bool Load(datBaseTokenizer &tokenizer, mcRaceBase *parent);
@@ -261,8 +260,6 @@ public:
 	virtual void PostLoad();
 	virtual bool GetArrowTarget(int player, Vector3 &position);	// where the arrow of the hud points
 	virtual int LoadStartPositions(const char *city);    // always 0
-	virtual void Unknown88(int);                         // empty in every race, nothing in the exe is known to call it
-	virtual void Unknown8C(mcPopup *popup);             // empty in every race: more items for the pause menu, a guess
 	virtual void ShowName(int racer, int item);          // in the results
 	virtual void ShowTeam(int item, int team);           // in the results
 	virtual void Unknown98(bool quiet);                  // reports the result and shows it

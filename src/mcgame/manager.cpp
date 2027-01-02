@@ -1309,7 +1309,6 @@ void mcNetManager::SendAmbientDeactivate(int index)
 	NumAmbientEvents++;
 }
 
-// LINK merged what follows with functions of other files.
 // 0x004069C0
 void mcNetManager::AddHookmanPoints(int)
 {

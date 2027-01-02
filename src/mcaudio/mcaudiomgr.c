@@ -790,7 +790,6 @@ void mcAudioMgr::Update()
 		Music->Update();
 }
 
-// LINK merged what follows with functions of other files.
 // 0x004069C0
 void mcAudioMgr::PlayerArrested(int)
 {

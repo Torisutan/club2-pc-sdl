@@ -10,9 +10,9 @@ class Matrix34;
 class aiScanner {
 public:
 	aiScanner();                                         // 0x004BA550
-	~aiScanner();                                        // empty, merged by LINK with others at 0x005C3560
+	~aiScanner();                                        // empty, 0x005C3560
 
-	void Reset();                                        // 0x004BA580, merged with vehStuck::Reset
+	void Reset();                                        // 0x004BA580
 	void Update(const Matrix34 &matrix, const Vector3 &position);	// 0x004BA590
 	void Update(const Matrix34 &matrix);                 // 0x004BA6D0
 	bool IsInside(const Vector3 &position) const;        // 0x004BA690

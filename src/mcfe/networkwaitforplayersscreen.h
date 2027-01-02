@@ -155,7 +155,6 @@ private:
 	void UpdateText(mcFeFade &fade, const uiRef<uiWidget> &text, Vector4 color, const Vector4 &multiplier, float scale);
 	void StartRace();
 	void UpdatePerimeter();
-	void Unknown5C3560();                                // empty, one of many at 0x005C3560
 
 public:
 	datRef<mcFeNetworkWaitForPlayersWidgets> Items;      // +0x60

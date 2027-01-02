@@ -32,7 +32,7 @@ static void FUN_00604150()
 	Result = 0;
 }
 
-// The next functions stand for calls to the card. LINK merged those that are the same.
+// The next functions stand for calls to the card.
 // 0x00604160
 bool FUN_00604160(const char *name, int *result)
 {

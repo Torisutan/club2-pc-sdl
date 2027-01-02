@@ -136,7 +136,6 @@ mcPedAnimator::mcPedAnimator()
 	Reset();
 }
 
-// LINK merged what follows with functions of other files.
 // 0x005C3560
 mcPedAnimator::~mcPedAnimator()
 {

@@ -1,4 +1,4 @@
-// The file name is ours. DrawIcons (0x0045A420) is in docs/wip/mcui_iconbase.c.
+// The file name is ours.
 #include "mcui/iconbase.h"
 #include "core/output.h"
 #include "data/parser.h"
@@ -189,7 +189,6 @@ void mcUiIconBase::SetFlowControl(const datRef<mcUiFlowControl> &flowControl)
 	FlowControl = flowControl;
 }
 
-// LINK merged what follows with functions of other files.
 // 0x0055E970
 int mcUiIconBase::GetCurrent()
 {

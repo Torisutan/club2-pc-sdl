@@ -89,7 +89,7 @@ void mcExplosionGlow::Update()
 	Size = Owner->Size * Alpha * 50.0f;
 }
 
-// 0x004016E0, the linker merged it with others
+// 0x004016E0
 mcExplosionDebris::mcExplosionDebris()
 {
 }

@@ -97,7 +97,7 @@ mcFeCarStats::Vehicle::Vehicle()
 	EquipmentIndex = 0;
 }
 
-// At 0x00577C80, merged by LINK with the same function of ptx.c.
+// 0x00577C80
 mcFeCarStats::Logo::Logo()
 {
 	Texture = 0;

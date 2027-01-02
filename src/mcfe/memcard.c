@@ -880,14 +880,3 @@ mcFeMemCard::mcFeMemCard(const char *name, int priority)
 	Sound = NEW sndControl("ui:screen_display");
 	Sound->SetGroup(AUDIOMGR->PauseGroup);
 }
-
-// LINK merged what follows with functions of other files.
-// 0x004069C0
-void mcFeMemCard::Unknown4069C0(bool)
-{
-}
-
-// 0x005C3560
-void mcFeMemCard::Unknown5C3560()
-{
-}

@@ -248,7 +248,7 @@ void mcPedBrain::StartRunning()
 	Ped->Mover.Speed = speed;
 }
 
-// The same code as UpdateWalking, so the linker kept only one of them.
+// The same code as UpdateWalking.
 // 0x00545700
 void mcPedBrain::UpdateRunning()
 {
@@ -646,7 +646,6 @@ void mcPedBrain::Update()
 		DangerTime += datTimeManager::GetSeconds();
 }
 
-// LINK merged what follows with functions of other files.
 // 0x005C3560
 mcPedBrain::~mcPedBrain()
 {

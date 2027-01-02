@@ -61,8 +61,8 @@ public:
 	lvlTrackManagerList(int size);
 	~lvlTrackManagerList();
 
-	void Add(lvlTrackManager *track);                    // 0x00579050, merged by LINK with fxParticlesMgr::Add
-	void Remove(lvlTrackManager *track);                 // 0x00577F90, merged by LINK with fxParticlesMgr::Remove
+	void Add(lvlTrackManager *track);                    // 0x00579050
+	void Remove(lvlTrackManager *track);                 // 0x00577F90
 	void Draw();
 
 	static lvlTrackManagerList *Instance;

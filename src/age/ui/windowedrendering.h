@@ -31,7 +31,7 @@ public:
 	int GetTextureHeight() const { return TextureHeight; }
 
 private:
-	int GetTextureSize(int size);                        // 0x0040E720, merged by LINK with that of mcRaceEditor
+	int GetTextureSize(int size);                        // 0x0040E720
 
 	int X;                                               // +0x70
 	int Y;                                               // +0x74

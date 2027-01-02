@@ -1,6 +1,4 @@
 // The file name is in the exe (the constructor's allocation is in line 91). For the names see peermanager.h.
-// Not here, because they are not exact yet (docs/wip/peermanager.c): UpdateTraffic, SendRefusal, CheckUnreliable, UpdateOutgoing
-// and ProcessAck.
 #include "net/peermanager.h"
 #include "vector/mathutil.h"
 #include "core/output.h"

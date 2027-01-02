@@ -26,7 +26,7 @@ public:
 
 	void SetReady(bool ready);
 	bool IsVisible() const { return Visible; }
-	void GetPosition(int &x, int &y);    // merged with mcUiMouse::GetScale at 0x0044D4C0
+	void GetPosition(int &x, int &y);    // 0x0044D4C0
 
 protected:
 	void UpdatePosition();

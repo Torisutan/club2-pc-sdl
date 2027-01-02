@@ -53,7 +53,6 @@ void gfxTexture::Load(gfxImage *image)
 	MipChain->Load(image);
 }
 
-// LINK merged it with other functions like it.
 // 0x004E5470
 void gfxTexture::SetTexEnv(unsigned int texEnv)
 {

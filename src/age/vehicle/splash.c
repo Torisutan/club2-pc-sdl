@@ -112,7 +112,6 @@ void vehSplash::FileIO(datParser &parser)
 	parser.AddValue("Current", &Current);
 }
 
-// LINK merged what follows with functions of other files.
 // 0x0056B700
 void vehSplash::Deactivate()
 {

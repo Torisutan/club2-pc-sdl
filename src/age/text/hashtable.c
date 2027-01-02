@@ -73,7 +73,7 @@ txtHashTable::~txtHashTable()
 	delete[] Entries;
 }
 
-// The same as HashTable::ComputePrime, so LINK merged the two.
+// The same as HashTable::ComputePrime.
 // 0x00611F40
 int txtHashTable::ComputePrime(int size)
 {

@@ -606,7 +606,6 @@ aiAmbientVehicleType::~aiAmbientVehicleType()
 	Release();
 }
 
-// LINK merged what follows with functions of other files.
 // 0x004CE3F0
 mcCullableType *aiAmbientVehicleManager::Get(const char *, const char *, const char *)
 {

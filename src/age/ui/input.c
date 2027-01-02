@@ -1,5 +1,4 @@
 // The file name is as those of the other classes. The names of the methods are ours, except GetEventIdMatchingKeyId.
-// IsKeyDue is in docs/wip/ui_input.c.
 #include "ui/input.h"
 #include "ui/base.h"
 #include "core/output.h"

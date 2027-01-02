@@ -237,7 +237,7 @@ static void QRNatNegotiateCallback(PEER peer, int cookie, void *param)
 		NETMGR->BeginNat(cookie, param);
 }
 
-// 0x00538060, not matched yet: docs/wip/lobby.cpp
+// 0x00538060
 void NegotiateCompletedCallback(NegotiateResult result, unsigned int gamesocket, sockaddr_in *remoteaddr, void *userdata);
 
 // 0x00538020
@@ -929,7 +929,6 @@ void mcLobby::HandleCreateStagingRoom(PEER peer, int success, int result, int ro
 		State = STATE_IN_STAGING_ROOM;
 }
 
-// LINK merged what follows with functions of other files.
 // 0x005C3560
 void mcLobby::Draw()
 {

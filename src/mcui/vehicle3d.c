@@ -1,5 +1,3 @@
-// RenderIcon (0x00458670) is in docs/wip/mcui_vehicle3d.c. match.py cannot tag the constructor of VehicleId
-// (0x00457BB0), because it has an implicit copy constructor too, nor the templates of the standard library: their bytes were compared.
 #include "mcui/vehicle3d.h"
 #include "core/output.h"
 #include "data/parser.h"
@@ -162,7 +160,6 @@ static bool IsLess(const mcUiVehicle3d::VehicleId &a, const mcUiVehicle3d::Vehic
 	return a.Picture < b.Picture;
 }
 
-// Merged by LINK with one of bigicons.c at 0x00465F60.
 static bool IsLessPictures(const mcUiVehicle3d::VehicleId &a, const mcUiVehicle3d::VehicleId &b)
 {
 	return a.Pictures < b.Pictures;

@@ -386,7 +386,6 @@ void mcFeQuickMatchScreen::Search()
 		powerUps = powerUpsVariable->GetInteger();
 		cars = carsVariable->GetInteger();
 	}
-	Unknown5C3560();
 	mcFeInternet::FindMatches(car, city, type, hookman, race, team, timeOfDay, weather, powerUps, cars, false);
 	Match = 0;
 	State = StateSearching;
@@ -405,7 +404,6 @@ void mcFeQuickMatchScreen::Show()
 	Items->List->Show();
 	Visible = true;
 	State = StateList;
-	Unknown5C3560();
 	Search();
 }
 

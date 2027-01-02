@@ -25,7 +25,7 @@ public:
 	};
 
 	mcWaterSpray();                                      // 0x0050C8E0
-	~mcWaterSpray();                                     // empty, merged by LINK with others at 0x005C3560
+	~mcWaterSpray();                                     // empty, 0x005C3560
 
 	Particle Particles[MaxParticles];
 	int Unknown1298;

@@ -18,7 +18,7 @@ int FUN_0060e6e0(const Vector3 &start, const Vector3 &dir, const Vector3 &end, c
 int SegmentToSphereIntersections(const Vector3 &start, const Vector3 &dir, float radius2, float *t1, float *t2);
 bool FUN_0060f100(const Vector3 &center, float radius, const Vector3 &boxMin, const Vector3 &boxMax,
 	const Matrix34 &box, float *dist2);
-// A segment to a box along the axes. 0x006112B0, in docs/wip/geometry.cpp.
+// A segment to a box along the axes. 0x006112B0.
 int FUN_006112b0(const Vector3 &start, const Vector3 &dir, const Vector3 &boxMin, const Vector3 &boxMax,
 	float *t1, float *t2, Vector3 *normal1, Vector3 *normal2, int *side1, int *side2);
 // A segment to a box around the origin. 0x0060F800.
@@ -47,7 +47,7 @@ float FUN_00610790(const Vector3 &start, const Vector3 &dir, const Vector3 &poin
 float FindTValueSegToPoint(const Vector3 &start, const Vector3 &dir, const Vector3 &point);
 float FUN_00610830(const Vector3 &start, const Vector3 &dir, const Vector3 &point);
 bool FUN_00610870(const Vector3 &a, const Vector3 &aDir, const Vector3 &b, const Vector3 &bDir, float *t1, float *t2);
-// An edge that moves against another edge. 0x00610AA0, in docs/wip/geometry.cpp.
+// An edge that moves against another edge. 0x00610AA0.
 bool FUN_00610aa0(const Vector3 &a, const Vector3 &aMoved, const Vector3 &aDir, const Vector3 &b, const Vector3 &bEnd,
 	const Vector3 &bDir, const Vector3 &move, Vector3 *aPoint, Vector3 *bPoint, float *dist);
 bool FUN_00610f40(const Vector3 &start, const Vector3 &dir, const Vector3 &normal, const Vector3 &halfSize,

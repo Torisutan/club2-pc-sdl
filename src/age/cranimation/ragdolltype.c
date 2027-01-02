@@ -45,7 +45,6 @@ void crRagdollType::FUN_0057ee00(const crSkeleton &skeleton)
 	}
 }
 
-// LINK keeps one copy of this and the constructor of txtStringTable.
 // 0x005E14F0
 crRagdollBones::crRagdollBones()
 {

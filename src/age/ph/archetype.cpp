@@ -422,7 +422,6 @@ phArchetype *phArchetype::LoadFile(const char *name, phBound *bound, const char 
 	return 0;
 }
 
-// LINK merged what follows with functions of other files.
 // 0x0058ED10
 const Vector3 &phArchetype::GetAngInertia() const
 {

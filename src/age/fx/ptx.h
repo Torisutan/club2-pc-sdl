@@ -122,7 +122,7 @@ public:
 	fxParticlesMgr(int size);
 	~fxParticlesMgr();
 
-	void Add(fxParticles *particles);                    // 0x00579050, merged by LINK with another one like it
+	void Add(fxParticles *particles);                    // 0x00579050
 	void Remove(fxParticles *particles);
 	void Cull(int drawMask);
 	void Update();

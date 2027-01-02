@@ -57,7 +57,6 @@ void mcPowerUpMgr::Destroy()
 	POWERUPMGR = 0;
 }
 
-// LINK merged this with vehChassis::Init.
 // 0x00569AB0
 void mcPowerUpMgr::Load(const char *name)
 {

@@ -44,7 +44,7 @@ public:
 	gfxTexture *Next;                                    // +0x1C
 
 	void SetName(const char *name);                      // 0x005FA060
-	void SetTexEnv(unsigned int texEnv);                 // 0x004E5470, merged by LINK with others like it
+	void SetTexEnv(unsigned int texEnv);                 // 0x004E5470
 	void Load(gfxImage *image);
 
 	static void KillAll();

@@ -1,4 +1,4 @@
-// The file name is ours. Draw (0x0044F9A0) is in docs/wip/mcui_heading.c.
+// The file name is ours.
 #include "mcui/heading.h"
 #include "core/output.h"
 #include "data/parser.h"

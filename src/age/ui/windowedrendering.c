@@ -60,7 +60,7 @@ void uiWindowedRendering::FileIO(datParser &parser)
 	uiMaster::FileIO(parser);
 }
 
-// Rounds up to a power of two. The same code as that of mcRaceEditor, so LINK kept one of the two.
+// Rounds up to a power of two.
 // 0x0040E720
 int uiWindowedRendering::GetTextureSize(int size)
 {

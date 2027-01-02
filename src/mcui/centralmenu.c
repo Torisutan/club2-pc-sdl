@@ -1,5 +1,4 @@
-// The file name is in the exe, next to the allocations. Slide (0x00451440), Blend for a line (0x00452C70), DrawLayout (0x004540F0) and
-// DrawTrail for a layout (0x00454460) are in docs/wip/centralmenu.c.
+// The file name is in the exe, next to the allocations.
 #include "mcui/centralmenu.h"
 #include "mcui/mouse.h"
 #include "mcaudio/mcaudiomgr.h"
@@ -290,7 +289,7 @@ bool mcUiCentralMenu::IsLineCloser(const SortedLine &a, const SortedLine &b)
 	return a.Item->Distance < b.Item->Distance;
 }
 
-// At 0x00451090 in the exe, the same bytes. It has no tag: match.py finds three constructors in the object, the other two are inline.
+// 0x00451090
 mcUiCentralMenu::SortedLine::SortedLine(const SortedLine &line)
 {
 	Index = line.Index;

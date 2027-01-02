@@ -12,7 +12,7 @@ public:
 	vehDamage();
 	~vehDamage();
 
-	void Init(const char *name);                         // 0x00569AB0, LINK merged it with vehChassis::Init. Our name.
+	void Init(const char *name);                         // 0x00569AB0. Our name.
 
 	virtual const char *GetDirName() { return "tune/vehicle"; }
 	virtual const char *GetClassName() { return "vehDamage"; }

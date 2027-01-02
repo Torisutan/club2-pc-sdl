@@ -68,7 +68,7 @@ protected:
 	int MaxCars;
 };
 
-// 0x0056C1B0 for every type: LINK merges the identical functions. match.py cannot check a template, the bytes were compared by hand.
+// 0x0056C1B0 for every type.
 template <class T> int vehAutoMgr::DelElement(T **list, int &count, T *element)
 {
 	int index = -1;

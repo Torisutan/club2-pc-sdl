@@ -1378,7 +1378,6 @@ void mcFeNetworkWaitForPlayersScreen::Update()
 		Leave();
 		return;
 	}
-	Unknown5C3560();
 	Vector4 multiplier = HUB->GetColors()->GetColor(mcFeColors::GenericMessageModeMultiplier, false);
 	int me = -1;
 	DescriptionTextFade.Update();

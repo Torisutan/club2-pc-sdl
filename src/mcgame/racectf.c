@@ -87,7 +87,6 @@ void mcRaceCTF::Unknown14()
 	}
 }
 
-// Merged by LINK with the one of mcRaceDetonate.
 // 0x0048D620
 bool mcRaceCTF::Load(datBaseTokenizer &tokenizer, mcRaceBase *parent)
 {

@@ -26,11 +26,11 @@ public:
 	int GetHeight() const;
 
 	// These come from the console. Here most of them are empty.
-	void SetBuffers(int width, int height, int size1, int size2, int size3);	// one of many at 0x005D6A80
+	void SetBuffers(int width, int height, int size1, int size2, int size3);	// 0x005D6A80
 	void Close();                                        // calls Stop, one with the destructor at 0x005ECFF0
-	void EndFrame();                                     // one of many at 0x005C3560
+	void EndFrame();                                     // 0x005C3560
 	gfxTexture *GetTexture();                            // 0x005D3E30
-	void SetTexture(gfxTexture *texture);                // one of many at 0x004069C0
+	void SetTexture(gfxTexture *texture);                // 0x004069C0
 
 private:
 	enum { TextureWidth = 1024, TextureHeight = 512 };

@@ -222,7 +222,7 @@ mcCullable::~mcCullable()
 {
 }
 
-// 0x004BA580, merged by LINK with aiScanner::Reset
+// 0x004BA580
 void mcCullable::Unlink()
 {
 	Next = 0;

@@ -24,7 +24,7 @@ public:
 	virtual bool IsMoving();
 	virtual bool AcceptsInput();
 
-	void SelectFromVariables();                          // empty, one of many at 0x005C3560
+	void SelectFromVariables();                          // empty, 0x005C3560
 
 protected:
 	virtual void CreateWidgets();

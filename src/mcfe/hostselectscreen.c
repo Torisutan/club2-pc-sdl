@@ -630,7 +630,6 @@ void mcFeHostSelectScreen::Show()
 		Input->SetActive(false);
 	} else {
 		SearchingFade.Show();
-		Unknown5C3560();
 		Search();
 		State = StateList;
 	}

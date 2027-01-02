@@ -20,7 +20,6 @@ void hudShared::AfterLoad()
 {
 }
 
-// LINK merged what follows with functions of other files.
 // 0x004A24E0
 const char *hudShared::GetDirName()
 {

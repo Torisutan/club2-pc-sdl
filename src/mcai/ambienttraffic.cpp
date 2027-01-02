@@ -110,7 +110,7 @@ void aiRaceVehiclePool::ResetNext()
 	Unknown04 = 0;
 }
 
-// 0x004E5AD0, the linker merged it with mcTrackPiece::Reset.
+// 0x004E5AD0.
 void aiRaceVehiclePool::Reset()
 {
 	Next = 0;

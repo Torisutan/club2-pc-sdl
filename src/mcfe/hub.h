@@ -182,7 +182,7 @@ public:
 	void SetOpponents();
 	void SetDevOptions();
 	void HostLanGame();
-	static void LanGameHosted();                         // empty, one of many at 0x005C3560
+	static void LanGameHosted();                         // empty, 0x005C3560
 	void ShowOptions();                                  // in the menus
 	void ReadOptions();
 	void WriteOptions();

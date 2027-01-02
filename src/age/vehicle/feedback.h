@@ -26,7 +26,7 @@ public:
 	virtual int Update();
 	virtual int Reset(bool stopMotors);
 
-	void SetDevice(const ioPad *device);                 // 0x004E5470, merged by LINK with vehAero::Init
+	void SetDevice(const ioPad *device);                 // 0x004E5470
 
 protected:
 	struct Motor {

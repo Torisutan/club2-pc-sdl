@@ -37,7 +37,7 @@ const Vector3 &mcTrainSegment::GetPosition()
 	return Matrix.d;
 }
 
-// 0x004F7000, merged with mcTriggerMgr::Init
+// 0x004F7000
 const Vector3 &mcTrainSegment::GetCenter()
 {
 	return GetPosition();
@@ -253,7 +253,6 @@ void mcTrainSegment::Reset()
 	AddToLevel();
 }
 
-// LINK merged what follows with functions of other files.
 // 0x005C3560
 void mcTrainSegment::DrawDebug()
 {

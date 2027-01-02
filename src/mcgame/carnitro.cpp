@@ -131,7 +131,6 @@ void carNitro::Update()
 	}
 }
 
-// LINK merged what follows with functions of other files.
 // 0x004CEBA0
 void carNitro::Init(int player, mcCar *car, const char *)
 {

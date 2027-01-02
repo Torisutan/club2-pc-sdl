@@ -50,7 +50,6 @@ void aiCTFBrain::Reset()
 	Place.SetPosition(Vector3(0.0f, 0.0f, 0.0f));
 }
 
-// Merged by LINK with aiDetonateBrain::CountCloser.
 // 0x004BDA80
 int aiCTFBrain::CountCloser(const Vector3 &position)
 {

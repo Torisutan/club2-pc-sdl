@@ -71,7 +71,7 @@ public:
 	mcPowerUpReverseSteer();                             // 0x004DFC10
 
 	virtual bool Activate(mcCar *car, int);              // 0x004DFC40
-	virtual void Deactivate(mcCar *car);                 // 0x004DFBF0, merged with that of mcPowerUpIce
+	virtual void Deactivate(mcCar *car);                 // 0x004DFBF0
 };
 
 class mcPowerUpSwapPosition : public mcPowerUp {
@@ -150,7 +150,7 @@ public:
 	mcPowerUpGo();                                       // 0x004E0A90
 
 	virtual bool Activate(mcCar *car, int);              // 0x004E0AC0
-	virtual void Deactivate(mcCar *car);                 // 0x004DFBF0, merged with that of mcPowerUpIce
+	virtual void Deactivate(mcCar *car);                 // 0x004DFBF0
 };
 
 class mcPowerUpStop : public mcPowerUp {
@@ -158,7 +158,7 @@ public:
 	mcPowerUpStop();                                     // 0x004E0AF0
 
 	virtual bool Activate(mcCar *car, int);              // 0x004E0B20
-	virtual void Deactivate(mcCar *car);                 // 0x004DFBF0, merged with that of mcPowerUpIce
+	virtual void Deactivate(mcCar *car);                 // 0x004DFBF0
 };
 
 class mcPowerUpPulse : public mcPowerUp {

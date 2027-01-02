@@ -212,7 +212,6 @@ const char *hudHud::GetTuneDirName()
 	return "tune/hud/dynamic";
 }
 
-// LINK merged this with the same function of the elements.
 // 0x004A24E0
 const char *hudHud::GetDirName()
 {

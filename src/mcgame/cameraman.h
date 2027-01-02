@@ -135,7 +135,7 @@ public:
 	void Init(int index, mcCar *car, camViewCS *view);
 	void Reset();
 	bool IsInRange() const;
-	bool FUN_004bd000() const;                           // always false, merged with others
+	bool FUN_004bd000() const;                           // always false
 	const Vector3 &GetPosition() const { return Camera->Camera.d; }
 	void SetShot(const mcCameraShot &shot);
 	void Update(float seconds);

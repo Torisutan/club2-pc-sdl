@@ -52,7 +52,7 @@ public:
 	void SetSoundSpeed(float speed);                     // 0x004F7500
 	void SetVelocity(const Vector3 &velocity);           // 0x004F7530
 	float GetSpace();                                    // 0x004F7180, what it needs on the track
-	void DrawDebug();                                    // empty, one of many at 0x005C3560
+	void DrawDebug();                                    // empty, 0x005C3560
 
 	mcTrainInst *Inst;                                   // +0x24
 	mcTrainType *TrainType;                              // +0x28
@@ -84,7 +84,7 @@ public:
 	void SetSpeed(float speed);                          // 0x004F77F0
 	void Set(const Vector3 &position, float speed);      // 0x004F7810
 
-	mcTrainSegment *GetSegment(int index);               // 0x004F5A70, merged with aiAmbientTable::GetEntry
+	mcTrainSegment *GetSegment(int index);               // 0x004F5A70
 	int GetNumSegments() const { return Segments.GetCount(); }
 
 	atArray<mcTrainSegment> Segments;                    // +0x04

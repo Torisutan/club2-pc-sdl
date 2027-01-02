@@ -75,7 +75,7 @@ public:
 	void SetRubberBandBehindMaxDist(float distance) { RubberBandBehindMaxDist = distance >= 0.0f ? distance : DefaultBehindMaxDist; }
 	void SetRubberBandBehindMaxThrottle(float throttle) { RubberBandBehindMaxThrottle = throttle >= 0.0f ? throttle : DefaultBehindMaxThrottle; }
 	void ClearGoal();
-	void SetThrottleLimit(float limit);                  // 0x004B28C0, merged by LINK
+	void SetThrottleLimit(float limit);                  // 0x004B28C0
 	void SetMaxSpeed(float speed);
 	void SaveGoal();
 	void UseNitro();
@@ -93,7 +93,7 @@ public:
 	const Vector3 &GetBackward();
 	const Vector3 &GetDirection();
 	const Matrix34 &GetMatrix();
-	aiOpponent *GetOpponent();                           // 0x004B2AD0, merged by LINK
+	aiOpponent *GetOpponent();                           // 0x004B2AD0
 	mcCar *GetCar();
 	aiCarInput *GetInput();
 	bool IgnoresObstacles();
