@@ -209,7 +209,7 @@ phArchetypeMgr::phArchetypeMgr(int size)
 {
 	Entries = 0;
 	Size = size;
-	Table = HashTable::FUN_006128e0(101, false, 32, true);
+	Table = HashTable::CreateTable(101, false, 32, true);
 	Default.AddRef();
 	Init(size);
 }

@@ -159,7 +159,7 @@ void phImpact::GetPushA(Vector3 &push) const
 {
 	push.Zero();
 	for (int i = 0; i < NumContacts; i++)
-		push.FUN_00609b80(Contacts[i].PushA);
+		push.AddMissing(Contacts[i].PushA);
 }
 
 // 0x0059FF30
@@ -167,7 +167,7 @@ void phImpact::GetPushB(Vector3 &push) const
 {
 	push.Zero();
 	for (int i = 0; i < NumContacts; i++)
-		push.FUN_00609b80(Contacts[i].PushB);
+		push.AddMissing(Contacts[i].PushB);
 }
 
 // 0x0059FF70

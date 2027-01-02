@@ -46,7 +46,7 @@ void Quaternion::FromMatrix34(const Matrix34 &m)
 	float trace = m.a.x + m.b.y + m.c.z;
 	float s;
 
-	switch (FUN_0060fb20(trace, m.a.x, m.b.y, m.c.z)) {
+	switch (MaxIndex(trace, m.a.x, m.b.y, m.c.z)) {
 	case 0:
 		w = sqrtf(trace + 1.0f) * 0.5f;
 		s = 0.25f / w;

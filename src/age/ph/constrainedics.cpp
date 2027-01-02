@@ -64,7 +64,7 @@ void phConstrainedICS::UpdateContacts(float seconds)
 	turnMatrix.AddScaled(AngTorqueGradient, seconds);
 	Matrix34 inertia;
 	GetInertiaMatrix(inertia);
-	turnMatrix.FUN_00606470(inertia);
+	turnMatrix.Add3x3(inertia);
 
 	Vector3 impulse(Impulse);
 	impulse.AddScaled(Force, seconds);

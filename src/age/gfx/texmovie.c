@@ -52,8 +52,8 @@ void gfxSetTextureMovieFolder(const char *folder)
 // 0x005F1A70
 void gfxPruneTextureMovies()
 {
-	int count = MovieHash.FUN_00612770(0);
-	count += MovieHash.FUN_00612770(0);
+	int count = MovieHash.DeleteAllData(0);
+	count += MovieHash.DeleteAllData(0);
 	if (count)
 		Displayf("Pruned %d NULL entries in texture movie hashtable", count);
 }
@@ -228,7 +228,7 @@ gfxTextureMovie::gfxTextureMovie(const gfxTextureMovie &movie)
 gfxTextureMovie *gfxGetTextureMovie(gfxTexture **client, const char *name, bool mipmaps, bool quiet, bool copy)
 {
 	char textureName[128];
-	FUN_006149c0(textureName, name);
+	NormalizePath(textureName, name);
 	*client = gfxGetTexture(textureName, mipmaps, true);
 	if (*client)
 		return 0;

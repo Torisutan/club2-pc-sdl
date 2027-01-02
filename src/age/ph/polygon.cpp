@@ -58,10 +58,10 @@ int phPolygon::TestSegmentDirected(const Vector3 *vertices, const phSegment &seg
 	Vector3 dir;
 	dir.Subtract(segment.EndPos, segment.StartPos);
 	float startDist, endDist, t;
-	int result = FUN_0060e4c0(segment.StartPos, dir, segment.EndPos, Normal, v0, v1, v2, &startDist, &endDist, &t);
+	int result = SegmentToTriangleIntersection(segment.StartPos, dir, segment.EndPos, Normal, v0, v1, v2, &startDist, &endDist, &t);
 	if (result >= 4 && Vertices[3]) {
 		const Vector3 &v3 = vertices[Vertices[3]];
-		result = FUN_0060e4c0(segment.StartPos, dir, segment.EndPos, Normal, v0, v2, v3, &startDist, &endDist, &t);
+		result = SegmentToTriangleIntersection(segment.StartPos, dir, segment.EndPos, Normal, v0, v2, v3, &startDist, &endDist, &t);
 	}
 	int hit = result == 0;
 	if (hit) {
@@ -88,7 +88,7 @@ int phPolygon::TestSegmentUndirected(const Vector3 *vertices, const phSegment &s
 	Vector3 dir;
 	dir = segment.EndPos - segment.StartPos;
 	float startDist, endDist, t;
-	int hit = FUN_0060e6e0(segment.StartPos, dir, segment.EndPos, Normal, v0, v1, v2, Vertices[3] ? &v3 : 0, &startDist, &endDist, &t) == 0;
+	int hit = SegmentToPolygonIntersection(segment.StartPos, dir, segment.EndPos, Normal, v0, v1, v2, Vertices[3] ? &v3 : 0, &startDist, &endDist, &t) == 0;
 	if (!hit)
 		return hit;
 	if (t < minDistance && t > maxDistance)

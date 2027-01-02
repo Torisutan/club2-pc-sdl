@@ -209,7 +209,7 @@ void aiBrain::Teleport(Matrix34 &matrix, const Vector3 &velocity)
 {
 	if (matrix.Determinant3x3() == 0.0f) {
 		Warningf("Determinant==0 for player");
-		matrix.FUN_00607280(0.99f);
+		matrix.MakeUpright(0.99f);
 	}
 	mcCar *car = Opponent->Car;
 	PHLEVEL->MoveActive(car->Sim->GetInst()->LevelIndex, matrix);

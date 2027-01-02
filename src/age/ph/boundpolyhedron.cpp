@@ -1062,7 +1062,7 @@ bool phBoundPolygonal::TestImpactSphere(phImpact *impact)
 		matrixA.UnTransform3x3(worldOffset, localOffset);
 		center.Add(localOffset);
 	}
-	FUN_0060f2b0(matrixA, impact->LastMatrixA, impact->LastMatrixB, offset, worldMovement);
+	ComputeRelativeMovement(matrixA, impact->LastMatrixA, impact->LastMatrixB, offset, worldMovement);
 	UnTransform3x3InOrder<123, 231, 231>(movement, worldMovement, matrixA);
 	bool isHit = false;
 	int numPolygons = !Unknown58 ? NumPolygons : NumListPolygons;
@@ -1077,7 +1077,7 @@ bool phBoundPolygonal::TestImpactSphere(phImpact *impact)
 		int part;
 		float depth;
 		int type;
-		int result = FUN_0060db90(center, radius, vertices, numVertices, polygonNormal, positionB, positionA, &part, normal, &depth);
+		int result = FindImpactPolygonToSphere(center, radius, vertices, numVertices, polygonNormal, positionB, positionA, &part, normal, &depth);
 		if (result == 0) {
 			normal.Negate();
 			part = Polygons[index].GetVertexIndex(part);
@@ -1438,7 +1438,7 @@ bool phBoundPolygonal::FindImpacts(const phBoundPolygonal *boundB, const Vector3
 	int indexB;
 	if (numEdgesA && numEdgesB) {
 		Vector3 movement;
-		FUN_0060f2b0(*matrixA, *lastMatrixA, *lastMatrixB, offset, movement);
+		ComputeRelativeMovement(*matrixA, *lastMatrixA, *lastMatrixB, offset, movement);
 		phEdgeIntersection *b = IntersectionsB;
 		phEdgeIntersection *a;
 		bool isPairB;
@@ -1465,7 +1465,7 @@ bool phBoundPolygonal::FindImpacts(const phBoundPolygonal *boundB, const Vector3
 				directionA.Subtract(a->EndPos, a->StartPos);
 				FUN_005bd9d0(a->StartPos, a->EndPos, directionA, b->StartPos, b->EndPos, directionB, normal, positionA, positionB, &distance,
 					&isHit);
-				if (!isHit && !FUN_00610aa0(a->StartPos, a->EndPos, directionA, b->StartPos, b->EndPos, directionB, movement, &positionA,
+				if (!isHit && !FindImpactMovingEdgeToEdge(a->StartPos, a->EndPos, directionA, b->StartPos, b->EndPos, directionB, movement, &positionA,
 					&positionB, &distance))
 					continue;
 				float limit = CosineFactor + 0.001f;
@@ -1839,7 +1839,7 @@ bool phBoundPolygonal::TestImpactHotdog(phImpact *impact)
 	Vector3 worldOffset(matrixB.d);
 	worldOffset.Subtract(matrixA.d);
 	Vector3 worldMovement;
-	FUN_0060f2b0(matrixA, impact->LastMatrixA, impact->LastMatrixB, worldOffset, worldMovement);
+	ComputeRelativeMovement(matrixA, impact->LastMatrixA, impact->LastMatrixB, worldOffset, worldMovement);
 	const phBoundHotdog *boundB = (const phBoundHotdog *)impact->BoundB;
 	if (boundB->IsOffset) {
 		Vector3 boundOffset;
@@ -2007,7 +2007,7 @@ bool phBoundPolygonal::TestImpactHotdog(phImpact *impact)
 				continue;
 			end.Set(ends[j]);
 			float sphereRadius = boundB->GetHotdogRadius();
-			int type = FUN_0060db90(end, sphereRadius, vertices, numVertices, polygonNormal, hitPosition, position, &index, normal, &depth);
+			int type = FindImpactPolygonToSphere(end, sphereRadius, vertices, numVertices, polygonNormal, hitPosition, position, &index, normal, &depth);
 			if (type == 2) {
 				normal.Negate();
 				index = poly;
@@ -2077,7 +2077,7 @@ bool phBoundPolygonal::TestImpactHotdog(phImpact *impact)
 			sideStart.Add(ends[0]);
 			Vector3 sideDirection;
 			sideDirection.Subtract(sideEnd, sideStart);
-			if (FUN_00610aa0(vertices[0], vertices[1], edgeDirection, sideStart, sideEnd, sideDirection, movement, &position, &hitPosition,
+			if (FindImpactMovingEdgeToEdge(vertices[0], vertices[1], edgeDirection, sideStart, sideEnd, sideDirection, movement, &position, &hitPosition,
 				&depth)) {
 				type = phImpactContact::EDGE_EDGE;
 				index = edge;
@@ -2160,7 +2160,7 @@ bool phBoundPolygonal::TestImpactHotdog(phImpact *impact)
 					point.Set(Vertices[pair.Vertex1]);
 					offset.Subtract(Vertices[pair.Vertex2], point);
 					float t1, t2;
-					if (!FUN_006114c0(point, offset, ends[0], direction, &t1, &t2))
+					if (!FindTValuesSegToSeg(point, offset, ends[0], direction, &t1, &t2))
 						continue;
 					point.AddScaled(offset, t1);
 					offset.AddScaled(ends[0], direction, t2);

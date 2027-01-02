@@ -9,7 +9,7 @@
 
 // Copies a path in lower case and with backslashes.
 // 0x006149C0
-void FUN_006149c0(char *dest, const char *src)
+void NormalizePath(char *dest, const char *src)
 {
 	int c;
 	do {
@@ -24,7 +24,7 @@ void FUN_006149c0(char *dest, const char *src)
 
 // strncpy, but always terminated.
 // 0x006149F0
-void FUN_006149f0(char *dest, const char *src, int size)
+void StringCopy(char *dest, const char *src, int size)
 {
 	dest[--size] = 0;
 	strncpy(dest, src, size);

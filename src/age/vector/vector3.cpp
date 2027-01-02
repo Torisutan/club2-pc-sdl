@@ -105,7 +105,7 @@ float Vector3::Angle(const Vector3 &v) const
 }
 
 // 0x00609B80
-void Vector3::FUN_00609b80(const Vector3 &v)
+void Vector3::AddMissing(const Vector3 &v)
 {
 	float dot = DotProduct(v);
 	if (dot <= 0.0f) {

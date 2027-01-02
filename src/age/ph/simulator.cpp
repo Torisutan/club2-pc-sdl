@@ -321,7 +321,7 @@ bool phSimulator::FUN_005818a0(phImpact *impact)
 			impact->Contacts[2].Impulse.Scale(impact->Contacts[2].PushA, sizes.z);
 			return true;
 		}
-		impact->RemoveContact(FUN_0060fbc0(sizes.x, sizes.y, sizes.z));
+		impact->RemoveContact(MinIndex(sizes.x, sizes.y, sizes.z));
 		return false;
 	}
 
@@ -597,7 +597,7 @@ bool phSimulator::FUN_005818a0(phImpact *impact)
 		impact->Contacts[3].Impulse.Scale(impact->Contacts[3].PushA, sizes.w);
 		return true;
 	}
-	impact->RemoveContact(FUN_0060fc10(sizes.x, sizes.y, sizes.z, sizes.w));
+	impact->RemoveContact(MinIndex(sizes.x, sizes.y, sizes.z, sizes.w));
 	return false;
 }
 
@@ -1047,8 +1047,8 @@ void phSimulator::FUN_00585970(phImpact *impact, bool useFriction)
 		inertia.c.x = inertia.a.z;
 		inertia.c.y = inertia.b.z;
 		inertia.Scale(mass);
-		inertia.FUN_00606470(inertiaA);
-		inertia.FUN_00606470(inertiaB);
+		inertia.Add3x3(inertiaA);
+		inertia.Add3x3(inertiaB);
 		Vector3 angVelocity(inertia.SolveSVD(momentum));
 		impulse.Cross(angVelocity, offset);
 		impulse.Add(velocity);

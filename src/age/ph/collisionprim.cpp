@@ -149,7 +149,7 @@ bool phCollisionPrim::SphereToPolygonal(const Vector3 &center, float radius, con
 		int index;
 		Vector3 hitNormal;
 		float hitDepth;
-		if (FUN_0060db90(center, radius, vertices, numVertices, polygon->Normal, hitPosition, hitPolygonPosition, &index, hitNormal,
+		if (FindImpactPolygonToSphere(center, radius, vertices, numVertices, polygon->Normal, hitPosition, hitPolygonPosition, &index, hitNormal,
 			&hitDepth) != 3 && fabsf(hitDepth - radius) < fabsf(depth - radius)) {
 			depth = hitDepth;
 			normal.Set(hitNormal);
@@ -259,14 +259,14 @@ bool phCollisionPrim::HotdogToPolygonal(const Vector3 &center, const Vector3 &ax
 			for (int j = 0; j < numVertices; j++)
 				vertices[j].Set(bound->Vertices[polygon->GetVertexIndex(j)]);
 			polygonNormal.Set(polygon->Normal);
-			if (FUN_0060db90(center, radius, vertices, numVertices, polygonNormal, hitPosition, hitPolygonPosition, &index, hitNormal,
+			if (FindImpactPolygonToSphere(center, radius, vertices, numVertices, polygonNormal, hitPosition, hitPolygonPosition, &index, hitNormal,
 				&hitDepth) != 3 && hitDepth > depth && hitNormal.Dot(axis) >= 0.0f) {
 				depth = hitDepth;
 				position.Set(hitPolygonPosition);
 				normal.Set(hitNormal);
 				isHit = true;
 			}
-			if (FUN_0060db90(end, radius, vertices, numVertices, polygonNormal, hitPosition, hitPolygonPosition, &index, hitNormal,
+			if (FindImpactPolygonToSphere(end, radius, vertices, numVertices, polygonNormal, hitPosition, hitPolygonPosition, &index, hitNormal,
 				&hitDepth) != 3 && hitDepth > depth && hitNormal.Dot(axis) <= 0.0f) {
 				depth = hitDepth;
 				position.Set(hitPolygonPosition);

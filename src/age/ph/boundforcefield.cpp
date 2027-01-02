@@ -215,7 +215,7 @@ bool phBoundForceField::TestImpactGeometry(phImpact *impact)
 			Vector3 spherePosition, position;
 			int index;
 			float depth;
-			int type = FUN_0060db90(center, Radius, vertices, numVertices, polygon.Normal, spherePosition, position, &index, normal,
+			int type = FindImpactPolygonToSphere(center, Radius, vertices, numVertices, polygon.Normal, spherePosition, position, &index, normal,
 				&depth);
 			if (type == 3)
 				continue;

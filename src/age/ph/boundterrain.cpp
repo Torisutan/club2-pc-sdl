@@ -57,7 +57,7 @@ bool phBoundTerrainOctree::TestCellHotdog(const phTerrainCell *cell, const Vecto
 						edge.Subtract(next, corner);
 						if (side != 0.0f)
 							point = &end;
-						float distance2 = FUN_00610790(corner, edge, *point);
+						float distance2 = Distance2SegToPoint(corner, edge, *point);
 						if (!(distance2 > radius * radius)) {
 							hitDepth = radius - sqrtf(distance2);
 							if ((hitDepth > depth && (hitDepth < radius || depth > radius || depth == 0.0f)) ||
@@ -140,7 +140,7 @@ bool phBoundTerrainOctree::TestCellSphere(const phTerrainCell *cell, const Vecto
 				Vector3 hitNormal;
 				int index;
 				float hitDepth;
-				if (FUN_0060db90(center, radius, vertices, numVertices, polygonNormal, hitPosition, hitPolygonPosition, &index, hitNormal,
+				if (FindImpactPolygonToSphere(center, radius, vertices, numVertices, polygonNormal, hitPosition, hitPolygonPosition, &index, hitNormal,
 					&hitDepth) != 3) {
 					if ((hitDepth > depth && (hitDepth < radius || depth > radius || depth == 0.0f)) ||
 						(hitDepth > 0.0f && hitDepth < radius && depth > radius)) {
@@ -354,7 +354,7 @@ bool phBoundTerrain6::TestImpactHotdog(phImpact *impact)
 		ends[i].Add(center);
 	}
 	Vector3 worldMovement;
-	FUN_0060f2b0(matrixA, impact->LastMatrixA, impact->LastMatrixB, worldOffset, worldMovement);
+	ComputeRelativeMovement(matrixA, impact->LastMatrixA, impact->LastMatrixB, worldOffset, worldMovement);
 	float radius = boundB->GetHotdogRadius();
 	Vector3 movement;
 	matrixA.UnTransform3x3(worldMovement, movement);
@@ -391,7 +391,7 @@ bool phBoundTerrain6::TestImpactHotdog(phImpact *impact)
 					for (k = 0; k < 2 && !isFull; k++) {
 						end.Set(ends[k]);
 						Vector3 spherePosition;
-						int type = FUN_0060db90(ends[k], radius, vertices, numVertices, polygonNormal, spherePosition, position, &index,
+						int type = FindImpactPolygonToSphere(ends[k], radius, vertices, numVertices, polygonNormal, spherePosition, position, &index,
 							normal, &depth);
 						if (type == 0) {
 							offset.Subtract(position, end);
@@ -460,7 +460,7 @@ bool phBoundTerrain6::TestImpactHotdog(phImpact *impact)
 						vertices[0].Set(Vertices[Polygons[poly].GetVertexIndex(k)]);
 						offset.Subtract(Vertices[Polygons[poly].GetVertexIndex((k + 1) % numEdges)], vertices[0]);
 						float t1, t2;
-						FUN_006114c0(vertices[0], offset, ends[0], direction, &t1, &t2);
+						FindTValuesSegToSeg(vertices[0], offset, ends[0], direction, &t1, &t2);
 						vertices[0].AddScaled(offset, t1);
 						offset.AddScaled(ends[0], direction, t2);
 						offset.Subtract(vertices[0]);
@@ -1014,7 +1014,7 @@ bool phBoundTerrain::TestImpactSphere(phImpact *impact)
 				int part;
 				float depth;
 				float sphereRadius = boundB->Radius;
-				int type = FUN_0060db90(center, sphereRadius, vertices, numVertices, polygon.Normal, spherePosition, position, &part, normal, &depth);
+				int type = FindImpactPolygonToSphere(center, sphereRadius, vertices, numVertices, polygon.Normal, spherePosition, position, &part, normal, &depth);
 				if (type == 0) {
 					normal.Negate();
 					part = polygon.GetVertexIndex(part);
@@ -1081,7 +1081,7 @@ bool phBoundTerrain::TestImpactHotdog(phImpact *impact)
 		ends[i].Add(center);
 	}
 	Vector3 movement;
-	FUN_0060f2b0(matrixA, impact->LastMatrixA, impact->LastMatrixB, positionB, movement);
+	ComputeRelativeMovement(matrixA, impact->LastMatrixA, impact->LastMatrixB, positionB, movement);
 	float radius = boundB->GetHotdogRadius();
 	Vector3 normal(0.0f, 0.0f, 0.0f);
 	Vector3 position(0.0f, 0.0f, 0.0f);
@@ -1115,7 +1115,7 @@ bool phBoundTerrain::TestImpactHotdog(phImpact *impact)
 				for (k = 0; k < 2 && !isFull; k++) {
 					end.Set(ends[k]);
 					Vector3 spherePosition;
-					int type = FUN_0060db90(ends[k], radius, vertices, numVertices, polygonNormal, spherePosition, position, &index,
+					int type = FindImpactPolygonToSphere(ends[k], radius, vertices, numVertices, polygonNormal, spherePosition, position, &index,
 						normal, &depth);
 					if (type == 0) {
 						normal.Negate();
@@ -1190,7 +1190,7 @@ bool phBoundTerrain::TestImpactHotdog(phImpact *impact)
 					vertices[0].Set(Vertices[Polygons[poly].GetVertexIndex(k)]);
 					offset.Subtract(Vertices[Polygons[poly].GetVertexIndex((k + 1) % numEdges)], vertices[0]);
 					float t1, t2;
-					FUN_006114c0(vertices[0], offset, ends[0], direction, &t1, &t2);
+					FindTValuesSegToSeg(vertices[0], offset, ends[0], direction, &t1, &t2);
 					vertices[0].AddScaled(offset, t1);
 					offset.AddScaled(ends[0], direction, t2);
 					offset.Subtract(vertices[0]);
@@ -1522,7 +1522,7 @@ bool phBoundTerrain::TestSphere(const Vector3 &center, float radius, Vector3 &po
 					Vector3 hitNormal;
 					int index;
 					float hitDepth;
-					if (FUN_0060db90(center, radius, vertices, numVertices, polygonNormal, hitPosition, position, &index, hitNormal,
+					if (FindImpactPolygonToSphere(center, radius, vertices, numVertices, polygonNormal, hitPosition, position, &index, hitNormal,
 						&hitDepth) != 3) {
 						if ((hitDepth > depth && (hitDepth < radius || depth > radius || depth == 0.0f)) ||
 							(hitDepth > 0.0f && hitDepth < radius && depth > radius)) {

@@ -90,7 +90,7 @@ float aiOpponent::GetPathDistance(const Vector3 &position)
 		if (i < NumPathPoints - 2)
 			distance = position.FlatDist2(Path[i]);
 		else
-			distance = FUN_00611450(Path[i], PathDirections[i], position);
+			distance = Distance2LineToPoint(Path[i], PathDirections[i], position);
 		if (distance < best) {
 			best = distance;
 			Vector3 normal(PathDirections[i].z, 0.0f, -PathDirections[i].x);

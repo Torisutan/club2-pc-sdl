@@ -713,7 +713,7 @@ void aiSteerSource::FUN_004ac640(const Vector3 &position)
 		dir.x = nextPlace.Center.x - place.Center.x;
 		dir.y = 0.0f;
 		dir.z = nextPlace.Center.y - place.Center.y;
-		float distance = FUN_00610790(start, dir, position);
+		float distance = Distance2SegToPoint(start, dir, position);
 		Vector3 offset;
 		offset.Subtract(start, position);
 		float radius = Spheres[i].GetPlace().LeftRadius + 0.5f;

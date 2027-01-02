@@ -54,7 +54,7 @@ void datFolderAssetManager::PopFolder()
 // 0x006134B0
 static void CopyFolder(char *destination, const char *source, int size)	// our name
 {
-	FUN_006149f0(destination, source, size);
+	StringCopy(destination, source, size);
 	if (*destination) {
 		int length = strlen(destination);
 		for (char *s = destination; *s; s++)

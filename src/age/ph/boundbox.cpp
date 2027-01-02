@@ -583,7 +583,7 @@ bool phBoundBox::TestImpactSphere(phImpact *impact)
 	Vector3 center(matrixB.d);
 	center.Subtract(matrixA.d);
 	Vector3 worldMovement, movement;
-	FUN_0060f2b0(matrixA, impact->LastMatrixA, impact->LastMatrixB, center, worldMovement);
+	ComputeRelativeMovement(matrixA, impact->LastMatrixA, impact->LastMatrixB, center, worldMovement);
 	UnTransform3x3InOrder<123, 231, 231>(movement, worldMovement, matrixA);
 	if (boundB->IsOffset)
 		center.Add(boundB->Offset);
@@ -1116,7 +1116,7 @@ void phBoundBox::FindBoxVertexImpacts(const Vector3 &halfSize, const Vector3 &la
 			direction.Subtract(OtherVertices[vertex2], OtherVertices[vertex]);
 			float t1, t2;
 			int side1, side2;
-			if (!FUN_00610f40(OtherVertices[vertex], direction, normal, halfSize, &t1, &t2, &side1, &side2)) {
+			if (!FindTValuesLineToBoxFace(OtherVertices[vertex], direction, normal, halfSize, &t1, &t2, &side1, &side2)) {
 				MarkVertexFace(vertex, face, isFirst);
 				MarkVertexFace(vertex2, face, isFirst);
 				continue;
@@ -1294,7 +1294,7 @@ int phBoundBox::FindIntersections(const phSegment *segment, phIntersection *in, 
 	float t1, t2;
 	int side1, side2;
 	dir.Subtract(end, start);
-	int count = FUN_006112b0(start, dir, Min, Max, &t1, &t2, &normal1, &normal2, &side1, &side2);
+	int count = SegmentToAlignedBoxIntersections(start, dir, Min, Max, &t1, &t2, &normal1, &normal2, &side1, &side2);
 	if ((!in || segment->Flag == 3) && count > 0)
 		return 1;
 	if (count >= 1) {
@@ -1341,7 +1341,7 @@ bool phBoundBox::TestPoint(const Vector3 &point, phIntersection *intersection) c
 	depth.Abs(local);
 	depth.Negate();
 	depth.Add(halfSize);
-	int axis = FUN_0060fbc0(depth.x, depth.y, depth.z);
+	int axis = MinIndex(depth.x, depth.y, depth.z);
 	int side = axis * 2;
 	if (local[axis] < 0.0f)
 		side++;
@@ -1428,7 +1428,7 @@ bool phBoundBox::TestSphere(const Vector3 &center, float radius, Vector3 &positi
 	}
 	case -1: {
 		// The center is inside of the box: out through the nearest face.
-		int axis1 = FUN_0060fbc0(halfSize.x - (float)fabs(local.x), halfSize.y - (float)fabs(local.y), halfSize.z - (float)fabs(local.z));
+		int axis1 = MinIndex(halfSize.x - (float)fabs(local.x), halfSize.y - (float)fabs(local.y), halfSize.z - (float)fabs(local.z));
 		int axis2 = (axis1 + 1) % 3;
 		int axis3 = (axis2 + 1) % 3;
 		normal[axis1] = local[axis1] > 0.0f ? 1.0f : -1.0f;
@@ -1632,7 +1632,7 @@ bool phBoundBox::TestHotdog(const Vector3 &center, const Vector3 &axis, float ra
 			depth = length - sqrtf((moved.x * moved.x + moved.y * moved.y) + moved.z * moved.z) + depth;
 		} else {
 			float t2;
-			FUN_006114c0(start, direction, vertex, edge, &t, &t2);
+			FindTValuesSegToSeg(start, direction, vertex, edge, &t, &t2);
 			position.AddScaled(start, direction, t);
 			normal.AddScaled(vertex, edge, t2);
 			normal.Negate();
@@ -1723,7 +1723,7 @@ bool phBoundBox::TestSegmentSlave(const phSegment *segment, phIntersection *inte
 	float t1, t2;
 	int side1, side2;
 	dir.Set(end.x - start.x, end.y - start.y, end.z - start.z);
-	if (!FUN_006112b0(start, dir, Min, Max, &t1, &t2, &normal1, &normal2, &side1, &side2))
+	if (!SegmentToAlignedBoxIntersections(start, dir, Min, Max, &t1, &t2, &normal1, &normal2, &side1, &side2))
 		return false;
 	if (t1 > maxDistance)
 		return false;

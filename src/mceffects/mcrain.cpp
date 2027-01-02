@@ -439,13 +439,13 @@ bool mcRain::IsAboveGround(const Ground &ground, const Vector3 &position, float 
 		Vector4 plane;
 		plane.ComputePlane(ground.Triangle1[0], ground.Triangle1[1], ground.Triangle1[2]);
 		height = plane.x * position.x + plane.y * position.y + plane.z * position.z - plane.w;
-		return FUN_0060fc90(relative, ground.Triangle1[0], ground.Triangle1[1], ground.Triangle1[2]);
+		return IsPointInTriangleXZ(relative, ground.Triangle1[0], ground.Triangle1[1], ground.Triangle1[2]);
 	} else if (ground.Type == Ground::TYPE_QUAD) {
 		Vector4 plane;
 		plane.ComputePlane(ground.Triangle1[0], ground.Triangle1[1], ground.Triangle1[2]);
 		height = plane.x * position.x + plane.y * position.y + plane.z * position.z - plane.w;
-		return FUN_0060fc90(relative, ground.Triangle1[0], ground.Triangle1[1], ground.Triangle1[2])
-			|| FUN_0060fc90(relative, ground.Triangle2[0], ground.Triangle2[1], ground.Triangle2[2]);
+		return IsPointInTriangleXZ(relative, ground.Triangle1[0], ground.Triangle1[1], ground.Triangle1[2])
+			|| IsPointInTriangleXZ(relative, ground.Triangle2[0], ground.Triangle2[1], ground.Triangle2[2]);
 	}
 	return false;
 }

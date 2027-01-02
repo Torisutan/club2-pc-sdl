@@ -223,7 +223,7 @@ void mcCarModel::FireMissile(bool back)
 		MissileMatrix = *Matrix;
 		MissileMatrix.d.y += 1.0f;
 		if (back)
-			MissileMatrix.FUN_00607050(3.1415927f);
+			MissileMatrix.RotateLocalY(3.1415927f);
 		MissilePitch = MissileMatrix.c.y;
 		Vector3 offset = Matrix->c * 2.0f;
 		MissileMatrix.d.Subtract(offset);

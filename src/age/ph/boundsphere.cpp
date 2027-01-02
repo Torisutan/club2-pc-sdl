@@ -179,7 +179,7 @@ bool phBoundSphere::TestImpactSphere(phImpact *impact)
 	Vector3 center(matrixB.d);
 	center.Subtract(matrixA.d);
 	Vector3 movement;
-	FUN_0060f2b0(matrixA, impact->LastMatrixA, impact->LastMatrixB, center, movement);
+	ComputeRelativeMovement(matrixA, impact->LastMatrixA, impact->LastMatrixB, center, movement);
 	const phBound *boundB = impact->BoundB;
 	if (boundB->IsOffset)
 		center.Add(boundB->Offset);
@@ -351,7 +351,7 @@ bool phBoundSphere::TestHotdog(const Vector3 &center, const Vector3 &axis, float
 		}
 	} else {
 		if (!isSweep) {
-			switch (FUN_0060fbc0(axis.x, axis.y, axis.z)) {
+			switch (MinIndex(axis.x, axis.y, axis.z)) {
 			case 2:
 				normal.Set(axis.z * axis.x, axis.y * axis.z, -Square(axis.x) - Square(axis.y));
 				break;

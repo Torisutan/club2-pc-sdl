@@ -70,7 +70,7 @@ void mcLayerAmbients::Load()
 		mcBangerManager::Get()->Load();
 	gfxPruneTextures();
 	gfxPruneModels();
-	FUN_00574d20();
+	ClearPivots();
 	Loaded = true;
 }
 

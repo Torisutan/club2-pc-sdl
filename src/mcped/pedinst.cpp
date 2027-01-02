@@ -48,7 +48,7 @@ void mcPedStaticInst::UpdatePosition()
 void mcPedStaticInst::Restore(phLevel *level)
 {
 	SetArchetype(Ped->Model.GetType()->Data->Archetype);
-	Matrix.FUN_00607280(0.99f);
+	Matrix.MakeUpright(0.99f);
 	level->PutBack(LevelIndex, StartLevelIndex);
 }
 

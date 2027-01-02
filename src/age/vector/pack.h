@@ -4,7 +4,7 @@
 
 class Vector3;
 
-unsigned short FUN_0060d470(float value);                // from -1..1
-int FUN_0060d500(const Vector3 &angles);                 // 11 bits for x and y, 10 for z
+unsigned short PackFraction16(float value);                // from -1..1
+int PackAngles(const Vector3 &angles);                 // 11 bits for x and y, 10 for z
 
 #endif

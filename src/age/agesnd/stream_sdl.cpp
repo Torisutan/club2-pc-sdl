@@ -61,7 +61,7 @@ void sdlStream::ReadNext()
 {
 	int count = SDL_min(Pager.PageCount - PagesRead, (unsigned int)ReadPages);
 
-	Reading = FUN_006166b0(File + (PagesRead << datPager::PageShift), &Pager, PagesRead, count, &ReadCallback, this - Streams);
+	Reading = SchedulePageIn(File + (PagesRead << datPager::PageShift), &Pager, PagesRead, count, &ReadCallback, this - Streams);
 }
 
 // 0x005DB2F0

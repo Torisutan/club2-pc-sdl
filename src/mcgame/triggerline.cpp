@@ -38,7 +38,7 @@ bool mcTriggerLine::Test(mcRacer *racer)
 	const Vector3 &last = car->GetSim()->Collider->LastMatrix.d;
 	float s = 0.0f;
 	float t = 0.0f;
-	bool crossed = FUN_00610040(last.x, last.z, car->Matrix.d.x, car->Matrix.d.z, &s, From.x, From.z, To.x, To.z, &t, OneWay);
+	bool crossed = SegmentToSegment2D(last.x, last.z, car->Matrix.d.x, car->Matrix.d.z, &s, From.x, From.z, To.x, To.z, &t, OneWay);
 	if (crossed)
 		Start(1);
 	return crossed;

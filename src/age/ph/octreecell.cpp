@@ -318,7 +318,7 @@ void phOctreeCell::CollectPolys(bool useBox) const
 				} else {
 					const Vector3 *vertices = CurrentBound->Vertices;
 					const phPolygon &polygon = CurrentBound->Polygons[index];
-					if (FUN_0060f380(vertices[polygon.GetVertexIndex(0)], vertices[polygon.GetVertexIndex(1)], vertices[polygon.GetVertexIndex(2)],
+					if (TestPolygonToBox(vertices[polygon.GetVertexIndex(0)], vertices[polygon.GetVertexIndex(1)], vertices[polygon.GetVertexIndex(2)],
 						polygon.IsQuad() ? &vertices[polygon.Vertices[3]] : 0, polygon.Normal, SphereCenter, Box, Box.d))
 						Polys[NumPolysFound++] = (unsigned short)index;
 				}

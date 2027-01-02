@@ -16,7 +16,7 @@ const Matrix34 M34_IDENTITY(	// 0x00679684
 	0.0f, 0.0f, 0.0f);
 
 // 0x00606470
-void Matrix34::FUN_00606470(const Matrix34 &m)
+void Matrix34::Add3x3(const Matrix34 &m)
 {
 	a.Add(m.a);
 	b.Add(m.b);
@@ -221,7 +221,7 @@ void Matrix34::Dot3x3Transpose(const Matrix34 &m, const Matrix34 &n)
 
 // Turns the matrix about its own y axis.
 // 0x00607050
-void Matrix34::FUN_00607050(float angle)
+void Matrix34::RotateLocalY(float angle)
 {
 	Unrounded cosine = cos(angle);
 	float sine = (float)sin(angle);
@@ -291,7 +291,7 @@ void Matrix34::MakeRotateUnitAxis(const Vector3 &axis, float angle)
 
 // Sets the matrix upright if its up axis leans further than the limit.
 // 0x00607280
-void Matrix34::FUN_00607280(float limit)
+void Matrix34::MakeUpright(float limit)
 {
 	if (b.y < limit) {
 		float inv = 1.0f / sqrtf(b.x * b.x + b.z * b.z);

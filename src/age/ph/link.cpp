@@ -147,7 +147,7 @@ void phBallLink::Push(phLinkState *states, Vector3 &push, const Vector3 &positio
 						float turn2 = turn.Length2();
 						if (turn2 > MAX_TURN * MAX_TURN)
 							turn.Scale(MAX_TURN / sqrtf(turn2));
-						state.Push.FUN_00609b80(turn);
+						state.Push.AddMissing(turn);
 						move.Cross(turn, offset);
 						push.Scale(1.0f - Dot132(move, push) / push2);
 						offset.Add(position, move);
@@ -405,7 +405,7 @@ void phBallLink::Update(phLinkState *states, float seconds, const Vector3 &veloc
 		state.AngVelocity.Clamp(-MAX_ANG_SPEED, MAX_ANG_SPEED);
 
 		local.Scale(state.AngVelocity, seconds);
-		state.Push.FUN_00609b80(local);
+		state.Push.AddMissing(local);
 		state.LastGlobal.Set(state.Global);
 		state.Global.Rotation.InverseTransform(state.Push, local);
 		Quaternion rotation;

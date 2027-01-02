@@ -347,7 +347,7 @@ void phImpact::GetInvMassMatrix(int index, Matrix34 &matrix, int pushIndex) cons
 			ColliderB->GetInvMassMatrix(Contacts[index], matrixB, false);
 		else
 			ColliderB->GetInvMassMatrix(Contacts[index], Contacts[pushIndex].PositionB, matrixB, false);
-		matrix.FUN_00606470(matrixB);
+		matrix.Add3x3(matrixB);
 	}
 }
 

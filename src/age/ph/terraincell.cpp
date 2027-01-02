@@ -147,13 +147,13 @@ bool phTerrainCell::FindEntry(const phSegment &segment, Vector3 &position, Vecto
 // 0x005CD770
 bool phTerrainCell::IsTouched(const Vector3 &center, float radius) const
 {
-	return FUN_0060f100(center, radius, Min, Max, M34_IDENTITY, 0);
+	return TestSphereToBox(center, radius, Min, Max, M34_IDENTITY, 0);
 }
 
 // 0x005CD7A0
 bool phTerrainCell::IsTouched(const Vector3 &start, const Vector3 &end, float radius) const
 {
-	return FUN_00611360(start, end, radius, Min, Max);
+	return TestThickSegmentToBox(start, end, radius, Min, Max);
 }
 
 // 0x005CD7C0

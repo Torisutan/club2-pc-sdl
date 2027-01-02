@@ -51,7 +51,7 @@ static inline float GetAngle(float turn)
 	return -(turn - PI);
 }
 
-// The opposite of FUN_0060d500.
+// The opposite of PackAngles.
 // 0x00473EA0
 void FUN_00473ea0(Vector3 &angles, unsigned int packed)
 {
@@ -908,7 +908,7 @@ void mcBanger::Init(const char *name, mcBangerType *type)
 	Unknown48 = matrix.d.z;
 	Vector3 angles;
 	angles = matrix.GetEulers("zxy");
-	Unknown4C = FUN_0060d500(angles);
+	Unknown4C = PackAngles(angles);
 
 	SetArchetype(mcArchetypeBreak::Get(Model.GetName()));
 	if (!Archetype) {

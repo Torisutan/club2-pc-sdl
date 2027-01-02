@@ -40,7 +40,7 @@ gfxImage *(*gfxPrepareImage)(gfxImage *image, const char *name, bool mipmaps) = 
 // 0x005EECA0
 void gfxPruneTextures()
 {
-	int count = TexHash.FUN_00612770(0) + TexHash.FUN_00612770(0);
+	int count = TexHash.DeleteAllData(0) + TexHash.DeleteAllData(0);
 	if (count)
 		Displayf("Pruned %d NULL entries in texture hashtable", count);
 }
@@ -63,7 +63,7 @@ gfxTexture *gfxGetTexture(const char *name, bool mipmaps, bool quiet)
 	CurrentHeap = gfxImageHeap;
 	char file[128];
 	char key[132];
-	FUN_006149c0(file, name);
+	NormalizePath(file, name);
 	strcpy(key, file);
 	if (!gfxNoTexHash && TexHash.Access(key, (const void **)&texture)) {
 		if (texture)

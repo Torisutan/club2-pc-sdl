@@ -98,7 +98,7 @@ bool aiStateSteer::Update()
 			way.z = next.Center.y - place.Center.y;
 			Vector3 position = Brain->GetPosition();
 			position.y = 0.0f;
-			distance2 = FUN_00610790(start, way, position);
+			distance2 = Distance2SegToPoint(start, way, position);
 		} else {
 			aiSteerPlace place = Spheres[0].GetPlace();
 			const Vector3 &position = Brain->GetPosition();

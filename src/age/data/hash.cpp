@@ -263,7 +263,7 @@ bool HashTable::Delete(const char *name)
 }
 
 // 0x00612470
-bool HashTable::FUN_00612470(const void *data)
+bool HashTable::DeleteData(const void *data)
 {
 	HashPosition position;
 	for (bool found = GetFirstEntry(position); found; found = GetNextEntry(position))
@@ -354,7 +354,7 @@ void HashTable::InitCommon(int size)
 }
 
 // 0x00612770
-int HashTable::FUN_00612770(const void *data)
+int HashTable::DeleteAllData(const void *data)
 {
 	int count = 0;
 	bool found;
@@ -406,7 +406,7 @@ HashTable::HashTable(int size, bool fixed, int stringSize, bool addToList, bool 
 }
 
 // 0x006128E0
-HashTable *HashTable::FUN_006128e0(int size, bool fixed, int stringSize, bool noHeapSwitch)
+HashTable *HashTable::CreateTable(int size, bool fixed, int stringSize, bool noHeapSwitch)
 {
 	if (!noHeapSwitch)
 		EnterStringHeap();

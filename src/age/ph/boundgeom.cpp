@@ -18,21 +18,21 @@ char phBoundGeometry::Version = 1;
 // 0x005AECD0
 void phEdgeNormal::SetNormal(const Vector3 &normal)
 {
-	Bits = (Bits & 0xffff000000000000) | (((unsigned long long)FUN_0060d470(normal.z) << 16 | FUN_0060d470(normal.y)) << 16)
-		| FUN_0060d470(normal.x);
+	Bits = (Bits & 0xffff000000000000) | (((unsigned long long)PackFraction16(normal.z) << 16 | PackFraction16(normal.y)) << 16)
+		| PackFraction16(normal.x);
 }
 
 // 0x005AED40
 void phEdgeNormal::SetCosine(float cosine)
 {
-	Bits = (Bits & 0x0000ffffffffffff) | (unsigned long long)FUN_0060d470(cosine) << 48;
+	Bits = (Bits & 0x0000ffffffffffff) | (unsigned long long)PackFraction16(cosine) << 48;
 }
 
 // 0x005AED80
 void phEdgeNormal::Set(const Vector3 &normal, float cosine)
 {
-	Bits = ((((unsigned long long)FUN_0060d470(cosine) << 16 | FUN_0060d470(normal.z)) << 16 | FUN_0060d470(normal.y)) << 16)
-		| FUN_0060d470(normal.x);
+	Bits = ((((unsigned long long)PackFraction16(cosine) << 16 | PackFraction16(normal.z)) << 16 | PackFraction16(normal.y)) << 16)
+		| PackFraction16(normal.x);
 }
 
 // 0x005AEBF0

@@ -41,11 +41,11 @@ public:
 	void *Access(const char *name);
 	bool Access(const char *name, const void **data);
 
-	bool FUN_00612470(const void *data);	// deletes the first entry with this data
-	int FUN_00612770(const void *data);	// deletes every entry with this data
+	bool DeleteData(const void *data);	// deletes the first entry with this data
+	int DeleteAllData(const void *data);	// deletes every entry with this data
 
 	static void KillAll();
-	static HashTable *FUN_006128e0(int size, bool fixed, int stringSize, bool noHeapSwitch);
+	static HashTable *CreateTable(int size, bool fixed, int stringSize, bool noHeapSwitch);
 
 private:
 	void BeginAllocate() { if (!NoHeapSwitch) EnterStringHeap(); }

@@ -32,7 +32,7 @@ public:
 	void Add(const Matrix34 &m) { a.Add(m.a); b.Add(m.b); c.Add(m.c); d.Add(m.d); }	// 0x00594660
 	void Subtract(const Matrix34 &m);
 	void Subtract(const Matrix34 &m, const Matrix34 &n);
-	void FUN_00606470(const Matrix34 &m);
+	void Add3x3(const Matrix34 &m);
 	void Add3x3(const Matrix34 &m, const Matrix34 &n);	// 0x006064D0
 	void Subtract3x3(const Matrix34 &m, const Matrix34 &n);
 	void AddScaled(const Matrix34 &m, float s);
@@ -44,12 +44,12 @@ public:
 	void Dot3x3(const Matrix34 &m, const Matrix34 &n);
 	void Dot3x3Transpose(const Matrix34 &m);
 	void Dot3x3Transpose(const Matrix34 &m, const Matrix34 &n);
-	void FUN_00607050(float angle);
+	void RotateLocalY(float angle);
 	void MakeRotateX(float angle);
 	void MakeRotateY(float angle);
 	void MakeRotateZ(float angle);
 	void MakeRotateUnitAxis(const Vector3 &axis, float angle);
-	void FUN_00607280(float limit);
+	void MakeUpright(float limit);
 	Vector3 GetEulers(const char *order) const;
 	void FromEulersXYZ(const Vector3 &e);
 	void FromEulersXZY(const Vector3 &e);

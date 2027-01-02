@@ -136,7 +136,7 @@ template <class Cell> Cell *phPolytree<Cell>::FindFirstCell(const Vector3 &start
 	Vector3 localStart;
 	localStart.Subtract(start, center);
 	float t1, t2;
-	if (FUN_0060f800(localStart, direction, halfSize, &t1, &t2) && !(t1 > 1.0f) && !(t2 < 0.0f)) {
+	if (FindTValuesSegToBox(localStart, direction, halfSize, &t1, &t2) && !(t1 > 1.0f) && !(t2 < 0.0f)) {
 		Vector3 point;
 		point.AddScaled(start, direction, t1);
 		return root->FindCell(point);

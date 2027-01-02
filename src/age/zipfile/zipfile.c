@@ -674,7 +674,7 @@ int zipFile::Open(const char *name)
 	}
 	if (sm_LogOpen) {
 		char path[256];
-		FUN_006149c0(path, name);
+		NormalizePath(path, name);
 		Displayf("::OPEN::(%s)", path);
 	}
 	return i;
@@ -711,7 +711,7 @@ bool zipFile::zipPaging(const char *name, corePagingInfo *info, void **handle)
 				*handle = file->PagingHandle;
 				if (sm_LogOpen) {
 					char path[256];
-					FUN_006149c0(path, name);
+					NormalizePath(path, name);
 					Displayf("::OPEN::(%s)", path);
 				}
 				return true;

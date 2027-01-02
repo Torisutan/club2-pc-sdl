@@ -308,7 +308,7 @@ bool phBoundHotdog::TestImpactSphere(phImpact *impact)
 	Vector3 center(matrixB.d);
 	center.Subtract(matrixA.d);
 	Vector3 movement;
-	FUN_0060f2b0(matrixA, impact->LastMatrixA, impact->LastMatrixB, center, movement);
+	ComputeRelativeMovement(matrixA, impact->LastMatrixA, impact->LastMatrixB, center, movement);
 	{
 		Vector3 before(movement);
 		movement.x = (before.x * matrixA.a.x + before.y * matrixA.a.y) + before.z * matrixA.a.z;
@@ -372,7 +372,7 @@ bool phBoundHotdog::TestImpactHotdog(phImpact *impact)
 	Vector3 offset(matrixB.d);
 	offset.Subtract(matrixA.d);
 	Vector3 movement;
-	FUN_0060f2b0(matrixA, impact->LastMatrixA, impact->LastMatrixB, offset, movement);
+	ComputeRelativeMovement(matrixA, impact->LastMatrixA, impact->LastMatrixB, offset, movement);
 	float x = movement.DotProduct(matrixA.a);
 	float y = movement.Dot(matrixA.b);
 	movement.z = movement.Dot(matrixA.c);
@@ -396,7 +396,7 @@ bool phBoundHotdog::TestImpactHotdog(phImpact *impact)
 		startA.Add(Offset);
 	Vector3 axisA(0.0f, Length, 0.0f);
 	float t1, t2;
-	FUN_006114c0(startA, axisA, startB, axisB, &t1, &t2);
+	FindTValuesSegToSeg(startA, axisA, startB, axisB, &t1, &t2);
 	Vector3 position;
 	position.AddScaled(startA, axisA, t1);
 	Vector3 normal;
@@ -748,7 +748,7 @@ bool phBoundHotdog::TestHotdog(const Vector3 &center, const Vector3 &axis, float
 		Vector3 start(0.0f, -half, 0.0f);
 		Vector3 direction(0.0f, Length, 0.0f);
 		float t1, t2;
-		FUN_006114c0(local, axis, start, direction, &t1, &t2);
+		FindTValuesSegToSeg(local, axis, start, direction, &t1, &t2);
 		position.AddScaled(local, axis, t1);
 		depth = position.x * position.x + position.z * position.z;
 		float reach2 = Square(radius + HotdogRadius);

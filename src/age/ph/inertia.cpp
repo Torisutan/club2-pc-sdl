@@ -206,9 +206,9 @@ void phInertialCS::ApplyContactForce(const Vector3 &force, const Vector3 &positi
 	matrix.b.Set(offset->z, 0.0f, -offset->x);
 	matrix.c.Set(-offset->y, offset->x, 0.0f);
 	matrix.Dot3x3(*gradient);
-	TorqueGradient.FUN_00606470(matrix);
+	TorqueGradient.Add3x3(matrix);
 	matrix.Dot3x3CrossProdTranspose(*offset);
-	AngTorqueGradient.FUN_00606470(matrix);
+	AngTorqueGradient.Add3x3(matrix);
 }
 
 // 0x005952B0
@@ -220,7 +220,7 @@ void phInertialCS::ApplyCenterForce(const Vector3 &force, const Vector3 &positio
 // 0x005952F0
 void phInertialCS::Push(const Vector3 &push, const Vector3 &position, int part)
 {
-	LastPush.FUN_00609b80(push);
+	LastPush.AddMissing(push);
 }
 
 // 0x00595310
@@ -452,7 +452,7 @@ void phInertialCS::UpdateContacts(float seconds)
 	turnMatrix.AddScaled(AngTorqueGradient, seconds);
 	Matrix34 inertia;
 	GetInertiaMatrix(inertia);
-	turnMatrix.FUN_00606470(inertia);
+	turnMatrix.Add3x3(inertia);
 
 	Vector3 impulse(Impulse);
 	impulse.AddScaled(Force, seconds);

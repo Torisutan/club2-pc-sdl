@@ -246,7 +246,7 @@ float FindLineDistance(const Vector3 &start, const Vector3 &end, const Vector3 &
 {
 	Vector3 direction = end;
 	direction.Subtract(start);
-	float part = FUN_00610830(start, direction, position);
+	float part = FindTValueLineToPoint(start, direction, position);
 	if (part < 0.0f) {
 		if (!beforeStart || !(fabsf(position.y - start.y) < 3.0f))
 			return FLT_MAX;

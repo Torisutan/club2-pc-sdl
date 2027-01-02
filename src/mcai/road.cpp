@@ -164,7 +164,7 @@ int aiRoad::FindCurb(const Vector3 &position, Vector3 &from, Vector3 &to, float 
 	distance = FLT_MAX;
 	for (int side = 0; side < 2; side++) {
 		for (int i = 0; i < NumPoints[side] - 1; i++) {
-			float part = FUN_00610830(Points[side][i].Position, Points[side][i + 1].Position - Points[side][i].Position, position);
+			float part = FindTValueLineToPoint(Points[side][i].Position, Points[side][i + 1].Position - Points[side][i].Position, position);
 			if (part < 0.0f || part > 1.0f)
 				continue;
 			if (position.FlatDist2(Points[side][i].Position) < 16.0f || position.FlatDist2(Points[side][i + 1].Position) < 16.0f)

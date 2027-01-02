@@ -58,7 +58,7 @@ crAnimation::~crAnimation()
 {
 	delete[] Frames;
 	HashTable &table = Flags & FLAG_SHARED_TABLE ? SharedTable : Table;
-	table.FUN_00612470(this);
+	table.DeleteData(this);
 }
 
 // 0x005DCB30

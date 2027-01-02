@@ -24,7 +24,7 @@ crSkeletonData::crSkeletonData()
 crSkeletonData::~crSkeletonData()
 {
 	delete[] Bones;
-	Table.FUN_00612470(this);
+	Table.DeleteData(this);
 }
 
 // 0x005DE850

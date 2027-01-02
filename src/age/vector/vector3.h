@@ -176,7 +176,7 @@ public:
 	void RotateY(float angle);
 	void RotateZ(float angle);
 	float Angle(const Vector3 &v) const;
-	void FUN_00609b80(const Vector3 &v);
+	void AddMissing(const Vector3 &v);
 	void Print(const char *caption, bool newLine) const;
 
 	static const Vector3 One;	// 1, 1, 1. Our name.

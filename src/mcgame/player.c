@@ -490,7 +490,7 @@ void mcPlayer::UpdateRemote()
 	if (moved) {
 		if (current.Determinant3x3() == 0.0f) {
 			Warningf("Determinant==0 for player");
-			current.FUN_00607280(0.99f);
+			current.MakeUpright(0.99f);
 		}
 		Car->Sim->SetMatrix(current);
 		Car->Sim->UpdateInstMatrix();

@@ -31,6 +31,6 @@ private:
 };
 
 // Schedules a read of whole pages. False if that is not possible.
-bool FUN_006166b0(void *dest, datPager *pager, int firstPage, int pageCount, const datPagerCallback *callback, int parameter);
+bool SchedulePageIn(void *dest, datPager *pager, int firstPage, int pageCount, const datPagerCallback *callback, int parameter);
 
 #endif

@@ -35,7 +35,7 @@ const char *swPtxBirthRule::GetDirName()
 void swPtxBirthRule::Release()
 {
 	if (--RefCount <= 0) {
-		Table.FUN_00612470(this);
+		Table.DeleteData(this);
 		delete this;
 	}
 }

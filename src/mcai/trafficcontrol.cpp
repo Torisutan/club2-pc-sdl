@@ -267,7 +267,7 @@ bool aiTrafficControl::DoRailsCross(const aiRail *a, const aiRail *b)
 	if (a->EndNode == b->EndNode)
 		return true;
 	float partA, partB;
-	return FUN_00610040(startA.x, startA.z, endA.x, endA.z, &partA, startB.x, startB.z, endB.x, endB.z, &partB, false);
+	return SegmentToSegment2D(startA.x, startA.z, endA.x, endA.z, &partA, startB.x, startB.z, endB.x, endB.z, &partB, false);
 }
 
 // 0x00502290

@@ -4,7 +4,7 @@
 
 // Packs -1..1 into 16 bits.
 // 0x0060D470
-unsigned short FUN_0060d470(float value)
+unsigned short PackFraction16(float value)
 {
 	int i = (int)(value * 32768.0f + 32768.5f);
 	if (i < 0)
@@ -16,7 +16,7 @@ unsigned short FUN_0060d470(float value)
 
 // Packs an angle into 11 bits.
 // 0x0060D4A0
-int FUN_0060d4a0(float angle)
+int PackAngle11(float angle)
 {
 	int i = (int)(1024.0f - 1024.0f * (angle * (1.0f / PI)));
 	if (i < 0)
@@ -28,7 +28,7 @@ int FUN_0060d4a0(float angle)
 
 // Packs an angle into 10 bits.
 // 0x0060D4D0
-int FUN_0060d4d0(float angle)
+int PackAngle10(float angle)
 {
 	int i = (int)(512.0f - 512.0f * (angle * (1.0f / PI)));
 	if (i < 0)
@@ -39,7 +39,7 @@ int FUN_0060d4d0(float angle)
 }
 
 // 0x0060D500
-int FUN_0060d500(const Vector3 &angles)
+int PackAngles(const Vector3 &angles)
 {
-	return ((FUN_0060d4d0(angles.z) << 11 | FUN_0060d4a0(angles.y)) << 11) | FUN_0060d4a0(angles.x);
+	return ((PackAngle10(angles.z) << 11 | PackAngle11(angles.y)) << 11) | PackAngle11(angles.x);
 }

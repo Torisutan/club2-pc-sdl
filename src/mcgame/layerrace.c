@@ -125,7 +125,7 @@ void mcLayerRace::Load()
 	gfxPruneTextures();
 	gfxPruneModels();
 	mcReplayMgr::Create();
-	FUN_00574d20();
+	ClearPivots();
 	GAME->CreateTransition();
 	Loaded = true;
 }

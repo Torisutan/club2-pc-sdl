@@ -164,7 +164,7 @@ void gfxResetModelHash()
 // 0x005F2A60
 void gfxPruneModels()
 {
-	int count = ModelHash.FUN_00612770(0);
+	int count = ModelHash.DeleteAllData(0);
 	if (count)
 		Displayf("Pruned %d null entries from gfxModel hashtable", count);
 }

@@ -57,7 +57,7 @@ bool PivotExists(const char *dir, const char *baseName, const char *pivotName)
 }
 
 // 0x00574D20
-void FUN_00574d20()
+void ClearPivots()
 {
 	HashPosition position;
 	for (bool found = PivotHash.GetFirstEntry(position); found; found = PivotHash.GetNextEntry(position))

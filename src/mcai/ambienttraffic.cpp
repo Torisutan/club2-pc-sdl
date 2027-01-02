@@ -297,7 +297,7 @@ bool aiAmbientTraffic::IsFree(const aiRail *rail, float part, const aiAmbientVeh
 					Vector2 size;
 					vehicle->GetSize(size);
 					Vector2 halfSize = type->HalfSize;
-					if (FUN_00610240(position, direction, halfSize.y + MinGap, halfSize.x, vehicle->GetObstacleMatrix().d,
+					if (TestBoxToBoxXZ(position, direction, halfSize.y + MinGap, halfSize.x, vehicle->GetObstacleMatrix().d,
 						vehicle->GetObstacleMatrix().c, size.y, size.x))
 						return false;
 				}
@@ -326,7 +326,7 @@ aiObstacle *aiAmbientTraffic::FindObstacle(aiAmbientVehicle *vehicle, const Vect
 		for (aiObstacle *obstacle = lists[i]; obstacle; obstacle = obstacle->Next) {
 			if (obstacle != vehicle && fabs(obstacle->GetObstacleMatrix().d.y - position.y) < MaxHeightDifference
 				&& position.Dist2(obstacle->GetObstacleMatrix().d) < distance * distance
-				&& FUN_00611450(start, direction, obstacle->GetObstacleMatrix().d) < width * width)
+				&& Distance2LineToPoint(start, direction, obstacle->GetObstacleMatrix().d) < width * width)
 				return obstacle;
 		}
 	}
@@ -644,7 +644,7 @@ void aiAmbientTraffic::MakeWayForPlayer()
 					if (dot < MaxWayDot && dot > -1.0f) {
 						float dist2 = position.Dist2(vehicle->GetObstacleMatrix().d);
 						if (dist2 > MaxWayDistance * MaxWayDistance && dist2 < MinWayDistance * MinWayDistance) {
-							float lineDist2 = FUN_00611450(position, direction, vehicle->GetObstacleMatrix().d);
+							float lineDist2 = Distance2LineToPoint(position, direction, vehicle->GetObstacleMatrix().d);
 							float width = 3.0f;
 							if (vehicle->Rail)
 								width = vehicle->Rail->Width * 0.05f;

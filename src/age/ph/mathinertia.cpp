@@ -63,7 +63,7 @@ Vector3 FUN_005d0240(const Vector3 &diagonal, float value, float xy, float xz, f
 // 0x005D02D0
 void LimitAngInertia(Vector3 &angInertia)
 {
-	int largest = FUN_0060fad0(angInertia.x, angInertia.y, angInertia.z);
+	int largest = MaxIndex(angInertia.x, angInertia.y, angInertia.z);
 	if (largest != 0 && angInertia.x * 20.0f < angInertia[largest])
 		angInertia.x = angInertia[largest] * 0.05f;
 	if (largest != 1 && angInertia.y * 20.0f < angInertia[largest])

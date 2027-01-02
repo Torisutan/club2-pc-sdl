@@ -425,9 +425,9 @@ bool CurveToSegment(Vector3 &center, float &radius, const Vector3 &start, const 
 	float t, s;
 	bool crosses;
 	if (left)
-		crosses = FUN_00610040(start.x, start.z, end.x, end.z, &t, position.x, position.z, target.x, target.z, &s, true);
+		crosses = SegmentToSegment2D(start.x, start.z, end.x, end.z, &t, position.x, position.z, target.x, target.z, &s, true);
 	else
-		crosses = FUN_00610040(end.x, end.z, start.x, start.z, &t, position.x, position.z, target.x, target.z, &s, true);
+		crosses = SegmentToSegment2D(end.x, end.z, start.x, start.z, &t, position.x, position.z, target.x, target.z, &s, true);
 	if ((crosses || !mustCross) && CurveToLine(center, radius, start, end, position, direction)) {
 		target.Set(-(end.z - start.z), 0.0f, end.x - start.x);
 		Vector3 pointCenter;

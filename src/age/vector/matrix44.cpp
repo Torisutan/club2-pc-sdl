@@ -19,7 +19,7 @@ inline void Swap(float &a, float &b)
 }
 
 // 0x00609C20
-void FUN_00609c20(Vector4 &out, const Vector4 &v, const Matrix44 &m)
+void TransformVector4(Vector4 &out, const Vector4 &v, const Matrix44 &m)
 {
 	out.x = v.y * m.b.x + v.w * m.d.x + v.z * m.c.x + v.x * m.a.x;
 	out.y = v.y * m.b.y + v.w * m.d.y + v.x * m.a.y + v.z * m.c.y;
@@ -121,17 +121,17 @@ Matrix44 &Matrix44::Dot(const Matrix44 &m)
 // 0x0060A120
 Matrix44 &Matrix44::Dot(const Matrix44 &m, const Matrix44 &n)
 {
-	FUN_00609c20(a, n.a, m);
-	FUN_00609c20(b, n.b, m);
-	FUN_00609c20(c, n.c, m);
-	FUN_00609c20(d, n.d, m);
+	TransformVector4(a, n.a, m);
+	TransformVector4(b, n.b, m);
+	TransformVector4(c, n.c, m);
+	TransformVector4(d, n.d, m);
 	return *this;
 }
 
 // 0x0060A170
 Vector4 &Vector4::Dot(const Vector4 &v, const Matrix44 &m)
 {
-	FUN_00609c20(*this, v, m);
+	TransformVector4(*this, v, m);
 	return *this;
 }
 

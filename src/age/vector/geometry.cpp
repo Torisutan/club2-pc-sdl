@@ -104,7 +104,7 @@ void ComputeBoundSphere(int count, const Vector3 *points, int stride, Vector3 *m
 
 
 // 0x0060DB90
-int FUN_0060db90(const Vector3 &center, float radius, const Vector3 *vertices, int numVertices, const Vector3 &polygonNormal,
+int FindImpactPolygonToSphere(const Vector3 &center, float radius, const Vector3 *vertices, int numVertices, const Vector3 &polygonNormal,
 	Vector3 &position, Vector3 &polygonPosition, int *index, Vector3 &normal, float *depth)
 {
 	Vector3 d, next, edge, cross;
@@ -280,7 +280,7 @@ float FindTValueSegToOrigin(const Vector3 &start, const Vector3 &dir)
 
 // FindTValueSegToOrigin for an endless line.
 // 0x0060E460
-float FUN_0060e460(const Vector3 &start, const Vector3 &dir)
+float FindTValueLineToOrigin(const Vector3 &start, const Vector3 &dir)
 {
 	float mag2 = dir.Length2();
 	if (mag2 == 0.0f)
@@ -290,7 +290,7 @@ float FUN_0060e460(const Vector3 &start, const Vector3 &dir)
 
 // Segment to triangle. Returns 0 if they meet.
 // 0x0060E4C0
-int FUN_0060e4c0(const Vector3 &start, const Vector3 &dir, const Vector3 &end, const Vector3 &normal,
+int SegmentToTriangleIntersection(const Vector3 &start, const Vector3 &dir, const Vector3 &end, const Vector3 &normal,
 	const Vector3 &v0, const Vector3 &v1, const Vector3 &v2, float *startDist, float *endDist, float *t)
 {
 	Vector3 d, e, e1, e2, p;
@@ -327,9 +327,9 @@ int FUN_0060e4c0(const Vector3 &start, const Vector3 &dir, const Vector3 &end, c
 	return 0;
 }
 
-// FUN_0060e4c0 for both sides of a triangle, or of a quad if v3 is given.
+// SegmentToTriangleIntersection for both sides of a triangle, or of a quad if v3 is given.
 // 0x0060E6E0
-int FUN_0060e6e0(const Vector3 &start, const Vector3 &dir, const Vector3 &end, const Vector3 &normal,
+int SegmentToPolygonIntersection(const Vector3 &start, const Vector3 &dir, const Vector3 &end, const Vector3 &normal,
 	const Vector3 &v0, const Vector3 &v1, const Vector3 &v2, const Vector3 *v3, float *startDist, float *endDist, float *t)
 {
 	Vector3 d, e1, e2;
@@ -595,7 +595,7 @@ int SegmentToBoxIntersections(const Vector3 &start, const Vector3 &dir, const Ve
 
 // Sphere to oriented box.
 // 0x0060F100
-bool FUN_0060f100(const Vector3 &center, float radius, const Vector3 &boxMin, const Vector3 &boxMax,
+bool TestSphereToBox(const Vector3 &center, float radius, const Vector3 &boxMin, const Vector3 &boxMax,
 	const Matrix34 &box, float *dist2)
 {
 	Vector3 p;
@@ -653,7 +653,7 @@ int AddIntersection(float t, float *t1, float *t2, int side, int *side1, int *si
 }
 
 // 0x0060F2B0
-void FUN_0060f2b0(const Matrix34 &m, const Matrix34 &from, const Matrix34 &to, const Vector3 &offset, Vector3 &out)
+void ComputeRelativeMovement(const Matrix34 &m, const Matrix34 &from, const Matrix34 &to, const Vector3 &offset, Vector3 &out)
 {
 	out.Subtract(from.d, to.d);
 	Vector3 local;
@@ -664,7 +664,7 @@ void FUN_0060f2b0(const Matrix34 &m, const Matrix34 &from, const Matrix34 &to, c
 
 // Triangle, or quad if v3 is given, to oriented box: false if a face of either separates them.
 // 0x0060F380
-bool FUN_0060f380(const Vector3 &v0, const Vector3 &v1, const Vector3 &v2, const Vector3 *v3, const Vector3 &normal,
+bool TestPolygonToBox(const Vector3 &v0, const Vector3 &v1, const Vector3 &v2, const Vector3 *v3, const Vector3 &normal,
 	const Vector3 &center, const Matrix34 &box, const Vector3 &halfSize)
 {
 	Vector3 d, e1, e2, e3;
@@ -710,7 +710,7 @@ bool FUN_0060f380(const Vector3 &v0, const Vector3 &v1, const Vector3 &v2, const
 
 
 // 0x0060F620
-bool FUN_0060f620(const Vector3 &start, const Vector3 &end, const Vector3 &halfSize)
+bool TestSegmentToBox(const Vector3 &start, const Vector3 &end, const Vector3 &halfSize)
 {
 	Vector3 mid;
 	mid.Average(start, end);
@@ -744,7 +744,7 @@ bool FUN_0060f620(const Vector3 &start, const Vector3 &end, const Vector3 &halfS
 
 
 // 0x0060F800
-bool FUN_0060f800(const Vector3 &start, const Vector3 &dir, const Vector3 &halfSize, float *t1, float *t2)
+bool FindTValuesSegToBox(const Vector3 &start, const Vector3 &dir, const Vector3 &halfSize, float *t1, float *t2)
 {
 	int side = -1;
 	float tMin = -1.0f;
@@ -844,63 +844,63 @@ bool FUN_0060f800(const Vector3 &start, const Vector3 &dir, const Vector3 &halfS
 
 // The index of the largest value.
 // 0x0060FAB0
-int FUN_0060fab0(float a, float b)
+int MaxIndex(float a, float b)
 {
 	return a >= b ? 0 : 1;
 }
 
 // 0x0060FAD0
-int FUN_0060fad0(float a, float b, float c)
+int MaxIndex(float a, float b, float c)
 {
-	if (FUN_0060fab0(a, b) == 0)
-		return FUN_0060fab0(a, c) == 0 ? 0 : 2;
+	if (MaxIndex(a, b) == 0)
+		return MaxIndex(a, c) == 0 ? 0 : 2;
 	else
-		return FUN_0060fab0(b, c) == 0 ? 1 : 2;
+		return MaxIndex(b, c) == 0 ? 1 : 2;
 }
 
 // 0x0060FB20
-int FUN_0060fb20(float a, float b, float c, float d)
+int MaxIndex(float a, float b, float c, float d)
 {
-	int i = FUN_0060fad0(a, b, c);
+	int i = MaxIndex(a, b, c);
 	if (i == 0)
-		return FUN_0060fab0(a, d) == 0 ? 0 : 3;
+		return MaxIndex(a, d) == 0 ? 0 : 3;
 	else if (i == 1)
-		return FUN_0060fab0(b, d) == 0 ? 1 : 3;
+		return MaxIndex(b, d) == 0 ? 1 : 3;
 	else
-		return FUN_0060fab0(c, d) == 0 ? 2 : 3;
+		return MaxIndex(c, d) == 0 ? 2 : 3;
 }
 
 // The index of the smallest value.
 // 0x0060FBA0
-int FUN_0060fba0(float a, float b)
+int MinIndex(float a, float b)
 {
 	return a <= b ? 0 : 1;
 }
 
 // 0x0060FBC0
-int FUN_0060fbc0(float a, float b, float c)
+int MinIndex(float a, float b, float c)
 {
-	if (FUN_0060fba0(a, b) == 0)
-		return FUN_0060fba0(a, c) == 0 ? 0 : 2;
+	if (MinIndex(a, b) == 0)
+		return MinIndex(a, c) == 0 ? 0 : 2;
 	else
-		return FUN_0060fba0(b, c) == 0 ? 1 : 2;
+		return MinIndex(b, c) == 0 ? 1 : 2;
 }
 
 // 0x0060FC10
-int FUN_0060fc10(float a, float b, float c, float d)
+int MinIndex(float a, float b, float c, float d)
 {
-	int i = FUN_0060fbc0(a, b, c);
+	int i = MinIndex(a, b, c);
 	if (i == 0)
-		return FUN_0060fba0(a, d) == 0 ? 0 : 3;
+		return MinIndex(a, d) == 0 ? 0 : 3;
 	else if (i == 1)
-		return FUN_0060fba0(b, d) == 0 ? 1 : 3;
+		return MinIndex(b, d) == 0 ? 1 : 3;
 	else
-		return FUN_0060fba0(c, d) == 0 ? 2 : 3;
+		return MinIndex(c, d) == 0 ? 2 : 3;
 }
 
 // Is a point, relative to a, in the triangle a, b, c? Ignores y.
 // 0x0060FC90
-bool FUN_0060fc90(const Vector3 &point, const Vector3 &a, const Vector3 &b, const Vector3 &c)
+bool IsPointInTriangleXZ(const Vector3 &point, const Vector3 &a, const Vector3 &b, const Vector3 &c)
 {
 	float bx = b.x - a.x;
 	float bz = b.z - a.z;
@@ -921,7 +921,7 @@ bool FUN_0060fc90(const Vector3 &point, const Vector3 &a, const Vector3 &b, cons
 
 // Segment to box around the origin. Ignores y.
 // 0x0060FD60
-bool FUN_0060fd60(const Vector3 &start, const Vector3 &end, const Vector3 &halfSize)
+bool TestSegmentToBoxXZ(const Vector3 &start, const Vector3 &end, const Vector3 &halfSize)
 {
 	int side = -1;
 	float tMin = -1.0f;
@@ -1009,7 +1009,7 @@ bool FUN_0060fd60(const Vector3 &start, const Vector3 &end, const Vector3 &halfS
 
 // Segment a, b to segment c, d in 2D.
 // 0x00610040
-bool FUN_00610040(float ax, float ay, float bx, float by, float *t,
+bool SegmentToSegment2D(float ax, float ay, float bx, float by, float *t,
 	float cx, float cy, float dx, float dy, float *s, bool oneSided)
 {
 	float abx = bx - ax;
@@ -1058,7 +1058,7 @@ inline float Dist2(const Vector3 &a, const Vector3 &b)
 
 
 // 0x00610240
-bool FUN_00610240(const Vector3 &pos1, const Vector3 &dir1, float width1, float length1,
+bool TestBoxToBoxXZ(const Vector3 &pos1, const Vector3 &dir1, float width1, float length1,
 	const Vector3 &pos2, const Vector3 &dir2, float width2, float length2)
 {
 	Vector3 d, half1, half2;
@@ -1110,7 +1110,7 @@ bool FUN_00610240(const Vector3 &pos1, const Vector3 &dir1, float width1, float 
 
 	int j = 3;
 	for (i = 0; i < 4; i++) {
-		if (FUN_0060fd60(corners[j], corners[i], half1))
+		if (TestSegmentToBoxXZ(corners[j], corners[i], half1))
 			return true;
 		j = i;
 	}
@@ -1156,7 +1156,7 @@ float DistanceLineToLine(const Vector3 &a, const Vector3 &aDir, const Vector3 &b
 
 // The squared distance of a segment to a point.
 // 0x00610790
-float FUN_00610790(const Vector3 &start, const Vector3 &dir, const Vector3 &point)
+float Distance2SegToPoint(const Vector3 &start, const Vector3 &dir, const Vector3 &point)
 {
 	Vector3 closest;
 	float t;
@@ -1172,18 +1172,18 @@ float FindTValueSegToPoint(const Vector3 &start, const Vector3 &dir, const Vecto
 	return FindTValueSegToOrigin(d, dir);
 }
 
-// FUN_0060e460 for a point.
+// FindTValueLineToOrigin for a point.
 // 0x00610830
-float FUN_00610830(const Vector3 &start, const Vector3 &dir, const Vector3 &point)
+float FindTValueLineToPoint(const Vector3 &start, const Vector3 &dir, const Vector3 &point)
 {
 	Vector3 d;
 	d.Subtract(start, point);
-	return FUN_0060e460(d, dir);
+	return FindTValueLineToOrigin(d, dir);
 }
 
 
 // 0x00610870
-bool FUN_00610870(const Vector3 &a, const Vector3 &aDir, const Vector3 &b, const Vector3 &bDir, float *t1, float *t2)
+bool FindTValuesLineToLine(const Vector3 &a, const Vector3 &aDir, const Vector3 &b, const Vector3 &bDir, float *t1, float *t2)
 {
 	float mag2 = (bDir.y * bDir.y + bDir.x * bDir.x) + bDir.z * bDir.z;
 	if (mag2 > 1e-6f) {
@@ -1213,7 +1213,7 @@ bool FUN_00610870(const Vector3 &a, const Vector3 &aDir, const Vector3 &b, const
 
 
 // 0x00610AA0
-bool FUN_00610aa0(const Vector3 &a, const Vector3 &aMoved, const Vector3 &aDir, const Vector3 &b, const Vector3 &bEnd,
+bool FindImpactMovingEdgeToEdge(const Vector3 &a, const Vector3 &aMoved, const Vector3 &aDir, const Vector3 &b, const Vector3 &bEnd,
 	const Vector3 &bDir, const Vector3 &move, Vector3 *aPoint, Vector3 *bPoint, float *dist)
 {
 	Vector3 normal, d, p, e, side;
@@ -1278,7 +1278,7 @@ bool FUN_00610aa0(const Vector3 &a, const Vector3 &aMoved, const Vector3 &aDir, 
 
 // Segment to one face of a box around the origin, seen along normal. Returns whether part of the segment is over it.
 // 0x00610F40
-bool FUN_00610f40(const Vector3 &start, const Vector3 &dir, const Vector3 &normal, const Vector3 &halfSize,
+bool FindTValuesLineToBoxFace(const Vector3 &start, const Vector3 &dir, const Vector3 &normal, const Vector3 &halfSize,
 	float *t1, float *t2, int *side1, int *side2)
 {
 	int count = 0;
@@ -1346,7 +1346,7 @@ bool FUN_00610f40(const Vector3 &start, const Vector3 &dir, const Vector3 &norma
 
 // Segment to an axis-aligned box.
 // 0x006112B0
-int FUN_006112b0(const Vector3 &start, const Vector3 &dir, const Vector3 &boxMin, const Vector3 &boxMax,
+int SegmentToAlignedBoxIntersections(const Vector3 &start, const Vector3 &dir, const Vector3 &boxMin, const Vector3 &boxMax,
 	float *t1, float *t2, Vector3 *normal1, Vector3 *normal2, int *side1, int *side2)
 {
 	Vector3 center, halfSize;
@@ -1357,7 +1357,7 @@ int FUN_006112b0(const Vector3 &start, const Vector3 &dir, const Vector3 &boxMin
 
 // Segment to box, with the box grown by radius.
 // 0x00611360
-bool FUN_00611360(const Vector3 &start, const Vector3 &end, float radius, const Vector3 &boxMin, const Vector3 &boxMax)
+bool TestThickSegmentToBox(const Vector3 &start, const Vector3 &end, float radius, const Vector3 &boxMin, const Vector3 &boxMax)
 {
 	Vector3 center, negMin, halfSize, e, s;
 	center.Average(boxMin, boxMax);
@@ -1368,14 +1368,14 @@ bool FUN_00611360(const Vector3 &start, const Vector3 &end, float radius, const 
 	halfSize.z += radius;
 	e.Subtract(end, center);
 	s.Subtract(start, center);
-	return FUN_0060f620(s, e, halfSize);
+	return TestSegmentToBox(s, e, halfSize);
 }
 
 // The squared distance of a line to a point.
 // 0x00611450
-float FUN_00611450(const Vector3 &start, const Vector3 &dir, const Vector3 &point)
+float Distance2LineToPoint(const Vector3 &start, const Vector3 &dir, const Vector3 &point)
 {
-	float t = FUN_00610830(start, dir, point);
+	float t = FindTValueLineToPoint(start, dir, point);
 	Vector3 closest;
 	closest.AddScaled(start, dir, t);
 	return Dist2(closest, point);
@@ -1383,9 +1383,9 @@ float FUN_00611450(const Vector3 &start, const Vector3 &dir, const Vector3 &poin
 
 // The t values where two segments are closest. Returns false if one of them is at an end.
 // 0x006114C0
-bool FUN_006114c0(const Vector3 &a, const Vector3 &aDir, const Vector3 &b, const Vector3 &bDir, float *t1, float *t2)
+bool FindTValuesSegToSeg(const Vector3 &a, const Vector3 &aDir, const Vector3 &b, const Vector3 &bDir, float *t1, float *t2)
 {
-	if (FUN_00610870(a, aDir, b, bDir, t1, t2))
+	if (FindTValuesLineToLine(a, aDir, b, bDir, t1, t2))
 		return true;
 
 	Vector3 aEnd, bEnd;
@@ -1479,7 +1479,7 @@ int FindImpactEdgeToShaft(const Vector3 &start, const Vector3 &end, const Vector
 		return 3;
 
 	float s;
-	if (FUN_006114c0(edge0, edge, start, dir, &s, t)) {
+	if (FindTValuesSegToSeg(edge0, edge, start, dir, &s, t)) {
 		*type = 0;
 		normal->Negate(n);
 		*depth = radius - dist;

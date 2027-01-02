@@ -71,7 +71,7 @@ bool datPager::FindFile(const char *name, datPager &pager, const coreFileMethods
 }
 
 // 0x006166B0
-bool FUN_006166b0(void *dest, datPager *pager, int firstPage, int pageCount, const datPagerCallback *callback, int parameter)
+bool SchedulePageIn(void *dest, datPager *pager, int firstPage, int pageCount, const datPagerCallback *callback, int parameter)
 {
 	if ((unsigned int)(firstPage + pageCount) > pager->PageCount) {
 		Warningf("Attempt to read past end of page file ignored.");
