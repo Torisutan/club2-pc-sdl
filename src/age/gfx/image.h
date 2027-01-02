@@ -74,7 +74,5 @@ extern int gfxImageHeap;
 
 #include "gfx/loadimg.h"
 
-// Makes the loader of pictures read Bink movies too. Our name.
-void gfxInstallBinkLoader();
 
 #endif

@@ -7,7 +7,7 @@ if(NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
 	message(FATAL_ERROR "only 32-bit for now: cmake -A Win32, or the x86 tools of Visual Studio")
 endif()
 
-# tools/gamedata.py makes these from the files of the game: the imports of Bink, and the font.
+# tools/gamedata.py makes this from the files of the game: the font.
 set(RETAIL ${PROJECT_SOURCE_DIR}/build/gamedata)
 if(NOT EXISTS ${RETAIL}/retail_data.cpp)
 	message(FATAL_ERROR "run python -I tools/gamedata.py first")
@@ -30,7 +30,9 @@ FetchContent_Declare(SDL3 URL https://github.com/libsdl-org/SDL/releases/downloa
 	URL_HASH SHA256=60311d7eb782ba4db8dcf29c01c25e04071973a464a31dd96016dcdbe3ec9427 EXCLUDE_FROM_ALL SYSTEM)
 FetchContent_MakeAvailable(SDL3)
 
-add_executable(mc2 WIN32 ${SOURCES} ${RETAIL}/retail_data.cpp ${RETAIL}/dlls.obj)
+include(tools/ffmpeg.cmake)
+
+add_executable(mc2 WIN32 ${SOURCES} ${RETAIL}/retail_data.cpp)
 target_include_directories(mc2 PRIVATE src src/age)
 target_compile_definitions(mc2 PRIVATE _CRT_SECURE_NO_WARNINGS _CRT_NONSTDC_NO_WARNINGS _WINSOCK_DEPRECATED_NO_WARNINGS)
 if(CMAKE_CXX_COMPILER_ID STREQUAL Clang)
@@ -41,11 +43,10 @@ elseif(CMAKE_CXX_COMPILER_ID STREQUAL GNU)
 	target_compile_definitions(mc2 PRIVATE _GLIBCXX_INCLUDE_NEXT_C_HEADERS)  # the math.h of C: sin of a float in double precision, not sinf
 	target_compile_definitions(mc2 PRIVATE __USE_MINGW_ANSI_STDIO=0)  # the printf of Windows
 endif()
-target_link_libraries(mc2 PRIVATE SDL3::SDL3-static opengl32 ws2_32)
+target_link_libraries(mc2 PRIVATE SDL3::SDL3-static ffmpeg opengl32 ws2_32)
 # The physics orders and hashes objects by address (docs/BUGS.md): without fixed addresses a run does not repeat itself.
 if(MSVC)
 	target_link_options(mc2 PRIVATE /DYNAMICBASE:NO)
-	target_link_options(mc2 PRIVATE /SAFESEH:NO)  # the imports that tools/gamedata.py makes know nothing of it
 else()
 	target_link_options(mc2 PRIVATE -static -Wl,--disable-dynamicbase)
 endif()

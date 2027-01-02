@@ -4,7 +4,11 @@
 #define GFX_BINKPLAYER_H
 
 class gfxTexture;
-struct BINK;
+struct AVCodecContext;
+struct AVFormatContext;
+struct AVFrame;
+struct AVPacket;
+struct SDL_AudioStream;
 
 // Plays a Bink movie into a texture.
 class binkPlayer {
@@ -31,9 +35,27 @@ public:
 private:
 	enum { TextureWidth = 1024, TextureHeight = 512 };
 
-	BINK *Bink;                                          // +0x00
+	bool OpenFile(const char *path);
+	AVCodecContext *OpenDecoder(int type, int *stream);
+	bool DecodeFrame();
+	void ShowFrame();
+	void WaitForNextFrame();
+
+	AVFormatContext *File;
+	AVCodecContext *VideoDecoder;
+	AVCodecContext *SoundDecoder;                        // these two are 0 without sound
+	SDL_AudioStream *Sound;                              // to the device of the system
+	AVPacket *Packet;
+	AVFrame *Frame;
+	int VideoStream;
+	int SoundStream;
+	int FrameNumber;                                     // how many were shown
+	double StartTime;                                    // when the first was shown, in seconds
+	double SoundTime;                                    // how much sound was given to the device, in seconds
+
 	gfxTexture *Texture;                                 // +0x04
-	char *Pixels;                                        // where Bink writes each frame, our name
+	char *Planes;                                        // a frame as it is decoded
+	char *Pixels;                                        // and in the colors of the texture
 	float Volume;                                        // +0x08
 	bool Loop;                                           // +0x0C
 };

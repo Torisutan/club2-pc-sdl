@@ -13,6 +13,7 @@ What is imported into this repository, and under which terms. No game data.
 | RSA Data Security, Inc. MD5 Message-Digest Algorithm (derived from it) | `src/age/net/md5c.c` | notice in the file |
 | RSAREF 2.0, DES, RSA Laboratories | `src/age/net/desc.c` | notice in the file |
 | [SDL](https://github.com/libsdl-org/SDL) 3, Sam Lantinga | not in the repository: the build downloads it and links it into the program | zlib licence |
+| [FFmpeg](https://ffmpeg.org) 9.0.3, the FFmpeg developers: its reader and decoders of Bink | not in the repository: the build downloads it and links it into the program | LGPL 2.1 or later; no parts under the GPL |
 | Names of the public GameSpy SDK; none of its code | `src/gamespy` | declarations written for the decompilation |
 
 ## mc2hook

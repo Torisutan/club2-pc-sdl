@@ -119,7 +119,7 @@ Carried over from the Rayman ports:
 - [x] sound: MP3 streams through the same mixer, decoded by dr_mp3; the streams of our own format, which nothing could play any more, are gone
 - [x] sound: Miles gone, its name too; until the videos are done Bink opens DirectSound for itself
 - [x] ambience and menu music: the segments and DLS banks of DirectMusic through a synthesizer of our own, which follows what DirectMusic was measured to do; not heard in the game yet
-- [ ] videos: Bink through FFmpeg (LGPL parts only)
+- [x] videos: Bink through the reader and decoders of FFmpeg (LGPL parts only), compiled by our own build; no video seen in the game yet, as no scenario plays one
 - [ ] proof: scenarios unchanged; sound level per second compared with a recording from before
 
 ### Phase 4: LAN
@@ -154,7 +154,7 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** videos (Phase 3), on the branch `opengl`. Phase 2 waits for a run on the Intel card, which needs the user's word; see **OpenGL**. What is left of Phase 1 waits for the user's word on the numbers below 1.2e-38.
+- **Next:** proof of the sound (Phase 3), on the branch `opengl`. Phase 2 waits for a run on the Intel card, which needs the user's word; see **OpenGL**. What is left of Phase 1 waits for the user's word on the numbers below 1.2e-38.
 - **Modern builds against retail** (MSVC, clang and gcc alike, every field of every frame): menu, cruise, battle, checkpoint and the sweep equal. Motorcycle differs in 11
   frames from 921 on and police in 38 from 1536 on, each in one body that comes to rest, only in numbers below 1.2e-38 or in the sign of a zero; after that
   they are equal to the end. The registers of the x87 have a wider exponent, so retail rounds such numbers later. SSE2 cannot do that without extra code.
@@ -178,14 +178,13 @@ Carried over from the Rayman ports:
   in the program: `Transform` 231, 123, 123; `Dot` with a matrix 231, 132, 132; `Mag` and `Mag2` 123.
 - **Finding a difference:** compare with retail's lines, then mix objects of the VC7 and the clang build until one file is left, then look at the raw
   numbers of both. Those tools are private scripts in `build/`, as are the lists of orders read from the code of both compilers.
-- **AddressSanitizer:** preset `asan`. Beside `mc2.exe` it needs `clang_rt.asan_dynamic-i386.dll` and a copy of `binkw32.dll` with another base (retail's lies in
-  its shadow memory). `ASAN_OPTIONS=continue_on_error=1` and `COE_LOG_FILE=asan.txt` put the findings into the folder of the run. What is left is open in
+- **AddressSanitizer:** preset `asan`. Beside `mc2.exe` it needs `clang_rt.asan_dynamic-i386.dll`. `ASAN_OPTIONS=continue_on_error=1` and `COE_LOG_FILE=asan.txt` put the findings into the folder of the run. What is left is open in
   `docs/BUGS.md`. Its heap places objects elsewhere, so its drives need not equal the other builds. Battle does not, and changes with the pattern that fills
   new memory (`max_malloc_fill_size=0`): something reads memory that was never set. Not found yet.
 - **Fixed addresses:** the modern builds link without ASLR, as retail. With it a third of the police runs differed, without it none of 24.
 - **Modern builds:** `cmake --preset msvc`, `clang` or `gcc`, then `cmake --build --preset` the same; the first two with the x86 tools of Visual Studio, gcc with a
-  32-bit MinGW on the UCRT (16.2 of WinLibs) in the path. `tools/gamedata.py` has to run first: it makes the imports of Bink and
-  the data taken from retail.
+  32-bit MinGW on the UCRT (16.2 of WinLibs) in the path. `tools/gamedata.py` has to run first: it takes the font from
+  retail. The `cmake` of WinLibs cannot download over https: configure with the one of cmake.org.
 - **gcc:** takes a read outside an array as proof that it never happens, which turns loops into endless ones. `-Waggressive-loop-optimizations` and
   `-Warray-bounds` find them. Its C++ headers bring float versions of `sin` and the like, which retail does not use: `CMakeLists.txt` keeps them out, except
   where `<algorithm>` comes before `<math.h>`.

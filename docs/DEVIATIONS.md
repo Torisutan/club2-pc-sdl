@@ -15,6 +15,8 @@ What the engine does differently on purpose. Repaired bugs of the original stand
 | `sdlSong::Pause`, `Resume` | goes on where the clock of DirectMusic stands, which counts since the start of the game | goes on where it paused | a song that was paused does not jump |
 | `SONG_SET_TEMPO` | sets the speed of all songs, nothing sends it | ignored | none |
 | the music script (0x005347D0 to 0x00534910) | passes the events of a race on to a script of DirectMusic, which is never loaded | removed | none |
+| `binkPlayer` (0x005ECC40 to 0x005ECFFF) | Bink (`binkw32.dll`), sound through DirectSound | FFmpeg decodes, SDL converts the colors and plays the sound | the pictures differ by 0.3 of 255 on average (the first 200 of each of the 83 videos), the sound is the same. After a pause longer than the sound that is ready, the pictures catch up with the sound |
+| `gfxLoadImageAndBink` (0x005ECAE0 to 0x005ECC10) | takes the first picture of a `.bik` file as a texture; the game has none | removed | none |
 | `datPager::Cancel`, `datPager::Size` | none | ends a read that is no longer wanted; the exact size of the file | none |
 | the options menu (0x00427780), `mcPCOptions`, `sndManager` (0x005D37F0 to 0x005D38D0) | a list of 3D providers (DirectSound3D, EAX, Dolby Surround) to choose from, which was kept in `options.cfg` | removed; the line in files of retail is skipped | no choice of a 3D provider |
 | `memMemoryAllocator` (0x00575F00, 0x005772A0) | a lock count and a list of watched blocks that nothing ever sets | removed | none |

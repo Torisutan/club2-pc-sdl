@@ -103,7 +103,6 @@ int Main()
 {
 	mcConfig::SetArgs("mc.exe -path=. -archive=assets_p.dat");
 	gfxPipeline::SetTitle("Midnight Club II");
-	gfxInstallBinkLoader();
 	FillAllocations = true;
 	HashAutoRecompute = false;
 	mcConfig::InitArgs();
