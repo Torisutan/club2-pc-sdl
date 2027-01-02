@@ -86,7 +86,8 @@ void gfxMipChain::Load(gfxImage *image)
 			unsigned char *blocks = new unsigned char[size + 16];
 			memset(blocks, 0, size);
 			for (int i = 0; i < image->Height; i++)
-				memcpy(blocks + i * (pitch / 4), image->ImageData + i * image->BytesPerRow, image->BytesPerRow);
+				if (image->BytesPerRow)
+					memcpy(blocks + i * (pitch / 4), image->ImageData + i * image->BytesPerRow, image->BytesPerRow);
 			glCompressedTexImage2D(GL_TEXTURE_2D, level, format.Stored, image->Width, image->Height, 0, size, blocks);
 			delete[] blocks;
 		}

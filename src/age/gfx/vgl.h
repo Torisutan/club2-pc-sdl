@@ -67,7 +67,7 @@ inline void vglVertex3f(float x, float y, float z) { vgl_VERTEX_VCT1(x, y, z); }
 inline void vglColor(unsigned int color) { vglCurrentColor = color; }
 inline void vglColor3f(float red, float green, float blue)
 {
-	vglCurrentColor = ((0xffffff00 | (unsigned char)(red * 255.0f)) << 8 | (unsigned char)(green * 255.0f)) << 8 | (unsigned char)(blue * 255.0f);
+	vglCurrentColor = ((0xffffff00 | (unsigned char)(int)(red * 255.0f)) << 8 | (unsigned char)(int)(green * 255.0f)) << 8 | (unsigned char)(int)(blue * 255.0f);
 }
 inline void vglColor4f(float red, float green, float blue, float alpha) { vglCurrentColor = PackColor(red, green, blue, alpha); }
 inline void vglColor(const Vector4 &color) { vglCurrentColor = PackColor(color.x, color.y, color.z, color.w); }	// not inlined at 0x0045F900

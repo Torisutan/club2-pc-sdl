@@ -1,8 +1,9 @@
 #ifndef CORE_NEW_H
 #define CORE_NEW_H
 
-void *operator new(unsigned int size, const char *file, int line);
-void *operator new[](unsigned int size, const char *file, int line);
+// noexcept: 0 for no room or no bytes, and no constructor runs then.
+void *operator new(unsigned int size, const char *file, int line) noexcept;
+void *operator new[](unsigned int size, const char *file, int line) noexcept;
 void operator delete(void *block) noexcept;
 void operator delete[](void *block) noexcept;
 

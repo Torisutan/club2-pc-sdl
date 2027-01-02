@@ -183,7 +183,8 @@ int Stream::Read(void *data, int size)
 	}
 	if (size > CurrentBufferSize - CurrentBufferOffset)
 		size = CurrentBufferSize - CurrentBufferOffset;
-	memcpy(data, Buffer + CurrentBufferOffset, size);
+	if (size)
+		memcpy(data, Buffer + CurrentBufferOffset, size);
 	CurrentBufferOffset += size;
 	return total + size;
 }

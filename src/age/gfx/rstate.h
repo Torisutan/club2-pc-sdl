@@ -12,7 +12,7 @@ class gfxLight;
 class gfxMaterial;
 class gfxTexture;
 
-enum gfxBlendSet { gfxBlendNormal = 0, gfxBlendAdd = 2, gfxBlendAddAll = 7 };	// 0 to 18, our names
+enum gfxBlendSet : int { gfxBlendNormal = 0, gfxBlendAdd = 2, gfxBlendAddAll = 7 };	// 0 to 18, our names
 
 // Our names.
 enum gfxCullMode { gfxCullNone = 1, gfxCullClockwise, gfxCullCounterClockwise };

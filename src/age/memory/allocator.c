@@ -683,8 +683,8 @@ void *memSmallocator::Allocate(memMemoryAllocator *heap)
 #include <stdlib.h>
 
 void *operator new(unsigned int size) { return malloc(size); }
-void *operator new(unsigned int size, const char *, int) { return malloc(size); }
-void *operator new[](unsigned int size, const char *, int) { return malloc(size); }
+void *operator new(unsigned int size, const char *, int) noexcept { return malloc(size); }
+void *operator new[](unsigned int size, const char *, int) noexcept { return malloc(size); }
 void operator delete(void *block) noexcept { free(block); }
 void operator delete(void *block, unsigned int) noexcept { free(block); }
 void operator delete[](void *block) noexcept { free(block); }
@@ -699,14 +699,14 @@ void *operator new(unsigned int size)
 }
 
 // 0x00577310
-void *operator new(unsigned int size, const char *file, int line)
+void *operator new(unsigned int size, const char *file, int line) noexcept
 {
 	if (AllocateHook)
 		return AllocateHook(size, 16);
 	return memMemoryAllocator::GetCurrent()->Allocate(size, false, file, line);
 }
 
-void *operator new[](unsigned int size, const char *file, int line)
+void *operator new[](unsigned int size, const char *file, int line) noexcept
 {
 	return operator new(size, file, line);
 }

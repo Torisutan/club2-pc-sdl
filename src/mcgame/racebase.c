@@ -693,7 +693,7 @@ void mcRaceBase::PlacePlayers(const Vector4 *position)
 	for (int i = 0; i < count; i++) {
 		int player;
 		do {
-			seed = seed * 214013 + 2531011;
+			seed = (int)((unsigned int)seed * 214013 + 2531011);
 			player = (seed >> 16 & 0x7fff) % CurrentRace.NumPlayers;
 		} while (!PLAYERMGR->IsValid(player) || places[player] != -1);
 		places[player] = (signed char)i;

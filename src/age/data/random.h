@@ -12,7 +12,7 @@ public:
 	// 0 to 32767
 	int irand()
 	{
-		Seed = Seed * 214013 + 2531011;
+		Seed = (int)((unsigned int)Seed * 214013 + 2531011);
 		return (Seed >> 16) & 0x7fff;
 	}
 	// 0 to count - 1

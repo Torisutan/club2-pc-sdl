@@ -549,7 +549,7 @@ bool zipFile::ReadDirectory(const char *name, Stream *stream)
 		Decrypt((unsigned int *)Entries, entriesSize);
 		stream->Read(Names, namesSize);
 		for (int i = 0; i < EntryCount; i++)
-			Entries[i].Name += (int)Names;	// an offset in the file
+			Entries[i].Name = Names + (int)Entries[i].Name;	// an offset in the file
 		Displayf("%s: %d files in central directory (%d bytes + %d string heap = %d total).",
 			name, EntryCount, entriesSize, namesSize, entriesSize + namesSize);
 	} else {
