@@ -2171,8 +2171,7 @@ mcRaceEditor::mcRaceEditor()
 	Weather = 0;
 	RaceType = 7;
 	Timer = 0;
-	// There are only MaxOpponents. The last two are Unknown2BC and PedestrianDensity, which are set below.
-	for (int i = 0; i < 8; i++)
+	for (int i = 0; i < MaxOpponents; i++)
 		OpponentCars[i] = 0;
 	Unknown2BC = 0;
 	NumOpponents = 4;

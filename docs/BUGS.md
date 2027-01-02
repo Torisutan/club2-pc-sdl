@@ -29,3 +29,4 @@ What the retail program does wrong by itself. Repaired only where the code or th
 | `gfxGeometry::Create` (0x005F8F90) | models of cars ask for texture coordinates that some files do not have | the coordinates come from behind an empty array | open, until the renderer |
 | `mcVolumeGroup::SetPaused` (0x0052BE70) | takes every group of the list for an `mcVolumeGroup`, plain `sndVolumeGroup` are in it too | reads `Option` behind the object | open |
 | `mcPowerUp::DrawBolt` (0x004E0E00) | draws four bolts from an array of three points | the fourth goes to whatever lies behind the array; gcc makes an endless loop of it | repaired: the fourth has no length. It stays because it takes a random number |
+| `mcRaceEditor::mcRaceEditor` (0x004122B0) | clears eight cars of opponents, there are six | the two members behind them are cleared too, which the constructor does anyway | repaired |
