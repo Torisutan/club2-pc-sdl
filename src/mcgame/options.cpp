@@ -54,7 +54,7 @@ static float RoundVolume(float volume)
 void mcOptions::SetPlayerName(const char *name)
 {
 	if (strcmp(name, PlayerName)) {
-		formatf(PlayerName, sizeof(PlayerName), name);
+		formatf(PlayerName, sizeof(PlayerName), "%s", name);
 		SetChanged(true);
 	}
 }

@@ -355,7 +355,7 @@ void mcLobby::HandleNatCompleted(int result, int socket, const sockaddr_in *from
 // 0x00538470
 void mcLobby::Print(const char *text, unsigned int color, int)
 {
-	Displayf(text);
+	Displayf("%s", text);
 }
 
 // 0x00538480

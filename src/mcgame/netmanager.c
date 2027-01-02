@@ -137,7 +137,7 @@ bool mcNetManagerDerived::HandleForeignPacket(int peer, const netAddress &from, 
 				Warningf("Got GameSpy packet when mcLobby is uninitialized");
 		} else {
 			Warningf("Possible GameSpy packet received before GameSpy initialized");
-			Displayf((const char *)data);
+			Displayf("%.*s", size, (const char *)data);
 		}
 		return true;
 	}
@@ -149,7 +149,7 @@ bool mcNetManagerDerived::HandleForeignPacket(int peer, const netAddress &from, 
 				Warningf("Got NAT Negotiation packet when mcLobby is uninitialized");
 		} else {
 			Warningf("Possible NAT Negotiation packet received before GameSpy initialized");
-			Displayf((const char *)data);
+			Displayf("%.*s", size, (const char *)data);
 		}
 		return true;
 	}

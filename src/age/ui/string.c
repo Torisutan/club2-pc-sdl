@@ -56,7 +56,7 @@ void uiString::Assign(const char *string, int length)
 			Owned = false;
 		}
 	} else if (string)
-		formatf((char *)String, Size - 1, string);	// with a fixed size the string is ours
+		formatf((char *)String, Size - 1, "%s", string);	// with a fixed size the string is ours
 	else
 		((char *)String)[0] = 0;
 }
