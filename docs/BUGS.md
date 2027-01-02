@@ -49,3 +49,4 @@ What the retail program does wrong by itself. Repaired only where the code or th
 | packets of the network (`netPeerManager`, `mcNetManagerDerived`) | sizes are not compared with the struct, indices of players are used as they come | only broken or forged packets | open |
 | `ShutdownHeap` (0x005774F0) | deletes the allocator before the heap that still ends it | on every normal exit two fields of freed memory are written, without a visible effect | repaired: the other order |
 | pause menu, Exit to Windows (0x0047DD70) | the others in a network game are not told | they wait eight seconds for the connection to time out, and read "not responding" instead of "has left" | open |
+| `mcPedMover::StartControlled` (0x00544C90) | takes the next node of a path that can have only one, as in scenario `police` | the curve is computed from what lies behind the nodes; the lines equal retail all the same | open, found with AddressSanitizer |
