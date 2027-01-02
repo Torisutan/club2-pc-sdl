@@ -15,10 +15,10 @@ foreach(name dmusici dmusicc dmusbuff dmplugin dmerror dls1 dls2)  # without the
 	configure_file(${DX9SDK}/Include/${name}.h dmusic/${name}.h COPYONLY)
 endforeach()
 
-# tools/vc7.py makes these from the files of the game: the import libraries of Miles and Bink, the shader programs and the font.
-set(RETAIL ${PROJECT_SOURCE_DIR}/build/vc7)
+# tools/gamedata.py makes these from the files of the game: the imports of Miles and Bink, the shader programs and the font.
+set(RETAIL ${PROJECT_SOURCE_DIR}/build/gamedata)
 if(NOT EXISTS ${RETAIL}/retail_data.cpp)
-	message(FATAL_ERROR "run python -I tools/vc7.py first")
+	message(FATAL_ERROR "run python -I tools/gamedata.py first")
 endif()
 
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.c src/*.cpp)
@@ -27,7 +27,7 @@ list(FILTER ENGINE EXCLUDE REGEX "/src/zlib/")
 set_source_files_properties(${ENGINE} PROPERTIES LANGUAGE CXX)  # the .c files of the game are C++ too
 set_source_files_properties(src/age/agesnd/song_dx.cpp src/mcaudio/musicscript.c PROPERTIES INCLUDE_DIRECTORIES ${CMAKE_BINARY_DIR}/dmusic)
 
-add_executable(mc2 WIN32 ${SOURCES} ${RETAIL}/retail_data.cpp)
+add_executable(mc2 WIN32 ${SOURCES} ${RETAIL}/retail_data.cpp ${RETAIL}/dlls.obj)
 target_include_directories(mc2 PRIVATE src src/age)
 target_compile_definitions(mc2 PRIVATE _CRT_SECURE_NO_WARNINGS _CRT_NONSTDC_NO_WARNINGS _WINSOCK_DEPRECATED_NO_WARNINGS)
 if(CMAKE_CXX_COMPILER_ID STREQUAL Clang)
@@ -38,7 +38,7 @@ elseif(CMAKE_CXX_COMPILER_ID STREQUAL GNU)
 	target_compile_definitions(mc2 PRIVATE _GLIBCXX_INCLUDE_NEXT_C_HEADERS)  # the math.h of C: sin of a float in double precision, not sinf
 	target_compile_definitions(mc2 PRIVATE __USE_MINGW_ANSI_STDIO=0)  # the printf of Windows
 endif()
-target_link_libraries(mc2 PRIVATE ${RETAIL}/lib/mss32.lib ${RETAIL}/lib/binkw32.lib d3d9 dinput8 ${DX9SDK}/Lib/dxguid.lib ws2_32 winmm)
+target_link_libraries(mc2 PRIVATE d3d9 dinput8 ${DX9SDK}/Lib/dxguid.lib ws2_32 winmm)
 # The physics orders and hashes objects by address (docs/BUGS.md): without fixed addresses a run does not repeat itself.
 if(MSVC)
 	target_link_options(mc2 PRIVATE /DYNAMICBASE:NO)

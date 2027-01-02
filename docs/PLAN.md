@@ -94,7 +94,7 @@ Carried over from the Rayman ports:
 - [ ] numbers below 1.2e-38, which the x87 rounds later than SSE2 (State): reproduced or accepted, the user decides (decision 3)
 - [x] results of the C library in HUD, menus, drawing, editors and sound rounded where retail rounds them
 - [x] gcc (x86, MinGW) builds the game and gives the same lines as MSVC and clang
-- [ ] the import libraries and the data that the build takes from the game are made without the old compiler, whose tools leave
+- [x] the import libraries and the data that the build takes from the game are made without the old compiler, whose tools leave
 - [ ] a sweep that loads and runs all three cities at every time of day and weather, once under AddressSanitizer too
 - [ ] proof: scenarios and sweep equal retail in every field, with the three compilers
 
@@ -146,7 +146,7 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** Phase 1, import libraries and data without the old compiler.
+- **Next:** Phase 1, the sweep over cities, times of day and weathers.
 - **Modern builds against retail** (MSVC, clang and gcc alike, every field of every frame): menu, cruise, battle and checkpoint equal. Motorcycle differs in 11
   frames from 921 on and police in 38 from 1536 on, each in one body that comes to rest, only in numbers below 1.2e-38 or in the sign of a zero; after that
   they are equal to the end. The registers of the x87 have a wider exponent, so retail rounds such numbers later. SSE2 cannot do that without extra code.
@@ -163,21 +163,22 @@ Carried over from the Rayman ports:
   `docs/BUGS.md`. Its heap places objects elsewhere, so its drives need not equal the other builds.
 - **Fixed addresses:** the modern builds link without ASLR, as retail. With it a third of the police runs differed, without it none of 24.
 - **Modern builds:** `cmake --preset msvc`, `clang` or `gcc`, then `cmake --build --preset` the same; the first two with the x86 tools of Visual Studio, gcc with a
-  32-bit MinGW on the UCRT (16.2 of WinLibs) in the path. `tools/vc7.py` has to run first: it makes the import libraries and the data taken from retail.
-  After that it stops, as the old compiler no longer reads the source; the last commit it compiles is `8281c9a`.
+  32-bit MinGW on the UCRT (16.2 of WinLibs) in the path. `tools/gamedata.py` has to run first: it makes the imports of Miles and Bink and
+  the data taken from retail.
 - **gcc:** takes a read outside an array as proof that it never happens, which turns loops into endless ones. `-Waggressive-loop-optimizations` and
   `-Warray-bounds` find them. Its C++ headers bring float versions of `sin` and the like, which retail does not use: `CMakeLists.txt` keeps them out, except
   where `<algorithm>` comes before `<math.h>`.
 - **Reference:** retail's own lines in `build/reference`. The VC7 build of `f40f50b` gives them in all six scenarios, every frame; later ones need not.
-  Retail's lines: `tools/regress.py build/retail/mc2.exe --save=build/reference`. If a draft is at fault, `tools/swap.py` names it: our version of a function
-  in the retail program. `src/age/vector/sumorder.h` holds the products whose sums need retail's order. 16 drafts still add in another order where
+  Retail's lines: `tools/regress.py build/retail/mc2.exe --save=build/reference`. `src/age/vector/sumorder.h` holds the products whose sums need retail's order. 16 drafts still add in another order where
   no scenario shows it (`docs/DECOMP_ERRORS.md`); the sweep of Phase 1 may.
 - **Decompilation:** ported up to `7bf2771`: 22 finished functions and 20 better drafts. 423 drafts are left.
   What it commits after that is ported the same way, by function, each finished one checked against the retail code.
 - **Linux:** the retail harness runs under Wine (`"launcher": ["wine"]` in `local.json`, with a virtual desktop) and gives the lines of Windows in all six
   scenarios, every frame. So the slow tests can run there.
+- **Tools of the old compiler:** `vc7.py`, `retail.py` and `swap.py`, which puts our version of a function into the retail program to name a draft at fault, are
+  in the history up to `e3a95ef`. The old compiler reads the source up to `8281c9a`.
 - **Retail:** make it in a checkout of `bfbf74c`: since the resource system went, our classes lie differently from retail's, and the harness reads retail's
-  objects by our headers. The same holds for `tools/swap.py`. `build/retail/mc2.exe` is a copy that imports `hook.dll`. The DLL holds the same two sources as our builds; the names of the engine get their
+  objects by our headers. `build/retail/mc2.exe` is a copy that imports `hook.dll`. The DLL holds the same two sources as our builds; the names of the engine get their
   addresses from the operands of our functions that have the retail code. All six scenarios give the same lines in two runs.
 - **Races by argument:** `-nofe -level=CITY -race=NAME`. Main reads `NAME.rinf` before the archive is open, so the runner puts it into the folder of the run;
   without it every race is of type roam, in retail too. `tools/archive.py` lists the 255 races.

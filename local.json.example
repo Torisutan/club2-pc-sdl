@@ -1,5 +1,4 @@
 {
- "vc7": "C:\\path\\to\\msvc700\\Vc7",
  "dx9sdk": "C:\\path\\to\\dx9sdk",
  "game": "C:\\path\\to\\Midnight Club 2",
  "exe": "C:\\path\\to\\Midnight Club 2\\mc2.exe.unpacked.exe"
