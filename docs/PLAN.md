@@ -102,10 +102,10 @@ Carried over from the Rayman ports:
 - [x] inventory of states, vertex formats, texture formats, blend modes and programs actually used (`docs/RENDERER.md`)
 - [x] window through SDL3, with the window messages it replaces; Direct3D and DirectInput use it until they leave
 - [x] what only old graphics cards needed removed: palettes in hardware, vertices worked out by the processor, other ways to draw without programs
-- [ ] the renderer, on a branch until complete, with the OpenGL context of the window; the nine programs rewritten in GLSL
+- [x] the renderer, on a branch until complete, with the OpenGL context of the window; the nine programs rewritten in GLSL
 - [x] compared by screenshot with the Phase 1 exe (kept as a binary, never as a switch)
-- [ ] Direct3D 9 deleted in the same merge
-- [ ] proof: scenarios unchanged, screenshots reviewed, frame time no worse than before
+- [x] Direct3D 9 deleted in the same merge
+- [x] proof: scenarios unchanged, screenshots reviewed, frame time no worse than before
 - [x] screenshots of our own renderer in the README, as soon as its picture is right
 
 ### Phase 3: the rest of the platform
@@ -155,7 +155,7 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** on the branch `opengl`: the run on the Intel card (Phase 2, the user allows it; see **OpenGL**), then the proof of Phase 4.
+- **Next:** the proof of Phase 4: `lan_battle` against retail with the three compilers, the LAN scenarios under AddressSanitizer.
 - **Modern builds against retail** (MSVC, clang and gcc alike, every field of every frame): all scenarios and the sweep equal. Below 1.2e-38 a float has fewer bits, but the
   registers of the x87 have a wider exponent, so retail rounds such numbers only when it stores them. `Wide` (`src/age/vector/wide.h`) does the same, in
   `phInertialCS::UpdateSample` and `phSimulator::ApplyDamping`: bodies that come to rest. Nowhere else did it show; a new difference in such numbers needs it there too.
@@ -163,11 +163,12 @@ Carried over from the Rayman ports:
   judged by repeating both.
 - **OpenGL:** on a GeForce MX130 menu, cruise, battle and checkpoint equal retail with the three compilers, the sweep with clang; 58 pictures differ from those of
   Direct3D on the same card by less than 0.07 of 255 on average. Open: (1) with the first version the driver of an Intel UHD 620 hung four times in two rounds of
-  runs and was restarted by Windows, one run crashed in it and one picture was black. The samplers were changed for each texture then; not run there since, so
-  not known to be repaired. (2) One run of about 150 ended with an access violation within a second of its start, not seen again in 40 starts.
+  runs and was restarted by Windows, one run crashed in it and one picture was black. The samplers were changed for each texture then. Since that changed, two runs of cruise of
+  20 seconds on that card, one hidden and one in full screen at 1920 × 1080, went without a hang: lines equal to retail, the picture that of the GeForce (0.16 of 255 on average).
+  Longer runs, several at once and other scenarios were not tried there. (2) One run of about 150 ended with an access violation within a second of its start, not seen again in 40 starts.
   Frame time is that of Direct3D: cruise 4.95 ms (4.90, median of seven rounds), battle 7.2 ms (7.1, three rounds).
   A video and a larger window (1280 × 960) look right as well. Changing the mode of the window in the
-  menu and back gives the same pictures, to the pixel, as a start in that mode. Not tried: full screen.
+  menu and back gives the same pictures, to the pixel, as a start in that mode. Not tried: full screen in another mode than that of the desktop.
 - **Sound** (`tools/regress.py --sound` records a run in real time without a sound device): against the last build with Miles, which played into a fake device,
   the whole of cruise and battle is within 0.1 dB, motorcycle 0.3 and menu 0.5. Single seconds differ by about as much as between two runs of one build. The
   songs are not in that comparison, as DirectMusic would need a real device; they were compared with it on their own. The three videos of the start play in
