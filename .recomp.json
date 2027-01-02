@@ -1,0 +1,19 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Midnight Club II",
+  "wikidata": "Q2314853",
+  "system": "PC (Windows)",
+  "type": "port",
+  "project": "club2-pc-sdl",
+  "status": "in-progress",
+  "targets": ["Windows", "Linux"],
+  "toolchain": "SDL3",
+  "approach": "Built from the decompiled source code; SDL3 and OpenGL in place of the Windows, DirectX, Miles and Bink parts, the calculations bit for bit as in the original.",
+  "maintainers": [{ "name": "Torisutan", "link": "https://github.com/Torisutan" }],
+  "links": [
+    { "label": "Decompilation", "url": "https://github.com/Torisutan/club2-pc-decomp" },
+    { "label": "Plan", "url": "https://github.com/Torisutan/club2-pc-sdl/blob/main/docs/PLAN.md" }
+  ],
+  "tags": ["sdl3", "opengl"],
+  "notes": "Nothing to play yet. Builds for 32-bit Windows and Linux and runs the recorded races with the same results as the original. Needs your own copy of the game."
+}
