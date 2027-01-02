@@ -51,6 +51,7 @@
 #include "snd_control/control3d.h"
 #include "vector/mathutil.h"
 #include "data/timemgr.h"
+#include "vector/sumorder.h"
 
 
 #define RAD_TO_DEG (180.0f / PI)
@@ -250,7 +251,7 @@ void mcPlayer::GetPositionAndHeading(const Matrix34 &matrix, Vector4 &position)
 	direction.y = 0.0f;
 	direction.z = matrix.c.z;
 	direction.Normalize();
-	position.w = Mul(acos(direction.Dot(Vector3(0.0f, 0.0f, 1.0f))), RAD_TO_DEG);
+	position.w = Mul(Acos(direction.Dot(Vector3(0.0f, 0.0f, 1.0f))), RAD_TO_DEG);
 	if (direction.x < 0.0f)
 		position.w = 360.0f - position.w;
 }
@@ -427,14 +428,14 @@ void mcPlayer::UpdateRemote()
 		if (!(((mcCarDamage *)local->Car->Damage)->Collisions & (1 << Index)) && local->Car->Pickups->HasFlag &&
 			local->Car->Pickups->CanLoseFlag()) {
 			delta.Subtract(local->GetMatrix().d, current.d);
-			if (delta.Dot(velocity) > 0.0f) {
+			if (Dot132(delta, velocity) > 0.0f) {
 				delta.Normalize();
 				delta.y = 0.0f;
 				velocity.AddScaled(delta, 5.0f * MPH);
 				velocityChanged = true;
 				// Retail calls both and does not use the results: probably what is left of a message.
-				goalVelocity.Mag();
-				velocity.Mag();
+				goalVelocity.Length();
+				velocity.Length();
 			}
 		} else {
 			FlagPlayers &= ~(1 << Index);
@@ -446,7 +447,7 @@ void mcPlayer::UpdateRemote()
 	if (!velocityChanged) {
 		Vector3 positionDelta;
 		positionDelta.Subtract(goal.d, current.d);
-		float error = positionDelta.Mag();
+		float error = positionDelta.Length();
 		if (settings->Position.Snap && error > settings->Position.SnapLimit) {
 			current.Set(goal);
 			moved = true;

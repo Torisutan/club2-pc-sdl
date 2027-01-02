@@ -1,6 +1,7 @@
 #include "ph/impact.h"
 #include "ph/material.h"
 #include "vector/mathutil.h"
+#include "vector/sumorder.h"
 
 
 // Our name. The mass that two objects act with when they collide. A mass of 0 stands for one that is without end.
@@ -235,10 +236,10 @@ void phImpact::ComputePushes(phImpactContact &contact, const Matrix34 &matrixA, 
 	}
 	Vector3 moveA(contact.Normal);
 	moveA.Dot3x3(matrixA);
-	float moveA2 = moveA.Length2();
+	float moveA2 = moveA.Mag2();
 	Vector3 moveB(contact.Normal);
 	moveB.Dot3x3(matrixB);
-	float moveB2 = moveB.Mag2();
+	float moveB2 = Dot132(moveB, moveB);
 	float shareA, shareB;
 	if (moveA2 > moveB2) {
 		shareA = 1.0f / (sqrtf(moveB2 / moveA2) + 1.0f);
@@ -416,7 +417,7 @@ void phImpact::LimitImpulse(int index, const Matrix34 &matrix, const Vector3 &ve
 	normalPart.Scale(normalImpulse);
 	Vector3 tangent(contact.Impulse);
 	tangent.Subtract(normalPart);
-	float tangent2 = tangent.DotProduct(tangent);
+	float tangent2 = tangent.Dot(tangent);
 	float limit = normalImpulse * contact.Friction;
 	if (tangent2 > limit * limit) {
 		Vector3 direction(contact.Normal), result;

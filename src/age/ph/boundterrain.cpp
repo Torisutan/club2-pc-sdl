@@ -334,7 +334,7 @@ bool phBoundTerrain6::TestImpactHotdog(phImpact *impact)
 	const phBoundHotdog *boundB = (const phBoundHotdog *)impact->BoundB;
 	// Everything here is in the space of the terrain.
 	Vector3 axes[2];
-	matrixA.UnTransform3x3(matrixB.b, axes[1]);
+	UnTransform3x3InOrder<123, 231, 231>(axes[1], matrixB.b, matrixA);
 	axes[0].Negate(axes[1]);
 	Vector3 worldOffset(matrixB.d);
 	worldOffset.Subtract(matrixA.d);
@@ -1070,7 +1070,7 @@ bool phBoundTerrain::TestImpactHotdog(phImpact *impact)
 	Vector3 center(positionB);
 	if (boundB->IsOffset) {
 		Vector3 worldOffset;
-		worldOffset.Dot3x3(boundB->Offset, matrixB);
+		Transform3x3InOrder<231, 123, 123>(worldOffset, boundB->Offset, matrixB);
 		center.Add(positionB, worldOffset);
 	}
 	float halfLength = boundB->GetLength() * 0.5f;
@@ -1127,7 +1127,7 @@ bool phBoundTerrain::TestImpactHotdog(phImpact *impact)
 					} else if (type == 1) {
 						normal.Negate();
 						offset.Subtract(position, end);
-						if (offset.Dot(axes[k]) < 0.0f)
+						if (Dot132(offset, axes[k]) < 0.0f)
 							continue;
 						type = phImpactContact::EDGE_EDGE;
 						index = Polygons[poly].GetEdge(index);
@@ -1184,7 +1184,7 @@ bool phBoundTerrain::TestImpactHotdog(phImpact *impact)
 				float minDistance2 = FLT_MAX;
 				bool isFound = false;
 				bool isAhead = false;
-				float movement2 = movement.Mag2();
+				float movement2 = Dot132(movement, movement);
 				int numEdges = Polygons[poly].GetNumVertices();
 				for (k = 0; k < numEdges; k++) {
 					vertices[0].Set(Vertices[Polygons[poly].GetVertexIndex(k)]);
@@ -1207,7 +1207,7 @@ bool phBoundTerrain::TestImpactHotdog(phImpact *impact)
 					}
 				}
 				if (isFound) {
-					depth = normal.Mag();
+					depth = sqrtf(Dot132(normal, normal));
 					normal.Scale(1.0f / depth);
 					depth += radius;
 					position.AddScaled(normal, depth * 0.5f);
@@ -1249,8 +1249,8 @@ int phBoundTerrain::TestEdges(const phBoundPolygonal *other, const Matrix34 &oth
 						const Vector3 &end = Vertices[edge.Vertex2];
 						if (phCollisionPrim::SegmentSphereTest(center, radius2, start, end)) {
 							phSegment segment;
-							segment.StartPos.DotTranspose(start, otherMatrix);
-							otherMatrix.UnTransform(end, segment.EndPos);
+							UnTransformInOrder<132, 231, 231>(segment.StartPos, start, otherMatrix);
+							UnTransformInOrder<132, 231, 231>(segment.EndPos, end, otherMatrix);
 							int numHits = other->FindIntersections(&segment, intersections, room > 1 ? intersections + 1 : 0);
 							room -= numHits;
 							for (int hit = numHits; hit; hit--, intersections++) {
@@ -1350,7 +1350,7 @@ void phBoundTerrain::TestSmallBound(const phBoundPolygonal *bound, const Matrix3
 			do {
 				Vector3 offset;
 				offset.Subtract((const Vector3 &)points[i], (const Vector3 &)corner);
-				dots[i] = offset.Dot((const Vector3 &)normal);
+				dots[i] = Dot132(offset, (const Vector3 &)normal);
 				i--;
 			} while (i >= 0);
 			for (i = numCorners - 1; i >= 0; i--) {
@@ -1358,13 +1358,13 @@ void phBoundTerrain::TestSmallBound(const phBoundPolygonal *bound, const Matrix3
 					phCornerHit &hit = cornerHits[i];
 					Vector3 offset;
 					offset.Subtract(hit.Start, (const Vector3 &)corner);
-					float dot = offset.Dot((const Vector3 &)normal);
+					float dot = Dot132(offset, (const Vector3 &)normal);
 					if (!(dot > 0.0f)) {
 						if (dot <= margin * -1.5f)
 							continue;
 						BackupDispByPenetration(hit.Start, (const Vector3 &)points[i], margin);
 						offset.Subtract(hit.Start, (const Vector3 &)corner);
-						dot = offset.Dot((const Vector3 &)normal);
+						dot = Dot132(offset, (const Vector3 &)normal);
 					}
 					if (dot > 0.0f) {
 						float t = dot / (dot - dots[i]);
@@ -1456,7 +1456,7 @@ void phBoundTerrain::TestSmallBound(const phBoundPolygonal *bound, const Matrix3
 			intersections->Vertex1 = pair.Vertex1;
 			intersections->Vertex2 = pair.Vertex2;
 			intersections->EdgeNormal = bound->GetEdgeNormal(i);
-			intersections->EdgeNormal.Dot3x3(matrix);
+			Transform3x3InOrder<231, 123, 123>(intersections->EdgeNormal, intersections->EdgeNormal, matrix);
 			intersections++;
 		}
 		if (hit.OutPolygon != 0xffff && hit.OutPolygon != hit.InPolygon) {

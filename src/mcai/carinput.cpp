@@ -133,7 +133,7 @@ void FUN_004bbd10(const Vector3 &from, const Vector3 &to, const Vector3 &directi
 		tangent = direction;
 		way.InvScale(length);
 		float t = 0.02f * length;
-		tangent.Scale((t * (float)exp(-t) * 2.7182818f + 0.25f) * length * 1.25f);
+		tangent.Scale((t * (float)Exp(-t) * 2.7182818f + 0.25f) * length * 1.25f);
 	}
 	Vector3 a;
 	a.Scale(way, -2.0f * length);
@@ -227,7 +227,7 @@ void aiCarInput::UpdateDriving()
 	direction.x = goal.x - position.x;
 	float up = goal.y - position.y;
 	direction.z = goal.z - position.z;
-	float distance = sqrtf(direction.x * direction.x + up * up + direction.z * direction.z);
+	float distance = sqrtf(direction.z * direction.z + up * up + direction.x * direction.x);
 	if (distance > 0.000001f) {
 		float scale = 1.0f / distance;
 		direction.x *= scale;
@@ -260,7 +260,7 @@ void aiCarInput::UpdateDriving()
 			for (int i = 0; i < NumPoints; i++)
 				Points[i].Add(position);
 			float side = Clamp(-(direction.z * matrix.c.x - direction.x * matrix.c.z), -1.0f, 1.0f);
-			steering = ::GetSteering(info, HandbrakeAllowed, speed, (float)asin(side), MaxSteering);
+			steering = ::GetSteering(info, HandbrakeAllowed, speed, (float)Asin(side), MaxSteering);
 			float speedUp = AddSpeed2(Goal.Speed, SpeedUpScale * distance * 0.89408f);
 			float slowDown = AddSpeed2(Goal.Speed, SlowDownScale * distance * 0.89408f);
 			if (speed * speed > slowDown) {
@@ -290,7 +290,7 @@ void aiCarInput::UpdateDriving()
 			bool isFar = Goal.Unknown34 > 10.0f;
 			bool isAcross = fabsf(Car->GetBackward().Dot(Goal.Unknown28)) < 0.91f;
 			Vector3 right(Goal.Unknown28.z, 0.0f, -Goal.Unknown28.x);
-			bool isSame = SameSign(steering, -right.DotProduct(Car->GetBackward()));
+			bool isSame = SameSign(steering, -right.Dot(Car->GetBackward()));
 			if (!Car->GetSim()->IsBike() && isFast && isFar && isAcross && isSame && fabsf(steering) > 0.1f) {
 				handbrake = 1.0f;
 				steering = info->HandbrakeSteerMultiplier * steering;
@@ -299,7 +299,7 @@ void aiCarInput::UpdateDriving()
 	} else {
 		TurnRadiusScale = ReverseRadiusScale;
 		if (velocity.Dot(matrix.c) > -0.44704f) {
-			steering = ::GetSteering(info, HandbrakeAllowed, speed, (float)asin(Clamp(direction.z * matrix.c.x - direction.x * matrix.c.z, -1.0f, 1.0f)), MaxSteering);
+			steering = ::GetSteering(info, HandbrakeAllowed, speed, (float)Asin(Clamp(direction.z * matrix.c.x - direction.x * matrix.c.z, -1.0f, 1.0f)), MaxSteering);
 			if (oldGear > 0) {
 				gear = 0;
 				GearTime = 0.0f;
@@ -311,7 +311,7 @@ void aiCarInput::UpdateDriving()
 			if (GearTime > 0.0f)
 				throttle = 0.5f;
 		} else {
-			steering = ::GetSteering(info, HandbrakeAllowed, speed, (float)asin(Clamp(-(direction.z * matrix.c.x - direction.x * matrix.c.z), -1.0f, 1.0f)), MaxSteering);
+			steering = ::GetSteering(info, HandbrakeAllowed, speed, (float)Asin(Clamp(-(direction.z * matrix.c.x - direction.x * matrix.c.z), -1.0f, 1.0f)), MaxSteering);
 			if (oldGear > 1) {
 				gear = 1;
 				GearTime = 0.0f;
@@ -412,7 +412,7 @@ void aiCarInput::Update()
 			Roll = 0.0f;
 			Pitch = 0.0f;
 			if (Unknown116 && steering < 0.075f && Throttle >= 1.0f && CarSim->Speed > 10.0f && CarSim->Speed < 50.0f) {
-				Pitch = -Clamp((float)(-45.0f * 0.01745f - asin(CarSim->GetMatrix().c.y)) * 2.0f, -1.0f, 1.0f);
+				Pitch = -Clamp((float)(-45.0f * 0.01745f - Asin(CarSim->GetMatrix().c.y)) * 2.0f, -1.0f, 1.0f);
 				Flags |= mcInput::FLAG_WEIGHT_TRANSFER;
 			// A mistake of the original: the bracket stands in the wrong place.
 			} else if (Unknown117 && fabsf(Steering < 0.075f) && Throttle >= 1.0f && CarSim->Speed > 50.0f) {

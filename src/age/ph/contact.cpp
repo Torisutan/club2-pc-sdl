@@ -4,6 +4,7 @@
 #include <math.h>
 #include "data/timemgr.h"
 #include "vector/mathutil.h"
+#include "vector/sumorder.h"
 
 
 bool phContact::ContactsEnabledFlag;
@@ -94,7 +95,7 @@ Vector3 phContact::GetForce(const Vector3 *extra) const
 	if (extra)
 		move.Subtract(*extra);
 	move.Scale(Spring);
-	if (-move.DotProduct(Normal) <= Spring * ((Unknown58 + 1.0f) * 0.0001f))
+	if (-move.Dot(Normal) <= Spring * ((Unknown58 + 1.0f) * 0.0001f))
 		return move;
 	return ORIGIN;
 }
@@ -242,7 +243,7 @@ bool phContact::CalcContactForce(const phImpact *impact, int index, const Vector
 			Vector3 slide;
 			slide.Scale(Normal, -((Normal.y * Unknown5C.y + Normal.z * Unknown5C.z) + Normal.x * Unknown5C.x));
 			slide.Add(Unknown5C);
-			float mag2 = slide.Mag2();
+			float mag2 = slide.Length2();
 			if (mag2 == 0.0f)
 				Unknown5C.Zero();
 			else
@@ -250,7 +251,7 @@ bool phContact::CalcContactForce(const phImpact *impact, int index, const Vector
 		}
 	}
 
-	float speed = velocity.DotProduct(Normal);
+	float speed = velocity.Dot(Normal);
 	float move = speed * damp;
 	Vector3 along(Normal);
 	along.Scale(speed);
@@ -404,11 +405,11 @@ bool phContact::CalcContactForce(const phImpact *impact, int index, const Vector
 			Vector3 changeA, changeB;
 			changeA.Subtract(velocityA, Unknown74);
 			changeB.Subtract(velocityB, Unknown80);
-			float changeA2 = changeA.Length2();
+			float changeA2 = changeA.Mag2();
 			float changeB2 = changeB.Mag2();
 			float product;
 			if (changeA2 <= 1e-6f || changeB2 <= 1e-6f || (product = changeB.Dot(changeA) - 1e-6f) <= 0.0f
-				|| changeA.Dot(velocityA) <= 1e-6f || changeB.Dot(velocityB) <= 1e-6f) {
+				|| Dot132(changeA, velocityA) <= 1e-6f || changeB.DotProduct(velocityB) <= 1e-6f) {
 				same = 0.0f;
 			} else {
 				same = product / ::Max(changeA2, changeB2);

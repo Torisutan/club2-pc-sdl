@@ -32,7 +32,7 @@ bool SphereTouchesPolygon(const Vector3 &center, float radius, int numVerts, con
 	int sides[4];
 	bool inside = true;
 	bool outside = true;
-	float distance = center.x * plane.x + center.y * plane.y + center.z * plane.z - plane.w;
+	float distance = center.x * plane.x + center.z * plane.z + center.y * plane.y - plane.w;
 	if (distance < 0.0f)
 		return false;
 	if (distance > radius)
@@ -82,7 +82,7 @@ bool SphereTouchesPolygon(const Vector3 &center, float radius, int numVerts, con
 	}
 	Vector3 offset;
 	offset.Subtract(center, verts[0]);
-	if (fabsf(normal.DotProduct(offset)) > radius)
+	if (fabsf(normal.Dot(offset)) > radius)
 		return false;
 	return true;
 }
@@ -124,11 +124,11 @@ bool mcOccluderSystem::IsHidden(const Vector3 &center, float radius) const
 	for (int i = 0; i < count; i++) {
 		const mcOccluderVolume &volume = Volumes[View][i];
 		const Vector4 &plane = volume.Polygon->Plane;
-		if (plane.x * center.x + plane.y * center.y + plane.z * center.z - plane.w > -radius)
+		if (plane.z * center.z + plane.y * center.y + plane.x * center.x - plane.w > -radius)
 			continue;
 		bool hidden = true;
 		for (int j = 0; j < volume.NumPlanes; j++) {
-			if (volume.Planes[j].x * center.x + volume.Planes[j].y * center.y + volume.Planes[j].z * center.z - volume.Planes[j].w > -radius) {
+			if (volume.Planes[j].x * center.x + volume.Planes[j].z * center.z + volume.Planes[j].y * center.y - volume.Planes[j].w > -radius) {
 				hidden = false;
 				break;
 			}

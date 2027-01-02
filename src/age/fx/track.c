@@ -82,7 +82,7 @@ void lvlTrackManager::Update(const Vector3 &position, const Vector3 &normal, lvl
 
 	Vector3 direction;
 	direction.Subtract(position, LastPosition);
-	float distance = sqrtf(direction.x * direction.x + direction.z * direction.z + direction.y * direction.y);
+	float distance = sqrtf(direction.z * direction.z + direction.y * direction.y + direction.x * direction.x);
 	if (distance < 0.33f)
 		return;
 

@@ -297,7 +297,7 @@ void mcSimulator::FUN_00479c40()
 				if (distance < minDistance) {
 					Vector3 push;
 					push.Subtract(b->GetMatrix().d, a->GetMatrix().d);
-					push.Normalize();
+					push.Scale(push.InvMag());
 					float half = (minDistance - distance) * 0.5f;
 					push.Scale(half);
 					b->Push(push, Vector3(0.0f, 0.0f, 0.0f), -1);
@@ -327,7 +327,7 @@ void GetEllipsoidPoint(Vector3 &point, const Vector3 &radii, const Vector3 &dire
 		float a = 1.0f / radii.x;
 		float b = y / radii.y;
 		float c = z / radii.z;
-		point.x = sqrtf(1.0f / (a * a + b * b + c * c));
+		point.x = sqrtf(1.0f / (c * c + b * b + a * a));
 		point.y = y * point.x;
 		point.z = z * point.x;
 	} else if (fabsf(direction.y) > 1e-6f) {

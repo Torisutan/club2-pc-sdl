@@ -8,7 +8,7 @@ Matrix34 FUN_005ce800(const Vector3 &position, const Vector3 &rotation)
 {
 	Matrix34 matrix;
 	matrix.Identity();
-	float angle2 = rotation.Mag2();
+	float angle2 = rotation.Length2();
 	if (angle2 > 0.0f) {
 		float angle = sqrtf(angle2);
 		Vector3 axis(rotation);
@@ -30,7 +30,7 @@ void FUN_005ce950(const Vector3 &start, const Vector3 &end, Matrix34 &matrix, Ve
 	matrix.d.y = (start.y + end.y) * 0.5f;
 	matrix.d.z = (start.z + end.z) * 0.5f;
 	direction.Subtract(end, start);
-	*length = direction.Mag2();
+	*length = direction.Length2();
 	if (*length > 0.0f) {
 		*length = sqrtf(*length);
 		matrix.b.Scale(direction, 1.0f / *length);

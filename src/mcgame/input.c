@@ -87,7 +87,7 @@ void mcInput::Virtual48()
 	if (SelectedStick > -1)
 		wheel = ioJoystick::GetStick(SelectedStick).IsWheel();
 
-	float speed = (int)CarSim->GetICS()->Velocity.Mag() * 0.05f;
+	float speed = (int)CarSim->GetICS()->Velocity.Length() * 0.05f;
 	if (speed > 1.0f)
 		speed = 1.0f;
 

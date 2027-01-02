@@ -268,7 +268,7 @@ void aiCopHelicopter::DrawLight()
 	Vector3 beam;
 	beam = LightEnd - Position;
 	beam.Scale(HitFraction);
-	float length = beam.Mag();
+	float length = beam.Length();
 	float width = length * 0.1f;
 	Vector3 camera = (const Vector3 &)gfxRenderState::GetCamera().d;
 

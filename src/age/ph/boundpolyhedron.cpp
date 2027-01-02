@@ -60,7 +60,7 @@ void BackupDispByPenetration(Vector3 &start, const Vector3 &end, float penetrati
 	float dx = start.x - end.x;
 	float dy = start.y - end.y;
 	float dz = start.z - end.z;
-	float dist2 = dx * dx + dy * dy + dz * dz;
+	float dist2 = dz * dz + dy * dy + dx * dx;
 	if (penetration * penetration < dist2) {
 		start.Subtract(end);
 		start.Scale(penetration * 1.5f / sqrtf(dist2) + 1.0f);
@@ -80,7 +80,7 @@ float phBoundPolygonal::MaxDot(const Vector3 &direction, const Matrix34 &matrix,
 	local.z = direction.Dot(matrix.c);
 	float max = -FLT_MAX;
 	for (int i = NumVertices - 1; i >= 0; i--) {
-		float dot = local.x * Vertices[i].x + local.y * Vertices[i].y + local.z * Vertices[i].z;
+		float dot = local.z * Vertices[i].z + local.y * Vertices[i].y + local.x * Vertices[i].x;
 		if (dot > max)
 			max = dot;
 	}
@@ -99,7 +99,7 @@ float phBoundPolygonal::MinDot(const Vector3 &direction, const Matrix34 &matrix,
 float phBoundPolygonal::GetExtent(const Vector3 &direction) const
 {
 	Vector3 normal;
-	normal.Normalize(direction);
+	normal.Scale(direction, direction.InvLength());
 	float max = 0.0f;
 	for (int i = 0; i < NumVertices; i++) {
 		float dot = normal.Dot(Vertices[i]);
@@ -164,8 +164,8 @@ bool phBoundPolygonal::FindEdgeIntersections(phImpact *impact, const Vector3 &of
 	float min = other->MinDot(offset, *matrixB, axisB);
 	if (max < min)
 		return false;
-	float distanceB = matrixB->d.x * offset.x + matrixB->d.y * offset.y + matrixB->d.z * offset.z - max;
-	float distanceA = min - (matrixA->d.x * offset.x + matrixA->d.y * offset.y + matrixA->d.z * offset.z);
+	float distanceB = matrixB->d.z * offset.z + matrixB->d.y * offset.y + matrixB->d.x * offset.x - max;
+	float distanceA = min - (matrixA->d.z * offset.z + matrixA->d.y * offset.y + matrixA->d.x * offset.x);
 	const Matrix34 *lastA = &impact->LastMatrixA;
 	const Matrix34 *lastB = &impact->LastMatrixB;
 	bool useLast = impact->Unknown08;
@@ -218,7 +218,7 @@ int phBoundPolygonal::GetNextSegment(phSegment &segment, int *index, const Matri
 				continue;
 			}
 			const Vector3 &position = Vertices[vertex];
-			segment.StartPos.Dot(position, *start);
+			TransformInOrder<231, 123, 123>(segment.StartPos, position, *start);
 			segment.EndPos.Set(vertices[vertex]);
 			BackupAbyPenetration(segment, margin);
 			segment.Flag = 0;
@@ -321,8 +321,8 @@ bool FindSlideEdge(const phEdgeIntersection *intersection, const Vector3 &moveme
 {
 	const phPolygon *polygon = intersection->Polygon;
 	Vector3 localNormal;
-	localNormal.Dot3x3Transpose(intersection->EdgeNormal, matrix);
-	if (localNormal.DotProduct(polygon->Normal) > 0.0f)
+	UnTransform3x3InOrder<123, 132, 132>(localNormal, intersection->EdgeNormal, matrix);
+	if (localNormal.Dot(polygon->Normal) > 0.0f)
 		return false;
 	Vector3 point(intersection->Position);
 	Vector3 localMovement(movement);
@@ -332,7 +332,7 @@ bool FindSlideEdge(const phEdgeIntersection *intersection, const Vector3 &moveme
 		localMovement.y = (before.x * matrix.a.y + before.z * matrix.c.y) + before.y * matrix.b.y;
 		localMovement.z = (before.x * matrix.a.z + before.z * matrix.c.z) + before.y * matrix.b.z;
 	}
-	point.Dot(matrix);
+	TransformInOrder<231, 132, 132>(point, point, matrix);
 	Vector3 localDirection(direction);
 	{
 		Vector3 before(localDirection);
@@ -341,12 +341,12 @@ bool FindSlideEdge(const phEdgeIntersection *intersection, const Vector3 &moveme
 		localDirection.z = (before.x * matrix.a.z + before.z * matrix.c.z) + before.y * matrix.b.z;
 	}
 	Vector3 slide;
-	slide.Scale(localDirection, -((localDirection.x * localMovement.x + localDirection.y * localMovement.y) + localDirection.z * localMovement.z));
+	slide.Scale(localDirection, -(localDirection.x * localMovement.x + localDirection.y * localMovement.y + localDirection.z * localMovement.z));
 	slide.Add(localMovement);
 	Vector3 cross;
 	cross.Cross(localDirection, polygon->Normal);
-	float mag2 = ((cross.x * cross.x + cross.y * cross.y) + cross.z * cross.z);
-	float cosine = fabsf(((polygon->Normal.y * localDirection.y + polygon->Normal.z * localDirection.z) + polygon->Normal.x * localDirection.x));
+	float mag2 = (cross.x * cross.x + cross.y * cross.y + cross.z * cross.z);
+	float cosine = fabsf((polygon->Normal.z * localDirection.z + polygon->Normal.y * localDirection.y + polygon->Normal.x * localDirection.x));
 	if (cosine != 0.0f) {
 		if (!(mag2 < 1e-6f)) {
 			Vector3 side;
@@ -374,7 +374,7 @@ bool FindSlideEdge(const phEdgeIntersection *intersection, const Vector3 &moveme
 		sideNormal.Cross(previous, polygon->Normal);
 		Vector3 offset;
 		offset.Subtract(point, vertex);
-		float distance = offset.Dot(sideNormal);
+		float distance = Dot132(offset, sideNormal);
 		float left = distance - radius;
 		if (left < 0.0f)
 			left = 0.0f;
@@ -563,19 +563,49 @@ void phBoundPolygonal::AddVertexContact(const phEdgeIntersection *intersection, 
 	}
 }
 
+// Turns the vector with one of four orders of the sums. Our name.
+static void Transform3x3InTurn(int turn, Vector3 &v, const Matrix34 &matrix)
+{
+	switch (turn & 3) {
+	case 0:
+		Transform3x3InOrder<231, 132, 123>(v, v, matrix);
+		break;
+	case 1:
+		Transform3x3InOrder<123, 123, 123>(v, v, matrix);
+		break;
+	case 2:
+		Transform3x3InOrder<123, 132, 231>(v, v, matrix);
+		break;
+	case 3:
+		Transform3x3InOrder<123, 231, 123>(v, v, matrix);
+		break;
+	}
+}
+
 // Takes intersections from the space of one bound to another. Our name.
+// The original compiler unrolled the loop by four and took the four orders in turn, except for the first vector of two steps.
 // 0x005B5440
 static void TransformIntersections(const Matrix34 &matrix, phEdgeIntersection *intersections, int count)
 {
+	int unrolled = count & ~3;
 	for (int i = 0; i < count; i++) {
 		phEdgeIntersection &intersection = intersections[i];
-		matrix.Transform(intersection.StartPos);
-		matrix.Transform(intersection.EndPos);
+		int turn = i < unrolled ? i % 4 * 5 : 15;
+		if (i >= unrolled)
+			Transform3x3InOrder<132, 231, 231>(intersection.StartPos, intersection.StartPos, matrix);
+		else if (i % 4 == 1)
+			Transform3x3InOrder<132, 132, 231>(intersection.StartPos, intersection.StartPos, matrix);
+		else
+			Transform3x3InTurn(turn, intersection.StartPos, matrix);
+		intersection.StartPos.Add(matrix.d);
+		Transform3x3InTurn(turn + 1, intersection.EndPos, matrix);
+		intersection.EndPos.Add(matrix.d);
 		if (!intersection.IsInterior) {
-			matrix.Transform(intersection.Position);
-			matrix.Transform3x3(intersection.Normal);
+			Transform3x3InTurn(turn + 2, intersection.Position, matrix);
+			intersection.Position.Add(matrix.d);
+			Transform3x3InTurn(turn + 3, intersection.Normal, matrix);
 		} else {
-			matrix.Transform3x3(intersection.EdgeNormal);
+			Transform3x3InTurn(turn + 4, intersection.EdgeNormal, matrix);
 		}
 	}
 }
@@ -633,7 +663,7 @@ int phBoundPolygonal::RemoveVertexContacts(phImpact *impact, int count, int edge
 				continue;
 			impact->MatrixA->Transform3x3(direction, worldDirection);
 			direction.Set(GetEdgeNormal(edgeA, direction));
-			impact->MatrixA->Transform3x3(direction, worldNormal);
+			Transform3x3InOrder<231, 231, 231>(worldNormal, direction, *impact->MatrixA);
 			direction.Set(contact.Normal);
 			float dot = worldDirection.Dot(direction);
 			if (fabsf(dot) > 1e-6f && !HasSameSign(worldNormal.Dot(direction), dot)) {
@@ -651,7 +681,7 @@ int phBoundPolygonal::RemoveVertexContacts(phImpact *impact, int count, int edge
 			impact->MatrixB->Transform3x3(direction, worldDirection);
 			// The original asks this bound, not the other one.
 			direction.Set(GetEdgeNormal(edgeB, direction));
-			impact->MatrixB->Transform3x3(direction, worldNormal);
+			Transform3x3InOrder<231, 231, 231>(worldNormal, direction, *impact->MatrixB);
 			direction.Negate(contact.Normal);
 			float dot = worldDirection.Dot(direction);
 			if (fabsf(dot) > 1e-6f && !HasSameSign(worldNormal.Dot(direction), dot)) {
@@ -736,7 +766,7 @@ void phBoundPolygonal::GetAllSegments(float radius2, DispSegment *dispSegment, S
 		for (i = NumVertices - 1; i >= 0; i--) {
 			if (!states[i]) {
 				const Vector3 &vertex = Vertices[i];
-				dispSegment->Start.Dot(vertex, matrix);
+				TransformInOrder<231, 123, 123>(dispSegment->Start, vertex, matrix);
 				if (phCollisionPrim::SegmentSphereTest(radius2, dispSegment->Start, (const Vector3 &)points[i])) {
 					dispSegment->Vertex = i;
 					dispSegment->Polygon = 0xffff;
@@ -813,7 +843,7 @@ void phBoundPolygonal::TestBoundPolyPolyUseDotSmall(const phBoundPolygonal *othe
 			if (states[j] != 1) {
 				Vector3 offset;
 				offset.Set(points[j].x - corner.x, points[j].y - corner.y, points[j].z - corner.z);
-				dots[j] = offset.Dot((const Vector3 &)normal);
+				dots[j] = Dot132(offset, (const Vector3 &)normal);
 			}
 		}
 		for (j = numDispSegments - 1; j >= 0; j--) {
@@ -822,13 +852,13 @@ void phBoundPolygonal::TestBoundPolyPolyUseDotSmall(const phBoundPolygonal *othe
 			if (dots[vertex] < 0.0f) {
 				Vector3 offset;
 				offset.Set(segment.Start.x - corner.x, segment.Start.y - corner.y, segment.Start.z - corner.z);
-				float dot = offset.Dot((const Vector3 &)normal);
+				float dot = Dot132(offset, (const Vector3 &)normal);
 				if (!(dot > 0.0f)) {
 					if (dot <= margin * -1.5f)
 						continue;
 					BackupDispByPenetration(segment.Start, (const Vector3 &)points[vertex], margin);
 					offset.Set(segment.Start.x - corner.x, segment.Start.y - corner.y, segment.Start.z - corner.z);
-					dot = offset.Dot((const Vector3 &)normal);
+					dot = Dot132(offset, (const Vector3 &)normal);
 				}
 				if (dot > 0.0f) {
 					float change = dot - dots[vertex];
@@ -996,7 +1026,7 @@ float phBoundPolygonal::ComputeDistance(const Vector3 &point, int index, Vector3
 					edge.Add(Vertices[vertex]);
 					offset.Subtract(point, edge);
 				}
-				t = offset.Length2();
+				t = offset.Mag2();
 				if (t < min) {
 					min = t;
 					normal.Set(offset);
@@ -1033,7 +1063,7 @@ bool phBoundPolygonal::TestImpactSphere(phImpact *impact)
 		center.Add(localOffset);
 	}
 	FUN_0060f2b0(matrixA, impact->LastMatrixA, impact->LastMatrixB, offset, worldMovement);
-	matrixA.UnTransform3x3(worldMovement, movement);
+	UnTransform3x3InOrder<123, 231, 231>(movement, worldMovement, matrixA);
 	bool isHit = false;
 	int numPolygons = !Unknown58 ? NumPolygons : NumListPolygons;
 	for (int i = 0; i < numPolygons; i++) {
@@ -1060,7 +1090,7 @@ bool phBoundPolygonal::TestImpactSphere(phImpact *impact)
 			normal.Negate();
 			part = index;
 			type = phImpactContact::FACE_POINT;
-		} else if (((polygonNormal.y * movement.y + polygonNormal.z * movement.z) + polygonNormal.x * movement.x) < 0.0f) {
+		} else if ((polygonNormal.z * movement.z + polygonNormal.y * movement.y + polygonNormal.x * movement.x) < 0.0f) {
 			start.Subtract(center, movement);
 			phSegment segment;
 			segment.Set(start, center);
@@ -1070,7 +1100,7 @@ bool phBoundPolygonal::TestImpactSphere(phImpact *impact)
 			positionB.Set(center);
 			positionB.SubtractScaled(polygonNormal, boundB->Radius);
 			difference.Subtract(vertices[0], positionB);
-			depth = difference.DotProduct(polygonNormal);
+			depth = difference.Dot(polygonNormal);
 			positionA.AddScaled(positionB, polygonNormal, depth);
 			normal.Negate(polygonNormal);
 			part = index;
@@ -1108,7 +1138,7 @@ void phBoundPolygonal::TestBoundPolyPolyUseDot(const phBoundPolygonal *other, co
 		states[i] = IsLess(axis->Dot(vertex), minDot);
 		if (!states[i]) {
 			const Vector3 &position = Vertices[i];
-			vertices[i].Dot(position, end);
+			TransformInOrder<231, 231, 123>(vertices[i], position, end);
 		}
 	}
 	while (room >= 2) {
@@ -1198,7 +1228,7 @@ void DoEndPtSearch(int vertex, phEdgeIntersection *intersections, int count, phI
 				time = 0.0f;
 				next->Unknown90_6 = true;
 			} else {
-				float speed = velocity.Dot(next->Normal);
+				float speed = Dot132(velocity, next->Normal);
 				if (speed <= 0.0f) {
 					time = FLT_MAX;
 					next->Unknown90_6 = false;
@@ -1811,7 +1841,7 @@ bool phBoundPolygonal::TestImpactHotdog(phImpact *impact)
 	const phBoundHotdog *boundB = (const phBoundHotdog *)impact->BoundB;
 	if (boundB->IsOffset) {
 		Vector3 boundOffset;
-		boundOffset.Dot3x3(boundB->Offset, matrixB);
+		Transform3x3InOrder<231, 132, 132>(boundOffset, boundB->Offset, matrixB);
 		worldOffset.Add(boundOffset);
 	}
 	Vector3 center;
@@ -1990,7 +2020,7 @@ bool phBoundPolygonal::TestImpactHotdog(phImpact *impact)
 				hitPosition.Set(end);
 				hitPosition.SubtractScaled(polygonNormal, boundB->GetHotdogRadius());
 				offset.Subtract(vertices[0], hitPosition);
-				depth = polygonNormal.Dot(offset);
+				depth = polygonNormal.DotProduct(offset);
 				position.AddScaled(hitPosition, polygonNormal, depth);
 				normal.Negate(polygonNormal);
 				index = poly;
@@ -1998,7 +2028,7 @@ bool phBoundPolygonal::TestImpactHotdog(phImpact *impact)
 			} else {
 				normal.Negate();
 				offset.Subtract(hitPosition, end);
-				if (offset.Dot(axes[j]) < 0.0f)
+				if (Dot132(offset, axes[j]) < 0.0f)
 					continue;
 				if (type == 0) {
 					index = Polygons[poly].Vertices[index];
@@ -2165,9 +2195,9 @@ bool phBoundPolygonal::TestImpactHotdog(phImpact *impact)
 					int redundancy;
 					bool isFace = false;
 					if (!isAhead) {
-						int side = direction.Dot(polygon.Normal) > 0.0f ? 0 : 1;
+						int side = Dot132(direction, polygon.Normal) > 0.0f ? 0 : 1;
 						offset.Subtract(ends[side], Vertices[polygon.GetVertexIndex(0)]);
-						depth = -offset.DotProduct(polygon.Normal);
+						depth = -offset.Dot(polygon.Normal);
 						if (depth < minDistance) {
 							minDistance = depth > 0.0f ? depth : 0.0f;
 							position.SubtractScaled(ends[side], polygon.Normal, depth);

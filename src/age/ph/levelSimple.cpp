@@ -75,7 +75,7 @@ inline float Distance2(const Vector3 &a, const Vector3 &b)
 	float x = a.x - b.x;
 	float y = a.y - b.y;
 	float z = a.z - b.z;
-	return x * x + y * y + z * z;
+	return z * z + y * y + x * x;
 }
 
 // 0x0058A280
@@ -142,7 +142,7 @@ bool phLevelSimple::TestPoint(const Vector3 &point, phIntersection *intersection
 				const phArchetype *archetype = inst->Archetype;
 				if (inst != ignore && (archetype->TypeFlags & includeFlags)) {
 					const phBound *bound = archetype->Bound;
-					if (Distance2(inst->Matrix.d, point) < Square(bound->GetOverhang())) {
+					if ((inst->Matrix.d - point).Length2() < Square(bound->GetOverhang())) {
 						bound->GetWorldOffset(inst->Matrix, center);
 						if (Distance2(center, point) < Square(bound->GetRadius())) {
 							inst->Matrix.UnTransform(point, local);
@@ -162,7 +162,7 @@ bool phLevelSimple::TestPoint(const Vector3 &point, phIntersection *intersection
 				const phArchetype *archetype = inst->Archetype;
 				if (inst != ignore && (archetype->TypeFlags & includeFlags)) {
 					const phBound *bound = archetype->Bound;
-					if (Distance2(inst->Matrix.d, point) < Square(bound->GetOverhang())) {
+					if ((inst->Matrix.d - point).Length2() < Square(bound->GetOverhang())) {
 						bound->GetWorldOffset(inst->Matrix, center);
 						if (Distance2(center, point) < Square(bound->GetRadius())) {
 							inst->Matrix.UnTransform(point, local);
@@ -372,7 +372,7 @@ bool phLevelSimple::TestSweptSphere(const Vector3 &start, const Vector3 &end, fl
 					if (FUN_005880f0(box.d, sphereRadius, inst, inst->Matrix, includeFlags)) {
 						const phBound *bound = inst->Archetype->Bound;
 						const Matrix34 &matrix = inst->Matrix;
-						matrix.UnTransform(start, localStart);
+						UnTransformInOrder<132, 231, 231>(localStart, start, matrix);
 						UnTransform3x3InOrder<123, 231, 231>(localDirection, direction, matrix);
 						if (bound->TestHotdog(localStart, localDirection, radius, length, position, normal, depth, isSweep)
 							&& depth > intersection->Depth) {
@@ -768,7 +768,7 @@ bool phLevelSimple::ComputeOverhang(int room, const phInst *inst, float *overhan
 		const phBoundPolygonal *polygonal = static_cast<const phBoundPolygonal *>(bound);
 		for (int i = polygonal->NumVertices - 1; i >= 0; i--) {
 			Vector3 v;
-			matrix.Transform(polygonal->Vertices[i], v);
+			TransformInOrder<123, 231, 132>(v, polygonal->Vertices[i], matrix);
 			float overhangX = Max(0.0f, minX - v.x, v.x - maxX);
 			float overhangZ = Max(0.0f, minZ - v.z, v.z - maxZ);
 			*overhang = Max(*overhang, sqrtf(overhangX * overhangX + overhangZ * overhangZ));
@@ -1924,7 +1924,7 @@ bool phLevelSimple::FUN_005880f0(const Vector3 &center, float radius, const phIn
 		float y = center.y - position.y;
 		float z = center.z - position.z;
 		float distance = bound->GetRadius() + radius;
-		if (x * x + y * y + z * z < distance * distance)
+		if (z * z + y * y + x * x < distance * distance)
 			return true;
 	}
 	return false;

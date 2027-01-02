@@ -11,7 +11,7 @@
 
 // Both names are ours. The second is a speed of one mile per hour.
 const float MetersPerMile = 1609.344f;
-static float MetersPerMinute = MetersPerMile / 60.0f;
+static float MetersPerMinute = MetersPerMile * (1.0f / 60.0f);
 
 // 0x00567970
 vehTransmission::vehTransmission()

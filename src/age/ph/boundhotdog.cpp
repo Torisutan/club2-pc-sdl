@@ -116,7 +116,7 @@ bool phBoundHotdog::TestSphere(const Vector3 &center, float radius, Vector3 &pos
 	float distance2;
 	if (local.y > half) {
 		local.y -= half;
-		distance2 = (local.y * local.y + local.x * local.x) + local.z * local.z;
+		distance2 = local.x * local.x + local.y * local.y + local.z * local.z;
 		if (distance2 > Square(radius + HotdogRadius))
 			return false;
 		normal.Set(local);
@@ -191,7 +191,7 @@ int phBoundHotdog::FindHits(const Vector3 &start, const Vector3 &end, float *t1,
 	if (flat2 > 1e-6f) {
 		Vector3 side(-move.z, 0.0f, move.x);
 		side.Normalize();
-		if (fabsf(start.Dot(side)) > HotdogRadius)
+		if (fabsf(start.DotProduct(side)) > HotdogRadius)
 			return 0;
 		float b = start.x * move.x + start.z * move.z;
 		float root = b * b - (start.x * start.x + start.z * start.z - Square(HotdogRadius)) * flat2;
@@ -319,7 +319,7 @@ bool phBoundHotdog::TestImpactSphere(phImpact *impact)
 	if (boundB->IsOffset)
 		center.Add(boundB->Offset);
 	Vector3 end;
-	matrixA.UnTransform3x3(center, end);
+	UnTransform3x3InOrder<132, 231, 231>(end, center, matrixA);
 	Vector3 position(ORIGIN), normal(ORIGIN);
 	Vector3 start;
 	start.Subtract(end, movement);
@@ -330,7 +330,7 @@ bool phBoundHotdog::TestImpactSphere(phImpact *impact)
 	bool isHit;
 	if (length2 > 1e-6f && TestHotdog(start, movement, radius, sqrtf(length2), position, normal, depth, true)) {
 		isHit = true;
-		movement.Normalize();
+		movement.Scale(movement.InvLength());
 		positionB.AddScaled(position, movement, depth);
 	} else if (TestSphere(end, radius, position, normal, depth)) {
 		isHit = true;
@@ -351,8 +351,8 @@ bool phBoundHotdog::TestImpactSphere(phImpact *impact)
 	else
 		part = 2;
 	normal.Negate();
-	matrixA.Transform(position);
-	matrixA.Transform(positionB);
+	TransformInOrder<231, 123, 123>(position, position, matrixA);
+	TransformInOrder<231, 123, 123>(positionB, positionB, matrixA);
 	{
 		Vector3 before(normal);
 		normal.x = (before.x * matrixA.a.x + before.y * matrixA.b.x) + before.z * matrixA.c.x;
@@ -373,7 +373,7 @@ bool phBoundHotdog::TestImpactHotdog(phImpact *impact)
 	offset.Subtract(matrixA.d);
 	Vector3 movement;
 	FUN_0060f2b0(matrixA, impact->LastMatrixA, impact->LastMatrixB, offset, movement);
-	float x = movement.Dot(matrixA.a);
+	float x = movement.DotProduct(matrixA.a);
 	float y = movement.Dot(matrixA.b);
 	movement.z = movement.Dot(matrixA.c);
 	movement.x = x;
@@ -386,11 +386,11 @@ bool phBoundHotdog::TestImpactHotdog(phImpact *impact)
 	if (other->IsOffset)
 		startB.Add(other->Offset);
 	Vector3 world;
-	matrixB.Transform(startB, world);
-	matrixA.UnTransform(world, startB);
+	TransformInOrder<132, 132, 132>(world, startB, matrixB);
+	UnTransformInOrder<231, 231, 231>(startB, world, matrixA);
 	world.Scale(matrixB.b, lengthB);
 	Vector3 axisB;
-	matrixA.UnTransform3x3(world, axisB);
+	UnTransform3x3InOrder<231, 231, 231>(axisB, world, matrixA);
 	Vector3 startA(0.0f, Length * -0.5f, 0.0f);
 	if (IsOffset)
 		startA.Add(Offset);
@@ -403,7 +403,7 @@ bool phBoundHotdog::TestImpactHotdog(phImpact *impact)
 	normal.AddScaled(startB, axisB, t2);
 	normal.Negate();
 	normal.Add(position);
-	float mag2 = normal.Mag2();
+	float mag2 = Dot132(normal, normal);
 	float depth;
 	int partA, partB;
 	Vector3 positionB;
@@ -420,7 +420,7 @@ bool phBoundHotdog::TestImpactHotdog(phImpact *impact)
 		}
 		world.Cross(axisA, axisB);
 		float area = lengthB * Length;
-		if (!(world.Mag2() < area * area * 0.001225f) && !(t1 > 0.0f && t1 < 1.0f) && !(t2 > 0.0f && t2 < 1.0f)) {
+		if (!(Dot132(world, world) < area * area * 0.001225f) && !(t1 > 0.0f && t1 < 1.0f) && !(t2 > 0.0f && t2 < 1.0f)) {
 			// Two contacts, where the cylinders begin and end to lie next to each other.
 			float endA = axisA.y + startA.y;
 			float endB = axisB.y + startB.y;
@@ -474,8 +474,8 @@ bool phBoundHotdog::TestImpactHotdog(phImpact *impact)
 				}
 			}
 			world.AddScaled(startA, axisA, t1);
-			matrixA.Transform(world, position);
-			matrixA.Transform3x3(normal);
+			TransformInOrder<231, 123, 123>(position, world, matrixA);
+			Transform3x3InOrder<231, 123, 123>(normal, normal, matrixA);
 			position.SubtractScaled(normal, HotdogRadius);
 			positionB.AddScaled(position, normal, depth);
 			if (impact->AddContact(position, positionB, normal, depth, 0, partA, partB))
@@ -484,7 +484,7 @@ bool phBoundHotdog::TestImpactHotdog(phImpact *impact)
 			depth = radiusB + HotdogRadius - DistanceLineToPoint(startB, axisB, world);
 			if (depth < 0.0f)
 				return true;
-			matrixA.Transform(world, position);
+			TransformInOrder<231, 123, 123>(position, world, matrixA);
 			position.SubtractScaled(normal, HotdogRadius);
 			positionB.AddScaled(position, normal, depth);
 			impact->AddContact(position, positionB, normal, depth, 0, partA2, partB2);
@@ -529,7 +529,7 @@ bool phBoundHotdog::TestImpactHotdog(phImpact *impact)
 		partA = 2;
 		partB = 2;
 	}
-	matrixA.Transform(position);
+	TransformInOrder<231, 123, 123>(position, position, matrixA);
 	Transform3x3InOrder<231, 231, 231>(normal, normal, matrixA);
 	positionB.SubtractScaled(position, normal, HotdogRadius - depth);
 	position.SubtractScaled(normal, HotdogRadius);
@@ -804,7 +804,7 @@ bool phBoundHotdog::TestHotdog(const Vector3 &center, const Vector3 &axis, float
 			return false;
 		position.AddScaled(local, axis, t1);
 		normal.Set(ComputeNormal(position, part1));
-		if (normal.DotProduct(axis) <= 0.0f) {
+		if (Dot132(normal, axis) <= 0.0f) {
 			depth = (1.0f - t1) * length;
 			position.SubtractScaled(normal, radius);
 		} else {

@@ -36,6 +36,7 @@
 #include <string.h>
 #include "mcbanger/bangermgr.h"
 #include "mcbanger/forcefield.h"
+#include "vector/sumorder.h"
 
 
 // The largest distance at which a banger that is put back would be seen.
@@ -272,7 +273,7 @@ void mcBangerFixed::AddParticles(int index, float strength)
 // 0x00474FC0
 bool mcBangerFixed::Virtual18(phImpact *impact, phInst *other)
 {
-	float force = impact->GetTotalImpulse(this).Mag2();
+	float force = impact->GetTotalImpulse(this).Length2();
 	float strength = force * 0.00001f;
 	if (force > 0.0f)
 		force = sqrtf(force);
@@ -286,7 +287,7 @@ bool mcBangerFixed::Virtual18(phImpact *impact, phInst *other)
 		colorDeath.Set(1.0f, 1.0f, 1.0f, 0.0f);
 		Vector3 position;
 		position = Model.Type->Spark->GetPosition();
-		Matrix.Transform(position);
+		TransformInOrder<231, 123, 123>(position, position, Matrix);
 		int count = Model.Type->Spark->GetCount(strength);
 		Vector3 velocity;
 		GetLocalVelocity(position, velocity);
@@ -591,7 +592,7 @@ float mcBanger::GetTimeSinceBreak() const
 void mcBanger::PlayImpactSound(phImpact *impact, phInst *inst)
 {
 	if (Model.Type->ImpactSound && !Model.Type->ImpactSound->IsPlaying()) {
-		float force = impact->GetTotalImpulse(inst).Mag() - 1000.0f;
+		float force = impact->GetTotalImpulse(inst).Length() - 1000.0f;
 		if (force > 0.0f) {
 			force *= 0.001f;
 			if (force > 1.0f)
@@ -873,7 +874,7 @@ void mcBanger::Init(const char *name, mcBangerType *type)
 				Parts[i].Offset = type->Parts[i]->GetOffset();
 				Parts[i].Matrix.Set(Matrix);
 				Vector3 position;
-				TransformPoint(position, Parts[i].Offset, Parts[i].Matrix);
+				TransformInOrder<231, 123, 123>(position, Parts[i].Offset, Parts[i].Matrix);
 				Parts[i].Matrix.d.Set(position);
 				Parts[i].Prop.SetMatrix(&Parts[i].Matrix, false);
 				phArchetype *archetype = mcArchetypeBreak::Get(type->Parts[i]->GetName());
@@ -1032,7 +1033,7 @@ bool mcBanger::Break(phImpact *impact, phLevel *level, phBreakResult &result)
 	if (Model.Type->HasEffect(mcBangerType::SPARK)) {
 		Vector3 position;
 		position = Model.Type->Spark->GetPosition();
-		Matrix.Transform(position);
+		TransformInOrder<231, 123, 123>(position, position, Matrix);
 		float life = Model.Type->Spark->Life;
 		Vector4 colorDeath;
 		colorDeath.Set(1.0f, 1.0f, 1.0f, 0.0f);
@@ -1102,10 +1103,10 @@ bool mcBanger::Break(phImpact *impact, phLevel *level, phBreakResult &result)
 			glassVelocity.Set(0.0f, 0.0f, 0.0f);
 			if (other->GetType() == mcForceField::FORCE_FIELD) {
 				glassVelocity = Matrix.d - other->Matrix.d;
-				float distance = glassVelocity.Mag();
+				float distance = glassVelocity.Length();
 				glassVelocity.Scale(1.0f / distance);
 				glassVelocity.Scale(Clamp(1.0f - distance * 0.05f, 0.0f, 1.0f) * 17.0f);
-				inverse.Transform3x3(glassVelocity);
+				Transform3x3InOrder<231, 123, 123>(glassVelocity, glassVelocity, inverse);
 			}
 			glass->ImpactVelocity = glassVelocity;
 			glass->Impact = Vector3(0.0f, 0.0f, 0.0f);
@@ -1143,7 +1144,7 @@ bool mcBanger::Break(phImpact *impact, phLevel *level, phBreakResult &result)
 			mcBangerPart *part = &Parts[i];
 			part->Matrix.Set(Matrix);
 			Vector3 position;
-			TransformPoint(position, part->Offset, part->Matrix);
+			position.Dot(part->Offset, part->Matrix);
 			part->Matrix.d.Set(position);
 			part->Prop.SetMatrix(&part->Matrix, false);
 			part->Prop.SetVisible(true);
@@ -1174,7 +1175,7 @@ bool mcBanger::Break(phImpact *impact, phLevel *level, phBreakResult &result)
 		inertialCS->SetTranslationDOF(0, Vector3(0.0f, 1.0f, 0.0f));
 		hinge->Reset();
 		hinge->StartTime = datTimeManager::GetElapsedTime();
-		Matrix.Transform3x3(Model.Type->UnknownAxis108, hinge->RestoreAxis);
+		Transform3x3InOrder<231, 123, 123>(hinge->RestoreAxis, Model.Type->UnknownAxis108, Matrix);
 		level->AddActiveObject(hinge, false);
 		result.Count = 1;
 		BreakColliders[0] = hinge;

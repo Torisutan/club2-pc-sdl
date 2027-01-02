@@ -2,6 +2,7 @@
 #include "ph/link.h"
 #include "ph/mathinertia.h"
 #include "vector/matrix34.h"
+#include "vector/sumorder.h"
 
 
 #define MAX_ANG_SPEED 9.0f
@@ -106,7 +107,7 @@ void phBallLink::Push(phLinkState *states, Vector3 &push, const Vector3 &positio
 {
 	phLinkState &state = states[Index];
 	if (Flex > 0.0f) {
-		float push2 = push.Mag2();
+		float push2 = push.Length2();
 		if (push2 > 0.0f) {
 			Vector3 offset;
 			offset.Set(position);
@@ -137,18 +138,18 @@ void phBallLink::Push(phLinkState *states, Vector3 &push, const Vector3 &positio
 						turn.Set(rotation.x, rotation.y, rotation.z);
 						CenterOrient.Transform(turn, axis);
 						state.Parent->Rotation.Transform(axis, turn);
-						turn.Scale(rotation.GetAngle() / sqrtf(turn.Mag()));	// sic, one root too many
+						turn.Scale(rotation.GetAngle() / sqrtf(turn.Length()));	// sic, one root too many
 					}
 					Vector3 move;
 					move.Set(turn);
 					move.Cross(offset);
-					if (move.DotProduct(push) > 0.0f) {
-						float turn2 = turn.Mag2();
+					if (Dot132(move, push) > 0.0f) {
+						float turn2 = turn.Length2();
 						if (turn2 > MAX_TURN * MAX_TURN)
 							turn.Scale(MAX_TURN / sqrtf(turn2));
 						state.Push.FUN_00609b80(turn);
 						move.Cross(turn, offset);
-						push.Scale(1.0f - move.DotProduct(push) / push2);
+						push.Scale(1.0f - Dot132(move, push) / push2);
 						offset.Add(position, move);
 						phLink::Push(states, push, offset);
 						return;
@@ -173,7 +174,7 @@ void phElbowLink::GetInvMassMatrix(const phLinkState *states, const Vector3 &pos
 			turn.Set(position);
 			turn.Subtract(state.Global.Position);
 			turn.Cross(normal);
-			canTurn = !SameSign(turn.DotProduct(axis), state.Relative.x - CenterAngle);
+			canTurn = !SameSign(turn.Dot(axis), state.Relative.x - CenterAngle);
 		}
 		if (canTurn) {
 			Vector3 offset;
@@ -195,20 +196,20 @@ void phElbowLink::Push(phLinkState *states, Vector3 &push, const Vector3 &positi
 {
 	phLinkState &state = states[Index];
 	if (Flex > 0.0f) {
-		float push2 = push.Mag2();
+		float push2 = push.Length2();
 		if (push2 > 0.0f) {
 			Vector3 offset;
 			offset.Set(position);
 			offset.Subtract(state.Global.Position);
-			float offset2 = offset.Length2();
+			float offset2 = offset.Mag2();
 			if (offset2 > 0.0f) {
 				Vector3 turn;
 				turn.Set(offset);
 				turn.Cross(push);
-				if (turn.Length2() > offset2 * push2 * 0.03f) {
+				if (Dot132(turn, turn) > offset2 * push2 * 0.03f) {
 					Vector3 axis;
 					state.GetAxis(axis);
-					float along = axis.DotProduct(push);
+					float along = axis.Dot(push);
 					if (along * along > push2 * 0.03f) {
 						turn.InvScale(offset2);
 						float angle = turn.Dot(axis);
@@ -576,7 +577,7 @@ void phElbowLink::Update(phLinkState *states, float seconds, const Vector3 &velo
 		Vector3 axis;
 		state.GetAxis(axis);
 		state.AngVelocity.x += change.Dot(axis);
-		state.AngVelocity.x += (angVelocity.Dot(axis) - state.AngVelocity.x) * Damping * seconds;
+		state.AngVelocity.x += (angVelocity.DotProduct(axis) - state.AngVelocity.x) * Damping * seconds;
 		state.AngVelocity.x = Clamp(state.AngVelocity.x, -MAX_ANG_SPEED, MAX_ANG_SPEED);
 
 		Vector3 parentVelocity;

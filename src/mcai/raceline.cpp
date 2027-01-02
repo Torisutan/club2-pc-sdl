@@ -11,6 +11,7 @@
 #include "ph/polygon.h"
 #include "vector/geometry.h"
 #include "vector/mathutil.h"
+#include "vector/sumorder.h"
 
 
 // Of x * x + b * x + c = 0. Returns how many there are.
@@ -262,7 +263,7 @@ void aiRaceLine::FUN_004b5610()
 		PiFar.Lerp(2.0f, Ci, Pi);
 		NoFar.Lerp(2.0f, Co, No);
 		NiFar.Lerp(2.0f, Ci, Ni);
-		Left = Vector3(up.z, 0.0f, -up.x).DotProduct(pP) > 0.0f;
+		Left = Vector3(up.z, 0.0f, -up.x).Dot(pP) > 0.0f;
 		if (HasThird) {
 			Ti.Add(corner, vn);
 			Ti.Add(vt);
@@ -284,11 +285,11 @@ void GetTurnCenter(Vector3 &center, float radius, const Vector3 &next, const Vec
 	Vector3 lastWay;
 	lastWay.Subtract(last, corner);
 	Vector3 nextNormal(-nextWay.z, 0.0f, nextWay.x);
-	if (nextNormal.Dot(lastWay) < 0.0f)
+	if (Dot132(nextNormal, lastWay) < 0.0f)
 		nextNormal.Negate();
 	nextNormal.Normalize();
 	Vector3 lastNormal(-lastWay.z, 0.0f, lastWay.x);
-	if (lastNormal.Dot(nextWay) < 0.0f)
+	if (Dot132(lastNormal, nextWay) < 0.0f)
 		lastNormal.Negate();
 	lastNormal.Normalize();
 	Vector3 direction;
@@ -321,7 +322,7 @@ bool IdealTurn(Vector3 &center, float &radius, Vector3 &tangent, const Vector3 &
 		lastNormal.Negate();
 	Vector3 nextNormal(next.z - corner.z, 0.0f, corner.x - next.x);
 	nextNormal.Normalize();
-	if (nextNormal.DotProduct(across) > 0.0f)
+	if (nextNormal.Dot(across) > 0.0f)
 		nextNormal.Negate();
 	if (nextNormal.Dot(lastNormal) > 0.9f)
 		return false;
@@ -376,7 +377,7 @@ bool IsLeftOfLine(const Vector3 &start, const Vector3 &end, const Vector3 &point
 	Vector3 normal(-way.z, 0.0f, way.x);
 	Vector3 offset;
 	offset.Subtract(point, start);
-	return normal.Dot(offset) > 0.0f;
+	return Dot132(normal, offset) > 0.0f;
 }
 
 // The circle from the position that touches the line.
@@ -389,19 +390,19 @@ bool CurveToLine(Vector3 &center, float &radius, const Vector3 &start, const Vec
 	Vector3 offset;
 	offset.Subtract(position, start);
 	Vector3 normal(-way.z, 0.0f, way.x);
-	if (normal.Dot(offset) < 0.0f)
+	if (Dot132(normal, offset) < 0.0f)
 		normal.Negate();
-	if (normal.Dot(direction) >= -0.05f)
+	if (Dot132(normal, direction) >= -0.05f)
 		return false;
 	Vector3 side(-direction.z, 0.0f, direction.x);
 	bool left;
-	if (side.Dot(way) < 0.0f) {
+	if (Dot132(side, way) < 0.0f) {
 		side.Negate();
 		left = false;
 	} else {
 		left = true;
 	}
-	float distance = normal.Dot(offset);
+	float distance = Dot132(normal, offset);
 	if (distance == 0.0f) {
 		Errorf("CurveToLine - error");
 		position.Print("  car position", true);
@@ -439,7 +440,7 @@ bool CurveToSegment(Vector3 &center, float &radius, const Vector3 &start, const 
 				tangent.Negate();
 			Vector3 offset;
 			offset.Subtract(position, end);
-			if (!SameSign(target.Dot(tangent), target.Dot(offset))) {
+			if (!SameSign(Dot132(target, tangent), Dot132(target, offset))) {
 				radius = pointRadius;
 				center.Set(pointCenter);
 			}
@@ -450,7 +451,7 @@ bool CurveToSegment(Vector3 &center, float &radius, const Vector3 &start, const 
 				tangent.Negate();
 			Vector3 offset;
 			offset.Subtract(position, start);
-			if (SameSign(target.Dot(tangent), target.Dot(offset))) {
+			if (SameSign(Dot132(target, tangent), Dot132(target, offset))) {
 				radius = pointRadius;
 				center.Set(pointCenter);
 			}
@@ -468,7 +469,7 @@ void FollowCircle(Vector3 &newPosition, Vector3 &newDirection, Vector3 center, f
 	radius = fabsf(radius);
 	float angle = distance / radius;
 	Vector3 offset;
-	offset.x = (float)((Unrounded)cos(angle) - 1.0f) * radius;
+	offset.x = -OneMinusCos(angle) * radius;
 	offset.z = Mul(sin(angle), radius);
 	Vector3 toCenter;
 	toCenter.Subtract(center, position);
@@ -516,7 +517,7 @@ bool IsSameSide(const Vector3 &start, const Vector3 &end, const Vector3 &a, cons
 	toA.Subtract(a, start);
 	Vector3 toB;
 	toB.Subtract(b, start);
-	return SameSign(normal.Dot(toA), normal.Dot(toB));
+	return SameSign(Dot132(normal, toA), Dot132(normal, toB));
 }
 
 // 0x004B6E10
@@ -668,7 +669,7 @@ bool aiRaceLine::FUN_004b74e0()
 		toTarget.Subtract(target, Position);
 		toPoint.Normalize();
 		toTarget.Normalize();
-		if (acos(toPoint.Dot(toTarget)) <= 0.6f) {
+		if (Acos(toPoint.Dot(toTarget)) <= 0.6f) {
 			Goal.Position.Set(point);
 			Goal.Direction.Set(up);
 			Goal.Direction.Negate();
@@ -1195,8 +1196,8 @@ void aiRaceLine::OutOfCorridor200(float &radius, Vector3 &center, bool &inside, 
 	float side = (Left ? 1.0f : -1.0f) * (innerOut ? -1.0f : 1.0f);
 	if (!innerOut && !outerOut)
 		return;
-	float across = Direction.DotProduct(pP) * (outerOut ? 1.0f : -1.0f);
-	float along = -Direction.DotProduct(up);
+	float across = Direction.Dot(pP) * (outerOut ? 1.0f : -1.0f);
+	float along = -Direction.Dot(up);
 	float curve = GetReturnRadius(distance, across);
 	if (across > 0.17f) {
 		inside = false;

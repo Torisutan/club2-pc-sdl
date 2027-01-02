@@ -9,6 +9,7 @@
 #include "vehicle/sim.h"
 #include "data/timemgr.h"
 #include "vector/mathutil.h"
+#include "vector/sumorder.h"
 
 
 // 0x0056AF30
@@ -54,7 +55,7 @@ void vehDriver::Init(vehSim *carSim, const char *name)
 void vehDriver::Update()
 {
 	Vector3 velocity;
-	DriverMatrix.d.Dot(DriverPivot.d, *BodyMatrix);
+	TransformInOrder<231, 132, 132>(DriverMatrix.d, DriverPivot.d, *BodyMatrix);
 	InertialCS->GetLocalFilteredVelocity(DriverMatrix.d, velocity);
 	Acceleration.Subtract(velocity, Velocity);
 	Acceleration.Scale(datTimeManager::GetInvSeconds());
@@ -76,9 +77,9 @@ void vehDriver::Update()
 	DriverPivot.c.z = Pose.y * InvBoundZ + 1.0f;
 	DriverPivot.b.x = Pose.z * InvBoundY;
 	DriverPivot.c.x = Pose.z * InvBoundZ;
-	DriverMatrix.a.Dot3x3(DriverPivot.a, *BodyMatrix);
-	DriverMatrix.b.Dot3x3(DriverPivot.b, *BodyMatrix);
-	DriverMatrix.c.Dot3x3(DriverPivot.c, *BodyMatrix);
+	Transform3x3InOrder<231, 123, 123>(DriverMatrix.a, DriverPivot.a, *BodyMatrix);
+	Transform3x3InOrder<231, 132, 132>(DriverMatrix.b, DriverPivot.b, *BodyMatrix);
+	Transform3x3InOrder<231, 123, 123>(DriverMatrix.c, DriverPivot.c, *BodyMatrix);
 }
 
 // 0x0056B470

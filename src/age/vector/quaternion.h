@@ -25,19 +25,19 @@ public:
 	float InvMag() const { float mag2 = Mag2(); return mag2 != 0.0f ? 1.0f / sqrtf(mag2) : 0.0f; }
 
 	void Negate() { x = -x; y = -y; z = -z; w = -w; }
-	float Dot(const Quaternion &q) const { return x * q.x + y * q.y + z * q.z + w * q.w; }
+	float Dot(const Quaternion &q) const { return z * q.z + y * q.y + x * q.x + w * q.w; }
 	float Angle(const Quaternion &q) const	// not inlined at 0x00468720
 	{
 		float cosine = Dot(q);
 		if (cosine <= -1.0f || cosine >= 1.0f)
 			return 0.0f;
-		return 2.0f * (float)acos(fabsf(cosine));
+		return 2.0f * (float)Acos(fabsf(cosine));
 	}
 	float GetAngle() const	// our name, not inlined at 0x0059A5D0
 	{
 		if (w > -1.0f) {
 			if (w < 1.0f)
-				return 2.0f * (float)acos(w);
+				return 2.0f * (float)Acos(w);
 			return 0.0f;
 		}
 		return PI;

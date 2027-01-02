@@ -133,7 +133,7 @@ void hudDamage::Draw()
 	for (int i = 0; i < hudDamageShared::NumPieces; i++) {
 		Vector4 color;
 		color = shared->Colors[i];
-		DrawPiece(angle, Vector4(color.x, color.y, color.z, alpha), i / (float)hudDamageShared::NumPieces < damage, center, position);
+		DrawPiece(angle, Vector4(color.x, color.y, color.z, alpha), i * (1.0f / hudDamageShared::NumPieces) < damage, center, position);
 		angle += shared->PieceAngle;
 	}
 	gfxPipeline::SetViewport(viewport);

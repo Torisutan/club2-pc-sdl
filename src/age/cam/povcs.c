@@ -3,6 +3,7 @@
 #include "ph/intersection.h"
 #include "ph/level.h"
 #include "vehicle/sim.h"
+#include "vector/sumorder.h"
 
 
 // 0x0057B870
@@ -88,7 +89,7 @@ void camPovCS::UpdatePOV()
 		Goal.Rotate(Goal.b, angle);
 
 	if (Target)
-		LookAtPosition.Dot(TrackTo, *Target);
+		TransformInOrder<231, 123, 123>(LookAtPosition, TrackTo, *Target);
 	ApproachIt();
 
 	phIntersection intersection;

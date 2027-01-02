@@ -298,7 +298,7 @@ void mcPedMover::TurnAround()
 	InitCurve();
 	Offset = -Offset;
 	Evaluate(Part, Position, Direction);
-	InvSpeed = Direction.InvMag();
+	InvSpeed = Direction.InvLength();
 	Direction.Scale(InvSpeed);
 	Side.Set(Direction.z, 0.0f, -Direction.x);
 	Side.Scale(Offset);
@@ -362,7 +362,7 @@ bool mcPedMover::Start(unsigned short rail, float part)
 	InitCurve();
 	Part = part;
 	Evaluate(part, Position, Direction);
-	InvSpeed = Direction.InvMag();
+	InvSpeed = Direction.InvLength();
 	Direction.Scale(InvSpeed);
 	Side.Set(Direction.z, 0.0f, -Direction.x);
 	Side.Scale(Offset);
@@ -608,7 +608,7 @@ void mcPedMover::SkipStart()
 	Part = 1.0f;
 	Evaluate(1.0f, Position, Direction);
 	FindGround(Position);
-	InvSpeed = Direction.InvMag();
+	InvSpeed = Direction.InvLength();
 	Direction.Normalize();
 	float offset = Clamp(Offset, -1.0f, 1.0f);
 	Side.Set(Direction.z, 0.0f, -Direction.x);

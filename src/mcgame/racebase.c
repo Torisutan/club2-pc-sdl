@@ -818,7 +818,7 @@ mcSoundFxArea *mcRaceBase::GetSoundArea(int index)
 // 0x00484E40
 static bool IsSameTime(float a, float b)
 {
-	if ((int)(a / 60.0f) == (int)(b / 60.0f) && (int)a % 60 == (int)b % 60 && (int)(a * 100.0f) % 100 == (int)(b * 100.0f) % 100)
+	if ((int)(a * (1.0f / 60.0f)) == (int)(b * (1.0f / 60.0f)) && (int)a % 60 == (int)b % 60 && (int)(a * 100.0f) % 100 == (int)(b * 100.0f) % 100)
 		return true;
 	return false;
 }
@@ -1306,7 +1306,7 @@ void mcRaceBase::UnknownA4(bool accept)
 				float time = Racers[Order[i]]->Time;
 				if (time > 1.0f) {
 					USES_UNICODE;
-					minutes = (int)(time / 60.0f);
+					minutes = (int)(time * (1.0f / 60.0f));
 					seconds = (int)time % 60;
 					hundredths = (int)(time * 100.0f) % 100;
 					if (minutes > 99) {
@@ -1357,7 +1357,7 @@ void mcRaceBase::UnknownA4(bool accept)
 					if (time == 10000.0f)
 						formatf(ResultText[i], sizeof(ResultText[i]), "N/A");
 					else {
-						minutes = (int)(time / 60.0f);
+						minutes = (int)(time * (1.0f / 60.0f));
 						seconds = (int)time % 60;
 						hundredths = (int)(time * 100.0f) % 100;
 						if (minutes > 99) {

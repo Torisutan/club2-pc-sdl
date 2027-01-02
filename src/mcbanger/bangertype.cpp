@@ -19,6 +19,7 @@
 #include "mcgame/mcdata.h"
 #include "mclevel/level.h"
 #include "vector/matrix34.h"
+#include "vector/sumorder.h"
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
@@ -264,13 +265,13 @@ void mcBangerType::Load(datBaseTokenizer &tokenizer)
 						model->GetVertex(corner, 1);
 						side2.Subtract(center, corner);
 						normal.Cross(side1, side2);
-						normal.Normalize();
+						normal.Scale(normal.InvMag());
 						if (normal.Dot(Vector3(0.0f, 0.0f, -1.0f)) < 0.0f)
 							normal.Scale(-1.0f);
 						target.Add(center, normal);
 						matrix.LookAt(center, target);
 						inverse.Inverse(matrix);
-						inverse.Transform(corner);
+						TransformInOrder<231, 123, 123>(corner, corner, inverse);
 						Glass = NEW mcBangerGlass;
 						Glass->Width = fabsf(corner.x * 2.0f);
 						Glass->Height = fabsf(corner.y * 2.0f);

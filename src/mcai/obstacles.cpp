@@ -7,6 +7,7 @@
 #include "mcai/distance.h"
 #include "mcgame/car.h"
 #include "vector/geometry.h"
+#include "vector/sumorder.h"
 #include <string.h>
 
 
@@ -35,7 +36,7 @@ static Vector3 NearRight[MaxInWay];                      // 0x00699298
 // 0x004BF9B0
 static bool SafeNormalize(Vector3 &v)
 {
-	float mag2 = v.Mag2();
+	float mag2 = v.Length2();
 	if (mag2 < 0.001f)
 		return false;
 	v.Scale(mag2 != 0.0f ? 1.0f / sqrtf(mag2) : 0.0f);
@@ -65,7 +66,7 @@ static bool IsBesideLeft(const Vector3 &position, const Vector3 &corner, const V
 	Vector3 toPoint = point;
 	toPoint.Subtract(position);
 	toPoint.Normalize();
-	return toPoint.CrossY(corner - position) < 0.1f || toPoint.DotProduct(corner - position) < 0.0f;
+	return toPoint.CrossY(corner - position) < 0.1f || Dot132(toPoint, corner - position) < 0.0f;
 }
 
 // 0x004BFCC0
@@ -76,7 +77,7 @@ static bool IsBesideRight(const Vector3 &position, const Vector3 &corner, const 
 	Vector3 toPoint = point;
 	toPoint.Subtract(position);
 	toPoint.Normalize();
-	return toPoint.CrossY(corner - position) > -0.1f || toPoint.DotProduct(corner - position) < 0.0f;
+	return toPoint.CrossY(corner - position) > -0.1f || Dot132(toPoint, corner - position) < 0.0f;
 }
 
 // 0x004BFDA0
@@ -126,10 +127,10 @@ bool aiOpponent::SplitTruck(aiObstacle *obstacle, const Vector3 &direction, floa
 
 	Vector3 trailerCenter;
 	Vector3 truckCenter(0.0f, 0.0f, -2.3f);
-	vehicle->Matrix.Transform(truckCenter);
+	TransformInOrder<231, 123, 123>(truckCenter, truckCenter, vehicle->Matrix);
 	trailerCenter.Average(vehicle->Type->WheelPositions[9], vehicle->Type->WheelPositions[8]);
 	trailerCenter.z += 0.1f;
-	vehicle->Trailer->Inst.Matrix.Transform(trailerCenter);
+	TransformInOrder<231, 123, 123>(trailerCenter, trailerCenter, vehicle->Trailer->Inst.Matrix);
 
 	Vector2 size;
 	obstacle->GetSize(size);
@@ -155,7 +156,7 @@ aiObstacle *aiOpponent::FindObstacle(const Vector3 &from, const Vector3 &to, flo
 {
 	Vector3 direction = to;
 	direction.Subtract(from);
-	float distance = sqrtf(direction.x * direction.x + direction.z * direction.z + direction.y * direction.y);
+	float distance = sqrtf(direction.z * direction.z + direction.y * direction.y + direction.x * direction.x);
 	if (distance < 1e-6f)
 		return 0;
 	direction.InvScale(distance);
@@ -188,7 +189,7 @@ void aiOpponent::FindWay(const Vector3 &position, const Vector3 &direction, int 
 		for (int i = obstacle + 1; i < InWay.Count; i++) {
 			Vector3 toObstacle;
 			toObstacle.Subtract(InWay.Obstacles[i]->GetObstacleMatrix().d, position);
-			if (toObstacle.x * toCorner.x + toObstacle.y * toCorner.y + toObstacle.z * toCorner.z > 0.0f) {
+			if (toObstacle.x * toCorner.x + toObstacle.z * toCorner.z + toObstacle.y * toCorner.y > 0.0f) {
 				if (left) {
 					if (!(Ways[obstacle][i] & WAY_FROM_LEFT)) {
 						if (!FindObstacle(farCorner, NearLeft[i], HalfWidth + ObstructionMargin, -1))

@@ -131,7 +131,7 @@ bool aiStatePatrol::GetGoal(Vector3 &position, Vector3 &direction, float &speed)
 		float part = RAILNETWORK->FindPart(Rail, stop);
 		RAILNETWORK->GetPosition(RAILNETWORK->GetRail(Rail), part, position);
 		RAILNETWORK->GetDirection(RAILNETWORK->GetRail(Rail), part, direction);
-		direction.Normalize();
+		direction.Scale(direction.InvMag());
 		aiObstacle *obstacle = opponent;
 		const Vector3 &backward = obstacle->GetObstacleMatrix().c;
 		const Vector3 &closestBackward = closest->GetObstacleMatrix().c;
@@ -139,7 +139,7 @@ bool aiStatePatrol::GetGoal(Vector3 &position, Vector3 &direction, float &speed)
 			speed = 0.0f;
 			return true;
 		}
-		speed = closest->GetVelocity().Mag();
+		speed = closest->GetVelocity().Length();
 	}
 	return true;
 }

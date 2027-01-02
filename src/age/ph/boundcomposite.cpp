@@ -7,6 +7,7 @@
 #include "ph/materialmgr.h"
 #include "ph/mathinertia.h"
 #include "vector/mathutil.h"
+#include "vector/sumorder.h"
 #include <float.h>
 #include <string.h>
 
@@ -74,19 +75,19 @@ void phBoundComposite::FUN_005a5e40()
 				+ ::Min(m.c.x * min.z, m.c.x * max.z) + m.d.x);
 			Min.y = ::Min(Min.y, ::Min(m.a.y * min.x, m.a.y * max.x) + ::Min(m.b.y * min.y, m.b.y * max.y)
 				+ ::Min(m.c.y * min.z, m.c.y * max.z) + m.d.y);
-			Min.z = ::Min(Min.z, ::Min(m.a.z * min.x, m.a.z * max.x) + ::Min(m.b.z * min.y, m.b.z * max.y)
-				+ ::Min(m.c.z * min.z, m.c.z * max.z) + m.d.z);
-			Max.x = ::Max(Max.x, ::Max(m.a.x * min.x, m.a.x * max.x) + ::Max(m.b.x * min.y, m.b.x * max.y)
-				+ ::Max(m.c.x * min.z, m.c.x * max.z) + m.d.x);
-			Max.y = ::Max(Max.y, ::Max(m.a.y * min.x, m.a.y * max.x) + ::Max(m.b.y * min.y, m.b.y * max.y)
-				+ ::Max(m.c.y * min.z, m.c.y * max.z) + m.d.y);
-			Max.z = ::Max(Max.z, ::Max(m.a.z * min.x, m.a.z * max.x) + ::Max(m.b.z * min.y, m.b.z * max.y)
-				+ ::Max(m.c.z * min.z, m.c.z * max.z) + m.d.z);
+			Min.z = ::Min(Min.z, ::Min(m.c.z * min.z, m.c.z * max.z) + ::Min(m.b.z * min.y, m.b.z * max.y)
+				+ ::Min(m.a.z * min.x, m.a.z * max.x) + m.d.z);
+			Max.x = ::Max(Max.x, ::Max(m.c.x * min.z, m.c.x * max.z) + ::Max(m.b.x * min.y, m.b.x * max.y)
+				+ ::Max(m.a.x * min.x, m.a.x * max.x) + m.d.x);
+			Max.y = ::Max(Max.y, ::Max(m.c.y * min.z, m.c.y * max.z) + ::Max(m.b.y * min.y, m.b.y * max.y)
+				+ ::Max(m.a.y * min.x, m.a.y * max.x) + m.d.y);
+			Max.z = ::Max(Max.z, ::Max(m.c.z * min.z, m.c.z * max.z) + ::Max(m.b.z * min.y, m.b.z * max.y)
+				+ ::Max(m.a.z * min.x, m.a.z * max.x) + m.d.z);
 		}
 	}
 	Offset.Average(Min, Max);
 	IsOffset = Offset.IsNonZero();
-	Unknown3C = sqrtf(::Max(Max.Mag2(), Min.Mag2()));
+	Unknown3C = sqrtf(::Max(Max.Length2(), Min.Length2()));
 	UpdateTolerance();
 }
 
@@ -98,7 +99,7 @@ float phBoundComposite::ComputeRadius(const Matrix34 *matrices) const
 		if (Bounds[i]) {
 			Vector3 offset;
 			offset.Set(Bounds[i]->GetWorldOffset(matrices[i]));
-			radius = ::Max(radius, offset.Length() + Bounds[i]->Radius);
+			radius = ::Max(radius, offset.Mag() + Bounds[i]->Radius);
 		}
 	}
 	return radius;
@@ -143,7 +144,7 @@ void phBoundComposite::CalculateOffset()
 		if (Bounds[i]) {
 			Vector3 offset;
 			if (Bounds[i]->IsOffset)
-				FirstMatrices[i].Transform(Bounds[i]->Offset, offset);
+				TransformInOrder<231, 123, 123>(offset, Bounds[i]->Offset, FirstMatrices[i]);
 			else
 				offset.Set(FirstMatrices[i].d);
 			sum.Add(offset);
@@ -186,7 +187,7 @@ bool phBoundComposite::TestPoint(const Vector3 &point, phIntersection *intersect
 		}
 	}
 	if (best >= 0) {
-		normal.Dot3x3(Matrices[best]);
+		Transform3x3InOrder<231, 231, 231>(normal, normal, Matrices[best]);
 		intersection->Set(point, normal, 0.0f, depth, index, false, part);
 		return true;
 	}
@@ -255,8 +256,8 @@ bool phBoundComposite::TestSphere(const Vector3 &center, float radius, Vector3 &
 		}
 	}
 	if (isHit) {
-		Matrices[best].Transform(bestPosition, position);
-		Matrices[best].Transform3x3(bestNormal, normal);
+		TransformInOrder<231, 132, 132>(position, bestPosition, Matrices[best]);
+		Transform3x3InOrder<231, 231, 231>(normal, bestNormal, Matrices[best]);
 		ActiveBound = best;
 	}
 	return isHit;
@@ -339,8 +340,8 @@ bool phBoundComposite::TestHotdog(const Vector3 &center, const Vector3 &axis, fl
 		}
 	}
 	if (isHit) {
-		Matrices[best].Transform(bestPosition, position);
-		Matrices[best].Transform3x3(bestNormal, normal);
+		TransformInOrder<231, 132, 132>(position, bestPosition, Matrices[best]);
+		Transform3x3InOrder<231, 231, 231>(normal, bestNormal, Matrices[best]);
 		ActiveBound = best;
 	}
 	return isHit;

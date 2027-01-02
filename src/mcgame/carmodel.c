@@ -63,6 +63,7 @@
 #include "vehicle/driver.h"
 #include "vehicle/engine.h"
 #include "vehicle/suspension.h"
+#include "vector/sumorder.h"
 
 
 enum { ICON_OPPONENT, ICON_FLAG, ICON_BOMB, NumIcons };
@@ -180,7 +181,7 @@ void mcCarModel::UpdateMissile()
 {
 	Vector3 velocity(MissileVelocity);
 	Vector3 move = MissileVelocity * datTimeManager::GetSeconds();
-	float distance = MissileVelocity.Mag() * datTimeManager::GetSeconds();
+	float distance = MissileVelocity.Length() * datTimeManager::GetSeconds();
 	float steps = GetSteps(distance, MissileFire->Rule->Keys[0].Radius.x);
 	float fireLife = MissileFire->Rule->Life;
 	float smokeLife = MissileSmoke->Rule->Life;
@@ -354,8 +355,8 @@ void mcCarModel::FUN_004c5030(int color, int icon, const wchar_t *name, bool fla
 				Vector3 a, b;
 				a = shadow->Vertices[shadow->Edges[i].Vertices[0]];
 				b = shadow->Vertices[shadow->Edges[i].Vertices[1]];
-				a.Dot(shadow->Matrix);
-				b.Dot(shadow->Matrix);
+				TransformInOrder<231, 132, 132>(a, a, shadow->Matrix);
+				TransformInOrder<231, 132, 132>(b, b, shadow->Matrix);
 				Vector3 end;
 				end.Lerp(LocalRandom.frand(), a, b);
 				vglColor(startColor);
@@ -375,8 +376,8 @@ void mcCarModel::FUN_004c5030(int color, int icon, const wchar_t *name, bool fla
 				a = shadow->Vertices[shadow->Edges[i].Vertices[0]];
 				b = shadow->Vertices[shadow->Edges[i].Vertices[1]];
 				float alpha = LocalRandom.frand() * 0.25f + 0.25f;
-				a.Dot(shadow->Matrix);
-				b.Dot(shadow->Matrix);
+				TransformInOrder<231, 132, 132>(a, a, shadow->Matrix);
+				TransformInOrder<231, 132, 132>(b, b, shadow->Matrix);
 				vglTexCoord2f(s, 0.0f);
 				vglColor4f(startColor.x, startColor.y, startColor.z, alpha);
 				vgl_VERTEX_VCT1(start.d.x, start.d.y + Icon.m_iconStartHeight, start.d.z);
@@ -707,7 +708,7 @@ void mcCarModel::UpdateExplosion()
 	Vector3 fireVelocity(ExplosionFire->Rule->Velocity);
 	Vector3 smokeVelocity(ExplosionSmoke->Rule->Velocity);
 	Vector3 position(0.0f, 0.0f, -1.0f);
-	Matrix->Transform(position);
+	TransformInOrder<231, 123, 123>(position, position, *Matrix);
 	Vector3 velocity;
 	carSim->Collider->InertialCS->GetLocalVelocity(position, velocity, 0);
 	ExplosionFire->Rule->Velocity = fireVelocity + velocity * 0.75f;
@@ -1050,7 +1051,7 @@ void mcCarModel::FireGuns(bool back)
 	velocity.Dot3x3(rotation);
 	Vector3 end = position + velocity;
 	Vector3 direction(velocity);
-	direction.Normalize();
+	direction.Scale(direction.InvLength());
 	phSegment way;
 	way.Set(position, end);
 	float life = 3.0f;
@@ -1228,7 +1229,7 @@ void mcCarModel::Draw(int pass)
 	}
 	Vector3 camera;
 	camera = (const Vector3 &)gfxRenderState::GetCamera().d;
-	float distance2 = Matrix->d.Dist2(camera);
+	float distance2 = (Matrix->d - camera).Length2();
 	if (!IsInView() && pass != 0x100)
 		return;
 	if (distance2 > 500.0f * 500.0f)
@@ -1574,7 +1575,7 @@ void mcCarModel::Draw(int pass)
 							upper.d.Add(GetType()->Airbrakes[i][j].d);
 							pivot = GetType()->Pistons[i][j][1][k];
 							matrix.c = lower.d - upper.d;
-							matrix.c.Normalize();
+							matrix.c.Scale(matrix.c.InvMag());
 							matrix.b = lower.b;
 							matrix.d = lower.d;
 							matrix.a.Cross(matrix.b, matrix.c);
@@ -1583,7 +1584,7 @@ void mcCarModel::Draw(int pass)
 							GetType()->PistonModels[1]->Draw(matrix);
 							pivot = upper;
 							matrix.c = upper.d - lower.d;
-							matrix.c.Normalize();
+							matrix.c.Scale(matrix.c.InvMag());
 							matrix.b = pivot.b;
 							matrix.d = pivot.d;
 							matrix.a.Cross(matrix.b, matrix.c);

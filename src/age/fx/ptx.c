@@ -10,6 +10,7 @@
 #include "gfx/vgl.h"
 #include "gfx/viewport.h"
 #include "vector/matrix34.h"
+#include "vector/sumorder.h"
 
 
 const fxMeshCardVertex fxMeshCard::Quad[MaxVertices] = {
@@ -83,7 +84,7 @@ void fxParticles::Blast(int count, asBirthRule *rule)
 		spark.Color[1] = spark.Color[1] * Intensity;
 		spark.Color[2] = spark.Color[2] * Intensity;
 		if (Matrix)
-			Matrix->Transform(Positions[SparkCount].Position);
+			TransformInOrder<231, 123, 123>(Positions[SparkCount].Position, Positions[SparkCount].Position, *Matrix);
 		SparkCount++;
 	}
 }

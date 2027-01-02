@@ -191,8 +191,8 @@ void mcInstCityModel::SetMatrix(const Matrix34 &matrix)
 {
 	Matrix.Set(matrix);
 	float x = matrix.a.Mag();
-	float y = matrix.b.Mag();
-	float z = matrix.c.Mag();
+	float y = matrix.b.Length();
+	float z = matrix.c.Length();
 	float scale = x > y ? x : y;
 	scale = scale > z ? scale : z;
 	Radius = Type->GetRadius() * scale;

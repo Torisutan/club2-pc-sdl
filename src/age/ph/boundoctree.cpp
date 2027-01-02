@@ -9,6 +9,7 @@
 #include "ph/phmath.h"
 #include "ph/polytree.h"
 #include "vector/vector4.h"
+#include "vector/sumorder.h"
 #include <malloc.h>
 
 
@@ -44,7 +45,7 @@ bool phBoundOctree::TestImpactHotdog(phImpact *impact)
 	offset.Subtract(matrixB.d, matrixA.d);
 	if (boundB->IsOffset) {
 		Vector3 worldOffset;
-		matrixB.Transform3x3(boundB->Offset, worldOffset);
+		Transform3x3InOrder<231, 123, 123>(worldOffset, boundB->Offset, matrixB);
 		offset.Add(worldOffset);
 	}
 	Vector3 center;
@@ -108,7 +109,7 @@ void phBoundOctree::TestSmallBound(const phBoundPolygonal *bound, const Matrix34
 	for (i = numCorners - 1; i >= 0; i--) {
 		cornerHits[i].Polygon = 0xffff;
 		cornerHits[i].Distance = 2.0f;
-		lastMatrix.Transform(bound->Vertices[i], cornerHits[i].Start);
+		TransformInOrder<123, 231, 231>(cornerHits[i].Start, bound->Vertices[i], lastMatrix);
 	}
 
 	int j;
@@ -123,7 +124,7 @@ void phBoundOctree::TestSmallBound(const phBoundPolygonal *bound, const Matrix34
 		do {
 			Vector3 offset;
 			offset.Subtract((const Vector3 &)points[i], (const Vector3 &)corner);
-			dots[i] = offset.Dot((const Vector3 &)normal);
+			dots[i] = Dot132(offset, (const Vector3 &)normal);
 			i--;
 		} while (i >= 0);
 		for (i = numCorners - 1; i >= 0; i--) {
@@ -131,13 +132,13 @@ void phBoundOctree::TestSmallBound(const phBoundPolygonal *bound, const Matrix34
 				phCornerHit &hit = cornerHits[i];
 				Vector3 offset;
 				offset.Subtract(hit.Start, (const Vector3 &)corner);
-				float dot = offset.Dot((const Vector3 &)normal);
+				float dot = Dot132(offset, (const Vector3 &)normal);
 				if (!(dot > 0.0f)) {
 					if (dot <= margin * -1.5f)
 						continue;
 					BackupDispByPenetration(hit.Start, (const Vector3 &)points[i], margin);
 					offset.Subtract(hit.Start, (const Vector3 &)corner);
-					dot = offset.Dot((const Vector3 &)normal);
+					dot = Dot132(offset, (const Vector3 &)normal);
 				}
 				if (dot > 0.0f) {
 					float t = dot / (dot - dots[i]);
@@ -339,7 +340,7 @@ void phBoundOctree::FindParts(const Matrix34 &matrix, const Matrix34 &lastMatrix
 	movement.Subtract(lastMatrix.d);
 	float length2 = movement.Mag2();
 	if (length2 > 1e-6f) {
-		if (fabsf(movement.Dot(matrix.a)) > box.d.x || fabsf(movement.Dot(matrix.b)) > box.d.y || fabsf(movement.Dot(matrix.c)) > box.d.z)
+		if (fabsf(movement.DotProduct(matrix.a)) > box.d.x || fabsf(movement.Dot(matrix.b)) > box.d.y || fabsf(movement.Dot(matrix.c)) > box.d.z)
 			useBox = false;
 		radius += sqrtf(length2);
 	}
@@ -386,7 +387,7 @@ bool phBoundOctree::TestImpactSphere(phImpact *impact)
 	offset.Subtract(matrixB.d, matrixA.d);
 	if (boundB->IsOffset) {
 		Vector3 worldOffset;
-		matrixB.Transform3x3(boundB->Offset, worldOffset);
+		Transform3x3InOrder<231, 123, 123>(worldOffset, boundB->Offset, matrixB);
 		offset.Add(worldOffset);
 	}
 	Vector3 center;

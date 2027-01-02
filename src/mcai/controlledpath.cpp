@@ -105,7 +105,7 @@ void mcControlledPath::GoToNearest(const Vector3 &position)
 		float x = position.x - Ambient->Positions[i].x;
 		float y = position.y - Ambient->Positions[i].y;
 		float z = position.z - Ambient->Positions[i].z;
-		float dist2 = x * x + y * y + z * z;
+		float dist2 = z * z + y * y + x * x;
 		if (dist2 < nearestDist2) {
 			nearestDist2 = dist2;
 			nearest = i;

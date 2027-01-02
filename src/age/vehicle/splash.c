@@ -4,6 +4,7 @@
 #include "data/parser.h"
 #include "data/random.h"
 #include "vector/mathutil.h"
+#include "vector/sumorder.h"
 
 
 // 0x0056BC30
@@ -47,11 +48,11 @@ void vehSplash::Init(vehSim *carSim, const Vector3 &min, const Vector3 &max)
 				float y = RandomOffset();
 				float z = RandomOffset();
 				point.Set(x, y, z);
-				point.Normalize();
+				point.Scale(point.InvMag());
 				point.Scale(1.5f);
-				point.x = Lerp(i / 3.0f, min.x, max.x);
-				point.y = Lerp(j / 3.0f, min.y, max.y);
-				point.z = Lerp(k / 3.0f, min.z, max.z);
+				point.x = (max.x - min.x) * i * (1.0f / 3.0f) + min.x;
+				point.y = (max.y - min.y) * j * (1.0f / 3.0f) + min.y;
+				point.z = (max.z - min.z) * k * (1.0f / 3.0f) + min.z;
 			}
 		}
 	}
@@ -79,13 +80,13 @@ void vehSplash::Update()
 	Vector3 buoyancy(0.0f, inertialCS->GetMass() * Buoyancy, 0.0f);
 	Vector3 center;
 	center.Set(CarSim->CenterOfMass);
-	center.Dot(CarSim->GetInst()->Matrix);
+	TransformInOrder<231, 132, 132>(center, center, CarSim->GetInst()->Matrix);
 	for (int i = 0; i < 4; i++) {
 		for (int j = 0; j < 4; j++) {
 			for (int k = 0; k < 4; k++) {
 				Vector3 position;
 				position.Set(Points[i][j][k]);
-				position.Dot(CarSim->GetInst()->Matrix);
+				TransformInOrder<231, 132, 132>(position, position, CarSim->GetInst()->Matrix);
 				if (position.y > WaterLevel)
 					continue;
 				Vector3 velocity;

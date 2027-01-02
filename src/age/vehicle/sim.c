@@ -71,7 +71,7 @@ void vehSim::Reset()
 // 0x00574FD0
 void vehSim::Update()
 {
-	Speed = GetICS()->Velocity.Mag();
+	Speed = GetICS()->Velocity.Length();
 }
 
 // 0x00575010

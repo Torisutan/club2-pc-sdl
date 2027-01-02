@@ -14,7 +14,8 @@ Findings and next steps go into **State** at the end.
    The reference is the unpacked Steam build (MD5 `3b1816ce5e468abc138dcfbd88a32fae`). A draft that behaves differently is an error of the
    decompilation: repaired here, with a row in `docs/DECOMP_ERRORS.md`.
 3. **Arithmetic is bit-identical to retail.** The builds use SSE2 and round where the retail code rounds. A float difference against the
-   reference is a bug, not an accepted deviation. If Phase 0 shows that this costs far more than expected, the user decides again.
+   reference is a bug, not an accepted deviation. This holds for the builds of MSVC, clang and gcc. The VC7 build no longer has to give retail's lines
+   (the user's decision, after `f40f50b`, the last commit at which it does).
 4. **A proper OpenGL renderer, early.** Written directly in `age/gfx` in place of the Direct3D 9 calls: OpenGL 3.3 core, own GLSL programs,
    vertex and index buffers on the card, state kept by the engine's `gfxRenderState`. No SDL_GPU, no emulation of Direct3D, no driver interface,
    function table or switch between backends. It comes directly after the modern build, before the rest of the platform work.
@@ -89,8 +90,10 @@ Carried over from the Rayman ports:
 - [x] arithmetic of `src/age/vector` in the order of the original compiler
 - [x] results of the C library (sine, power, ..) in physics, cars, traffic and camera rounded where retail rounds them; the shared products of vectors and matrices in the order that
       retail uses most
-- [ ] the single products whose order in retail is another one, physics first (decision 3)
+- [x] the single products whose order in retail is another one, physics first (decision 3)
+- [ ] numbers below 1.2e-38, which the x87 rounds later than SSE2 (State): reproduced or accepted, the user decides (decision 3)
 - [ ] results of the C library in HUD, menus, drawing, editors and sound rounded where retail rounds them
+- [ ] gcc (x86, MinGW) builds the game and gives the same lines as MSVC and clang
 - [ ] a sweep that loads and runs all three cities at every time of day and weather, once under AddressSanitizer too
 - [ ] proof: scenarios and sweep equal retail in every field, with both compilers
 
@@ -142,24 +145,26 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** Phase 1, the single products in another order.
+- **Next:** Phase 1, results of the C library outside the physics; then gcc.
+- **Modern builds against retail** (MSVC and clang alike, every field of every frame): menu, cruise, battle and checkpoint equal. Motorcycle differs in 11
+  frames from 921 on and police in 38 from 1536 on, each in one body that comes to rest, only in numbers below 1.2e-38 or in the sign of a zero; after that
+  they are equal to the end. The registers of the x87 have a wider exponent, so retail rounds such numbers later. SSE2 cannot do that without extra code.
 - **Arithmetic:** the retail code runs the x87 in single precision, so each operation rounds as in SSE2. What differs: the order in which the original
-  compiler adds and multiplies, quotients it turns into products, and results of the C library that it uses before they are rounded (`Unrounded` in
-  `mathutil.h`). That compiler does not follow the source in the order of a sum; most often it comes out as z, y, x, so the shared products are written that
-  way. `build/seq.py` (not in git) reads the order of every dot product from the code of the original compiler and of clang, without running either: about 600
-  places are left. `build/fpdiff.py` runs each function on the same random memory in both builds.
-- **First differences of the modern builds** (MSVC and clang alike): menu none, cruise frame 85 (camera), battle 34, checkpoint 23, motorcycle 22, police 0.
-- **VC7 and the single products:** an edit near a sum can make that compiler choose another order elsewhere in the function: 174 such edits at once changed
-  the order in 21 functions. The VC7 build still has to give retail's lines; such places need another form of the source, or the user's word.
+  compiler adds and multiplies (the steps of a loop it unrolled can each have their own), quotients by a constant, which it turns into products with the rounded
+  reciprocal, results of the C library that it uses before they are rounded (`Unrounded`, `OneMinusCos` in `mathutil.h`), asin, acos and exp of its library
+  (`Asin`, `Acos`, `Exp`), and what runs before the device exists, in double precision. In the order of a sum it does not follow the source; most often it
+  comes out as z, y, x, so the shared products are written that way. Where retail calls a product instead of inlining it, the order is that of the one copy
+  in the program: `Transform` 231, 123, 123; `Dot` with a matrix 231, 132, 132; `Mag` and `Mag2` 123.
+- **Finding a difference:** compare with retail's lines, then mix objects of the VC7 and the clang build until one file is left, then look at the raw
+  numbers of both. Those tools are private scripts in `build/`, as are the lists of orders read from the code of both compilers.
 - **AddressSanitizer:** preset `asan`. Beside `mc2.exe` it needs `clang_rt.asan_dynamic-i386.dll` and a copy of `binkw32.dll` with another base (retail's lies in
   its shadow memory). `ASAN_OPTIONS=continue_on_error=1` and `COE_LOG_FILE=asan.txt` put the findings into the folder of the run. What is left is open in
   `docs/BUGS.md`. Its heap places objects elsewhere, so its drives need not equal the other builds.
 - **Fixed addresses:** the modern builds link without ASLR, as retail. With it a third of the police runs differed, without it none of 24.
 - **Modern builds:** `cmake --preset msvc` or `clang`, then `cmake --build --preset` the same, with the x86 tools of Visual Studio. `tools/vc7.py` has to run
   first: it makes the import libraries and the data taken from retail. Both play all six scenarios to the end and give the same lines as each other in
-  every frame. Against retail the menu is equal; the drives part at frame 0 (police), 22, 23, 34 and 41, before the work on `src/age/vector` at 0, 0, 0,
-  20 and 21.
-- **Reference:** the VC7 build gives retail's lines in all six scenarios, every frame: `tools/regress.py build/vc7/mc2.exe --against=build/reference`.
+  every frame.
+- **Reference:** retail's own lines in `build/reference`. The VC7 build of `f40f50b` gives them in all six scenarios, every frame; later ones need not.
   Retail's lines: `tools/regress.py build/retail/mc2.exe --save=build/reference`. If a draft is at fault, `tools/swap.py` names it: our version of a function
   in the retail program. `src/age/vector/sumorder.h` holds the products whose sums need retail's order. 16 drafts still add in another order where
   no scenario shows it (`docs/DECOMP_ERRORS.md`); the sweep of Phase 1 may.

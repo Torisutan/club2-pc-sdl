@@ -164,7 +164,7 @@ int FUN_0060db90(const Vector3 &center, float radius, const Vector3 *vertices, i
 			polygonPosition.Zero();
 		polygonPosition.Add(vertices[i]);
 		normal.Subtract(center, polygonPosition);
-		float mag2 = normal.Mag2();
+		float mag2 = normal.Length2();
 		if (mag2 > 1e-6f)
 			normal.Scale(1.0f / sqrtf(mag2));
 		else
@@ -191,7 +191,7 @@ int FUN_0060db90(const Vector3 &center, float radius, const Vector3 *vertices, i
 	}
 	polygonPosition = vertices[j];
 	normal.Subtract(center, polygonPosition);
-	float mag2 = normal.Mag2();
+	float mag2 = normal.Length2();
 	if (radius * radius < mag2)
 		return 3;
 	*index = j;
@@ -231,7 +231,7 @@ int FindClosestPointSegToOrigin(const Vector3 &start, const Vector3 &dir, Vector
 		return 1;
 	}
 
-	float rest = dir.Mag2() - num;
+	float rest = dir.Length2() - num;
 	if (rest <= 0.0f) {
 		closest->Add(start, dir);
 		return 2;
@@ -272,7 +272,7 @@ float FindTValueSegToOrigin(const Vector3 &start, const Vector3 &dir)
 	if (num <= 0.0f)
 		return 0.0f;
 
-	float mag2 = dir.Mag2();
+	float mag2 = dir.Length2();
 	if (mag2 <= num)
 		return 1.0f;
 	return num / mag2;
@@ -282,7 +282,7 @@ float FindTValueSegToOrigin(const Vector3 &start, const Vector3 &dir)
 // 0x0060E460
 float FUN_0060e460(const Vector3 &start, const Vector3 &dir)
 {
-	float mag2 = dir.Mag2();
+	float mag2 = dir.Length2();
 	if (mag2 == 0.0f)
 		return 0.0f;
 	return start.Dot(dir) * (-1.0f / mag2);
@@ -295,7 +295,7 @@ int FUN_0060e4c0(const Vector3 &start, const Vector3 &dir, const Vector3 &end, c
 {
 	Vector3 d, e, e1, e2, p;
 	d.Subtract(start, v0);
-	*startDist = (d.x * normal.x + d.y * normal.y + d.z * normal.z);
+	*startDist = (d.z * normal.z + d.y * normal.y + d.x * normal.x);
 	if (*startDist < 0.0f)
 		return 2;
 
@@ -312,7 +312,7 @@ int FUN_0060e4c0(const Vector3 &start, const Vector3 &dir, const Vector3 &end, c
 	e2.Subtract(v2, v0);
 
 	p.Cross(dir, e2);
-	float det = (e1.x * p.x + e1.y * p.y + e1.z * p.z);
+	float det = (e1.z * p.z + e1.y * p.y + e1.x * p.x);
 	if (det < 7.62939453125e-06f)
 		return 1;
 
@@ -367,7 +367,7 @@ int FUN_0060e6e0(const Vector3 &start, const Vector3 &dir, const Vector3 &end, c
 	} else {
 		Vector3 q;
 		q.Cross(d, e1);
-		v = q.Dot(dir) * sign;
+		v = q.DotProduct(dir) * sign;
 		if (v < 0.0f || u + v > det)
 			result = 6;
 		else
@@ -392,7 +392,7 @@ int FUN_0060e6e0(const Vector3 &start, const Vector3 &dir, const Vector3 &end, c
 		if (u < 0.0f || u > det)
 			return 7;
 		q.Cross(d, e2);
-		v = q.Dot(dir) * sign;
+		v = q.DotProduct(dir) * sign;
 		if (v < 0.0f || u + v > det)
 			return 8;
 		return 0;
@@ -403,9 +403,9 @@ int FUN_0060e6e0(const Vector3 &start, const Vector3 &dir, const Vector3 &end, c
 // 0x0060EA70
 int SegmentToSphereIntersections(const Vector3 &start, const Vector3 &dir, float radius2, float *t1, float *t2)
 {
-	float dot = start.Dot(dir);
-	float startMag2 = start.Mag2();
-	float inv = 1.0f / dir.Mag2();
+	float dot = start.DotProduct(dir);
+	float startMag2 = start.Length2();
+	float inv = 1.0f / dir.Length2();
 	float mid = dot * inv;
 	float disc = (dot * mid - (startMag2 - radius2)) * inv;
 	if (disc < 0.0f)
@@ -676,7 +676,7 @@ bool FUN_0060f380(const Vector3 &v0, const Vector3 &v1, const Vector3 &v2, const
 	if (v3)
 		e3.Subtract(*v3, v0);
 
-	float dist = d.Dot(normal);
+	float dist = Dot132(d, normal);
 	float radius = fabsf(normal.Dot(box.a)) * halfSize.x
 		+ fabsf(normal.Dot(box.c)) * halfSize.z + fabsf(normal.Dot(box.b)) * halfSize.y;
 	if (dist > radius || dist < -radius)
@@ -685,15 +685,15 @@ bool FUN_0060f380(const Vector3 &v0, const Vector3 &v1, const Vector3 &v2, const
 	const Vector3 *axis = &box.a;
 	const float *half = &halfSize.x;
 	for (int i = 0; i < 3; i++) {
-		float t0 = axis[i].x * d.x + axis[i].y * d.y + axis[i].z * d.z;
+		float t0 = axis[i].z * d.z + axis[i].y * d.y + axis[i].x * d.x;
 		float low, high;
 		low = high = t0;
-		float t1 = axis[i].x * e1.x + axis[i].y * e1.y + axis[i].z * e1.z + t0;
-		float t2 = axis[i].x * e2.x + axis[i].y * e2.y + axis[i].z * e2.z + t0;
+		float t1 = axis[i].z * e1.z + axis[i].y * e1.y + axis[i].x * e1.x + t0;
+		float t2 = axis[i].z * e2.z + axis[i].y * e2.y + axis[i].x * e2.x + t0;
 		low = Min(low, t1);
 		high = Max(high, t1);
 		if (v3)
-			t3 = axis[i].x * e3.x + axis[i].y * e3.y + axis[i].z * e3.z + t0;
+			t3 = axis[i].z * e3.z + axis[i].y * e3.y + axis[i].x * e3.x + t0;
 		low = Min(low, t2);
 		high = Max(high, t2);
 		float h = half[i];
@@ -1053,7 +1053,7 @@ inline float Dist2(const Vector3 &a, const Vector3 &b)
 {
 	Vector3 d;
 	d.Subtract(a, b);
-	return d.x * d.x + d.z * d.z + d.y * d.y;
+	return d.z * d.z + d.y * d.y + d.x * d.x;
 }
 
 
@@ -1136,7 +1136,7 @@ float DistanceLineToLine(const Vector3 &a, const Vector3 &aDir, const Vector3 &b
 	normal->Cross(bDir, aDir);
 	float mag2 = normal->Length2();
 	float aMag2 = aDir.Length2();
-	if (mag2 < aMag2 * bDir.Length2() * tolerance)
+	if (mag2 < aMag2 * Dot132(bDir, bDir) * tolerance)
 		return DistanceParallelLineToLine(a, b, bDir, normal);
 	if (mag2 > 0.0f) {
 		normal->Scale(1.0f / sqrtf(mag2));
@@ -1263,7 +1263,7 @@ bool FUN_00610aa0(const Vector3 &a, const Vector3 &aMoved, const Vector3 &aDir, 
 		d.Subtract(aMoved, b);
 		d1 = d.Dot(normal);
 		d.Subtract(a, b);
-		inv = 1.0f / sqrtf(normal.Mag2());
+		inv = 1.0f / sqrtf(normal.Length2());
 		d0 = d.Dot(normal) * inv;
 		float den = d0 - d1 * inv;
 		if (fabsf(den) > 1e-6f) {

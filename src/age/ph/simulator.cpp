@@ -328,7 +328,7 @@ bool phSimulator::FUN_005818a0(phImpact *impact)
 	impact->GetNormal(normal, 0, true);
 	bool isFlat = true;
 	for (i = 0; i < count; i++) {
-		if (normal.Dot(impact->Contacts[i].Normal) < 0.96f)
+		if (normal.DotProduct(impact->Contacts[i].Normal) < 0.96f)
 			isFlat = false;
 	}
 	if (isFlat) {
@@ -424,8 +424,8 @@ bool phSimulator::FUN_005818a0(phImpact *impact)
 				change.Add(push);
 				turnChange.Add(torque);
 			}
-			limits[i] = 1.0f / normal.Dot(change);
-			xs[i] = axis.Dot(turnChange) * limits[i];
+			limits[i] = 1.0f / Dot132(normal, change);
+			xs[i] = Dot132(axis, turnChange) * limits[i];
 			ys[i] = side.Dot(turnChange) * limits[i];
 			sumX += xs[i];
 			sumY += ys[i];
@@ -500,7 +500,7 @@ bool phSimulator::FUN_005818a0(phImpact *impact)
 					offset.Subtract(impact->Contacts[i].PositionA, impact->ColliderA->Matrix->d);
 				else
 					offset.Subtract(impact->Contacts[i].PositionB, impact->ColliderB->Matrix->d);
-				float distance = offset.Dot(fastest);
+				float distance = Dot132(offset, fastest);
 				if (distance < least) {
 					second = i;
 					least = distance;
@@ -513,7 +513,7 @@ bool phSimulator::FUN_005818a0(phImpact *impact)
 		int third = -1;
 		least = FLT_MAX;
 		across.Cross(fastest, opposite);
-		bool isPlane = Dot132(across, across) > 0.1f ? true : false;
+		bool isPlane = Dot123(across, across) > 0.1f ? true : false;
 		for (i = 0; i < count; i++) {
 			if (i != first && i != second) {
 				if (isA)
@@ -541,7 +541,7 @@ bool phSimulator::FUN_005818a0(phImpact *impact)
 					offset.Subtract(impact->Contacts[i].PositionA, impact->ColliderA->Matrix->d);
 				else
 					offset.Subtract(impact->Contacts[i].PositionB, impact->ColliderB->Matrix->d);
-				float distance = offset.DotProduct(sideways);
+				float distance = offset.Dot(sideways);
 				if (distance < least) {
 					fourth = i;
 					least = distance;
@@ -572,7 +572,7 @@ bool phSimulator::FUN_005818a0(phImpact *impact)
 		Vector3 velocityA, velocity;
 		impact->GetVelocities(i, velocityA, velocity);
 		velocity.Subtract(velocityA);
-		(&speeds.x)[i] = velocity.Dot(impact->Contacts[i].Normal);
+		(&speeds.x)[i] = velocity.DotProduct(impact->Contacts[i].Normal);
 		Vector4 &row = (&gradient.a)[i];
 		for (j = 0; j < 4; j++) {
 			Matrix34 matrix;
@@ -651,8 +651,10 @@ bool phSimulator::FUN_00583ab0(phImpact *impact, const Vector3 &impulse, const V
 	float impulse2 = impulse.Mag2();
 	float tolerance = ::Max(0.001f, ::Min(angImpulse.Mag2(), impulse2 * total.Mag2()) * 1e-6f);
 	if (rest.Mag2() > tolerance) {
+		// The original compiler unrolled these loops by four, and the order of the sums is not the same in all steps.
+		int unrolled = count & ~3;
 		for (i = 0; i < count; i++)
-			distances[i] = offsets[i].Dot(rest);
+			distances[i] = i % 4 == 0 || i >= unrolled ? Dot132(offsets[i], rest) : offsets[i].Dot(rest);
 		bool isSolved = false;
 		Vector3 axis;
 		if (FUN_005cf1a0(distances, 0.0f, count, solution, offsets, &axis)) {
@@ -676,7 +678,7 @@ bool phSimulator::FUN_00583ab0(phImpact *impact, const Vector3 &impulse, const V
 			float furthest2 = -FLT_MAX;
 			int first = -1;
 			for (i = 0; i < count; i++) {
-				float distance2 = offsets[i].Length2();
+				float distance2 = i % 4 == 0 || i >= unrolled ? Dot132(offsets[i], offsets[i]) : offsets[i].Length2();
 				if (distance2 > furthest2) {
 					furthest2 = distance2;
 					first = i;
@@ -686,7 +688,7 @@ bool phSimulator::FUN_00583ab0(phImpact *impact, const Vector3 &impulse, const V
 			int second = -1;
 			for (i = 0; i < count; i++) {
 				if (i != first) {
-					float distance2 = offsets[i].Dist2(offsets[first]);
+					float distance2 = (offsets[i] - offsets[first]).Length2();
 					if (distance2 > furthest2) {
 						furthest2 = distance2;
 						second = i;
@@ -746,7 +748,7 @@ void phSimulator::FUN_005847a0(phImpact *impact, bool useContacts)
 			impact->GetVelocities(i, velocityA, velocityB);
 			Vector3 velocity;
 			velocity.Subtract(velocityA, velocityB);
-			impact->ScaleImpulse(contact, velocity.Dot(contact.Normal), MaxSpeed);
+			impact->ScaleImpulse(contact, Dot132(velocity, contact.Normal), MaxSpeed);
 			if (calcContacts)
 				ContactMgr->CalcImpact(impact, i, velocityA, velocityB);
 			else
@@ -899,7 +901,7 @@ bool phSimulator::TryToBreak(phInstBreakable *inst, phImpact *impact, float impu
 {
 	float total2;
 	if (impact)
-		total2 = impact->GetTotalImpulse(inst).Mag2();
+		total2 = impact->GetTotalImpulse(inst).Length2();
 	else
 		total2 = impulse2;
 	float limit = inst->Virtual20();
@@ -932,7 +934,7 @@ void phSimulator::FUN_00585120(phImpact *impact, bool useFriction)
 	if (inverse.Inverse3x3(matrixBB)) {
 		Vector3 change;
 		matrix.Dot3x3(inverse, matrixBA);
-		matrix.Transform3x3(changeB, change);
+		Transform3x3InOrder<132, 132, 132>(change, changeB, matrix);
 		change.Negate();
 		change.Add(changeA);
 		product.Dot3x3(matrixAB, matrix);
@@ -941,20 +943,20 @@ void phSimulator::FUN_00585120(phImpact *impact, bool useFriction)
 		Transform3x3InOrder<231, 123, 123>(change, a.Impulse, matrixAB);
 		change.Negate();
 		change.Add(changeB);
-		inverse.Transform3x3(change, b.Impulse);
+		Transform3x3InOrder<132, 132, 132>(b.Impulse, change, inverse);
 	} else if (inverse.Inverse3x3(matrixAA)) {
 		Vector3 change;
 		matrix.Dot3x3(inverse, matrixAB);
-		matrix.Transform3x3(changeA, change);
+		Transform3x3InOrder<231, 123, 123>(change, changeA, matrix);
 		change.Negate();
 		change.Add(changeB);
 		product.Dot3x3(matrixBA, matrix);
 		matrix.Subtract3x3(matrixBB, product);
 		b.Impulse.Set(matrix.SolveSVD(change));
-		matrixBA.Transform3x3(b.Impulse, change);
+		Transform3x3InOrder<231, 123, 123>(change, b.Impulse, matrixBA);
 		change.Negate();
 		change.Add(changeA);
-		inverse.Transform3x3(change, a.Impulse);
+		Transform3x3InOrder<231, 123, 123>(a.Impulse, change, inverse);
 	}
 
 	if (FUN_00581790(impact)) {
@@ -964,10 +966,10 @@ void phSimulator::FUN_00585120(phImpact *impact, bool useFriction)
 		float a1 = changeAA.Dot(a.Normal);
 		Transform3x3InOrder<231, 123, 123>(changeBA, b.PushA, matrixBA);
 		float b1 = changeBA.Dot(a.Normal);
-		float c1 = -changeA.DotProduct(a.Normal);
+		float c1 = -changeA.Dot(a.Normal);
 		Transform3x3InOrder<231, 231, 231>(changeAB, a.PushA, matrixAB);
 		float a2 = changeAB.Dot(b.Normal);
-		matrixBB.Transform3x3(b.PushA, changeBB);
+		Transform3x3InOrder<231, 123, 123>(changeBB, b.PushA, matrixBB);
 		float b2 = changeBB.Dot(b.Normal);
 		float c2 = -changeB.Dot(b.Normal);
 		float x, y;
@@ -1029,10 +1031,10 @@ void phSimulator::FUN_00585970(phImpact *impact, bool useFriction)
 		float mass = impact->GetMass();
 		momentum.Scale(mass);
 		Vector3 momentumA(impact->ColliderA->InertialCS->AngVelocity);
-		momentumA.Dot3x3(inertiaA);
+		Transform3x3InOrder<231, 132, 132>(momentumA, momentumA, inertiaA);
 		momentum.Add(momentumA);
 		Vector3 momentumB(impact->ColliderB->InertialCS->AngVelocity);
-		momentumB.Dot3x3(inertiaB);
+		Transform3x3InOrder<231, 132, 132>(momentumB, momentumB, inertiaB);
 		momentum.Add(momentumB);
 		Matrix34 inertia;
 		inertia.c.z = offset.y * offset.y;
@@ -1054,7 +1056,7 @@ void phSimulator::FUN_00585970(phImpact *impact, bool useFriction)
 		impulse.Cross(angVelocity, offset);
 		impulse.Add(velocity);
 		impulse.Scale(-mass);
-		angImpulse.Dot3x3(angVelocity, inertiaA);
+		Transform3x3InOrder<231, 123, 123>(angImpulse, angVelocity, inertiaA);
 		angImpulse.Subtract(momentumA);
 	}
 	if (FUN_00583ab0(impact, impulse, angImpulse, isA)) {
@@ -1083,7 +1085,7 @@ bool phSimulator::ApplyForce(int levelIndex, Vector3 &force, const Vector3 &posi
 	switch (Level->States[levelIndex]) {
 	case phLevel::STATE_STATIC: {
 		float seconds = datTimeManager::GetSeconds();
-		float impulse = force.Mag2() * seconds * seconds;
+		float impulse = force.Length2() * seconds * seconds;
 		index = Level->Indices[levelIndex];
 		phInstBreakable *inst = (phInstBreakable *)Level->GetStaticInst(index);
 		if (!TryToBreak(inst, 0, impulse))
@@ -1198,7 +1200,7 @@ void phSimulator::FUN_00586300(phImpact *impact, bool useContacts)
 // 0x00586370
 void phSimulator::FUN_00586370(phInst *inst, phImpact *impact)
 {
-	float total2 = impact->GetTotalImpulse(inst).Mag2();
+	float total2 = impact->GetTotalImpulse(inst).Length2();
 	int count = impact->NumContacts;
 	float scale = 0.0f;
 	if (!impact->HasImpulses && total2 > 1e-6f) {

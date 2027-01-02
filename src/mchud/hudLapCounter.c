@@ -179,7 +179,7 @@ void hudLapCounter::Draw()
 		Font->Draw(SecondX, y, title, &Format, false, 0);
 		Font->Measure(width, height, title, 1.0f, 1.0f, &Format);
 		if (LapTime > 0.0f) {
-			minutes = (int)(LapTime / 60.0f);
+			minutes = (int)(LapTime * (1.0f / 60.0f));
 			seconds = (int)LapTime % 60;
 			hundredths = (int)(LapTime * 100.0f) % 100;
 			if (minutes > 99) {
@@ -199,7 +199,7 @@ void hudLapCounter::Draw()
 			NewBest = false;
 			if (LastLap > 0) {
 				hudSplashMgr *splash = GetPlayer(Player)->GetHud()->GetSplash();
-				minutes = (int)(BestTime / 60.0f);
+				minutes = (int)(BestTime * (1.0f / 60.0f));
 				seconds = (int)BestTime % 60;
 				hundredths = (int)(BestTime * 100.0f) % 100;
 				if (minutes > 99) {

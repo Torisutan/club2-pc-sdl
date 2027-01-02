@@ -78,7 +78,7 @@ bool IsFrontFace(const Vector3 &vertex0, const Vector3 &vertex1, const Vector3 &
 	const Vector4 &camera = gfxRenderState::GetCamera().d;
 	direction.Set(camera.x, camera.y, camera.z);
 	direction.Subtract(vertex0);
-	if (direction.DotProduct(normal) < 0.0f)
+	if (direction.Dot(normal) < 0.0f)
 		return true;
 	return false;
 }
@@ -495,7 +495,7 @@ void gfxEdgePacket::DrawVolume(const gfxShadowLight *light, float distance, cons
 	if (drawCaps) {
 		for (int i = 0; i < TriangleCount; i++) {
 			const Triangle &triangle = Triangles[i];
-			if (triangle.Unique && direction.Dot(normals[i]) > 0.0f) {
+			if (triangle.Unique && Dot132(direction, normals[i]) > 0.0f) {
 				Vector3 far0, far1, far2;
 				if (!light->Directional) {
 					far0.Set(vertices[triangle.Vertex0] + offsets[triangle.Vertex0]);

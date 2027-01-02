@@ -42,9 +42,9 @@ void phSleep::PutToSleep()
 // 0x0058F770
 bool phSleep::IsStill()
 {
-	if (InertialCS->AngVelocity.Mag2() > MaxAngSpeed2) {
+	if (InertialCS->AngVelocity.Length2() > MaxAngSpeed2) {
 		AngVelocitySum.Add(InertialCS->AngVelocity);
-		if (AngVelocitySum.Mag2() > MaxAngSpeed2 * SumScale) {
+		if (AngVelocitySum.Length2() > MaxAngSpeed2 * SumScale) {
 			AngVelocitySum.Set(InertialCS->AngVelocity);
 			return false;
 		}
@@ -58,7 +58,7 @@ bool phSleep::IsStill()
 	velocity.Add(InertialCS->Velocity);
 	if (velocity.Mag2() > MaxSpeed2) {
 		VelocitySum.Add(velocity);
-		if (VelocitySum.Mag2() > MaxSpeed2 * SumScale) {
+		if (VelocitySum.Length2() > MaxSpeed2 * SumScale) {
 			VelocitySum.Set(velocity);
 			return false;
 		}
@@ -69,7 +69,7 @@ bool phSleep::IsStill()
 	InertialCS->GetImpulse(datTimeManager::GetSeconds(), change);
 	change.Scale(InertialCS->InvMass);
 	change.Add(InertialCS->Velocity);
-	if (change.Mag2() - InertialCS->Velocity.Mag2() > MaxSpeed2)
+	if (change.Mag2() - InertialCS->Velocity.Length2() > MaxSpeed2)
 		return false;
 	return true;
 }
@@ -77,7 +77,7 @@ bool phSleep::IsStill()
 // 0x0058FA30
 bool phSleep::IsSlow(float maxSpeed2, float maxAngSpeed2) const
 {
-	if (InertialCS->AngVelocity.Mag2() > maxAngSpeed2)
+	if (InertialCS->AngVelocity.Length2() > maxAngSpeed2)
 		return false;
 
 	Vector3 velocity;

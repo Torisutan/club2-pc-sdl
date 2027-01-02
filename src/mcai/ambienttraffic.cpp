@@ -602,7 +602,7 @@ void aiAmbientTraffic::MakeWay(aiAmbientVehicle *vehicle, const Vector3 &positio
 	offset.Subtract(position, vehicle->GetObstacleMatrix().d);
 	Vector3 right = direction;
 	right.RotateY(-PI / 2.0f);
-	float side = right.DotProduct(offset);
+	float side = right.Dot(offset);
 	BreakLoose(vehicle);
 	float limit = 1.0f;
 	if (!(RAILNETWORK->Flags & aiRailNetwork::FLAG_LEFT_LANES))
@@ -620,7 +620,7 @@ void aiAmbientTraffic::MakeWayForPlayer()
 	mcPlayer *player = GetPlayer(0);
 	if (player->Car->Gyro->RollSign)
 		return;
-	if (player->GetVelocity().Mag2() < Square(10.0f * MPH))
+	if (player->GetVelocity().Length2() < Square(10.0f * MPH))
 		return;
 	const Vector3 &position = player->GetMatrix().d;
 	Vector3 start, end, point, direction;
@@ -840,7 +840,7 @@ void aiAmbientTraffic::ChangeSomeLanes(aiAmbientVehicle *vehicles, int count, in
 			continue;
 		const Vector3 &velocity = vehicle.GetVelocity();
 		const Vector3 &obstacleVelocity = obstacle->GetVelocity();
-		if (velocity.Dot(obstacleVelocity) > 0.0f && obstacle->GetVelocity().Mag2() > vehicle.GetVelocity().Mag2())
+		if (velocity.Dot(obstacleVelocity) > 0.0f && obstacle->GetVelocity().Length2() > vehicle.GetVelocity().Length2())
 			continue;
 		if (!vehicle.LaneChange && left)
 			TryToChangeLanes(vehicles, i, direction, rail->Left, PI / 2, part);

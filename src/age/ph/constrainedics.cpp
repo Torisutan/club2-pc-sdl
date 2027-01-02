@@ -140,8 +140,8 @@ bool phConstrainedICS::CanPush(const phImpactContact &contact, bool isA, const V
 	if (HasRotationLimit == 1) {
 		if (RotationDOF == 2) {
 			Vector3 dir;
-			Matrix.Transform3x3(RotationDir, dir);
-			if (acos(dir.Dot(RotationDir)) > RotationLimit) {
+			Transform3x3InOrder<231, 123, 123>(dir, RotationDir, Matrix);
+			if (Acos(dir.Dot(RotationDir)) > RotationLimit) {
 				Vector3 axis;
 				axis.Set(dir);
 				axis.Cross(RotationDir);
@@ -222,8 +222,8 @@ void phConstrainedICS::ApplyRotationLimit()
 	if (HasRotationLimit == 1) {
 		if (RotationDOF == 2) {
 			Vector3 dir;
-			Matrix.Transform3x3(RotationDir, dir);
-			float angle = (float)acos(dir.Dot(RotationDir));
+			Transform3x3InOrder<231, 123, 123>(dir, RotationDir, Matrix);
+			float angle = (float)Acos(dir.Dot(RotationDir));
 			if (angle > RotationLimit) {
 				Vector3 axis;
 				axis.Set(dir);
@@ -253,10 +253,10 @@ void phConstrainedICS::ApplyRotationLimit()
 				turned.Multiply(orient);
 				Vector3 axis;
 				axis.Set(turned.x, turned.y, turned.z);
-				axis.Normalize();
+				axis.Scale(axis.InvLength());
 				Vector3 turn;
 				Start.InverseTransform(AngVelocity, turn);
-				float speed = axis.DotProduct(turn);
+				float speed = axis.Dot(turn);
 				if (speed > 0.0f)
 					AngVelocity.AddScaled(axis, -((LimitElasticity + 1.0f) * speed));
 			}
@@ -286,14 +286,14 @@ void phConstrainedICS::GetInvMassMatrix(const phImpactContact &contact, Matrix34
 				Matrix34 inertia;
 				GetInverseInertiaMatrix(inertia);
 				matrix.a.Scale(RotationDir.x * (offset.z * inertia.b.x - offset.y * inertia.c.x)
-					+ RotationDir.y * (inertia.b.y * offset.z - inertia.c.y * offset.y)
-					+ RotationDir.z * (inertia.b.z * offset.z - inertia.c.z * offset.y));
+					+ RotationDir.z * (inertia.b.z * offset.z - inertia.c.z * offset.y)
+					+ RotationDir.y * (inertia.b.y * offset.z - inertia.c.y * offset.y));
 				matrix.b.Scale(RotationDir.x * (offset.x * inertia.c.x - inertia.a.x * offset.z)
-					+ RotationDir.y * (offset.x * inertia.c.y - inertia.a.y * offset.z)
-					+ RotationDir.z * (offset.x * inertia.c.z - inertia.a.z * offset.z));
+					+ RotationDir.z * (offset.x * inertia.c.z - inertia.a.z * offset.z)
+					+ RotationDir.y * (offset.x * inertia.c.y - inertia.a.y * offset.z));
 				matrix.c.Scale(RotationDir.x * (inertia.a.x * offset.y - offset.x * inertia.b.x)
-					+ RotationDir.y * (inertia.a.y * offset.y - offset.x * inertia.b.y)
-					+ RotationDir.z * (inertia.a.z * offset.y - offset.x * inertia.b.z));
+					+ RotationDir.z * (inertia.a.z * offset.y - offset.x * inertia.b.z)
+					+ RotationDir.y * (inertia.a.y * offset.y - offset.x * inertia.b.y));
 			} else if (RotationDOF == 2) {
 				Matrix34 inertia;
 				GetInverseInertiaMatrix(inertia);
@@ -301,15 +301,15 @@ void phConstrainedICS::GetInvMassMatrix(const phImpactContact &contact, Matrix34
 				float xz = inertia.b.z * offset.z - inertia.c.z * offset.y;
 				float xy = inertia.b.y * offset.z - inertia.c.y * offset.y;
 				float xx = inertia.b.x * offset.z - inertia.c.x * offset.y;
-				dot.x = xx * RotationDir.x + xy * RotationDir.y + xz * RotationDir.z;
+				dot.x = xz * RotationDir.z + xy * RotationDir.y + xx * RotationDir.x;
 				float yz = inertia.c.z * offset.x - inertia.a.z * offset.z;
 				float yy = inertia.c.y * offset.x - inertia.a.y * offset.z;
 				float yx = inertia.c.x * offset.x - inertia.a.x * offset.z;
-				dot.y = yx * RotationDir.x + yy * RotationDir.y + yz * RotationDir.z;
+				dot.y = yz * RotationDir.z + yy * RotationDir.y + yx * RotationDir.x;
 				float zz = inertia.a.z * offset.y - inertia.b.z * offset.x;
 				float zy = inertia.a.y * offset.y - inertia.b.y * offset.x;
 				float zx = inertia.a.x * offset.y - inertia.b.x * offset.x;
-				dot.z = zx * RotationDir.x + zy * RotationDir.y + zz * RotationDir.z;
+				dot.z = zz * RotationDir.z + zy * RotationDir.y + zx * RotationDir.x;
 				matrix.a.x = (xy - dot.x * RotationDir.y) * offset.z - (xz - dot.x * RotationDir.z) * offset.y;
 				matrix.a.y = (xz - dot.x * RotationDir.z) * offset.x - (xx - dot.x * RotationDir.x) * offset.z;
 				matrix.a.z = (xx - dot.x * RotationDir.x) * offset.y - (xy - dot.x * RotationDir.y) * offset.x;
@@ -390,15 +390,15 @@ void phConstrainedICS::GetInvMassMatrix(const phImpactContact &contact, const Ve
 				matrix.c.Set(matrix.a);
 				Matrix34 inertia;
 				GetInverseInertiaMatrix(inertia);
-				matrix.a.Scale(RotationDir.x * (offset.z * inertia.b.x - offset.y * inertia.c.x)
+				matrix.a.Scale(RotationDir.z * (inertia.b.z * offset.z - inertia.c.z * offset.y)
 					+ RotationDir.y * (inertia.b.y * offset.z - inertia.c.y * offset.y)
-					+ RotationDir.z * (inertia.b.z * offset.z - inertia.c.z * offset.y));
-				matrix.b.Scale(RotationDir.x * (offset.x * inertia.c.x - inertia.a.x * offset.z)
+					+ RotationDir.x * (offset.z * inertia.b.x - offset.y * inertia.c.x));
+				matrix.b.Scale(RotationDir.z * (offset.x * inertia.c.z - inertia.a.z * offset.z)
 					+ RotationDir.y * (offset.x * inertia.c.y - inertia.a.y * offset.z)
-					+ RotationDir.z * (offset.x * inertia.c.z - inertia.a.z * offset.z));
-				matrix.c.Scale(RotationDir.x * (inertia.a.x * offset.y - offset.x * inertia.b.x)
+					+ RotationDir.x * (offset.x * inertia.c.x - inertia.a.x * offset.z));
+				matrix.c.Scale(RotationDir.z * (inertia.a.z * offset.y - offset.x * inertia.b.z)
 					+ RotationDir.y * (inertia.a.y * offset.y - offset.x * inertia.b.y)
-					+ RotationDir.z * (inertia.a.z * offset.y - offset.x * inertia.b.z));
+					+ RotationDir.x * (inertia.a.x * offset.y - offset.x * inertia.b.x));
 			} else if (RotationDOF == 2) {
 				Matrix34 inertia;
 				GetInverseInertiaMatrix(inertia);
@@ -406,15 +406,15 @@ void phConstrainedICS::GetInvMassMatrix(const phImpactContact &contact, const Ve
 				float xz = inertia.b.z * offset.z - inertia.c.z * offset.y;
 				float xy = inertia.b.y * offset.z - inertia.c.y * offset.y;
 				float xx = inertia.b.x * offset.z - inertia.c.x * offset.y;
-				dot.x = xx * RotationDir.x + xy * RotationDir.y + xz * RotationDir.z;
+				dot.x = xz * RotationDir.z + xy * RotationDir.y + xx * RotationDir.x;
 				float yz = inertia.c.z * offset.x - inertia.a.z * offset.z;
 				float yy = inertia.c.y * offset.x - inertia.a.y * offset.z;
 				float yx = inertia.c.x * offset.x - inertia.a.x * offset.z;
-				dot.y = yx * RotationDir.x + yy * RotationDir.y + yz * RotationDir.z;
+				dot.y = yz * RotationDir.z + yy * RotationDir.y + yx * RotationDir.x;
 				float zz = inertia.a.z * offset.y - inertia.b.z * offset.x;
 				float zy = inertia.a.y * offset.y - inertia.b.y * offset.x;
 				float zx = inertia.a.x * offset.y - inertia.b.x * offset.x;
-				dot.z = zx * RotationDir.x + zy * RotationDir.y + zz * RotationDir.z;
+				dot.z = zz * RotationDir.z + zy * RotationDir.y + zx * RotationDir.x;
 				matrix.a.x = (xy - dot.x * RotationDir.y) * pushOffset.z - (xz - dot.x * RotationDir.z) * pushOffset.y;
 				matrix.a.y = (xz - dot.x * RotationDir.z) * pushOffset.x - (xx - dot.x * RotationDir.x) * pushOffset.z;
 				matrix.a.z = (xx - dot.x * RotationDir.x) * pushOffset.y - (xy - dot.x * RotationDir.y) * pushOffset.x;
@@ -491,7 +491,7 @@ void phConstrainedICS::UpdateSample(float seconds)
 			push.SubtractScaled(TranslationDir, Impulse.Dot(TranslationDir));
 			Momentum.Add(push);
 			push.Set(Force);
-			push.SubtractScaled(TranslationDir, TranslationDir.DotProduct(Force));
+			push.SubtractScaled(TranslationDir, TranslationDir.Dot(Force));
 			push.Scale(seconds);
 			Momentum.Add(push);
 		} else if (TranslationDOF == 3) {
@@ -528,7 +528,7 @@ void phConstrainedICS::UpdateSample(float seconds)
 	}
 
 	if (TranslationDOF > 0) {
-		float speed2 = Velocity.Mag2();
+		float speed2 = Velocity.Length2();
 		if (speed2 > MaxSpeed * MaxSpeed) {
 			float scale = (speed2 != 0.0f ? 1.0f / sqrtf(speed2) : 0.0f) * MaxSpeed;
 			Velocity.Scale(scale);
@@ -538,7 +538,7 @@ void phConstrainedICS::UpdateSample(float seconds)
 			Matrix.d.AddScaled(TranslationDir, LastPush.Dot(TranslationDir));
 		} else if (TranslationDOF == 2) {
 			Vector3 push(LastPush);
-			push.SubtractScaled(TranslationDir, LastPush.DotProduct(TranslationDir));
+			push.SubtractScaled(TranslationDir, LastPush.Dot(TranslationDir));
 			Matrix.d.Add(push);
 		} else if (TranslationDOF == 3) {
 			Matrix.d.Add(LastPush);
@@ -555,7 +555,7 @@ void phConstrainedICS::UpdateSample(float seconds)
 			LastTurn.Set(turn);
 		}
 		LastTurn.AddScaled(AngVelocity, seconds);
-		float turn2 = LastTurn.Mag2();
+		float turn2 = LastTurn.Length2();
 		if (turn2 > 1e-15f) {
 			float turn = sqrtf(turn2);
 			LastTurn.Scale(1.0f / turn);

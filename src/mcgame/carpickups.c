@@ -20,6 +20,7 @@
 #include "ph/collider.h"
 #include "text/stringdata.h"
 #include "vector/mathutil.h"
+#include "vector/sumorder.h"
 
 
 // 0x004CEB90
@@ -94,7 +95,7 @@ float mcCarPickups::GetDistance(mcCar *car, float width)
 	if (car->Pickups->GetActivePowerup() == PowerupStealthMode)
 		return 1000000.0f;
 	matrix.Inverse();
-	matrix.Transform(position);
+	TransformInOrder<231, 123, 123>(position, position, matrix);
 	if ((position.x < 0.0f ? -position.x : position.x) > width)
 		return 1000000.0f;
 	return -position.z;

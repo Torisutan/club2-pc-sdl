@@ -6,6 +6,7 @@
 #include "vehicle/sim.h"
 #include "vehicle/drivetrain.h"
 #include "vector/mathutil.h"
+#include "vector/sumorder.h"
 
 
 // 0x005706E0
@@ -111,7 +112,7 @@ void vehGyro::FUN_00570dd0(const Vector3 &force, const Vector3 &position)
 	phInertialCS *inertialCS = CarSim->GetICS();
 	inertialCS->ApplyCenterForce(force, position);
 	Vector3 arm;
-	arm.Dot(CarSim->CenterOfMass, inertialCS->Matrix);
+	TransformInOrder<231, 132, 132>(arm, CarSim->CenterOfMass, inertialCS->Matrix);
 	Vector3 torque;
 	torque.Subtract(position, arm);
 	torque.Cross(force);

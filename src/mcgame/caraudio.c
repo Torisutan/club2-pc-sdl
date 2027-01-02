@@ -472,7 +472,7 @@ void mcWheelSound::SetWheel(int wheel, float slip, float speed, float slipSpeed,
 // 0x004D5A80
 void mcWheelSound::SetVelocity(const Vector3 &velocity)
 {
-	Speed = velocity.Mag();
+	Speed = velocity.Length();
 }
 
 // 0x004D5AB0
@@ -1344,7 +1344,7 @@ void mcCarAudio::Update()
 	}
 
 	const Vector3 &velocity = Car->GetSim()->Collider->InertialCS->Velocity;
-	float speed = velocity.Mag();
+	float speed = velocity.Length();
 	if (BackfireSound) {
 		if (Throttle > 0.9f) {
 			BackfireHeat += Throttle;

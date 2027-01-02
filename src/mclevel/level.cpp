@@ -192,7 +192,7 @@ void mcLevel::FindLightsInCell(int x, int z, const Vector3 &position, mcLight **
 			float dx = light->Position.x - position.x;
 			float dy = light->Position.y - position.y;
 			float dz = light->Position.z - position.z;
-			float distance = dx * dx + dy * dy + dz * dz;
+			float distance = dz * dz + dy * dy + dx * dx;
 			if (distance > FarthestDistance && NumFoundLights == count) {
 				// All that have been found are nearer.
 			} else {
@@ -285,14 +285,14 @@ void mcLevel::LoadGlobalLighting(const char *path)
 				tokenizer.MatchToken("color:");
 				tokenizer.GetVector(color);
 				tokenizer.MatchToken("}");
-				if (color.Mag2() > Ambient.Mag2())
+				if (color.Mag2() > Ambient.Length2())
 					Ambient = color;
 			} else if (strcmp(token, "directional") == 0) {
 				tokenizer.MatchToken("{");
 				tokenizer.MatchToken("color:");
 				tokenizer.GetVector(color);
 				tokenizer.MatchToken("direction:");
-				if (color.Mag2() > DirectionalColor.Mag2()) {
+				if (color.Mag2() > DirectionalColor.Length2()) {
 					DirectionalColor = color;
 					tokenizer.GetVector(DirectionalDirection);
 				} else {
@@ -552,7 +552,7 @@ Vector4 mcLevel::FUN_00519330(int count, const Vector3 &position)
 			float dy = light->Position.y - position.y;
 			float dz = light->Position.z - position.z;
 			float radius = Conditions.AmbientTweakRadius;
-			float intensity = 1.0f - (dx * dx + dy * dy + dz * dz) / (radius * radius);
+			float intensity = 1.0f - (dz * dz + dy * dy + dx * dx) / (radius * radius);
 			if (intensity < 0.0f)
 				intensity = 0.0f;
 			else if (intensity > 1.0f)

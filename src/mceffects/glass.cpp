@@ -12,6 +12,7 @@
 #include "gfx/vgl.h"
 #include "gfx/viewport.h"
 #include "mcbanger/bangertype.h"
+#include "vector/sumorder.h"
 
 
 mcGlassMgr *GLASSMGR;                                    // 0x006B1528
@@ -74,7 +75,7 @@ void mcGlass::Shatter()
 				points[j] = Impact;
 				points[j + 1] = Impact;
 			} else {
-				float part = j / (NUM_RINGS * 2.0f);
+				float part = j * (1.0f / (NUM_RINGS * 2.0f));
 				float t0 = (1.0f + (GlassRandom.frand() * 2.0f - 1.0f)) * part;
 				float t1 = (1.0f + (GlassRandom.frand() * 2.0f - 1.0f)) * part;
 				points[j].Lerp(t0, points[j - 2], Impact);
@@ -111,7 +112,7 @@ void mcGlass::Shatter()
 				points[j] = Impact;
 				points[j + 1] = Impact;
 			} else {
-				float part = j / (NUM_RINGS * 2.0f);
+				float part = j * (1.0f / (NUM_RINGS * 2.0f));
 				float t0 = (1.0f + (GlassRandom.frand() * 2.0f - 1.0f)) * part;
 				float t1 = (1.0f + (GlassRandom.frand() * 2.0f - 1.0f)) * part;
 				points[j].Lerp(t0, points[j - 2], Impact);
@@ -148,7 +149,7 @@ void mcGlass::Shatter()
 				points[j] = Impact;
 				points[j + 1] = Impact;
 			} else {
-				float part = j / (NUM_RINGS * 2.0f);
+				float part = j * (1.0f / (NUM_RINGS * 2.0f));
 				float t0 = (1.0f + (GlassRandom.frand() * 2.0f - 1.0f)) * part;
 				float t1 = (1.0f + (GlassRandom.frand() * 2.0f - 1.0f)) * part;
 				points[j].Lerp(t0, points[j - 2], Impact);
@@ -185,7 +186,7 @@ void mcGlass::Shatter()
 				points[j] = Impact;
 				points[j + 1] = Impact;
 			} else {
-				float part = j / (NUM_RINGS * 2.0f);
+				float part = j * (1.0f / (NUM_RINGS * 2.0f));
 				float t0 = (1.0f + (GlassRandom.frand() * 2.0f - 1.0f)) * part;
 				float t1 = (1.0f + (GlassRandom.frand() * 2.0f - 1.0f)) * part;
 				points[j].Lerp(t0, points[j - 2], Impact);
@@ -232,10 +233,10 @@ void mcGlass::Draw()
 		corners[1].Set(-width, height, 0.0f);
 		corners[2].Set(width, -height, 0.0f);
 		corners[3].Set(width, height, 0.0f);
-		Matrix.Transform(corners[0]);
-		Matrix.Transform(corners[1]);
-		Matrix.Transform(corners[2]);
-		Matrix.Transform(corners[3]);
+		TransformInOrder<231, 123, 123>(corners[0], corners[0], Matrix);
+		TransformInOrder<231, 123, 123>(corners[1], corners[1], Matrix);
+		TransformInOrder<231, 123, 123>(corners[2], corners[2], Matrix);
+		TransformInOrder<231, 123, 123>(corners[3], corners[3], Matrix);
 		vglBegin(gfxTriangleStrip, 4);
 		vglColor(Color);
 		vglTexCoord2f(0.0f, 0.0f);
@@ -327,9 +328,9 @@ void mcGlass::Draw()
 			matrix.Dot(pieceMatrix, Matrix);
 			Vector3 corners[4];
 			matrix.Transform(Pieces[Slot][i].Corners[0], corners[0]);
-			matrix.Transform(Pieces[Slot][i].Corners[1], corners[1]);
-			matrix.Transform(Pieces[Slot][i].Corners[2], corners[2]);
-			matrix.Transform(Pieces[Slot][i].Corners[3], corners[3]);
+			TransformInOrder<231, 123, 123>(corners[1], Pieces[Slot][i].Corners[1], matrix);
+			TransformInOrder<123, 231, 231>(corners[2], Pieces[Slot][i].Corners[2], matrix);
+			TransformInOrder<231, 123, 123>(corners[3], Pieces[Slot][i].Corners[3], matrix);
 			vglColor(color);
 			vglTexCoord2f(Pieces[Slot][i].TexCoords[0]);
 			vgl_VERTEX_VCT1(corners[0]);

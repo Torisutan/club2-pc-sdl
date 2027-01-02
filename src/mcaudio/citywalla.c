@@ -62,7 +62,7 @@ void mcCityWalla::Update()
 		float volume = 1.0f;
 		int index = CurrentRace.Unknown159 ? CurrentRace.Unknown15C : 0;
 		mcPlayer *player = PLAYERMGR->GetPlayer(index);
-		float speed = player->GetVelocity().Mag();
+		float speed = player->GetVelocity().Length();
 		if (speed > MinSpeed) {
 			if (speed < MaxSpeed)
 				volume = 1.0f - (speed - MinSpeed) * ((1.0f - MinVolume) / (MaxSpeed - MinSpeed));

@@ -58,13 +58,34 @@ inline float Abs(float a)
 	return a < 0.0f ? -a : a;
 }
 
-// The result of a function of the C library that is not rounded before it is used: what is made of it is rounded once.
-// The original compiler does this with a float by itself, and rounds a double where the retail code does not. Our names.
-#if defined(_MSC_VER) && _MSC_VER < 1400
-typedef float Unrounded;
-#else
+// The result of a function of the C library that is not rounded before it is used: what is made of it is rounded once. Our name.
 typedef double Unrounded;
-#endif
+
+// The library of the original works these out from rounded steps; that of today gives another last bit. Our names.
+inline Unrounded Asin(float x)
+{
+	return atan2(x, sqrtf((1.0f + x) * (1.0f - x)));
+}
+
+inline Unrounded Acos(float x)
+{
+	return atan2(sqrtf((1.0f + x) * (1.0f - x)), x);
+}
+
+// 1 - cos(x), rounded as from a cosine of 64 bits: of a small angle little else is left. Our name.
+inline float OneMinusCos(float x)
+{
+	double cosine = cos(x);
+	if (cosine < 0.5)
+		return (float)(1.0 - cosine);
+	double half = sin(x * 0.5);
+	return (float)ldexp(floor(ldexp(2.0 * half * half, 64) + 0.5), -64);
+}
+
+inline Unrounded Exp(float x)
+{
+	return pow(2.0, (float)(x * 1.4426950408889634));
+}
 
 inline float Mul(Unrounded a, Unrounded b)
 {
@@ -125,7 +146,7 @@ inline bool Approach(float &value, float goal, float rate, float seconds)
 // EaseOut at 0x004484B0 and EaseIn at 0x00460650.
 inline float EaseInOut(float t)
 {
-	return (float)(1.0f - (t > 0.0f ? t < 1.0f ? (Unrounded)cos(t * PI) : -1.0f : 1.0f)) * 0.5f;
+	return t > 0.0f ? t < 1.0f ? OneMinusCos(t * PI) * 0.5f : 1.0f : 0.0f;
 }
 
 inline Unrounded EaseOut(float t)
@@ -135,7 +156,7 @@ inline Unrounded EaseOut(float t)
 
 inline float EaseIn(float t)
 {
-	return (float)(1.0f - (t > 0.0f ? t < 1.0f ? (Unrounded)cos(t * (PI / 2)) : 0.0f : 1.0f));
+	return t > 0.0f ? t < 1.0f ? OneMinusCos(t * (PI / 2)) : 1.0f : 0.0f;
 }
 
 // From 0 to 1 and back while t goes from 0 to 1. Not inlined at 0x00445590.

@@ -3,6 +3,7 @@
 #include "ph/sleep.h"
 #include "ph/tolerance.h"
 #include "vector/mathutil.h"
+#include "vector/sumorder.h"
 
 
 // Stands for no instance in PushInst and LastPushInst, where 0 is an instance that is not known.
@@ -44,7 +45,7 @@ void phCollider::SetInst(phInst *inst)
 				} else {
 					Matrix = &Inst->Matrix;
 					Vector3 offset;
-					Inst->Matrix.Transform3x3(Bound->Centroid, offset);
+					Transform3x3InOrder<231, 123, 123>(offset, Bound->Centroid, Inst->Matrix);
 					offset.Add(InertialCS->Matrix.d);
 					InertialCS->Matrix.d.Set(offset);
 				}
@@ -75,7 +76,7 @@ void phCollider::Reset()
 		if (Bound && Bound->HasCentroid) {
 			Vector3 offset;
 			offset.Set(Bound->Centroid);
-			offset.Dot3x3(*Matrix);
+			Transform3x3InOrder<231, 132, 132>(offset, offset, *Matrix);
 			offset.Add(InertialCS->Matrix.d);
 			InertialCS->Matrix.d.Set(offset);
 		}
@@ -117,7 +118,7 @@ void phCollider::UpdateInst()
 		Matrix->Set(InertialCS->Matrix);
 		if (Bound && Bound->HasCentroid) {
 			Vector3 offset;
-			Matrix->Transform3x3(Bound->Centroid, offset);
+			Transform3x3InOrder<231, 123, 123>(offset, Bound->Centroid, *Matrix);
 			offset.Negate();
 			Matrix->d.Add(offset);
 		}

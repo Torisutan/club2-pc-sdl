@@ -173,7 +173,7 @@ void mcImpactSound::Update()
 		hit = WasHit;
 	}
 
-	float speed = Velocity.Mag();
+	float speed = Velocity.Length();
 	float ratio = 0.0f;
 	if (speed >= ScrapeVolumeSpeed)
 		ratio = 1.0f;

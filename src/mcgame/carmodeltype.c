@@ -14,6 +14,7 @@
 #include "ph/archmgr.h"
 #include "ph/level.h"
 #include "vehicle/sim.h"
+#include "vector/sumorder.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -71,7 +72,7 @@ void mcCarModelType::UpdatePanel(int panel, const Matrix34 &matrix, const Vector
 			v.Set(pivot.d.x * 6.0f, (pivot.d.y + 0.5f) * 6.0f, pivot.d.z * 6.0f);
 			rotation.Set(matrix);
 			rotation.d.Set(0.0f, 0.0f, 0.0f);
-			rotation.Transform(v);
+			TransformInOrder<231, 123, 123>(v, v, rotation);
 			v += velocity * 0.6f;
 			pivot.d.x *= 1.5f;
 			pivot.d.z *= 1.5f;

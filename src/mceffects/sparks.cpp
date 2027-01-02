@@ -12,6 +12,7 @@
 #include "mcgame/mcdata.h"
 #include "ph/impact.h"
 #include "vector/vector2.h"
+#include "vector/sumorder.h"
 
 
 struct mcSpark {
@@ -257,7 +258,7 @@ void FUN_00506da0(const phImpact &impact, const phInst *inst, const Vector3 &vel
 	for (i = 1; i < impact.NumContacts; i++)
 		normal += impact.Contacts[i].Normal;
 	if (i > 1) {
-		float mag = normal.Mag();
+		float mag = sqrtf(Dot132(normal, normal));
 		if (mag > 0.001f)
 			normal.Scale(1.0f / mag);
 		else
@@ -273,7 +274,7 @@ void FUN_00506da0(const phImpact &impact, const phInst *inst, const Vector3 &vel
 		other->InertialCS->GetLocalVelocity(position, otherVelocity, otherPart);
 
 	if (body.b.y < 0.3f) {
-		int count = (int)ownVelocity.Mag();
+		int count = (int)sqrtf(Dot132(ownVelocity, ownVelocity));
 		if (count > 25)
 			count = 25;
 		int num = impact.NumContacts;
@@ -288,10 +289,10 @@ void FUN_00506da0(const phImpact &impact, const phInst *inst, const Vector3 &vel
 		}
 	}
 	if (speed > 5.0f) {
-		float dot = relative.Dot(normal) / speed;
+		float dot = Dot132(relative, normal) / speed;
 		float limit = normal.y > 0.5f ? 0.7f : 0.6f;
 		if (dot < limit && dot > -limit) {
-			float energy = (float)fabs(ownVelocity.Mag2() - otherVelocity.Mag2()) * 6.0f;
+			float energy = (float)fabs(Dot132(ownVelocity, ownVelocity) - otherVelocity.Mag2()) * 6.0f;
 			ownVelocity.Scale(0.8f);
 			int count = (int)(energy * 0.01f);
 			if (count > 50)

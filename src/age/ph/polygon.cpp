@@ -126,7 +126,7 @@ __forceinline int DetectQuadDirected(const Vector3 &start, const Vector3 &end, c
 	if (!(u < 0.0f || u > det)) {
 		Vector3 q;
 		q.Cross(d, e1);
-		float v = q.Dot(dir);
+		float v = q.DotProduct(dir);
 		if (!(v < 0.0f || u + v > det))
 			return 0;
 		result = 3;
@@ -146,7 +146,7 @@ __forceinline int DetectQuadDirected(const Vector3 &start, const Vector3 &end, c
 		u = d.Dot(p);
 		if (!(u < 0.0f || u > det)) {
 			p.Cross(d, e2);
-			float v = p.Dot(dir);
+			float v = p.DotProduct(dir);
 			if (!(v < 0.0f || u + v > det))
 				return 0;
 			return 6;
@@ -193,7 +193,7 @@ __forceinline int DetectQuadUndirected(const Vector3 &start, const Vector3 &end,
 	if (!(u < 0.0f || u > det)) {
 		Vector3 q;
 		q.Cross(d, e1);
-		float v = q.Dot(dir) * sign;
+		float v = q.DotProduct(dir) * sign;
 		if (!(v < 0.0f || u + v > det))
 			return 0;
 		result = 3;
@@ -219,7 +219,7 @@ __forceinline int DetectQuadUndirected(const Vector3 &start, const Vector3 &end,
 		u = d.Dot(p) * sign;
 		if (!(u < 0.0f || u > det)) {
 			p.Cross(d, e2);
-			float v = p.Dot(dir) * sign;
+			float v = p.DotProduct(dir) * sign;
 			if (!(v < 0.0f || u + v > det))
 				return 0;
 			return 6;

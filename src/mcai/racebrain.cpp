@@ -128,8 +128,8 @@ aiObstacle *aiRaceBrain::GetTarget()
 // 0x004BE6D0
 bool aiRaceBrain::CanBlock(const Vector3 &position, const Vector3 &velocity, const Vector3 &otherPosition, const Vector3 &otherVelocity)
 {
-	float speed = velocity.Mag();
-	float otherSpeed = otherVelocity.Mag();
+	float speed = velocity.Length();
+	float otherSpeed = otherVelocity.Length();
 	if (Random.frand() > BlockChance)
 		return false;
 	if (speed == 0.0f || otherSpeed < BlockMinSpeed)
@@ -168,8 +168,8 @@ bool aiRaceBrain::CanRam(const Vector3 &position, const Vector3 &velocity, const
 		if (Random.frand() > RamChance)
 			return false;
 	}
-	float speed = velocity.Mag();
-	float otherSpeed = otherVelocity.Mag();
+	float speed = velocity.Length();
+	float otherSpeed = otherVelocity.Length();
 	if (speed == 0.0f || otherSpeed < RamMinSpeed)
 		return false;
 	float invSpeed = 1.0f / speed;
@@ -216,8 +216,8 @@ bool aiRaceBrain::TryRam(mcRacer *racer)
 bool aiRaceBrain::CanFishtail(const Vector3 &position, const Vector3 &velocity, const Vector3 &otherPosition, const Vector3 &otherVelocity,
 	bool random)
 {
-	float speed = velocity.Mag();
-	float otherSpeed = otherVelocity.Mag();
+	float speed = velocity.Length();
+	float otherSpeed = otherVelocity.Length();
 	if (random && Random.frand() > FishtailChance)
 		return false;
 	if (speed == 0.0f || otherSpeed < FishtailMinSpeed)
@@ -265,11 +265,11 @@ bool aiRaceBrain::CanAttackCop(const Vector3 &toCop, const Vector3 &toRacer, con
 	const Vector3 &velocity, const Vector3 &, const Vector3 &copVelocity)
 {
 	Printf("considering attack: ");
-	if (toCop.Mag2() < 1000.0f && toRacer.Mag2() < 1000.0f) {
+	if (toCop.Length2() < 1000.0f && toRacer.Length2() < 1000.0f) {
 		Printf("near...");
 		if (toRacer.Dot(direction) >= -7.0f) {
 			Printf("not behind...");
-			if (copVelocity.Mag() / (velocity.Mag() + 0.001f) > 0.8f) {
+			if (copVelocity.Length() / (velocity.Mag() + 0.001f) > 0.8f) {
 				Printf("fast...");
 				Printf("attack!");
 				return true;

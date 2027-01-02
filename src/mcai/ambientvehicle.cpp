@@ -34,6 +34,7 @@
 #include "mclevel/level.h"
 #include "mclevel/light.h"
 #include "mclevel/occluder.h"
+#include "vector/sumorder.h"
 
 
 // The defaults of the values below, which are set from them at the start of the program.
@@ -439,7 +440,7 @@ void aiAmbientVehicle::UpdateSmoke(float seconds)
 			static Vector3 velocity;
 			float length = Type->FrontLength;
 			Vector3 offset(0.0f, Type->Height * 0.3f, 0.1f - length);
-			Matrix.Transform(offset, position);
+			TransformInOrder<231, 123, 123>(position, offset, Matrix);
 			if (Collider) {
 				velocity = Collider->OwnInertialCS.Velocity;
 			} else {
@@ -819,7 +820,7 @@ void aiAmbientVehicle::Draw(int pass)
 			Vector3 position;
 			position = Type->WheelPositions[i];
 			position.y = 0.0f;
-			position.Dot(Matrix);
+			TransformInOrder<231, 132, 132>(position, position, Matrix);
 			if (position.y < ground)
 				ground = position.y;
 		}
@@ -1064,7 +1065,7 @@ void aiAmbientVehicle::GetPointAhead(Vector3 &point)
 		const mcControlledPath *path = &RaceVehicle->Path;
 		if (path && !path->IsAtEnd()) {
 			point.Subtract(path->GetTarget(), Position);
-			float length = point.Mag();
+			float length = point.Length();
 			if (length > 0.0f) {
 				point.Scale(distance / length);
 				point.Add(Position);
@@ -1128,7 +1129,7 @@ const Matrix34 &aiAmbientVehicle::UpdateMatrix()
 	Matrix.c = Direction;
 	Matrix.c.Scale(-1.0f);
 	Matrix.a.Cross(Direction, Matrix.b);
-	float mag2 = Matrix.a.Length2();
+	float mag2 = Dot132(Matrix.a, Matrix.a);
 	if (mag2 > 0.0f) {
 		if (mag2 < 1.0f)
 			Matrix.a.InvScale(sqrtf(mag2));
@@ -1178,7 +1179,7 @@ bool aiAmbientVehicle::Virtual18(phImpact *impact, phInst *other)
 			impact->NumContacts = 0;
 			return false;
 		}
-		float impulse = impact->GetTotalImpulse(this).Mag();
+		float impulse = impact->GetTotalImpulse(this).Length();
 		if (impulse > 10000.0f) {
 			AMBIENTAUDIO->Hit(this, impulse);
 			Vector3 position;
@@ -1408,7 +1409,7 @@ bool aiAmbientVehicle::DriveOnRail(bool &braking, float seconds)
 		up.Cross(Matrix.a);
 		up.Scale(-1.0f);
 		Matrix.b.Lerp(0.5f, Matrix.b, up);
-		Matrix.b.Normalize();
+		Matrix.b.Scale(Matrix.b.InvLength());
 	}
 	InvRailLength = direction.InvMag();
 	direction.Scale(InvRailLength);
@@ -1453,7 +1454,7 @@ void aiAmbientVehicle::DriveOnPath(float seconds)
 	Vector3 direction(0.0f, 0.0f, 0.0f);
 	GetFlatCurve(RailPart, Position, direction);
 	FindGround();
-	InvRailLength = direction.InvMag();
+	InvRailLength = direction.InvLength();
 	direction.Scale(InvRailLength);
 	Vector3 back = Direction;
 	if (Trailer)
@@ -1646,7 +1647,7 @@ bool aiAmbientVehicle::Place(const Vector3 &position, const Vector3 &direction)
 	WaitTime = 0.0f;
 	Speed = Unknown00699868 * 4.0f;
 	Side = 0;
-	InvRailLength = Direction.InvMag();
+	InvRailLength = Direction.InvLength();
 	LaneChangePart = 0.0f;
 	Direction.Scale(InvRailLength);
 	if (!Unknown079) {
@@ -1685,7 +1686,7 @@ bool aiAmbientVehicle::Activate(unsigned short rail, float position, int variant
 	WaitTime = 0.0f;
 	Side = 0;
 	GetCurve(position, Position, Direction);
-	InvRailLength = Direction.InvMag();
+	InvRailLength = Direction.InvLength();
 	LaneChangePart = 0.0f;
 	Direction.Scale(InvRailLength);
 	PlaceMatrix();
@@ -1772,7 +1773,7 @@ void aiAmbientVehicle::UpdateCollider(float seconds)
 		SetSpeed(0.0f);
 	}
 	if (Speed != 0.0f) {
-		float speed = Collider->InertialCS->Velocity.Mag();
+		float speed = Collider->InertialCS->Velocity.Length();
 		if (speed < 1.0f)
 			Speed = 0.0f;
 		else
@@ -1816,7 +1817,7 @@ void aiAmbientVehicle::UpdateCollider(float seconds)
 		for (int i = 0; i < 4; i++) {
 			if (Collider->Wheels[i].IsSkidding) {
 				Vector3 position = Type->WheelPositions[i];
-				Matrix.Transform(position);
+				TransformInOrder<231, 123, 123>(position, position, Matrix);
 				Vector3 smokeVelocity;
 				if (Collider->InertialCS)
 					Collider->InertialCS->GetLocalVelocity(position, smokeVelocity, 0);

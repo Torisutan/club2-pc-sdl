@@ -396,7 +396,7 @@ bool aiCop::Respawn()
 		SetFlat(position, playerPosition);
 		Vector2 direction;
 		SetFlat(direction, back);
-		float speed = player->GetVelocity().Mag();
+		float speed = player->GetVelocity().Length();
 		float minCos;
 		if (speed < 60.0f * MPH)
 			minCos = -1.0f;
@@ -506,7 +506,7 @@ void aiCop::UpdateState()
 	}
 	case MODE_CHASE: {
 		float distance = Pursuit.Racer->GetObstacleMatrix().d.FlatDist(GetPosition());
-		float speed = Pursuit.Racer->GetVelocity().Mag();
+		float speed = Pursuit.Racer->GetVelocity().Length();
 		float range = (Max(speed, 160.0f * MPH) * 0.0044704732f + 1.0f) * AttackDistance;
 		if (wrecked || hidden) {
 			StartPatrol();
@@ -563,7 +563,7 @@ void aiCop::UpdateState()
 	}
 	case MODE_ATTACK: {
 		float distance = Pursuit.Racer->GetObstacleMatrix().d.FlatDist(GetPosition());
-		float speed = Pursuit.Racer->GetVelocity().Mag();
+		float speed = Pursuit.Racer->GetVelocity().Length();
 		float range = (Max(speed, 160.0f * MPH) * 0.0044704732f + 1.0f) * AttackDistance;
 		if (hidden) {
 			StartPatrol();
@@ -572,7 +572,7 @@ void aiCop::UpdateState()
 			if (aiCopMgr::GetPursuerIndex(&Pursuit, this) != 0 || PLAYERMGR->GetNumPlayers() > 1 ||
 				PLAYERMGR->GetPlayer(0) == Pursuit.Racer)
 				StartPatrol();
-		} else if (Pursuit.Racer->GetVelocity().Mag() < StopSpeed && distance < AttackDistance * 2.0f) {
+		} else if (Pursuit.Racer->GetVelocity().Length() < StopSpeed && distance < AttackDistance * 2.0f) {
 			Mode = MODE_ATTACK;
 			if (aiCopMgr::GetPursuerIndex(&Pursuit, this) == 0)
 				ChangeState(STATE_ATTACK, aiStateAttack::FIRST | aiStateAttack::NUDGE);

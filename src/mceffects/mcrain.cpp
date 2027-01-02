@@ -31,6 +31,7 @@
 #include "ph/intersection.h"
 #include "ph/level.h"
 #include "ph/polygon.h"
+#include "vector/sumorder.h"
 
 
 // Water spray
@@ -94,7 +95,7 @@ void mcRain::UpdateSplashes(const Vector3 &position, const Matrix34 &matrix, flo
 		Splashes[i].Alpha += alphaStep;
 		Splashes[i].Alpha = Clamp(Splashes[i].Alpha, 0.0f, 1.0f);
 		Vector3 offset;
-		matrix.Transform3x3(wind, offset);
+		Transform3x3InOrder<132, 231, 132>(offset, wind, matrix);
 		Splashes[i].Position += offset;
 		Splashes[i].Size += (SplashEndSize - Splashes[i].Size) * SplashSizeRate;
 	}
@@ -222,7 +223,7 @@ void mcRain::Update(const Matrix34 *matrix)
 	Matrix34 rotation;
 	float angle = Unknown596C * (PI / 180.0f);
 	rotation.MakeRotate(axis, -angle * speed);
-	rotation.Transform(Unknown5960);
+	TransformInOrder<123, 123, 123>(Unknown5960, Unknown5960, rotation);
 
 	if (!Covered) {
 		for (int i = 0; i < count; i++) {

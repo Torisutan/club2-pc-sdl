@@ -90,7 +90,7 @@ void GetPointColor(int point, int count, Vector4 &color)
 	float x = position.x - head.x;
 	float y = position.y - head.y;
 	float z = position.z - head.z;
-	float t = Mag2(x, y, z) / FadeDist2;
+	float t = (z * z + y * y + x * x) / FadeDist2;
 	t = t > 1.0f ? 1.0f : t < 0.0f ? 0.0f : t;
 	color.Lerp(t, HeadColor, TailColor);
 }

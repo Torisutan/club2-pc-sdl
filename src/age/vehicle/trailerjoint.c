@@ -75,7 +75,7 @@ void dgTrailerJoint::DoJointTorque(const Matrix34 &matrix1, const Matrix34 &tran
 
 	// Where the second one points, seen from the first one.
 	Vector3 direction;
-	TransformVector(direction, matrix2.c, transpose1);
+	Transform3x3InOrder<231, 132, 132>(direction, matrix2.c, transpose1);
 	Vector3 torque;
 	torque.Zero();
 	if (fabsf(direction.z) < cos(FreeLean)) {
@@ -84,7 +84,7 @@ void dgTrailerJoint::DoJointTorque(const Matrix34 &matrix1, const Matrix34 &tran
 		else if (direction.z <= -1.0f)
 			lean = PI;
 		else
-			lean = (float)acos(direction.z);
+			lean = (float)Acos(direction.z);
 		if (lean > 0.00001f) {
 			axis.Set(direction.y, -direction.x, 0.0f);
 			axis.Normalize();
@@ -98,8 +98,8 @@ void dgTrailerJoint::DoJointTorque(const Matrix34 &matrix1, const Matrix34 &tran
 		rollVelocity = -velocity.Dot(matrix2.c);
 		Vector3 leaning = velocity + matrix2.c * rollVelocity;
 
-		float distance1 = Offset1.Mag();
-		float distance2 = Offset2.Mag();
+		float distance1 = Offset1.Length();
+		float distance2 = Offset2.Length();
 		float mass = (distance1 > 0.0f ? distance1 : 1.0f) * (distance2 > 0.0f ? distance2 : 1.0f) / (ICS1->InvMass * distance2 + ICS2->InvMass * distance1);
 		float spring = 40.0f / PI * mass;
 		float damping = 10.0f * mass;
@@ -166,7 +166,7 @@ void dgTrailerJoint::DoJointLimits(float lean, const Vector3 &leanAxis, float ro
 	arm.Subtract(PremultipliedOffset, ICS2->Matrix.d);
 	angImpulse2.Subtract(arm % impulse);
 	velocity1.Dot3x3(angImpulse1, invInertia1);
-	velocity2.Dot3x3(angImpulse2, invInertia2);
+	Transform3x3InOrder<132, 231, 231>(velocity2, angImpulse2, invInertia2);
 	velocity.Subtract(velocity1, velocity2);
 
 	Vector3 push;
@@ -187,8 +187,8 @@ void dgTrailerJoint::DoJointLimits(float lean, const Vector3 &leanAxis, float ro
 		if ((roll > 0.0f && speed > 0.0f) || (roll <= 0.0f && speed < 0.0f))
 			roll += speed;
 		Vector3 pushed;
-		pushed.Dot3x3(rollAxis, response);
-		float scale = (pushed.y * rollAxis.y + pushed.z * rollAxis.z) + pushed.x * rollAxis.x;
+		Transform3x3InOrder<231, 132, 132>(pushed, rollAxis, response);
+		float scale = pushed.z * rollAxis.z + pushed.y * rollAxis.y + pushed.x * rollAxis.x;
 		if (scale != 0.0f)
 			scale = roll / scale;
 		push += rollAxis * (scale * (RollElasticity + 1.0f));
@@ -197,7 +197,7 @@ void dgTrailerJoint::DoJointLimits(float lean, const Vector3 &leanAxis, float ro
 	ICS2->AddAngImpulse(push);
 
 	Vector3 acceleration;
-	acceleration.Dot3x3(push, turn);
+	Transform3x3InOrder<123, 123, 123>(acceleration, push, turn);
 	acceleration.Scale(invSeconds);
 	Vector3 extra;
 	extra.Dot3x3(acceleration, massMatrix);
@@ -261,7 +261,7 @@ void dgTrailerJoint::Reset()
 	UnbreakJoint();
 	phJoint::Reset();
 	if (ICS1)
-		ICS1->Matrix.Transform(Offset1, PremultipliedOffset);
+		TransformInOrder<231, 123, 123>(PremultipliedOffset, Offset1, ICS1->Matrix);
 }
 
 static float MinRoll = -0.1745f;		// 0x00673E60
@@ -355,8 +355,8 @@ void dgTrailerJoint::Update()
 	step.Dot3x3(ICS2->AngVelocity, inertia2);
 	turn.Cross(ICS2->AngVelocity, step);
 	step.Subtract(torque2, turn);
-	turn.Dot3x3(step, invInertia2);
-	step.Dot3x3(turn, arm2);
+	Transform3x3InOrder<231, 132, 132>(turn, step, invInertia2);
+	Transform3x3InOrder<132, 231, 231>(step, turn, arm2);
 	acceleration.Add(step, acceleration);
 
 	acceleration.SubtractScaled(force1, ICS1->InvMass);
@@ -366,8 +366,8 @@ void dgTrailerJoint::Update()
 	step.Dot3x3(ICS1->AngVelocity, inertia1);
 	turn.Cross(ICS1->AngVelocity, step);
 	step.Subtract(torque1, turn);
-	turn.Dot3x3(step, invInertia1);
-	step.Dot3x3(turn, arm1);
+	Transform3x3InOrder<231, 132, 132>(turn, step, invInertia1);
+	Transform3x3InOrder<132, 231, 231>(step, turn, arm1);
 	acceleration.Subtract(step);
 
 	Vector3 velocity1, velocity2;
@@ -376,7 +376,7 @@ void dgTrailerJoint::Update()
 	turn.Subtract(velocity2, velocity1);
 	turn.Scale(invSeconds * 0.33333334f);
 	acceleration.Add(turn);
-	force.Dot3x3(acceleration, mass);
+	Transform3x3InOrder<231, 132, 132>(force, acceleration, mass);
 
 	if (Flags & FLAG_FORCE) {
 		int isLimited = 0;
@@ -439,7 +439,7 @@ void dgTrailerJoint::Update()
 		turn.y = force.y - along.y;
 		along.z = axis.z * size;
 		turn.z = force.z - along.z;
-		response.Transform3x3(turn, step);
+		Transform3x3InOrder<231, 123, 123>(step, turn, response);
 		force.Add(step, along);
 		float scale;
 		if (angle2 < 1.0f)
@@ -456,8 +456,8 @@ void dgTrailerJoint::Update()
 
 	// The joint is now between the two points that should be one; if they are too far apart both objects move.
 	Vector3 point;
-	ICS1->Matrix.Transform(Offset1, point);
-	ICS2->Matrix.Transform(Offset2, axis);
+	TransformInOrder<231, 123, 123>(point, Offset1, ICS1->Matrix);
+	TransformInOrder<231, 123, 123>(axis, Offset2, ICS2->Matrix);
 	step.Add(axis, point);
 	step.Scale(0.5f);
 	PremultipliedOffset.Set(step);

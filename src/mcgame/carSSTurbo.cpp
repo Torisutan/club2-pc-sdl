@@ -13,6 +13,7 @@
 #include "mcgame/mcdata.h"
 #include "mcgame/playercamera.h"
 #include "mcgame/playermgr.h"
+#include "vector/sumorder.h"
 
 
 #define MPS_TO_MPH 2.237f
@@ -59,7 +60,7 @@ float carSSTurbo::GetDraft(mcCar *leader)
 	Vector3 position;
 	position.Set(Car->Matrix.d);
 	matrix.Inverse();
-	matrix.Transform(position);
+	TransformInOrder<231, 123, 123>(position, position, matrix);
 	float length = leader->GetSim()->SSTurbo->EnvelopeD1;
 	float nearWidth = leader->GetSim()->SSTurbo->EnvelopeD2;
 	float farWidth = leader->GetSim()->SSTurbo->EnvelopeD3;

@@ -231,7 +231,7 @@ int aiCopMgr::GetLevel(const aiSighting *sighting)
 		return 0;
 	aiRail *rail = RAILNETWORK->GetRail(index);
 	aiRoad *road = RAILNETWORK->GetRoad(rail->Road);
-	float speed = sighting->Racer->GetVelocity().Mag();
+	float speed = sighting->Racer->GetVelocity().Length();
 	if (speed > SpeedLimit * MPH)
 		return sighting->IsPlayer ? 4 : 3;
 

@@ -7,6 +7,7 @@
 #include "ph/surface.h"
 #include "vector/geometry.h"
 #include "vector/mathutil.h"
+#include "vector/sumorder.h"
 
 
 // Our name.
@@ -69,7 +70,7 @@ void phBoundSphere::CalculateExtents()
 	if (IsOffset) {
 		Max.Add(Offset);
 		Min.Add(Offset);
-		Unknown3C += Offset.Mag();
+		Unknown3C += Offset.Length();
 	}
 	UpdateTolerance();
 }
@@ -166,7 +167,7 @@ float phBoundSphere::GetExtent(const Vector3 &direction) const
 {
 	Vector3 v(direction);
 	v.Normalize();
-	return Offset.DotProduct(v) + Radius;
+	return Offset.Dot(v) + Radius;
 }
 
 
@@ -183,7 +184,7 @@ bool phBoundSphere::TestImpactSphere(phImpact *impact)
 	if (boundB->IsOffset)
 		center.Add(boundB->Offset);
 	Vector3 end;
-	matrixA.UnTransform3x3(center, end);
+	UnTransform3x3InOrder<123, 231, 231>(end, center, matrixA);
 	Vector3 position(ORIGIN), normal(ORIGIN);
 	Vector3 start;
 	start.Subtract(end, movement);
@@ -194,9 +195,9 @@ bool phBoundSphere::TestImpactSphere(phImpact *impact)
 	bool isHit;
 	if (length2 > 1e-6f && TestHotdog(start, movement, radius, sqrtf(length2), position, normal, depth, true)) {
 		isHit = true;
-		movement.Normalize();
+		movement.Scale(movement.InvLength());
 		positionB.AddScaled(position, movement, depth);
-		depth = -(normal.DotProduct(movement) * depth);
+		depth = -(normal.Dot(movement) * depth);
 	} else if (TestSphere(end, radius, position, normal, depth)) {
 		isHit = true;
 		positionB.SubtractScaled(position, normal, depth);
@@ -209,9 +210,9 @@ bool phBoundSphere::TestImpactSphere(phImpact *impact)
 	if (IsOffset)
 		center.Subtract(Offset);
 	normal.Negate();
-	matrixA.Transform(position);
-	matrixA.Transform(positionB);
-	matrixA.Transform3x3(normal);
+	TransformInOrder<231, 123, 123>(position, position, matrixA);
+	TransformInOrder<231, 123, 123>(positionB, positionB, matrixA);
+	Transform3x3InOrder<123, 231, 231>(normal, normal, matrixA);
 	impact->AddContact(position, positionB, normal, depth, 0, 0, 0);
 	return true;
 }
@@ -288,7 +289,7 @@ bool phBoundSphere::TestSphere(const Vector3 &center, float radius, Vector3 &pos
 	Vector3 v(center);
 	if (IsOffset)
 		v.Subtract(Offset);
-	float distance2 = v.Length2();
+	float distance2 = v.Mag2();
 	float totalRadius = Radius + radius;
 	if (totalRadius * totalRadius > distance2) {
 		float distance;
@@ -315,7 +316,7 @@ bool phBoundSphere::TestHotdog(const Vector3 &center, const Vector3 &axis, float
 		start.Subtract(Offset);
 	float t = FindTValueSegToOrigin(start, axis);
 	position.AddScaled(start, axis, t);
-	float distance2 = position.Mag2();
+	float distance2 = position.Length2();
 	depth = distance2;
 	float reach = radius + Radius;
 	float reach2 = reach * reach;
@@ -334,9 +335,9 @@ bool phBoundSphere::TestHotdog(const Vector3 &center, const Vector3 &axis, float
 			float invLength = 1.0f / length;
 			start.Scale(invLength);
 			if (t >= 1.0f) {
-				float move = -start.Dot(position);
+				float move = -start.DotProduct(position);
 				position.AddScaled(start, move);
-				depth = position.Mag2();
+				depth = position.Length2();
 				t += move * invLength;
 			}
 			float half2 = reach2 - depth;
@@ -406,7 +407,7 @@ bool phBoundSphere::TestPoint(const Vector3 &point, phIntersection *intersection
 	Vector3 v(point);
 	if (IsOffset)
 		v.Subtract(Offset);
-	float distance2 = v.Length2();
+	float distance2 = v.Mag2();
 	if (distance2 > Radius * Radius)
 		return false;
 	if (intersection) {

@@ -81,7 +81,7 @@ void phBoundGeometry::RemoveBadPolygons()
 	int newCount = 0;
 	for (i = 0; i < NumPolygons; i++) {
 		phPolygon *polygon = &newPolygons[i];
-		bool isDegenerate = polygon->GetNormal().Mag2() < 0.9f;
+		bool isDegenerate = polygon->GetNormal().Length2() < 0.9f;
 		if (!isDegenerate || !phConfig::IsDebugFlagOn(phConfig::DEBUG_REMOVE_POLYGONS)) {
 			if (newCount != i)
 				newPolygons[newCount] = *polygon;
@@ -632,7 +632,7 @@ int phBoundGeometry::LoadBinary(Stream *stream, const Vector3 *scale)
 			return -2;
 		}
 		polygons[i].Material = material;
-		if (polygons[i].Normal.Mag2() < 0.9f) {
+		if (polygons[i].Normal.Length2() < 0.9f) {
 			Warningf("phBoundGeometry::LoadBinary - Polygon %i has a non-unit normal vector", i);
 			if (Polygons[i].IsQuad()) {
 				Warningf(" verts (%d,%d,%d,%d)", v[0], v[1], v[2], v[3]);
@@ -983,7 +983,7 @@ bool phBoundGeometry::Load(datBaseTokenizer &tokenizer, int version)
 						EdgeNormals[edgeNums[j]].SetCosine(normal.Dot(polys[i].GetNormal()));
 				}
 			}
-			if (polys[i].GetNormal().Mag2() < 0.9f) {
+			if (polys[i].GetNormal().Length2() < 0.9f) {
 				Warningf("phBoundGeom:Load(ASCII token) - Polygon %i has a non-unit normal", i);
 				if (Polygons[i].GetNumVertices() == 4) {
 					Warningf(" verts (%d,%d,%d,%d)", v[0], v[1], v[2], v[3]);
@@ -1133,7 +1133,7 @@ bool phBoundGeometry::LoadAscii(const char *name, const Vector3 *scale)
 			Errorf("phBoundGeom:Load()- Expecting 'tri' or 'quad'; found '%s'", type);
 			return false;
 		}
-		if (polys[i].GetNormal().Mag2() < 0.9f) {
+		if (polys[i].GetNormal().Length2() < 0.9f) {
 			Warningf("phBoundGeom:LoadAscii - Polygon %i has a non-unit normal", i);
 			if (Polygons[i].GetNumVertices() == 4) {
 				Warningf(" verts (%d,%d,%d,%d)", v[0], v[1], v[2], v[3]);

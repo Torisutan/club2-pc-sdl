@@ -10,7 +10,7 @@
 
 inline float GetPlaneDistance(const Vector4 &plane, const Vector3 &position)
 {
-	return plane.x * position.x + plane.y * position.y + plane.z * position.z - plane.w;
+	return plane.z * position.z + plane.y * position.y + plane.x * position.x - plane.w;
 }
 
 // 0x00502870

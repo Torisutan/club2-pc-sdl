@@ -17,6 +17,7 @@
 #include "mcgame/pcoptions.h"
 #include "mclevel/level.h"
 #include "mclevel/light.h"
+#include "vector/sumorder.h"
 #include "vector/mathutil.h"
 #include "gfx/sprites.h"
 
@@ -592,7 +593,8 @@ void mcGlow::DrawBeam(const Matrix34 &matrix, Vector4 color)
 	Add(glow);
 
 	glow.Matrix = matrix;
-	glow.Distance = matrix.d.Dist(Camera.d);
+	Vector3 toGlow = matrix.d - Camera.d;
+	glow.Distance = sqrtf(Dot132(toGlow, toGlow));
 	glow.SoftGlowColor = color;
 	glow.StarColor = color;
 	glow.StripeColor.Set(0.15f, 0.15f, 0.45f, 1.0f);

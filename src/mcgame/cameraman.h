@@ -23,7 +23,7 @@ inline float DistSquared(const Vector3 &a, const Vector3 &b)
 	float x = a.x - b.x;
 	float y = a.y - b.y;
 	float z = a.z - b.z;
-	return x * x + y * y + z * z;
+	return z * z + y * y + x * x;
 }
 
 // A line that the camera moves on, next to the car.

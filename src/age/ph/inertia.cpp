@@ -84,7 +84,7 @@ void phInertialCS::InitBoxMass(float mass, float x, float y, float z)
 // 0x00594AE0
 void phInertialCS::Rotate(const Vector3 &turn)
 {
-	float mag2 = turn.Mag2();
+	float mag2 = turn.Length2();
 	if (mag2 != 0.0f) {
 		float mag = sqrtf(mag2);
 		Vector3 axis;
@@ -307,8 +307,8 @@ float phInertialCS::GetStoppingImpulse(const Vector3 &normal, float speed, const
 	Matrix34 matrix;
 	GetInvMassMatrix(position, matrix, true);
 	Vector3 change;
-	change.Dot3x3(normal, matrix);
-	return speed * (-1.0f / change.DotProduct(normal));
+	Transform3x3InOrder<231, 123, 123>(change, normal, matrix);
+	return speed * (-1.0f / change.Dot(normal));
 }
 
 // 0x005958A0
@@ -507,7 +507,7 @@ void phInertialCS::UpdateSample(float seconds)
 		AngVelocity.AddScaled(Matrix.c, z);
 	}
 
-	float speed2 = Velocity.Mag2();
+	float speed2 = Velocity.Length2();
 	if (speed2 > MaxSpeed * MaxSpeed) {
 		float scale = (speed2 != 0.0f ? 1.0f / sqrtf(speed2) : 0.0f) * MaxSpeed;
 		Velocity.Scale(scale);
@@ -517,7 +517,7 @@ void phInertialCS::UpdateSample(float seconds)
 	Matrix.d.Add(LastPush, Matrix.d);
 
 	LastTurn.AddScaled(AngVelocity, seconds);
-	float turn2 = LastTurn.Mag2();
+	float turn2 = LastTurn.Length2();
 	if (turn2 > 1e-15f) {
 		float turn = sqrtf(turn2);
 		LastTurn.Scale(1.0f / turn);

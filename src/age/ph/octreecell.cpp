@@ -242,7 +242,7 @@ void phOctreeCell::CollectPolys(bool useBox) const
 		float outX2 = outX > 0.0f ? outX * outX : 0.0f;
 		float outY2 = outY > 0.0f ? outY * outY : 0.0f;
 		float outZ2 = outZ > 0.0f ? outZ * outZ : 0.0f;
-		int inAll = dx + dy + dz < radius2;
+		int inAll = dz + dy + dx < radius2;
 		int inOtherXY = dx + dy + outZ2 < radius2;
 		int inOtherXZ = dx + outY2 + dz < radius2;
 		int inOtherYZ = outX2 + dy + dz < radius2;

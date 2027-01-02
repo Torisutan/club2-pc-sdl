@@ -1,5 +1,6 @@
 #include "ph/joint.h"
 #include "data/timemgr.h"
+#include "vector/sumorder.h"
 
 
 // 0x00599620
@@ -31,7 +32,7 @@ void phJoint::Init(phJointedInertialCS *ics1, phJointedInertialCS *ics2, const V
 	ICS2->Joint = this;
 	Offset1.Set(offset1);
 	Offset2.Set(offset2);
-	ICS1->GetMatrix().Transform(Offset1, PremultipliedOffset1);
+	TransformInOrder<231, 123, 123>(PremultipliedOffset1, Offset1, ICS1->GetMatrix());
 	Reset();
 }
 
@@ -43,7 +44,7 @@ void phJoint::ComputeInvMassMatrix(const phInertialCS *ics, Matrix34 &matrix, co
 // 0x00599AC0
 void phJoint::ComputeInvMassMatrix()
 {
-	PremultipliedOffset.Dot(Offset1, ICS1->GetMatrix());
+	TransformInOrder<231, 123, 123>(PremultipliedOffset, Offset1, ICS1->GetMatrix());
 	ICS2->GetJointedInvMassMatrix(PremultipliedOffset, InvMassMatrix);
 	Matrix34 matrix;
 	ICS1->GetJointedInvMassMatrix(PremultipliedOffset, matrix);
@@ -78,7 +79,7 @@ void phJoint::ComputeJointPush()
 {
 	Vector3 offset;
 	const Matrix34 &matrix = ICS2->GetMatrix();
-	offset.Dot(Offset2, matrix);
+	TransformInOrder<231, 132, 132>(offset, Offset2, matrix);
 	offset.Subtract(PremultipliedOffset);
 	if (offset.IsNonZero()) {
 		float mass = ICS1->GetMass();

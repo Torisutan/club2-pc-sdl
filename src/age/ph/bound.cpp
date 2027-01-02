@@ -7,6 +7,7 @@
 #include "vector/mathutil.h"
 #include "vector/matrix34.h"
 #include "ph/collisionprim.h"
+#include "vector/sumorder.h"
 
 
 // 0x005A3B10
@@ -72,7 +73,7 @@ void phBound::GetWorldOffset(const Matrix34 &matrix, Vector3 &offset) const
 	if (!IsOffset)
 		offset.Set(matrix.d);
 	else
-		matrix.Transform(Offset, offset);
+		TransformInOrder<231, 123, 123>(offset, Offset, matrix);
 }
 
 // 0x005A3D90
@@ -81,7 +82,7 @@ Vector3 phBound::GetWorldOffset(const Matrix34 &matrix) const
 	if (!IsOffset)
 		return matrix.d;
 	Vector3 offset;
-	matrix.Transform(Offset, offset);
+	TransformInOrder<231, 123, 123>(offset, Offset, matrix);
 	return offset;
 }
 
@@ -91,7 +92,7 @@ void phBound::GetWorldCentroid(const Matrix34 &matrix, Vector3 &centroid) const
 	if (!HasCentroid)
 		centroid.Set(matrix.d);
 	else
-		matrix.Transform(Centroid, centroid);
+		TransformInOrder<231, 123, 123>(centroid, Centroid, matrix);
 }
 
 // 0x005A3E40

@@ -114,7 +114,7 @@ void mcHudTimer::Draw()
 		mcPlayerProgress *progress = &Race->Players[Player];
 		const mcHudTimerSharedNumViewports *shared = SharedNumViewports.operator->();
 		float time = progress->TimeLeft;
-		int minutes = (int)(time / 60.0f);
+		int minutes = (int)(time * (1.0f / 60.0f));
 		int seconds = (int)time % 60;
 		int hundredths = (int)(time * 100.0f) % 100;
 		if (time < 0.01f) {

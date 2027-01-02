@@ -9,7 +9,7 @@ inline float Dist2(const Vector3 &a, const Vector3 &b)
 	float dx = a.x - b.x;
 	float dy = a.y - b.y;
 	float dz = a.z - b.z;
-	return dx * dx + dy * dy + dz * dz;
+	return dz * dz + dy * dy + dx * dx;
 }
 
 #endif

@@ -156,7 +156,7 @@ bool phBoundTerrainOctree::TestSphere(const Vector3 &center, float radius, Vecto
 	Vector3 delta;
 	delta.Subtract(center, Offset);
 	float reach = radius + Radius;
-	if (delta.Length2() <= reach * reach) {
+	if (delta.Mag2() <= reach * reach) {
 		ClearPolyBits();
 		BitState = 1;
 		depth = 0.0f;

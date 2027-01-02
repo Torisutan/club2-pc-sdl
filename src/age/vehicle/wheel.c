@@ -13,6 +13,7 @@
 #include "ph/level.h"
 #include "ph/simulator.h"
 #include "ph/surface.h"
+#include "vector/sumorder.h"
 
 
 #define GRAVITY 9.8f
@@ -134,7 +135,7 @@ void vehWheel::Update()
 		offset.Subtract(ContactMatrix.d, CarSim->GetInst()->Matrix.d);
 		Vector3 center;
 		const Matrix34 &matrix = InertialCS->GetMatrix();
-		matrix.Transform3x3(CarSim->CenterOfMass, center);
+		Transform3x3InOrder<231, 132, 132>(center, CarSim->CenterOfMass, matrix);
 		offset.Subtract(center);
 
 		// What pushes the wheel out of the ground
@@ -300,7 +301,7 @@ void vehWheel::Update()
 		// On an axle it follows the ground.
 		float angle = 0.0f;
 		if (OnGround) {
-			angle = -(float)(asin(ContactMatrix.c.y) - asin(WheelMatrix.c.y));
+			angle = -(float)(Asin(ContactMatrix.c.y) - Asin(WheelMatrix.c.y));
 			angle = Clamp(angle, -AxleLimit, AxleLimit);
 		}
 		Approach(Rotation, angle, 4.0f, datTimeManager::GetSeconds());
@@ -683,7 +684,7 @@ void vehWheel::ComputeDwtdw(float torque, float *slope, float *limit, float *sli
 			ContactMatrix.d = Contact.Position;
 			ContactMatrix.b = Contact.Normal;
 			ContactMatrix.c.Cross(WheelMatrix.a, ContactMatrix.b);
-			float mag2 = ContactMatrix.c.Mag2();
+			float mag2 = ContactMatrix.c.Length2();
 			if (mag2 >= 0.0f) {
 				ContactMatrix.c.Scale(1.0f / sqrtf(mag2));
 				ContactMatrix.a.Cross(ContactMatrix.b, ContactMatrix.c);
@@ -714,7 +715,7 @@ void vehWheel::ComputeDwtdw(float torque, float *slope, float *limit, float *sli
 		LatVelocity = velocity.Dot(ContactMatrix.a);
 		Vector3 forward;
 		forward.Negate(ContactMatrix.c);
-		LongVelocity = velocity.Dot(forward);
+		LongVelocity = Dot132(velocity, forward);
 		VertVelocity = velocity.Dot(ContactMatrix.b);
 		SlipVelocity = AngVelocity * Radius + LongVelocity;
 

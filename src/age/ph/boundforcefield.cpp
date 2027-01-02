@@ -8,6 +8,7 @@
 #include "vector/mathutil.h"
 #include <float.h>
 #include "ph/polygon.h"
+#include "vector/sumorder.h"
 
 
 // 0x005A2280
@@ -89,7 +90,7 @@ bool phBoundForceField::TestPoint(const Vector3 &point, phIntersection *intersec
 	Vector3 v(point);
 	if (IsOffset)
 		v.Subtract(Offset);
-	float distance2 = v.Length2();
+	float distance2 = v.Mag2();
 	if (distance2 > Radius * Radius)
 		return false;
 	if (intersection) {
@@ -110,7 +111,7 @@ bool phBoundForceField::TestSegment(const phSegment *segment, phIntersection *in
 		local.StartPos.Subtract(segment->StartPos, Position);
 		local.EndPos.Subtract(segment->EndPos, Position);
 		float radius2 = Radius * Radius;
-		if (local.StartPos.Length2() < radius2)
+		if (local.StartPos.Mag2() < radius2)
 			return false;
 		Vector3 direction;
 		direction.Subtract(local.EndPos, local.StartPos);
@@ -265,8 +266,8 @@ bool phBoundForceField::TestImpactGeometry(phImpact *impact)
 				scale = 1.0f / (float)numVertices;
 				position.Scale(scale);
 				normal.Subtract(center, position);
-				normal.Normalize();
-				force = normal.Dot(polygon.Normal) * polygon.Area * ForceCoef;
+				normal.Scale(normal.InvMag());
+				force = Dot132(normal, polygon.Normal) * polygon.Area * ForceCoef;
 				force = ::Max(force, 0.0f);
 				{
 					normal.x = (polygon.Normal.y * matrix.b.x + polygon.Normal.z * matrix.c.x) + polygon.Normal.x * matrix.a.x;

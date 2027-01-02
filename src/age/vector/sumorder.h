@@ -37,6 +37,16 @@ inline void TransformInOrder(Vector3 &out, const Vector3 &v, const Matrix34 &m)
 }
 
 template <int X, int Y, int Z>
+inline void UnTransformInOrder(Vector3 &out, const Vector3 &v, const Matrix34 &m)
+{
+	Vector3 u;
+	u.Subtract(v, m.d);
+	out.x = SumInOrder<X>(u.x * m.a.x, u.y * m.a.y, u.z * m.a.z);
+	out.y = SumInOrder<Y>(u.x * m.b.x, u.y * m.b.y, u.z * m.b.z);
+	out.z = SumInOrder<Z>(u.x * m.c.x, u.y * m.c.y, u.z * m.c.z);
+}
+
+template <int X, int Y, int Z>
 inline void UnTransform3x3InOrder(Vector3 &out, const Vector3 &v, const Matrix34 &m)
 {
 	float x = SumInOrder<X>(v.x * m.a.x, v.y * m.a.y, v.z * m.a.z);

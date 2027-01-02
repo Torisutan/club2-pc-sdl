@@ -37,7 +37,7 @@ void ComputeAngAcceleration(Vector3 &acceleration, float time, float invSeconds,
 	Vector3 direction;
 	orient.Transform(axis, direction);
 	direction.Normalize();
-	float speed = angVelocity.Dot(direction);
+	float speed = angVelocity.DotProduct(direction);
 	Vector3 side;
 	side.SubtractScaled(angVelocity, direction, speed);
 	side.Normalize();
@@ -164,10 +164,10 @@ void FUN_005d0640(Vector3 *vertices, float *x, float *y, float *z, float *xy, fl
 	FUN_005d05b0(vertices, 0);
 	Vector3 edge, side, foot;
 	edge.Subtract(vertices[1], vertices[0]);
-	float length2 = edge.Length2();
+	float length2 = edge.Mag2();
 	side.Subtract(vertices[2], vertices[0]);
 	foot.Set(vertices[0]);
-	float t = edge.DotProduct(side) / length2;
+	float t = edge.Dot(side) / length2;
 	foot.AddScaled(edge, t);
 	Vector3 height;
 	height.Subtract(vertices[2], foot);
@@ -182,9 +182,9 @@ void FUN_005d0640(Vector3 *vertices, float *x, float *y, float *z, float *xy, fl
 	float z1 = vertices[1].z;
 	float z2 = vertices[2].z;
 	float scale = height.Mag() * sqrtf(length2) * (1.0f / 60.0f);
-	float xx = (x0 * (x0 + x1 + x2) + x2 * (x1 + x2) + x1 * x1) * scale;
-	float yy = (y0 * (y0 + y1 + y2) + y2 * (y1 + y2) + y1 * y1) * scale;
-	float zz = (z0 * (z0 + z1 + z2) + z2 * (z1 + z2) + z1 * z1) * scale;
+	float xx = (x0 * (x2 + x1 + x0) + x2 * (x2 + x1) + x1 * x1) * scale;
+	float yy = (y0 * (y2 + y1 + y0) + y2 * (y2 + y1) + y1 * y1) * scale;
+	float zz = (z0 * (z2 + z1 + z0) + z2 * (z2 + z1) + z1 * z1) * scale;
 	*x = yy + zz;
 	*y = xx + zz;
 	*z = xx + yy;

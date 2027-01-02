@@ -3,6 +3,7 @@
 
 #include "mcai/railnetwork.h"
 #include "vector/matrix34.h"
+#include "vector/sumorder.h"
 #include <math.h>
 
 
@@ -36,7 +37,7 @@ void aiFeedView::SetPedZones()
 void aiFeedView::Transform(int zone, const Matrix34 &matrix)
 {
 	Vector3 center(Zones[zone].Center.x, 0.0f, Zones[zone].Center.y);
-	matrix.Transform(center);
+	TransformInOrder<132, 132, 132>(center, center, matrix);
 	Zones[zone].Center.Set(center.x, center.z);
 }
 

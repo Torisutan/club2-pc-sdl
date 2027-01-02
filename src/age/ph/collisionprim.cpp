@@ -39,11 +39,11 @@ bool phCollisionPrim::SweptSphereToPoint(const Vector3 &center, const Vector3 &a
 {
 	Vector3 toPoint(point);
 	toPoint.Subtract(center);
-	float distance = toPoint.Dot(axis);
+	float distance = toPoint.DotProduct(axis);
 	if (distance > 0.0f) {
 		Vector3 side(toPoint);
 		side.SubtractScaled(axis, distance);
-		float side2 = side.y * side.y + side.z * side.z + side.x * side.x;
+		float side2 = side.x * side.x + side.z * side.z + side.y * side.y;
 		if (side2 < radius2) {
 			Vector3 toEnd(end);
 			toEnd.Subtract(point);
@@ -81,7 +81,7 @@ bool phCollisionPrim::SegmentSphereTest(const Vector3 &center, float radius2, co
 	toStart.Subtract(start, center);
 	Vector3 axis;
 	axis.Subtract(end, start);
-	float dot = toStart.DotProduct(axis);
+	float dot = toStart.Dot(axis);
 	if (dot >= 0.0f)
 		return toStart.Mag2() <= radius2;
 	float length2 = axis.Mag2();
@@ -108,7 +108,7 @@ bool phCollisionPrim::SegmentSphereTest(const Vector3 &center, float radius, con
 		toEnd.Subtract(segment.EndPos, center);
 		return toEnd.Mag2() <= radius * radius;
 	}
-	return toStart.Mag2() * length2 - dot * dot <= length2 * radius * radius;
+	return Dot132(toStart, toStart) * length2 - dot * dot <= length2 * radius * radius;
 }
 
 // 0x005BC730
@@ -169,15 +169,15 @@ bool phCollisionPrim::SweptSphereToEdge(const Vector3 &center, const Vector3 &ax
 		Vector3 direction;
 		float edge2 = edge.x * edge.x + edge.y * edge.y + edge.z * edge.z;
 		if (edge2 > 0.0f) {
-			float dot = axis.x * edge.x + axis.y * edge.y + axis.z * edge.z;
+			float dot = axis.x * edge.x + axis.z * edge.z + axis.y * edge.y;
 			Vector3 offset(start);
 			offset.Subtract(center);
 			float det = (edge2 * length) * length - dot * dot;
 			if (fabsf(det) > 1e-6f) {
 				float inv = 1.0f / det;
 				float edgeDot = (offset.y * edge.y + offset.z * edge.z) + offset.x * edge.x;
-				float b = 2.0f * (dot * edgeDot - (offset.x * axis.x + offset.y * axis.y + offset.z * axis.z) * edge2);
-				float c = (offset.x * offset.x + offset.y * offset.y + offset.z * offset.z - radius * radius) * edge2 - edgeDot * edgeDot;
+				float b = 2.0f * (dot * edgeDot - (offset.z * axis.z + offset.y * axis.y + offset.x * axis.x) * edge2);
+				float c = (Dot132(offset, offset) - radius * radius) * edge2 - edgeDot * edgeDot;
 				float t;
 				if (FUN_005cec40(b * inv, c * inv, &t, 0, 1e-6f) > 0 && t >= 0.0f && t <= 1.0f) {
 					float distance = (1.0f - t) * length;
@@ -185,12 +185,12 @@ bool phCollisionPrim::SweptSphereToEdge(const Vector3 &center, const Vector3 &ax
 						direction.Set(center);
 						direction.AddScaled(axis, t);
 						offset.Subtract(start, direction);
-						t = -((offset.x * edge.x + offset.y * edge.y + offset.z * edge.z) / edge2);
+						t = -((offset.z * edge.z + offset.y * edge.y + offset.x * edge.x) / edge2);
 						if (t >= 0.0f && t <= 1.0f) {
 							position.AddScaled(start, edge, t);
 							normal.Subtract(direction, position);
 							normal.Normalize();
-							if (normal.x * polygonNormal.x + normal.y * polygonNormal.y + normal.z * polygonNormal.z > minCosine || axis.x * polygonNormal.x + axis.y * polygonNormal.y + axis.z * polygonNormal.z < 0.0f) {
+							if (normal.Dot(polygonNormal) > minCosine || axis.x * polygonNormal.x + axis.y * polygonNormal.y + axis.z * polygonNormal.z < 0.0f) {
 								depth = distance;
 								return true;
 							}

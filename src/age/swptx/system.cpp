@@ -306,9 +306,9 @@ void swPtxPool::Birth(const Vector3 &position, int count, const Matrix34 &matrix
 	Vector3 positionVar;
 	positionVar.Set(rule->PositionVar);
 	Vector3 newVelocity, newVelocityVar, newPositionVar;
-	newVelocity.Dot3x3(rule->Velocity, matrix);
-	newVelocityVar.Dot3x3(rule->VelocityVar, matrix);
-	newPositionVar.Dot3x3(rule->PositionVar, matrix);
+	Transform3x3InOrder<132, 132, 231>(newVelocity, rule->Velocity, matrix);
+	Transform3x3InOrder<123, 132, 132>(newVelocityVar, rule->VelocityVar, matrix);
+	Transform3x3InOrder<132, 231, 231>(newPositionVar, rule->PositionVar, matrix);
 	rule->Velocity = newVelocity;
 	rule->VelocityVar = newVelocityVar;
 	rule->PositionVar = newPositionVar;

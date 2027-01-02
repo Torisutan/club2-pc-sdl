@@ -99,10 +99,10 @@ int mcPedBrain::FindDanger()
 			velocity = -car->GetBackward();
 		} else {
 			relative.Subtract(velocity);
-			velocity.Scale(velocity.InvMag());
+			velocity.Scale(velocity.InvLength());
 		}
-		if (relative.Dot(offset) * (-1.0f / distance) >= 0.0f) {
-			float invMag = offset.InvMag();
+		if (relative.DotProduct(offset) * (-1.0f / distance) >= 0.0f) {
+			float invMag = offset.InvLength();
 			if (velocity.Dot(offset) * invMag > cosine) {
 				if (distance < jumpDistance) {
 					Vector3 right(velocity.z, 0.0f, -velocity.x);

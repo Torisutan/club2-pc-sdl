@@ -8,6 +8,7 @@
 #include "ph/bound.h"
 #include "ph/intersection.h"
 #include "ph/level.h"
+#include "vector/sumorder.h"
 
 
 unsigned char Unknown00662C48 = 3;                       // the positions are sent once in this many frames
@@ -80,10 +81,10 @@ void aiAmbientCollider::Virtual08()
 			if (IsTrailerWheel(i)) {
 				if (i >= type->NumWheels - 2)
 					position.z = 0.0f;
-				trailerMatrix->Transform(position, WheelStarts[numHits]);
+				TransformInOrder<132, 132, 132>(WheelStarts[numHits], position, *trailerMatrix);
 				segment.StartPos = trailerMatrix->b;
 			} else {
-				vehicle->Matrix.Transform(position, WheelStarts[numHits]);
+				TransformInOrder<132, 132, 132>(WheelStarts[numHits], position, vehicle->Matrix);
 				segment.StartPos = vehicle->Matrix.b;
 			}
 			segment.EndPos = segment.StartPos;

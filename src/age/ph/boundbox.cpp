@@ -16,6 +16,7 @@
 #include "ph/polyintersect.h"
 #include "ph/swap.h"
 #include "vector/vector2.h"
+#include "vector/sumorder.h"
 
 
 #define INV_SQRT2 0.70710678f
@@ -446,7 +447,7 @@ phMaterial *phBoundBox::GetMaterial(int index, int part) const
 // 0x005A8A40
 float phBoundBox::GetVolume() const
 {
-	return (Max.x - Min.x) * (Max.y - Min.y) * (Max.z - Min.z);
+	return (Max.z - Min.z) * (Max.y - Min.y) * (Max.x - Min.x);
 }
 
 // 0x005A8A60
@@ -583,11 +584,11 @@ bool phBoundBox::TestImpactSphere(phImpact *impact)
 	center.Subtract(matrixA.d);
 	Vector3 worldMovement, movement;
 	FUN_0060f2b0(matrixA, impact->LastMatrixA, impact->LastMatrixB, center, worldMovement);
-	matrixA.UnTransform3x3(worldMovement, movement);
+	UnTransform3x3InOrder<123, 231, 231>(movement, worldMovement, matrixA);
 	if (boundB->IsOffset)
 		center.Add(boundB->Offset);
 	Vector3 end;
-	matrixA.UnTransform3x3(center, end);
+	UnTransform3x3InOrder<132, 231, 231>(end, center, matrixA);
 	Vector3 start;
 	start.Subtract(end, movement);
 	float radius = boundB->GetRadius();
@@ -614,9 +615,9 @@ bool phBoundBox::TestImpactSphere(phImpact *impact)
 		int type, index;
 		FindNearestPart(halfSize, center, &type, &index);
 		normal.Negate();
-		matrixA.Transform(position);
-		matrixA.Transform(positionB);
-		matrixA.Transform3x3(normal);
+		TransformInOrder<231, 123, 123>(position, position, matrixA);
+		TransformInOrder<231, 123, 123>(positionB, positionB, matrixA);
+		Transform3x3InOrder<123, 231, 231>(normal, normal, matrixA);
 		impact->AddContact(position, positionB, normal, depth, type, index, 0);
 	}
 	return isHit;
@@ -818,7 +819,7 @@ bool IsBetterImpact(const Vector3 &point, const Vector3 &normal, float depth, co
 	FUN_005bdd50(lastA, a, point, pointA);
 	FUN_005bdd50(lastB, b, point, pointB);
 	way.Subtract(pointB, pointA);
-	float distance = DotProduct(way.x, way.y, way.z, normal.x, normal.y, normal.z);
+	float distance = way.Dot(normal);
 	float penetration = depth - tolerance;
 	float time, newDepth;
 	if (distance > 0.0f) {
@@ -852,7 +853,7 @@ void phBoundBox::FindBoxVertexImpacts(const Vector3 &halfSize, const Vector3 &la
 	for (int face = 0; face < 6; face++) {
 		Vector3 normal;
 		normal.Set(FaceNormals[face]);
-		if (normal.Dot(lastOffset) <= 0.0f)
+		if (Dot132(normal, lastOffset) <= 0.0f)
 			continue;
 		// The vertex that is the furthest inside, and the axes of the other box that are not parallel to the face.
 		int sign = -1;
@@ -882,7 +883,7 @@ void phBoundBox::FindBoxVertexImpacts(const Vector3 &halfSize, const Vector3 &la
 		int vertex = SignVertices[signX + (signY + signZ * 2) * 2];
 		Vector3 point;
 		point.Set(OtherVertices[vertex]);
-		float depth = fabsf(normal.Dot(halfSize)) - point.Dot(normal);
+		float depth = fabsf(normal.Dot(halfSize)) - Dot132(point, normal);
 		if (depth < 0.0f) {
 			NumBoxImpacts = -1;
 			return;
@@ -895,11 +896,11 @@ void phBoundBox::FindBoxVertexImpacts(const Vector3 &halfSize, const Vector3 &la
 				|| ((face == 2 || face == 3) && fabsf(point.x) <= halfSize.x && fabsf(point.z) <= halfSize.z)
 				|| ((face == 4 || face == 5) && fabsf(point.x) <= halfSize.x && fabsf(point.y) <= halfSize.y)) {
 				temp.Set(normal);
-				b.Transform3x3(temp, normal);
+				Transform3x3InOrder<231, 123, 123>(normal, temp, b);
 				temp.Scale(depth * 0.5f);
 				temp.Add(point);
 				temp.Add(offset);
-				b.Transform(temp, position);
+				TransformInOrder<231, 123, 123>(position, temp, b);
 				if (IsBetterImpact(position, normal, depth, a, lastA, b, lastB, tolerance)) {
 					Vector3 contactNormal;
 					int type, indexA, indexB;
@@ -921,7 +922,7 @@ void phBoundBox::FindBoxVertexImpacts(const Vector3 &halfSize, const Vector3 &la
 					// An original bug: the normal is in world space here, the vertices are not.
 					float extent = fabsf(normal.Dot(halfSize));
 					for (int i = 0; i < 8; i++) {
-						if (i != vertex && extent > normal.Dot(OtherVertices[i]))
+						if (i != vertex && extent > Dot132(normal, OtherVertices[i]))
 							MarkVertexFace(i, face, isFirst);
 					}
 				}
@@ -1015,7 +1016,7 @@ void phBoundBox::FindBoxVertexImpacts(const Vector3 &halfSize, const Vector3 &la
 					pointA.Set(OtherVertices[QuadVertices[otherFace][0]]);
 					pointB.Set(vertices[QuadVertices[face][3 - corners[i].IndexB]]);
 					pointA.Subtract(pointB);
-					depth = pointA.Dot(otherNormal);
+					depth = Dot132(pointA, otherNormal);
 					if (depth >= 0.0f) {
 						position.Set(pointB);
 						impactNormal.Set(otherNormal);
@@ -1069,13 +1070,13 @@ void phBoundBox::FindBoxVertexImpacts(const Vector3 &halfSize, const Vector3 &la
 				normal.z = (local.x * b.a.z + local.y * b.b.z) + local.z * b.c.z;
 			}
 			local.Scale(position, share);
-			b.Transform(local, position);
+			TransformInOrder<231, 132, 132>(position, local, b);
 			if (IsBetterImpact(position, normal, totalDepth * share, a, lastA, b, lastB, tolerance)) {
-				b.Transform3x3(otherNormal, impactNormal);
+				Transform3x3InOrder<231, 231, 132>(impactNormal, otherNormal, b);
 				impact->NumContacts = impact->NumOldContacts;
 				for (i = 0; i < count; i++) {
 					Vector3 contactPosition, contactNormal;
-					b.Transform(positions[i], contactPosition);
+					TransformInOrder<123, 123, 231>(contactPosition, positions[i], b);
 					if (types[i] == phPolyIntersection::VERTEXB)
 						contactNormal.Negate(impactNormal);
 					else
@@ -1131,17 +1132,17 @@ void phBoundBox::FindBoxVertexImpacts(const Vector3 &halfSize, const Vector3 &la
 			point2.Add(OtherVertices[vertex]);
 			float extent = fabsf(normal.Dot(halfSize));
 			float depth2 = extent - point2.Dot(normal);
-			float depth1 = extent - ((point1.x * normal.x + point1.y * normal.y) + point1.z * normal.z);
+			float depth1 = extent - point1.DotProduct(normal);
 			if (depth1 >= 0.0f) {
 				temp.Set(normal);
-				b.Transform3x3(temp, normal);
+				Transform3x3InOrder<231, 123, 123>(normal, temp, b);
 				temp.Scale(depth1 * 0.5f);
 				temp.Add(point1);
 				temp.Add(offset);
-				b.Transform(temp, point1);
+				TransformInOrder<231, 123, 123>(point1, temp, b);
 				if (depth2 >= 0.0f) {
 					temp.Add(point2, offset);
-					b.Transform(temp, point2);
+					TransformInOrder<231, 123, 123>(point2, temp, b);
 					point2.AddScaled(normal, depth2 * 0.5f);
 					position.Add(point2, point1);
 					position.Scale(0.5f);
@@ -1240,11 +1241,11 @@ void phBoundBox::FindBoxVertexImpacts(const Vector3 &halfSize, const Vector3 &la
 				}
 			} else if (depth2 >= 0.0f) {
 				temp.Set(normal);
-				b.Transform3x3(temp, normal);
+				Transform3x3InOrder<231, 123, 123>(normal, temp, b);
 				temp.Scale(depth2 * 0.5f);
 				temp.Add(point2);
 				temp.Add(offset);
-				b.Transform(temp, point2);
+				TransformInOrder<231, 123, 123>(point2, temp, b);
 				Vector3 contactNormal;
 				contactNormal.Set(normal);
 				int type, indexA, indexB;
@@ -1371,7 +1372,7 @@ bool phBoundBox::TestSphere(const Vector3 &center, float radius, Vector3 &positi
 		vertex.Scale(2.0f);
 		vertex.Multiply(halfSize);
 		normal.Subtract(local, vertex);
-		float distance2 = normal.Mag2();
+		float distance2 = normal.Length2();
 		depth = distance2;
 		if (radius * radius < distance2)
 			return false;
@@ -1677,7 +1678,7 @@ bool phBoundBox::TestHotdog(const Vector3 &center, const Vector3 &axis, float ra
 		vertex.Multiply(halfSize);
 		vertex.Scale(2.0f);
 		if (isSweep) {
-			unit.Normalize(direction);
+			unit.Scale(direction, direction.InvMag());
 			last.Add(local, axis);
 			if (!phCollisionPrim::SweptSphereToPoint(start, unit, last, radius * radius, vertex, depth, position, normal))
 				return false;
@@ -1823,12 +1824,12 @@ bool phBoundBox::TestImpactBox(phImpact *impact)
 	offset.Subtract(matrixA.d);
 	AxisCosine[0][0] = matrixA.a.Dot(matrixB.a);
 	AxisCosine[0][1] = matrixA.a.Dot(matrixB.b);
-	AxisCosine[0][2] = matrixA.a.DotProduct(matrixB.c);
+	AxisCosine[0][2] = matrixA.a.Dot(matrixB.c);
 	AxisCosine[1][0] = matrixA.b.Dot(matrixB.a);
 	AxisCosine[1][1] = matrixB.b.Dot(matrixA.b);
 	AxisCosine[1][2] = matrixA.b.Dot(matrixB.c);
 	AxisCosine[2][0] = matrixA.c.Dot(matrixB.a);
-	AxisCosine[2][1] = matrixA.c.DotProduct(matrixB.b);
+	AxisCosine[2][1] = matrixA.c.Dot(matrixB.b);
 	AxisCosine[2][2] = matrixA.c.Dot(matrixB.c);
 	memset(EdgePairs, 0, sizeof(EdgePairs));
 	MaxTime = datTimeManager::GetSeconds() * 1.5f;
@@ -1840,12 +1841,12 @@ bool phBoundBox::TestImpactBox(phImpact *impact)
 	lastCenter.Set(lastA.d);
 	lastCenter.Subtract(lastB.d);
 	if (IsOffset) {
-		matrixA.Transform3x3(Offset, world);
+		Transform3x3InOrder<231, 123, 123>(world, Offset, matrixA);
 		center.Add(world);
-		lastA.Transform3x3(Offset, world);
+		Transform3x3InOrder<231, 123, 123>(world, Offset, lastA);
 		lastCenter.Add(world);
 	}
-	matrixB.UnTransform3x3(center, temp);
+	UnTransform3x3InOrder<231, 231, 231>(temp, center, matrixB);
 	center.Set(temp);
 	lastB.UnTransform3x3(lastCenter, temp);
 	lastCenter.Set(temp);
@@ -1896,9 +1897,9 @@ bool phBoundBox::TestImpactBox(phImpact *impact)
 		return false;
 	}
 	// The same for the other box, seen from this one.
-	matrixB.Transform3x3(center, temp);
-	matrixA.UnTransform3x3(temp, center);
-	lastB.Transform3x3(lastCenter, temp);
+	Transform3x3InOrder<132, 231, 231>(temp, center, matrixB);
+	UnTransform3x3InOrder<123, 231, 231>(center, temp, matrixA);
+	Transform3x3InOrder<123, 231, 231>(temp, lastCenter, lastB);
 	lastA.UnTransform3x3(temp, lastCenter);
 	center.Negate();
 	lastCenter.Negate();
@@ -1940,7 +1941,7 @@ bool phBoundBox::TestImpactBox(phImpact *impact)
 			int vertexB1 = EdgeVertices[edgeB].Vertex1;
 			int vertexB2 = EdgeVertices[edgeB].Vertex2;
 			directionB.Subtract(OtherVertices[vertexB2], OtherVertices[vertexB1]);
-			if (HasSameSign(directionB.DotProduct(normalA1), directionB.Dot(normalA2)))
+			if (HasSameSign(Dot132(directionB, normalA1), directionB.Dot(normalA2)))
 				continue;
 			positionA.Add(normalA2, normalA1);
 			temp.Add(otherNormals[faceB2], otherNormals[faceB1]);
@@ -1970,9 +1971,9 @@ bool phBoundBox::TestImpactBox(phImpact *impact)
 			temp.AddScaled(normal, depth * 0.5f);
 			if (IsOffset)
 				temp.Add(Offset);
-			matrixA.Transform(temp, positionA);
+			TransformInOrder<231, 123, 123>(positionA, temp, matrixA);
 			normal.Negate();
-			matrixA.Transform3x3(normal, world);
+			Transform3x3InOrder<231, 123, 123>(world, normal, matrixA);
 			if (IsBetterImpact(positionA, world, depth, matrixA, lastA, matrixB, lastB, impact->Tolerance)) {
 				impact->NumContacts = impact->NumOldContacts;
 				impact->AddContact(positionA, positionA, world, depth, phImpactContact::EDGE_EDGE, edgeA, edgeB);

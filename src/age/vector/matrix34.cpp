@@ -276,7 +276,7 @@ void Matrix34::MakeRotateUnitAxis(const Vector3 &axis, float angle)
 {
 	Unrounded cosine = cos(angle);
 	Unrounded sine = sin(angle);
-	float t = (float)(1.0 - cosine);
+	float t = OneMinusCos(angle);
 
 	a.x = (float)(t * (axis.x * axis.x) + cosine);
 	b.y = (float)(t * (axis.y * axis.y) + cosine);
@@ -310,21 +310,21 @@ Vector3 Matrix34::GetEulers(const char *order) const
 {
 	if (order[2] == 'x') {
 		if (order[1] == 'y' && order[0] == 'z') {
-			return Vector3((float)atan2(-c.y, c.z), (float)asin(c.x), (float)atan2(-b.x, a.x));
+			return Vector3((float)atan2(-c.y, c.z), (float)Asin(c.x), (float)atan2(-b.x, a.x));
 		} else if (order[1] == 'z' && order[0] == 'y') {
-			return Vector3((float)atan2(b.z, b.y), (float)atan2(c.x, a.x), (float)asin(-b.x));
+			return Vector3((float)atan2(b.z, b.y), (float)atan2(c.x, a.x), (float)Asin(-b.x));
 		}
 	} else if (order[2] == 'y') {
 		if (order[1] == 'x' && order[0] == 'z') {
-			return Vector3((float)asin(-c.y), (float)atan2(c.x, c.z), (float)atan2(a.y, b.y));
+			return Vector3((float)Asin(-c.y), (float)atan2(c.x, c.z), (float)atan2(a.y, b.y));
 		} else if (order[1] == 'z' && order[0] == 'x') {
-			return Vector3((float)atan2(-c.y, b.y), (float)atan2(-a.z, a.x), (float)asin(a.y));
+			return Vector3((float)atan2(-c.y, b.y), (float)atan2(-a.z, a.x), (float)Asin(a.y));
 		}
 	} else if (order[2] == 'z') {
 		if (order[1] == 'x' && order[0] == 'y') {
-			return Vector3((float)asin(b.z), (float)atan2(-a.z, c.z), (float)atan2(-b.x, b.y));
+			return Vector3((float)Asin(b.z), (float)atan2(-a.z, c.z), (float)atan2(-b.x, b.y));
 		} else if (order[1] == 'y' && order[0] == 'x') {
-			return Vector3((float)atan2(b.z, c.z), (float)asin(-a.z), (float)atan2(a.y, a.x));
+			return Vector3((float)atan2(b.z, c.z), (float)Asin(-a.z), (float)atan2(a.y, a.x));
 		}
 	}
 
@@ -1049,7 +1049,7 @@ Vector3 Matrix34::SolveSVD(const Vector3 &v) const
 		maxCofactorRow = 3;
 	}
 
-	float det = (a.y * cofactors.a.y + a.z * cofactors.a.z) + a.x * cofactors.a.x;
+	float det = a.z * cofactors.a.z + a.y * cofactors.a.y + a.x * cofactors.a.x;
 	float tolerance2 = tolerance * tolerance;
 	if (fabsf(det) > tolerance2 * tolerance && fabsf(det) > maxCofactor * tolerance
 		&& ((maxRow == 1 && maxB > tolerance2 && maxC > tolerance2)

@@ -47,7 +47,7 @@ void mcLight::FreeTextures()
 void mcLight::SetMatrix(const Matrix34 &matrix)
 {
 	Position.Dot(Type->Position, matrix);
-	Direction.Dot3x3(Type->Direction, matrix);
+	Transform3x3InOrder<132, 231, 231>(Direction, Type->Direction, matrix);
 }
 
 
@@ -64,7 +64,7 @@ void mcLight::Apply(int index, const Vector3 &position, float brightness)
 	mcLightType *type = Type;
 	float intensity = type->Intensity / distance2;
 	float cosine = light.Direction.Dot(Direction);
-	float angle = Mul(acos(cosine), 57.295776f);
+	float angle = Mul(Acos(cosine), 57.295776f);
 	float amount = 0.0f;
 	if (angle < 45.0f) {
 		float side = (1.0f - angle * (1.0f / 45.0f)) * 2.0f;

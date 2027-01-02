@@ -3,6 +3,7 @@
 #include "vector2.h"
 #include "mathutil.h"
 #include "core/output.h"
+#include "vector/sumorder.h"
 
 
 const Vector3 XAXIS(1.0f, 0.0f, 0.0f);                   // 0x006796B4
@@ -88,26 +89,26 @@ void Vector3::RotateZ(float angle)
 // 0x00609AC0
 float Vector3::Angle(const Vector3 &v) const
 {
-	float mag = sqrtf(Mag2() * v.Mag2());
+	float mag = sqrtf(Length2() * v.Length2());
 	if (mag == 0.0f)
 		return 0.0f;
 
-	float cosine = (y * v.y + (x * v.x + z * v.z)) / mag;
+	float cosine = Dot132(*this, v) / mag;
 	if (cosine > 0.9999999f)
 		return 0.0f;
 	if (cosine < -1.0f)
 		return PI;
-	return (float)acos(cosine);
+	return (float)Acos(cosine);
 }
 
 // 0x00609B80
 void Vector3::FUN_00609b80(const Vector3 &v)
 {
-	float dot = Dot(v);
+	float dot = DotProduct(v);
 	if (dot <= 0.0f) {
 		Add(v);
 	} else {
-		float mag2 = v.Mag2();
+		float mag2 = v.Length2();
 		if (mag2 > dot)
 			AddScaled(v, 1.0f - dot / mag2);
 	}

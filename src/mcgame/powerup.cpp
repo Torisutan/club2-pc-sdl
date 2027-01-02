@@ -31,6 +31,7 @@
 #include "vector/vector4.h"
 #include "vehicle/chassis.h"
 #include "vehicle/wheel.h"
+#include "vector/sumorder.h"
 
 #include <math.h>
 
@@ -317,7 +318,7 @@ void mcPowerUpShield::Update(mcCar *car)
 	Flash += hit;
 	if (hit >= 0.9f) {
 		Vector3 position = car->GetDamage()->LastPosition;
-		car->Matrix.Transform(position);
+		TransformInOrder<231, 123, 123>(position, position, car->Matrix);
 		Vector3 velocity = car->GetSim()->GetICS()->Velocity;
 		velocity.Scale(0.0f);
 		velocity.y += 5.0f;
@@ -401,7 +402,7 @@ void mcPowerUpShield::Draw(mcCar *car, const Vector3 *position)
 	for (int i = 0; i < MaxHits; i++) {
 		if (Hits[i].Time < Hits[i].Duration) {
 			Vector3 point;
-			car->Matrix.Transform(Hits[i].Position, point);
+			TransformInOrder<231, 132, 132>(point, Hits[i].Position, car->Matrix);
 			Vector3 hit = point;
 			world.Identity();
 			world.d = center;
@@ -677,7 +678,7 @@ void mcPowerUp::DrawBolt(const Matrix34 &matrix, const Vector3 &position, float 
 		for (i = 0; i < 3; i++) {
 			Matrix34 rotation;
 			rotation.MakeRotate(matrix.c, LocalRandom.frand() * 3.14f);
-			rotation.Transform(matrix.a, points[i]);
+			TransformInOrder<132, 132, 132>(points[i], matrix.a, rotation);
 			points[i].Scale(LocalRandom.frand() * 5.0f);
 		}
 	}
@@ -708,16 +709,16 @@ void mcPowerUp::DrawShooting(mcCar *car, bool backwards)
 		matrix.d.y += 0.5f;
 		matrix.d.Subtract(matrix.c);
 		Vector3 target(0.0f, 0.5f, 0.0f);
-		pickups->Target->Matrix.Transform(target);
+		TransformInOrder<231, 123, 123>(target, target, pickups->Target->Matrix);
 		DrawBolt(matrix, target, pickups->GetTargetTime(), true);
 	} else {
 		float range = ShootRange;
 		if (!backwards)
 			range = -ShootRange;
 		Vector3 end(0.0f, 0.5f, range);
-		car->Matrix.Transform(end);
+		TransformInOrder<231, 123, 123>(end, end, car->Matrix);
 		Vector3 bias = end;
-		car->Matrix.Transform(bias);
+		TransformInOrder<231, 123, 123>(bias, bias, car->Matrix);
 		bias.Normalize();
 		gfxRenderState::SetZTestEnable(true);
 		bool lighting = gfxRenderState::GetLighting();

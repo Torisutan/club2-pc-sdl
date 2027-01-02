@@ -17,6 +17,7 @@
 #include "mcgame/carsim.h"
 #include "model/getpivot.h"
 #include "vehicle/wheel.h"
+#include "vector/sumorder.h"
 #include <math.h>
 
 
@@ -122,25 +123,25 @@ void mcSlipstreamEffect::UpdateSmoke()
 		vehWheel *left, *right;
 		Vector3 offset;
 		offset.Set(-0.1f, -0.5f, 0.3f);
-		offset.Dot3x3(CarSim->GetInst()->Matrix);
+		Transform3x3InOrder<231, 132, 132>(offset, offset, CarSim->GetInst()->Matrix);
 		Vector3 position;
 		position.Set(0.0f, 0.0f, 0.0f);
 		if (CarSim->WheelCount == 4) {
 			if (CarSim->DrivetrainType == vehChassis::DRIVETRAIN_REAR || CarSim->DrivetrainType == vehChassis::DRIVETRAIN_ALL) {
 				left = CarSim->WheelBackLeft;
 				right = CarSim->WheelBackRight;
-				position.Dot(CarSim->Wheels[2].WheelMatrix);
+				TransformInOrder<231, 132, 132>(position, position, CarSim->Wheels[2].WheelMatrix);
 			} else if (CarSim->DrivetrainType == vehChassis::DRIVETRAIN_FRONT) {
 				left = CarSim->WheelFrontLeft;
 				right = CarSim->WheelFrontRight;
-				position.Dot(CarSim->Wheels[0].WheelMatrix);
+				TransformInOrder<231, 132, 132>(position, position, CarSim->Wheels[0].WheelMatrix);
 			} else {
 				left = 0;
 				right = 0;
 			}
 		} else if (CarSim->WheelCount == 2) {
 			left = right = CarSim->WheelBackLeft;
-			position.Dot(CarSim->Wheels[1].WheelMatrix);
+			TransformInOrder<231, 132, 132>(position, position, CarSim->Wheels[1].WheelMatrix);
 		} else {
 			left = 0;
 			right = 0;
@@ -172,7 +173,7 @@ void mcSlipstreamEffect::UpdateSmoke()
 			point.Set(0.0f, -left->Radius, 0.0f);
 			if (!isBike)
 				point.RotateX(LocalRandom.frand() * (PI * 2.0f));
-			point.Dot(left->WheelMatrix);
+			TransformInOrder<132, 231, 231>(point, point, left->WheelMatrix);
 			Smoke->Position = point;
 			Smoke->BirthRotated(1, leftMatrix);
 			Vector3 point2;

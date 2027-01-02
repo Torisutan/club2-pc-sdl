@@ -49,7 +49,7 @@ void ioForceFeedback::InitSineTable()
 {
 	for (int i = 0; i < 360; i++) {
 		double angle = (double)i * PI;
-		double sine = sin(angle / 180.0);
+		double sine = sin(angle * (1.0 / 180.0));
 		SineTable[i] = (int)(sine * 1000.0);
 	}
 }

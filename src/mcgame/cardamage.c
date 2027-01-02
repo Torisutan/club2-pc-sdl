@@ -28,6 +28,7 @@
 #include "ph/impact.h"
 #include "vector/mathutil.h"
 #include "vehicle/wheel.h"
+#include "vector/sumorder.h"
 
 
 bool NoDamage;                                           // 0x006993D0
@@ -224,7 +225,7 @@ void mcCarDamage::AddDamage(float damage)
 // 0x004CFE20
 void mcCarDamage::Hit(const Vector3 &position, const Vector3 &impulse, phCollider *other, bool byForce, bool fromBelow)
 {
-	float force = impulse.Mag();
+	float force = impulse.Length();
 	float up = impulse.Dot(Car->Matrix.b);
 	if (up > 0.0f && !fromBelow) {
 		force -= up;
@@ -520,7 +521,7 @@ void mcCarDamage::Virtual28(phImpact *impact, phInst *inst)
 			if (slide < limit && slide > -limit) {
 				if (audio)
 					audio->Hit(force, true, true, false, -1);
-				float energy = fabs(velocity.Mag2() - otherVelocity.Mag2()) * SparkEmitMod;
+				float energy = fabs(Dot132(velocity, velocity) - Dot132(otherVelocity, otherVelocity)) * SparkEmitMod;
 				velocity.Scale(0.8f);
 				int sparks = (int)(energy * 0.01f);
 				if (sparks > 50)
@@ -560,7 +561,7 @@ void mcCarDamage::Virtual28(phImpact *impact, phInst *inst)
 			return;
 		float distance = sqrtf(((inst->Matrix.d.x - Car->Matrix.d.x) * (inst->Matrix.d.x - Car->Matrix.d.x) + (inst->Matrix.d.z - Car->Matrix.d.z) * (inst->Matrix.d.z - Car->Matrix.d.z)) + (inst->Matrix.d.y - Car->Matrix.d.y) * (inst->Matrix.d.y - Car->Matrix.d.y));
 		float strength = Clamp(1.0f - distance * 0.05f, 0.0f, 1.0f) * 3.2f;
-		impulse.Normalize();
+		impulse.Scale(impulse.InvMag());
 		impulse.Scale(GetMaxDamage() * GetScale(other) * strength);
 	}
 	if (NoDamage != true)

@@ -2,6 +2,7 @@
 #include "mcai/ambientvehicle.h"
 #include "data/timemgr.h"
 #include "ph/intersection.h"
+#include "vector/sumorder.h"
 
 
 
@@ -53,9 +54,9 @@ void aiAmbientWheel::Update(const phIntersection &hit, const Vector3 &start, boo
 		if (steers) {
 			Vector3 direction;
 			Vehicle->GetWheelDirection(direction);
-			matrix.Transform3x3(direction);
+			Transform3x3InOrder<231, 123, 123>(direction, direction, matrix);
 			Vector3 rolling;
-			rolling.Scale(direction, slip.DotProduct(direction));
+			rolling.Scale(direction, slip.Dot(direction));
 			slip.Subtract(rolling);
 		} else {
 			Vector3 rolling;
@@ -85,7 +86,7 @@ void aiAmbientWheel::Update(const phIntersection &hit, const Vector3 &start, boo
 		}
 
 		float lastStretch = Stretch;
-		Stretch = slip.Mag() * datTimeManager::GetSeconds();
+		Stretch = slip.Length() * datTimeManager::GetSeconds();
 		if (Stretch > type->TireStretch) {
 			Stretch = type->TireGrip * type->TireStretch;
 			IsSkidding = true;

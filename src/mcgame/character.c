@@ -35,6 +35,7 @@
 #include "mcgame/input.h"
 #include "vector/mathutil.h"
 #include "vehicle/transmission.h"
+#include "vector/sumorder.h"
 
 
 static int FramesPerPose = 3;                            // 0x006629F4, our name. The animations have 10 poses a second.
@@ -186,7 +187,7 @@ void mcRider::Virtual2C(const Vector3 *impulse)
 		return;
 	if (impulse) {
 		const phInst *inst = CarSim->GetInst();
-		float ahead = impulse->InvMag() * impulse->Dot(inst->Matrix.c);
+		float ahead = impulse->InvLength() * impulse->Dot(inst->Matrix.c);
 		if (ahead > 0.6f) {
 			if (CarSim->Speed > 40.0f)
 				SetAction(EJECT_OVER, PLAY_ONCE);
@@ -373,7 +374,7 @@ void mcRider::ActivateRagdoll()
 	Matrix34 matrix;
 	matrix.Set3x3(CarSim->GetMatrix());
 	matrix.d.Set(RagdollType->RootMatrix.d);
-	matrix.d.Dot(Skeleton->Globals[RagdollType->RootBone]);
+	TransformInOrder<231, 132, 132>(matrix.d, matrix.d, Skeleton->Globals[RagdollType->RootBone]);
 	phIntersection intersection;
 	if (PHLEVEL->TestSphere(matrix.d, 1.0f, &intersection, Inst, 0x11))
 		matrix.d.AddScaled(intersection.Normal, intersection.Depth);
@@ -398,7 +399,7 @@ void mcRider::ActivateRagdoll()
 	Vector3 move;
 	move.Subtract(last, first);
 	move.Scale(30.0f / Animation->FrameCount / FramesPerPose);
-	move.Dot3x3(CarSim->GetMatrix());
+	Transform3x3InOrder<231, 132, 132>(move, move, CarSim->GetMatrix());
 	Vector3 velocity;
 	if (CarSim->GetICS())
 		CarSim->GetICS()->GetLocalVelocity(inst->Matrix.d, velocity, 0);
@@ -1108,9 +1109,9 @@ void mcRider::Update()
 				phInertialCS *inertialCS = Ragdoll->Collider.InertialCS;
 				Vector3 velocity;
 				velocity.Set(inertialCS->Velocity);
-				if (velocity.Mag2() < 5.0f && Frame == count - 1) {
+				if (velocity.Length2() < 5.0f && Frame == count - 1) {
 					velocity.Set(inertialCS->AngVelocity);
-					if (velocity.Mag2() < 5.0f) {
+					if (velocity.Length2() < 5.0f) {
 						if (Action == IMPACT_OVER)
 							SetAction(FINISH_OVER, PLAY_HOLD);
 						else if (Action == IMPACT_FRONT)

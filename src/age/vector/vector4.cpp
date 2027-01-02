@@ -23,5 +23,5 @@ void Vector4::ComputePlane(const Vector3 &point, const Vector3 &normal)
 	y = normal.y;
 	z = normal.z;
 	w = 0.0f;
-	w = x * point.x + y * point.y + z * point.z;
+	w = z * point.z + y * point.y + x * point.x;
 }

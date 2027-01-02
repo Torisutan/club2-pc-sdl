@@ -44,7 +44,7 @@ void aiSteerSourceChase::SetTarget(const Vector3 &position, const Vector3 &direc
 	From = 0;
 	To = 0;
 	HasTarget = true;
-	if (Direction.Mag2() > 0.01f)
+	if (Direction.Length2() > 0.01f)
 		Direction.Normalize();
 }
 
@@ -59,7 +59,7 @@ void aiSteerSourceChase::SetTarget(const Vector3 &position, const Vector3 &direc
 	Target.y = 0.0f;
 	Target.z = from->Center.y;
 	HasTarget = true;
-	if (Direction.Mag2() > 0.01f)
+	if (Direction.Length2() > 0.01f)
 		Direction.Normalize();
 }
 

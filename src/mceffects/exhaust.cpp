@@ -72,7 +72,7 @@ void mcExhaust::Update()
 
 	Vector3 target(TargetSize, TargetSize, TargetSize);
 	Size = Size + (target - Size) * 0.4f;
-	if (Size.Mag2() < 0.005f)
+	if (Size.Length2() < 0.005f)
 		Size.Set(0.0f, 0.0f, 0.0f);
 
 	for (int i = 0; i < NumGlowDots; i++) {
@@ -97,7 +97,7 @@ void mcExhaust::Draw()
 	gfxRenderState::SetBlendSet(gfxBlendAddAll, 128);
 	bool fog = gfxRenderState::GetFog();
 	gfxRenderState::SetFog(false);
-	if (Size.Mag2() > 0.0f) {
+	if (Size.Length2() > 0.0f) {
 		bool zWrite = gfxRenderState::GetZWriteEnable();
 		gfxRenderState::SetZWriteEnable(false);
 		for (int i = 0; i < NumPipes; i++) {
@@ -111,7 +111,7 @@ void mcExhaust::Draw()
 			gfxRenderState::SetTexMatrix(0, rotation);
 			Matrix34 matrix;
 			matrix.Identity();
-			if (Size.Mag2() != 1.0f)
+			if (Size.Length2() != 1.0f)
 				matrix.Scale(Size.x, Size.y, Size.z);
 			gfxRenderState::SetColor(PackColor((const Vector3 &)Color));
 			matrix.Dot(Pipes[i]);
@@ -132,7 +132,7 @@ void mcExhaust::Draw()
 		for (int i = 0; i < NumPipes; i++) {
 			Matrix34 matrix;
 			matrix.Identity();
-			if (Size.Mag2() != 1.0f)
+			if (Size.Length2() != 1.0f)
 				matrix.Scale(Size.x, Size.y, Size.z);
 			matrix.Dot(Pipes[i]);
 			matrix.Dot(CarSim->GetMatrix());

@@ -21,6 +21,7 @@
 #include "ph/level.h"
 #include "gfx/viewport.h"
 #include "vector/mathutil.h"
+#include "vector/sumorder.h"
 
 
 // What turns over a checkpoint or a goal.
@@ -174,8 +175,8 @@ void DrawGoal(const Vector3 &position, float height, float radius, bool flag, bo
 				Vector3 start, end;
 				start = IconShadows[icon].Vertices[IconShadows[icon].Edges[i].Vertices[0]];
 				end = IconShadows[icon].Vertices[IconShadows[icon].Edges[i].Vertices[1]];
-				start.Dot(IconShadows[icon].Matrix);
-				end.Dot(IconShadows[icon].Matrix);
+				TransformInOrder<231, 132, 132>(start, start, IconShadows[icon].Matrix);
+				TransformInOrder<231, 132, 132>(end, end, IconShadows[icon].Matrix);
 				Vector3 point;
 				point.Lerp(LocalRandom.frand(), start, end);
 				vglColor(look->m_lineStartColor);
@@ -277,12 +278,12 @@ void mcCheckpointMarker::Draw(int player)
 	float dx = position.x - eye.x;
 	float dy = position.y - eye.y;
 	float dz = position.z - eye.z;
-	float dist2 = dx * dx + dy * dy + dz * dz;
+	float dist2 = dz * dz + dy * dy + dx * dx;
 	float fade;
 	if (dist2 > 750.0f * 750.0f)
 		fade = 0.0f;
 	else if (dist2 > 700.0f * 700.0f)
-		fade = 1.0f - (dist2 - 700.0f * 700.0f) / (750.0f * 750.0f - 700.0f * 700.0f);
+		fade = 1.0f - (dist2 - 700.0f * 700.0f) * (1.0f / (750.0f * 750.0f - 700.0f * 700.0f));
 	else
 		fade = 1.0f;
 
@@ -410,8 +411,8 @@ void mcCheckpointMarker::Draw(int player)
 				Vector3 start, end;
 				start = IconShadows[icon].Vertices[IconShadows[icon].Edges[i].Vertices[0]];
 				end = IconShadows[icon].Vertices[IconShadows[icon].Edges[i].Vertices[1]];
-				start.Dot(IconShadows[icon].Matrix);
-				end.Dot(IconShadows[icon].Matrix);
+				TransformInOrder<231, 132, 132>(start, start, IconShadows[icon].Matrix);
+				TransformInOrder<231, 132, 132>(end, end, IconShadows[icon].Matrix);
 				Vector3 point;
 				point.Lerp(LocalRandom.frand(), start, end);
 				vglColor(startColor);
@@ -430,8 +431,8 @@ void mcCheckpointMarker::Draw(int player)
 				start = IconShadows[icon].Vertices[IconShadows[icon].Edges[i].Vertices[0]];
 				end = IconShadows[icon].Vertices[IconShadows[icon].Edges[i].Vertices[1]];
 				float light = (LocalRandom.frand() * 0.25f + 0.25f) * fade;
-				start.Dot(IconShadows[icon].Matrix);
-				end.Dot(IconShadows[icon].Matrix);
+				TransformInOrder<231, 123, 123>(start, start, IconShadows[icon].Matrix);
+				TransformInOrder<231, 123, 123>(end, end, IconShadows[icon].Matrix);
 				vglTexCoord2f(MarkerSmoke, 0.0f);
 				vglColor3f(light * look->m_lineStartColor.x, light * look->m_lineStartColor.y, light * look->m_lineStartColor.z);
 				vgl_VERTEX_VCT1(Matrix.d);

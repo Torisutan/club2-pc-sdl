@@ -33,11 +33,12 @@ static void CosSin(unsigned short angle, float &cosine, float &sine)
 	sine = sin0 + (sin1 - sin0) * t;
 }
 
+// Runs before the device exists, when the original still computes in double precision.
 // 0x005DDA80
 SineTableInit::SineTableInit()
 {
 	for (int i = 0; i < SineCount; i++)
-		SineTable[i] = (float)sin(i * (2.0f * PI / SineSteps));
+		SineTable[i] = (float)sin(i * (double)(2.0f * PI / SineSteps));
 }
 
 // The empty constructor of the exe is at 0x0040BD60, because LINK merged it with others.

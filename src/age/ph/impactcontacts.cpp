@@ -5,6 +5,7 @@
 #include "ph/bound.h"
 #include "vector/geometry.h"
 #include "vector/mathutil.h"
+#include "vector/sumorder.h"
 
 
 // A bound that has another one for the impacts. We only know its type and this. All names are ours.
@@ -356,18 +357,18 @@ bool phImpact::RemoveRedundant(const phImpactContact *contact, const Vector3 &po
 {
 	Vector3 offset(contact->PositionA);
 	offset.Subtract(position);
-	float side = offset.Dot(normal);
+	float side = Dot132(offset, normal);
 	int i;
 	for (i = NumOldContacts; i < NumContacts; i++) {
 		offset.Subtract(Contacts[i].PositionA, position);
-		if (offset.Dot(normal) * side <= 0.0f)
+		if (Dot132(offset, normal) * side <= 0.0f)
 			continue;
 		if (!ReplaceContact(contact, i))
 			return false;
 	}
 	for (i = NumOldContacts; i < NumContacts; i++) {
 		offset.Subtract(Contacts[i].PositionA, position);
-		if (offset.Dot(normal) * side <= 0.0f)
+		if (Dot132(offset, normal) * side <= 0.0f)
 			continue;
 		if (IsPointBehindPlane(Contacts[i].PositionA, contact->PositionA, contact->Normal, 1e-6f)) {
 			NumContacts--;
@@ -412,12 +413,12 @@ bool phImpact::AddContact(int part, int redundancy, const Vector3 &positionA, co
 	Vector3 worldPosition(position);
 	Vector3 worldDirection(direction);
 	if (isLocal) {
-		MatrixA->Transform3x3(contact->Normal);
-		MatrixA->Transform(contact->PositionA);
-		MatrixA->Transform(contact->PositionB);
+		Transform3x3InOrder<231, 123, 123>(contact->Normal, contact->Normal, *MatrixA);
+		TransformInOrder<231, 123, 123>(contact->PositionA, contact->PositionA, *MatrixA);
+		TransformInOrder<231, 123, 123>(contact->PositionB, contact->PositionB, *MatrixA);
 		if (NumContacts > 0 && redundancy == 2) {
-			MatrixA->Transform(position, worldPosition);
-			MatrixA->Transform3x3(direction, worldDirection);
+			TransformInOrder<231, 123, 123>(worldPosition, position, *MatrixA);
+			Transform3x3InOrder<231, 123, 123>(worldDirection, direction, *MatrixA);
 		}
 	}
 	if (part == 1 && found >= 0) {

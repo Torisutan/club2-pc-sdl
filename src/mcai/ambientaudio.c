@@ -75,7 +75,7 @@ void aiAmbientVehicleSounds::Update()
 	const Vector3 &position = Vehicle->GetObstacleMatrix().d;
 	if (Listener && Horn) {
 		// it blows the horn at a car that comes towards it
-		float speed = Listener->Velocity.Mag();
+		float speed = Listener->Velocity.Length();
 		if (speed > 0.01f) {
 			float invSpeed = 1.0f / speed;
 			Vector3 direction;
@@ -132,7 +132,7 @@ void aiAmbientVehicleSounds::Update()
 	const aiAmbientCollider *collider = vehicle->Collider;
 	if (collider) {
 		float speed;
-		if (collider->IsSkidding(type->NumWheels) && (speed = collider->InertialCS->Velocity.Mag()) > 1.0f) {
+		if (collider->IsSkidding(type->NumWheels) && (speed = collider->InertialCS->Velocity.Length()) > 1.0f) {
 			float pitch = type->GetSoundSkidPitchScale() * speed;
 			if (pitch > 1.0f)
 				pitch = 1.0f;

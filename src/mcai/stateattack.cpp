@@ -60,7 +60,7 @@ bool aiStateAttack::GetGoal(Vector3 &position, Vector3 &direction, float &speed)
 		return false;
 
 	Vector3 targetDirection = target->GetVelocity();
-	float targetSpeed = targetDirection.Mag();
+	float targetSpeed = targetDirection.Length();
 	if (targetSpeed < 1.0f)
 		targetDirection = -target->GetObstacleMatrix().c;
 	else

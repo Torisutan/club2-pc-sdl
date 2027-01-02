@@ -574,7 +574,7 @@ void aiBrain::PushToRaceLine()
 			Vector3 &velocity = GetCar()->Sim->GetICS()->Velocity;
 			float speed = -(direction.z * velocity.z + direction.x * velocity.x);
 			if (speed > 0.0f) {
-				float correction = Min((Clamp((distance - 0.2f) / (5.0f - 0.2f), 0.0f, 1.0f) * 0.4f + 0.05f) * speed,
+				float correction = Min((Clamp((distance - 0.2f) * (1.0f / (5.0f - 0.2f)), 0.0f, 1.0f) * 0.4f + 0.05f) * speed,
 					datTimeManager::GetSeconds() * PushScale * 9.8f);
 				Displayf("velCorrection %f", correction);
 				velocity.AddScaled(direction, correction);

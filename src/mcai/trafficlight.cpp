@@ -91,7 +91,7 @@ aiTrafficLight *aiTrafficLightMgr::FindNearest(const Vector3 &position) const
 				offset.x = light->Matrix.d.x - position.x;
 				offset.y = light->Matrix.d.y - position.y;
 				offset.z = light->Matrix.d.z - position.z;
-				float distance2 = offset.x * offset.x + offset.y * offset.y + offset.z * offset.z;
+				float distance2 = offset.z * offset.z + offset.y * offset.y + offset.x * offset.x;
 				if (distance2 < distance) {
 					distance = distance2;
 					nearest = light;

@@ -12,6 +12,7 @@
 #include "mcped/ped.h"
 #include "ph/impact.h"
 #include "ph/level.h"
+#include "vector/sumorder.h"
 
 
 extern phCollider *BreakColliders[];                     // 0x006C9060, those that an instance breaks into, for the level
@@ -69,7 +70,7 @@ bool mcPedStaticInst::ActivateRagdoll()
 				Matrix34 matrix;
 				matrix.Set3x3(ped->Model.Matrix);
 				matrix.d.Set(type->RootMatrix.d);
-				matrix.d.Dot(ped->Model.Skeleton.Globals[type->RootBone]);
+				TransformInOrder<231, 132, 132>(matrix.d, matrix.d, ped->Model.Skeleton.Globals[type->RootBone]);
 				SetMatrix(matrix);
 				Ragdoll->InertialCS->Unknown1EC = false;
 				Ragdoll->Activate(&Ped->Model.Skeleton, this, false);

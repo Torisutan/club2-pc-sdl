@@ -13,6 +13,7 @@
 #include "vehicle/wheel.h"
 #include "cam/viewcs.h"
 #include "gfx/viewport.h"
+#include "vector/sumorder.h"
 
 
 
@@ -151,7 +152,7 @@ void camTrackCS::UpdateCar()
 		return;
 	}
 
-	float speed2 = Sim->GetICS()->AngMomentum.Mag2();
+	float speed2 = Sim->GetICS()->AngMomentum.Length2();
 	int wheels = Sim->OnGround();
 	if (wheels > (int)(Sim->WheelCount * 0.51f)) {
 		GroundTime += seconds;
@@ -195,12 +196,12 @@ void camTrackCS::UpdateHill()
 		slope *= HillMin;
 		if (slope > 0.9f)
 			slope = 0.9f;
-		Tilt.z = (1.0f - HillLerp) * Tilt.z - Mul(asin(slope), HillLerp);
+		Tilt.z = (1.0f - HillLerp) * Tilt.z - Mul(Asin(slope), HillLerp);
 	} else {
 		slope *= HillMax;
 		if (slope > 0.9f)
 			slope = 0.9f;
-		Tilt.z = Mul(asin(slope), HillLerp) + (1.0f - HillLerp) * Tilt.z;
+		Tilt.z = Mul(Asin(slope), HillLerp) + (1.0f - HillLerp) * Tilt.z;
 	}
 }
 
@@ -353,7 +354,7 @@ void camTrackCS::UpdateTrack()
 		LookAtPosition.Set(-TrackTo.x, -Sim->ModelOffset.y, -TrackTo.z);
 	else
 		LookAtPosition.Set(TrackTo.x, -Sim->ModelOffset.y, TrackTo.z);
-	LookAtPosition.Dot(*Target);
+	TransformInOrder<231, 132, 132>(LookAtPosition, LookAtPosition, *Target);
 	Unknown18C = 0;
 	LookAtPosition.y = Sim->ModelOffset.y + TrackTo.y + LookAtPosition.y + LookAbove;
 	LastLookAt = LookAtPosition;
@@ -386,12 +387,12 @@ void camTrackCS::UpdateTrack()
 			::Approach(yaw, ReverseSide * PI, GetRevOnApp(), datTimeManager::GetSeconds());
 		else
 			::Approach(yaw, 0.0f, GetRevOffApp(), datTimeManager::GetSeconds());
-		pitch = Lerp(Ramp(fabsf(yaw), 0.0f, PI), Tilt.z, -Tilt.z);
+		pitch = Lerp(Min(fabsf(yaw) * (1.0f / PI), 1.0f), Tilt.z, -Tilt.z);
 		pitch += Swing->Angles.z;
 		Swing->Angles.y = yaw;
 	} else if (ReverseOn == -1) {
 		yaw = Reversing ? PI : 0.0f;
-		pitch = Swing->Angles.z + Lerp(Ramp(fabsf(yaw), 0.0f, PI), Tilt.z, -Tilt.z);
+		pitch = Swing->Angles.z + Lerp(Min(fabsf(yaw) * (1.0f / PI), 1.0f), Tilt.z, -Tilt.z);
 		Swing->Angles.y = yaw;
 	} else
 		pitch = Swing->Angles.z + Tilt.z;

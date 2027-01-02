@@ -140,7 +140,7 @@ void aiDetonateBrain::UpdateState()
 		const Vector3 &position = GetPosition();
 		Vector3 offset;
 		offset.Subtract(Target->GetObstacleMatrix().d, position);
-		if (offset.x * offset.x + offset.z * offset.z + offset.y * offset.y < 2500.0f) {
+		if (offset.z * offset.z + offset.y * offset.y + offset.x * offset.x < 2500.0f) {
 			float angle = GetVelocity().Angle(offset);
 			if (angle > -0.1f && angle < 0.1f)
 				UseNitro();

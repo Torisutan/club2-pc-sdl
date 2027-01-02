@@ -197,6 +197,33 @@ static inline float Det3x3RowOrder(float ax, float ay, float az, float bx, float
 		- ax * bz * cy - ay * bx * cz - az * by * cx;
 }
 
+static inline float Det3x3OddOrder(float ax, float ay, float az, float bx, float by, float bz, float cx, float cy, float cz)
+{
+	return ay * bz * cx + ax * by * cz + az * bx * cy
+		- ax * bz * cy - ay * bx * cz - az * by * cx;
+}
+
+// Products of SolveSVD in the orders of the original, as those of vector/sumorder.h.
+static inline float Dot1432(const Vector4 &a, const Vector4 &b)
+{
+	return a.x * b.x + a.w * b.w + a.z * b.z + a.y * b.y;
+}
+
+static inline float Dot2431(const Vector4 &a, const Vector4 &b)
+{
+	return a.y * b.y + a.w * b.w + a.z * b.z + a.x * b.x;
+}
+
+static inline float Mag3Squared132(const Vector4 &v)
+{
+	return v.x * v.x + v.z * v.z + v.y * v.y;
+}
+
+static inline float Mag3Squared231(const Vector4 &v)
+{
+	return v.z * v.z + v.y * v.y + v.x * v.x;
+}
+
 // 0x0060A4A0
 void Matrix44::Inverse()
 {
@@ -389,14 +416,14 @@ Vector4 Matrix44::SolveSVD(const Vector4 &v) const
 	cofactors.a.z = Det3x3(b.x, b.y, b.w, c.x, c.y, c.w, d.x, d.y, d.w);
 	cofactors.a.w = -Det3x3(b.x, b.y, b.z, c.x, c.y, c.z, d.x, d.y, d.z);
 	cofactors.b.x = -Det3x3(a.y, a.z, a.w, c.y, c.z, c.w, d.y, d.z, d.w);
-	cofactors.b.y = Det3x3(a.x, a.z, a.w, c.x, c.z, c.w, d.x, d.z, d.w);
+	cofactors.b.y = Det3x3OddOrder(a.x, a.z, a.w, c.x, c.z, c.w, d.x, d.z, d.w);
 	cofactors.b.z = -Det3x3(a.x, a.y, a.w, c.x, c.y, c.w, d.x, d.y, d.w);
 	cofactors.b.w = Det3x3(a.x, a.y, a.z, c.x, c.y, c.z, d.x, d.y, d.z);
 	cofactors.c.x = Det3x3(a.y, a.z, a.w, b.y, b.z, b.w, d.y, d.z, d.w);
 	cofactors.c.y = -Det3x3(a.x, a.z, a.w, b.x, b.z, b.w, d.x, d.z, d.w);
 	cofactors.c.z = Det3x3(a.x, a.y, a.w, b.x, b.y, b.w, d.x, d.y, d.w);
 	cofactors.c.w = -Det3x3(a.x, a.y, a.z, b.x, b.y, b.z, d.x, d.y, d.z);
-	cofactors.d.x = -Det3x3(a.y, a.z, a.w, b.y, b.z, b.w, c.y, c.z, c.w);
+	cofactors.d.x = -Det3x3RowOrder(a.y, a.z, a.w, b.y, b.z, b.w, c.y, c.z, c.w);
 	cofactors.d.y = Det3x3(a.x, a.z, a.w, b.x, b.z, b.w, c.x, c.z, c.w);
 	cofactors.d.z = -Det3x3(a.x, a.y, a.w, b.x, b.y, b.w, c.x, c.y, c.w);
 	cofactors.d.w = Det3x3(a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z);
@@ -577,7 +604,7 @@ Vector4 Matrix44::SolveSVD(const Vector4 &v) const
 
 		Vector4 p;
 		p.Set(v);
-		p.SubtractScaled(normal, normal.Dot(v) / normal.Mag3Squared());
+		p.SubtractScaled(normal, Dot2431(normal, v) / Mag3Squared231(normal));
 
 		Vector4 col1, col2, col3;
 		float r1, r2, r3, m11, m12, m13, m21, m22, m23, m31, m32, m33;
@@ -652,16 +679,16 @@ Vector4 Matrix44::SolveSVD(const Vector4 &v) const
 			result.Set(x1, x2, x3, 0.0f);
 
 		// Makes the three columns perpendicular, then finds a direction that is perpendicular to all of them.
-		float inv1 = 1.0f / col1.Mag3Squared();
-		col2.SubtractScaled(col1, col2.Dot(col1) * inv1);
-		col3.SubtractScaled(col1, col3.Dot(col1) * inv1);
-		float inv2 = 1.0f / col2.Mag3Squared();
-		col3.SubtractScaled(col2, col3.Dot(col2) * inv2);
+		float inv1 = 1.0f / Mag3Squared132(col1);
+		col2.SubtractScaled(col1, Dot1432(col2, col1) * inv1);
+		col3.SubtractScaled(col1, Dot1432(col3, col1) * inv1);
+		float inv2 = 1.0f / Mag3Squared132(col2);
+		col3.SubtractScaled(col2, Dot1432(col3, col2) * inv2);
 		normal.Set(1.0f, 1.0f, 1.0f, 1.0f);
-		normal.SubtractScaled(col3, normal.Dot(col3) / col3.Mag3Squared());
-		normal.SubtractScaled(col2, normal.Dot(col2) * inv2);
-		normal.SubtractScaled(col1, normal.Dot(col1) * inv1);
-		result.SubtractScaled(normal, normal.Dot(result) / normal.Mag3Squared());
+		normal.SubtractScaled(col3, Dot1432(normal, col3) / Mag3Squared132(col3));
+		normal.SubtractScaled(col2, Dot1432(normal, col2) * inv2);
+		normal.SubtractScaled(col1, Dot1432(normal, col1) * inv1);
+		result.SubtractScaled(normal, Dot1432(normal, result) / Mag3Squared231(normal));
 		return result;
 	}
 
@@ -675,7 +702,7 @@ Vector4 Matrix44::SolveSVD(const Vector4 &v) const
 		line.Set(c);
 	else
 		line.Set(d);
-	result.Scale(line, line.Dot(v) / line.Mag3Squared());
+	result.Scale(line, line.Dot(v) / Mag3Squared132(line));
 
 	float s;
 	if (maxCol == 1) {
@@ -691,7 +718,7 @@ Vector4 Matrix44::SolveSVD(const Vector4 &v) const
 		line.Set(a.w, b.w, c.w, d.w);
 		s = result.w;
 	}
-	result.Scale(line, s / line.Mag3Squared());
+	result.Scale(line, s / Mag3Squared132(line));
 	return result;
 }
 

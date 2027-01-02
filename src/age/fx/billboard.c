@@ -95,10 +95,9 @@ void FUN_0057bca0()
 	for (int i = 0; i < TurnCount; i++) {
 		float angle = i / (float)TurnCount;
 		angle *= 2.0f * PI;
-		Unrounded cosine = cos(angle);
-		float c = (float)cosine;
+		float c = (float)cos(angle);
 		float s = (float)sin(angle);
-		float t = (float)(1.0f - cosine);
+		float t = OneMinusCos(angle);
 		Matrix34 turn;
 		turn.a.x = CameraForward.x * CameraForward.x * t + c;
 		turn.b.y = CameraForward.y * CameraForward.y * t + c;

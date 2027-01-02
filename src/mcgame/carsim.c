@@ -181,7 +181,7 @@ void vehCarSim::SetMode(int mode)
 		break;
 	case MODE_UNKNOWN2: {
 		Direction.Set(GetICS()->Velocity);
-		float speed = Direction.Mag();
+		float speed = Direction.Length();
 		if (speed > 1.0f)
 			Direction.InvScale(speed);
 		else
@@ -193,7 +193,7 @@ void vehCarSim::SetMode(int mode)
 		break;
 	case MODE_WIPEOUT: {
 		Direction.Set(GetICS()->Velocity);
-		float speed = Direction.Mag();
+		float speed = Direction.Length();
 		if (speed > 1.0f)
 			Direction.InvScale(speed);
 		else

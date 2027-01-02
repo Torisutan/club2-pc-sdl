@@ -409,7 +409,7 @@ float aiRailNetwork::FindPart(int index, const Vector3 &position)
 			float dx = place.x - position.x;
 			float dy = place.y - position.y;
 			float dz = place.z - position.z;
-			float distance2 = dx * dx + dy * dy + dz * dz;
+			float distance2 = dz * dz + dy * dy + dx * dx;
 			if (distance2 < nearestDistance2) {
 				nearestDistance2 = distance2;
 				nearest = part;

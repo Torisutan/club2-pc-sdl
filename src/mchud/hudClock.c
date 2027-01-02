@@ -88,7 +88,7 @@ void mcHudClock::Draw()
 		Time = RACESTATE->GetTime();
 		if (progress->Finished)
 			Time = progress->Time;
-		int minutes = (int)(Time / 60.0f);
+		int minutes = (int)(Time * (1.0f / 60.0f));
 		int seconds = (int)Time % 60;
 		int hundredths = (int)(Time * 100.0f) % 100;
 		if (Time < 1.0e-8f) {

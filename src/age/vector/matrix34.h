@@ -98,16 +98,16 @@ public:
 
 inline void Vector3::Dot(const Vector3 &v, const Matrix34 &m)
 {
-	x = v.x * m.a.x + v.y * m.b.x + v.z * m.c.x + m.d.x;
-	y = v.x * m.a.y + v.y * m.b.y + v.z * m.c.y + m.d.y;
-	z = v.x * m.a.z + v.y * m.b.z + v.z * m.c.z + m.d.z;
+	x = v.z * m.c.x + v.y * m.b.x + v.x * m.a.x + m.d.x;
+	y = v.z * m.c.y + v.y * m.b.y + v.x * m.a.y + m.d.y;
+	z = v.z * m.c.z + v.y * m.b.z + v.x * m.a.z + m.d.z;
 }
 
 inline void Vector3::Dot(const Matrix34 &m)
 {
 	float tx = z * m.c.x + y * m.b.x + x * m.a.x + m.d.x;
-	float ty = z * m.c.y + x * m.a.y + y * m.b.y + m.d.y;
-	z = z * m.c.z + x * m.a.z + y * m.b.z + m.d.z;
+	float ty = z * m.c.y + y * m.b.y + x * m.a.y + m.d.y;
+	z = z * m.c.z + y * m.b.z + x * m.a.z + m.d.z;
 	x = tx;
 	y = ty;
 }
@@ -132,18 +132,18 @@ inline void Matrix34::UnTransform(const Vector3 &in, Vector3 &out) const
 {
 	Vector3 v;
 	v.Subtract(in, d);
-	out.x = v.DotProduct(a);
-	out.y = v.DotProduct(b);
-	out.z = v.DotProduct(c);
+	out.x = v.Dot(a);
+	out.y = v.Dot(b);
+	out.z = v.Dot(c);
 }
 
 inline void Matrix34::UnTransform(Vector3 &v) const
 {
 	Vector3 u(v);
 	u.Subtract(d);
-	v.x = u.DotProduct(a);
-	v.y = u.DotProduct(b);
-	v.z = u.DotProduct(c);
+	v.x = u.Dot(a);
+	v.y = u.Dot(b);
+	v.z = u.Dot(c);
 }
 
 inline void Matrix34::Transform3x3(const Vector3 &in, Vector3 &out) const

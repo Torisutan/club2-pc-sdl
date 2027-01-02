@@ -26,7 +26,7 @@ void FUN_005bd9d0(const Vector3 &startA, const Vector3 &endA, const Vector3 &dir
 	const Vector3 &directionB, Vector3 &normal, Vector3 &positionA, Vector3 &positionB, float *distance, bool *isHit)
 {
 	normal.Cross(directionA, directionB);
-	float length2 = normal.Mag2();
+	float length2 = normal.Length2();
 	if (length2 > 1e-12f) {
 		Vector3 offset(startA);
 		offset.Subtract(startB);
@@ -38,7 +38,7 @@ void FUN_005bd9d0(const Vector3 &startA, const Vector3 &endA, const Vector3 &dir
 		}
 		Vector3 across(normal);
 		across.Cross(directionB);
-		float d0 = (offset.x * across.x + offset.z * across.z) + offset.y * across.y;
+		float d0 = offset.x * across.x + offset.z * across.z + offset.y * across.y;
 		Vector3 endOffset(endA);
 		endOffset.Subtract(startB);
 		float d1 = (endOffset.y * across.y + endOffset.z * across.z) + endOffset.x * across.x;
@@ -56,7 +56,7 @@ void FUN_005bd9d0(const Vector3 &startA, const Vector3 &endA, const Vector3 &dir
 		}
 		Vector3 acrossA;
 		acrossA.Cross(normal, directionA);
-		d0 = -((offset.z * acrossA.z + offset.x * acrossA.x) + offset.y * acrossA.y);
+		d0 = -(offset.x * acrossA.x + offset.z * acrossA.z + offset.y * acrossA.y);
 		Vector3 endOffsetB;
 		endOffsetB.Subtract(endB, startA);
 		d1 = (endOffsetB.x * acrossA.x + endOffsetB.z * acrossA.z) + endOffsetB.y * acrossA.y;
@@ -87,7 +87,7 @@ void FUN_005bdd50(const Matrix34 &last, const Matrix34 &matrix, const Vector3 &p
 	local.Dot3x3Transpose(last);
 	Matrix34 difference;
 	difference.Subtract(last, matrix);
-	moved.Dot3x3(local, difference);
+	Transform3x3InOrder<231, 231, 231>(moved, local, difference);
 	moved.Add(difference.d);
 }
 

@@ -11,6 +11,7 @@
 #include "ph/intersection.h"
 #include "ph/level.h"
 #include "vector/mathutil.h"
+#include "vector/sumorder.h"
 
 
 // Of other files. The first is a distance, the other two go with the field of view.
@@ -263,7 +264,7 @@ bool mcCameraMan::UpdateMove()
 	Matrix34 &camera = View->Current->Camera;
 	Vector3 offset;
 	offset.Subtract(MoveGoal, camera.d);
-	float distance = sqrtf((offset.y * offset.y + offset.z * offset.z) + offset.x * offset.x);
+	float distance = offset.Mag();
 	if (distance > MoveDist) {
 		Vector3 position;
 		position.Scale(offset, (seconds * MoveSpeed) / distance);
@@ -409,7 +410,7 @@ void mcCameraEllipsoid::GetPoint(const Matrix34 &target, const phInst *ignore, c
 		offset.Scale(Radius);
 	}
 	if (matrix)
-		matrix->Transform(offset);
+		TransformInOrder<231, 123, 123>(offset, offset, *matrix);
 	float height = 0.0f;
 	if (!outside) {
 		float rest = radius2 - (offset.x * offset.x + offset.z * offset.z);
@@ -481,7 +482,7 @@ void mcCameraMan::UpdateFollow()
 	{
 		Vector3 goal = Shot.FollowOffset;
 		goal.y = 0.0f;
-		matrix.Transform(goal);
+		TransformInOrder<132, 132, 132>(goal, goal, matrix);
 		goal.y += Shot.FollowOffset.y;
 		if (ProbeCamera(Car, from, position, goal))
 			Warningf("The Follow Cam start got probed ");
@@ -489,11 +490,11 @@ void mcCameraMan::UpdateFollow()
 
 	Vector3 target = Shot.FollowTarget;
 	target.y = 0.0f;
-	matrix.Transform(target);
+	TransformInOrder<132, 132, 132>(target, target, matrix);
 	target.y += Shot.FollowTarget.y;
 	Vector3 camera;
 	ProbeCamera(Car, camera, target, from);
-	if (DistSquared(camera, car.d) > MinFollowDist2) {
+	if ((camera - car.d).Length2() > MinFollowDist2) {
 		LookAt(camera, target);
 		SetFOV(60.0f);
 	} else {
