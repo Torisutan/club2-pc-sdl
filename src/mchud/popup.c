@@ -207,7 +207,7 @@ void mcPopup::Update()
 		control->Update();
 		bool back = ioKeyboard::KeyPressed(KEY_ESCAPE) || control->IsPressed(ACTION_POPUP_BACK);
 		if (back) {
-			BackCallback.Call((void *)Player);
+			BackCallback.Call((void *)(int)Player);
 			return;
 		}
 		if (control->IsPressed(ACTION_POPUP_SELECT) || ioKeyboard::KeyPressed(KEY_RETURN))

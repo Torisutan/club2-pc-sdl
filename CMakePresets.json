@@ -48,6 +48,34 @@
     "CMAKE_C_COMPILER": "gcc",
     "CMAKE_CXX_COMPILER": "g++"
    }
+  },
+  {
+   "name": "linux-gcc",
+   "inherits": "base",
+   "cacheVariables": {
+    "CMAKE_C_COMPILER": "gcc",
+    "CMAKE_CXX_COMPILER": "g++",
+    "CMAKE_C_FLAGS": "-m32",
+    "CMAKE_CXX_FLAGS": "-m32",
+    "CMAKE_LIBRARY_ARCHITECTURE": "i386-linux-gnu"
+   },
+   "environment": {
+    "PKG_CONFIG_LIBDIR": "/usr/lib/i386-linux-gnu/pkgconfig:/usr/share/pkgconfig"
+   }
+  },
+  {
+   "name": "linux-clang",
+   "inherits": "base",
+   "cacheVariables": {
+    "CMAKE_C_COMPILER": "clang",
+    "CMAKE_CXX_COMPILER": "clang++",
+    "CMAKE_C_FLAGS": "-m32",
+    "CMAKE_CXX_FLAGS": "-m32",
+    "CMAKE_LIBRARY_ARCHITECTURE": "i386-linux-gnu"
+   },
+   "environment": {
+    "PKG_CONFIG_LIBDIR": "/usr/lib/i386-linux-gnu/pkgconfig:/usr/share/pkgconfig"
+   }
   }
  ],
  "buildPresets": [
@@ -66,6 +94,14 @@
   {
    "name": "gcc",
    "configurePreset": "gcc"
+  },
+  {
+   "name": "linux-gcc",
+   "configurePreset": "linux-gcc"
+  },
+  {
+   "name": "linux-clang",
+   "configurePreset": "linux-clang"
   }
  ]
 }

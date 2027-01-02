@@ -134,8 +134,8 @@ Carried over from the Rayman ports:
 ### Phase 5: Linux, robustness, names
 - [x] wide characters with 16 bits on every system, with string functions of our own (`src/age/data/unicode.h`)
 - [x] `windows.h` only where Windows itself is meant: heap, message box, crash report, images, sound format, start of the program, sockets
-- [ ] 32-bit Linux build with clang and gcc, without warnings about types
-- [ ] the scenarios on Linux equal retail
+- [x] 32-bit Linux build with clang and gcc, without warnings about types
+- [x] the scenarios on Linux equal retail
 - [ ] extremely strict warnings as errors, module by module until all of `src` has them: MSVC `/W4 /permissive-` and more, clang `-Weverything` and gcc
       `-Wall -Wextra -Wpedantic -Wconversion -Wshadow` and more; each warning left off is listed with its reason
 - [ ] scenarios, sweep and LAN under AddressSanitizer and UBSan without findings; from then on a gate
@@ -167,8 +167,9 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** the Linux build (Phase 5): presets, its warnings about types, a look at its pictures. Not tried on Linux yet: sound, LAN games, a window on a desktop.
-- **Linux, 32 bit** (gcc 15, clang 21, with Mesa in software and without a window): the scenarios run to the end with the state of retail, with clang the sweep too. The launcher `setarch -R` in
+- **Next:** strict warnings, module by module (Phase 5). Not tried on Linux yet: sound, LAN games, a window on a desktop.
+- **Linux, 32 bit** (gcc 15, clang 21, with Mesa in software and without a window): the scenarios and the sweep run to the end with the state of retail. Pictures of the menu and of cruise are those of
+  Windows: 8 pixels differ by more than 16 of 255. The launcher `setarch -R` in
   `local.json` keeps addresses the same in each run, on which the order of the physics depends. `GALLIUM_NOOP=true` in its "environment" makes Mesa skip all drawing: a minute instead of an hour, for
   runs that only compare lines. The heap is above 2 GB there, so nothing may use the highest bit of an address.
 - **Gate for the network:** the four scenarios `lan_*` of `tools/regress.py`: equal to retail with the three compilers, the three
@@ -217,6 +218,8 @@ Carried over from the Rayman ports:
 - **Modern builds:** `cmake --preset msvc`, `clang` or `gcc`, then `cmake --build --preset` the same; the first two with the x86 tools of Visual Studio, gcc with a
   32-bit MinGW on the UCRT (16.2 of WinLibs) in the path. `tools/gamedata.py` has to run first: it takes the font from
   retail. The `cmake` of WinLibs cannot download over https: configure with the one of cmake.org.
+- **Linux builds:** presets `linux-gcc` and `linux-clang`, on x86_64 with the 32-bit packages: compiler (`gcc-multilib`, `g++-multilib`) and the development files of X11 or Wayland, OpenGL
+  and the sound system for i386, as SDL asks for them.
 - **gcc:** takes a read outside an array as proof that it never happens, which turns loops into endless ones. `-Waggressive-loop-optimizations` and
   `-Warray-bounds` find them. Its C++ headers bring float versions of `sin` and the like, which retail does not use: `CMakeLists.txt` keeps them out, except
   where `<algorithm>` comes before `<math.h>`.
