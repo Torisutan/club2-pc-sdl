@@ -395,7 +395,7 @@ void mcGlassMgr::Draw()
 	GlassRandom.SetSeed(seed);
 	gfxRenderState::SetWorld(M34_IDENTITY);
 	gfxRenderState::SetCull(cull);
-	gfxRenderState::SetTexTransform(0, 0, false, 0, 0);
+	gfxRenderState::SetTexTransform(0, 0, false, gfxTexCoord0);
 	gfxRenderState::SetZWriteEnable(zWrite);
 	gfxRenderState::SetZCompare(zCompare ? gfxCompareLessEqual : gfxCompareAlways);
 	gfxRenderState::SetAlphaRef(alphaRef);

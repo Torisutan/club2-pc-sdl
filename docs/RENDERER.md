@@ -107,5 +107,10 @@ No file has DXT3, 16 bits, or a size that is not a power of two. Six files are e
 - The centre of a pixel is at .5, not at 0: whatever is on the screen moves by half a pixel. `Blit2D` and others subtract 0.5 already.
 - Rows count from the bottom: targets are drawn upside down and the culling turned round, so that textures made this way look like those from files.
 - Nothing is lost when the window changes: `gfxCreate..`, the list of resources, `Reset` and the second copy of each texture leave.
+- Creating a Direct3D 9 device sets the x87 to single precision. The libraries of MSVC depend on it: without it battle and checkpoint differ from retail.
+  `gfxPipeline::BeginGfx` sets it now.
+
+What cost time or pictures on the way: drivers take long over a changed sampler (16 ms a frame against 7 with one sampler for each combination, which are
+only bound); each side of the cube map needs its own depth, because the objects are drawn in a second pass without clearing.
 
 Beyond OpenGL 3.1 or OpenGL ES 3.0 nothing of this is needed, except DXT textures, which are an extension everywhere.

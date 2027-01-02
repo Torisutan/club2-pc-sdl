@@ -15,7 +15,7 @@ foreach(name dmusici dmusicc dmusbuff dmplugin dmerror dls1 dls2)  # without the
 	configure_file(${DX9SDK}/Include/${name}.h dmusic/${name}.h COPYONLY)
 endforeach()
 
-# tools/gamedata.py makes these from the files of the game: the imports of Miles and Bink, the shader programs and the font.
+# tools/gamedata.py makes these from the files of the game: the imports of Miles and Bink, and the font.
 set(RETAIL ${PROJECT_SOURCE_DIR}/build/gamedata)
 if(NOT EXISTS ${RETAIL}/retail_data.cpp)
 	message(FATAL_ERROR "run python -I tools/gamedata.py first")
@@ -50,7 +50,7 @@ elseif(CMAKE_CXX_COMPILER_ID STREQUAL GNU)
 	target_compile_definitions(mc2 PRIVATE _GLIBCXX_INCLUDE_NEXT_C_HEADERS)  # the math.h of C: sin of a float in double precision, not sinf
 	target_compile_definitions(mc2 PRIVATE __USE_MINGW_ANSI_STDIO=0)  # the printf of Windows
 endif()
-target_link_libraries(mc2 PRIVATE SDL3::SDL3-static d3d9 dinput8 ${DX9SDK}/Lib/dxguid.lib ws2_32 winmm)
+target_link_libraries(mc2 PRIVATE SDL3::SDL3-static opengl32 dinput8 ${DX9SDK}/Lib/dxguid.lib ws2_32 winmm)
 # The physics orders and hashes objects by address (docs/BUGS.md): without fixed addresses a run does not repeat itself.
 if(MSVC)
 	target_link_options(mc2 PRIVATE /DYNAMICBASE:NO)

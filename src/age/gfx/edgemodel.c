@@ -5,7 +5,8 @@
 #include "data/asset.h"
 #include "data/stream.h"
 #include "data/tokenizer.h"
-#include "gfx/dx9pipe.h"
+#include "gfx/fvf.h"
+#include "gfx/glpipe.h"
 #include "gfx/model.h"
 #include "gfx/pipeline.h"
 #include "gfx/rstate.h"
@@ -31,7 +32,7 @@ gfxPlainModel::~gfxPlainModel()
 // 0x005EA210
 bool gfxPlainModel::Load(const char *name)
 {
-	Model = gfxGetModel(name, 0, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
+	Model = gfxGetModel(name, 0, gfxFvfPosition | gfxFvfColor | gfxFvfTex1);
 	return Model != 0;
 }
 
@@ -123,16 +124,15 @@ void Flush()
 // 0x005EA610
 void gfxEdgeModel::ClearShadows()
 {
-	lpD3DDevice->Clear(0, 0, D3DCLEAR_STENCIL, 0, 1.0f, 0);
+	gfxPipeline::Clear(gfxPipeline::CLEAR_STENCIL, 0, 1.0f, 0);
 }
 
 // 0x005EA630
 void gfxEdgeModel::DrawShadows(unsigned int color, bool blend)
 {
-	gfxSetRenderState(D3DRS_COLORWRITEENABLE, 15);
-	gfxSetRenderState(D3DRS_STENCILFUNC, gfxCompareLessEqual);
-	gfxSetRenderState(D3DRS_STENCILPASS, D3DSTENCILOP_KEEP);
-	gfxSetRenderState(D3DRS_STENCILREF, 1);
+	gfxRenderState::SetColorWrite(true, true);
+	glStencilFunc(GL_LEQUAL, 1, 255);
+	glStencilOp(GL_KEEP, GL_KEEP, GL_KEEP);
 	gfxRenderState::SetZCompare(gfxCompareAlways);
 	gfxRenderState::SetCull(gfxCullNone);
 	gfxRenderState::SetAlphaBlend(true);
@@ -159,15 +159,14 @@ void gfxEdgeModel::DrawShadows(unsigned int color, bool blend)
 	vglEnd();
 	vglSetScreenMode(false);
 
-	gfxSetRenderState(D3DRS_COLORWRITEENABLE, 15);
+	gfxRenderState::SetColorWrite(true, true);
 	gfxRenderState::SetZCompare(gfxCompareLessEqual);
 	gfxRenderState::SetCull(gfxCullClockwise);
 	gfxRenderState::SetAlphaBlend(false);
 	gfxRenderState::SetBlendOp(gfxBlendOpAdd);
-	gfxSetRenderState(D3DRS_STENCILENABLE, TRUE);
-	gfxSetRenderState(D3DRS_STENCILFUNC, gfxCompareAlways);
-	gfxSetRenderState(D3DRS_STENCILWRITEMASK, 255);
-	gfxSetRenderState(D3DRS_STENCILPASS, D3DSTENCILOP_ZERO);
+	glEnable(GL_STENCIL_TEST);
+	glStencilFunc(GL_ALWAYS, 1, 255);
+	glStencilOp(GL_KEEP, GL_KEEP, GL_ZERO);
 }
 
 // 0x005EAB70
@@ -525,7 +524,6 @@ void gfxEdgePacket::DrawVolume(const gfxShadowLight *light, float distance, cons
 		}
 	}
 	Flush();
-	gfxRenderState::SetClipping(true);
 }
 
 // 0x005EC860
@@ -537,14 +535,13 @@ void gfxEdgeModel::DrawVolume(const gfxShadowLight *light, float distance, int b
 
 	gfxRenderState::Default();
 	if (stencil) {
-		gfxSetRenderState(D3DRS_STENCILENABLE, TRUE);
-		gfxSetRenderState(D3DRS_STENCILFUNC, gfxCompareAlways);
-		gfxSetRenderState(D3DRS_STENCILPASS, D3DSTENCILOP_INCR);
-		gfxSetRenderState(D3DRS_STENCILREF, 1);
+		glEnable(GL_STENCIL_TEST);
+		glStencilFunc(GL_ALWAYS, 1, 255);
+		glStencilOp(GL_KEEP, GL_KEEP, GL_INCR_WRAP);
 	}
 	gfxRenderState::SetZWriteEnable(false);
 	if (stencil)
-		gfxSetRenderState(D3DRS_COLORWRITEENABLE, 0);
+		gfxRenderState::SetColorWrite(false, false);
 	gfxRenderState::SetAlphaBlend(true);
 	gfxRenderState::FUN_005ee8f0(0.0f);
 	gfxRenderState::SetCull(gfxCullCounterClockwise);
@@ -565,7 +562,7 @@ void gfxEdgeModel::DrawVolume(const gfxShadowLight *light, float distance, int b
 
 	gfxRenderState::SetCull(gfxCullClockwise);
 	if (stencil)
-		gfxSetRenderState(D3DRS_STENCILPASS, D3DSTENCILOP_DECR);
+		glStencilOp(GL_KEEP, GL_KEEP, GL_DECR_WRAP);
 	else
 		gfxRenderState::SetBlendOp(gfxBlendOpAdd);
 	// The vertices and normals are those of the last packet: right only if there is one.

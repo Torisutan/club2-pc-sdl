@@ -834,12 +834,6 @@ void mcUiKeyboard::Draw()
 	gfxDrawRect(x, y - 15, x + Columns * KeySpace, y + height + 25, 1, Texture ? 48 : 0, 160, Texture ? 23 : 0,
 		PackColor((int)color.x, (int)color.y, (int)color.z, (int)(color.w < Alpha ? color.w : Alpha)), 0, 0, 0.0f);
 
-	int left = Clamp(x + 10, gfxPipeline::m_Viewport->CurrentWindow.X, gfxPipeline::m_Viewport->CurrentWindow.X + gfxPipeline::m_Viewport->CurrentWindow.Width);
-	int top = Clamp(y + 5, gfxPipeline::m_Viewport->CurrentWindow.Y, gfxPipeline::m_Viewport->CurrentWindow.Y + gfxPipeline::m_Viewport->CurrentWindow.Height);
-	int width = Clamp(x + Columns * KeySpace - 10, 0, gfxPipeline::m_Viewport->CurrentWindow.Width - left);
-	int bottom = Clamp(y + height, 0, gfxPipeline::m_Viewport->CurrentWindow.Height - top);
-	gfxRenderState::SetScissorRect(left, top, width, bottom);
-
 	color.Set(CharColor);
 	color.Scale(255.0f);
 	const wchar_t *text;
@@ -871,5 +865,4 @@ void mcUiKeyboard::Draw()
 	font->Draw(x + 10, y + 3, text, TextScale, TextScale, &Format, false, 0);
 	if (blink < 30)
 		font->Draw(x + 10, y + 3, UNICODE_COPY("|"), TextScale, TextScale, &Format, false, 0);
-	gfxRenderState::SetScissorRect(0, 0, gfxPipeline::m_iWidth, gfxPipeline::m_iHeight);
 }

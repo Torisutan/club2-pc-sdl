@@ -55,9 +55,11 @@ def start(exe, name, k, shots, frames=None, more={}):
         (folder / info).parent.mkdir(parents=True, exist_ok=True)
         (folder / info).write_bytes(Archive(DATA / "assets_p.dat").read(info))
     (folder / "input.txt").write_text("\n".join(l for l in lines if not l.startswith(("args:", "frames:"))))
-    env = dict(os.environ, MC2_REGRESS_OUT="lines.txt", MC2_REGRESS_INPUT="input.txt", MC2_REGRESS_FRAMES=str(frames),
+    local = json.loads((ROOT / "local.json").read_text())
+    # "environment" can choose a graphics card that no desktop depends on: {"SHIM_MCCOMPAT": "0x800000001"} is the NVIDIA one of a laptop.
+    env = dict(os.environ, **local.get("environment", {}), MC2_REGRESS_OUT="lines.txt", MC2_REGRESS_INPUT="input.txt", MC2_REGRESS_FRAMES=str(frames),
                MC2_REGRESS_ARGS="-window -novblank -width=640 -height=480 -noaudio " + setting("args"), MC2_REGRESS_SHOTS=shots, **more)
-    launcher = json.loads((ROOT / "local.json").read_text()).get("launcher", [])  # ["wine"] on Linux
+    launcher = local.get("launcher", [])  # ["wine"] on Linux
     with open(folder / "log.txt", "w") as log:
         return folder, frames, subprocess.Popen([*launcher, str(folder / exe.name)], cwd=folder, env=env, stdin=subprocess.DEVNULL,
                                                                  stdout=log, stderr=log, **IDLE)

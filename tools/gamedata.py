@@ -2,7 +2,7 @@
 
     python -I tools/gamedata.py
 
-Needs the paths in local.json. The names of the functions come from the DLLs of the game; the shader programs and the font from the retail program.
+Needs the paths in local.json. The names of the functions come from the DLLs of the game; the font from the retail program.
 """
 import hashlib, json, pathlib, struct, sys
 
@@ -10,9 +10,6 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "build/gamedata"
 CFG = json.loads((ROOT / "local.json").read_text())
 EXE_MD5 = "3b1816ce5e468abc138dcfbd88a32fae"
-SHADERS = {"FresnelHeadlightsCode": 0x648658, "ProjectedMaskCode": 0x648970, "ProjectedMaskWindowsCode": 0x648A00, "ProjectedMaskCarCode": 0x648A98,
-           "ProjectedMaskDetailMapCode": 0x648B18, "LitSkinnedCode": 0x675950, "LitSkinned3Code": 0x675B30,
-           "CubeMapFresnelCode": 0x675DF0, "FresnelCode": 0x676088}
 FONT = 0x675050
 
 
@@ -63,21 +60,15 @@ def import_object(dlls):
 
 
 def retail_data():
-    """A source file with the shader programs and the font of the retail program."""
+    """A source file with the font of the retail program."""
     data = pathlib.Path(CFG["exe"]).read_bytes()
     if hashlib.md5(data).hexdigest() != EXE_MD5:
         sys.exit(f"{CFG['exe']}: not the expected program (MD5 {EXE_MD5})")
     pe, at = sections(data)
     base = struct.unpack_from("<I", data, pe + 24 + 28)[0]
-    text = "extern const unsigned long " + ", ".join(f"{n}[]" for n in SHADERS) + ";\n"
-    for name, va in SHADERS.items():
-        code, start = [], at(va - base)
-        while not code or code[-1] != 0xFFFF:  # the end token
-            code.append(struct.unpack_from("<I", data, start + 4 * len(code))[0])
-        text += f"const unsigned long {name}[] = {{ {', '.join(f'0x{c:X}' for c in code)} }};\n"
     font = data[at(FONT - base):][:127 * 8]
     rows = ", ".join("{ " + ", ".join(map(str, font[i:i + 8])) + " }" for i in range(0, len(font), 8))
-    return text + f"extern const unsigned char FontBits[][8];\nconst unsigned char FontBits[][8] = {{ {rows} }};\n"
+    return f"extern const unsigned char FontBits[][8];\nconst unsigned char FontBits[][8] = {{ {rows} }};\n"
 
 
 if __name__ == "__main__":

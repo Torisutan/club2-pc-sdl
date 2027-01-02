@@ -128,7 +128,7 @@ void DrawGoal(const Vector3 &position, float height, float radius, bool flag, bo
 	matrix.Scale(radius, height * 0.5f, radius);
 	gfxRenderState::SetWorld(matrix);
 	float smokeScale = height * 0.05f;
-	gfxRenderState::SetTexTransform(0, 2, false, 0, 0);
+	gfxRenderState::SetTexTransform(0, 2, false, gfxTexCoord0);
 	gfxRenderState::SetColor(PackColor(look->m_smoke1Color));
 	Matrix44 smoke;
 	smoke.Identity();
@@ -142,7 +142,7 @@ void DrawGoal(const Vector3 &position, float height, float radius, bool flag, bo
 	gfxRenderState::SetTexMatrix(0, smoke);
 	gfxRenderState::SetColor(PackColor(look->m_smoke2Color));
 	SmokeModel->Draw(SmokeModel->Shaders, 1);
-	gfxRenderState::SetTexTransform(0, 0, false, 0, 0);
+	gfxRenderState::SetTexTransform(0, 0, false, gfxTexCoord0);
 
 	int icon;
 	if (flag)
@@ -217,7 +217,7 @@ void DrawGoal(const Vector3 &position, float height, float radius, bool flag, bo
 	noise.a.Scale(0.25f);
 	noise.b.Scale(0.25f);
 	noise.d.Scale(0.25f);
-	gfxRenderState::SetTexTransform(0, 2, false, 0, 0);
+	gfxRenderState::SetTexTransform(0, 2, false, gfxTexCoord0);
 	gfxRenderState::SetTexMatrix(0, noise);
 	gfxRenderState::SetWorld(IconShadows[icon].Matrix);
 	gfxRenderState::SetColor(PackColor(light * look->m_iconColor.x, light * look->m_iconColor.y, light * look->m_iconColor.z));
@@ -227,7 +227,7 @@ void DrawGoal(const Vector3 &position, float height, float radius, bool flag, bo
 		IconModels[icon]->Draw(IconModels[icon]->Shaders, 1);
 	vglColor3f(light * look->m_iconColor.x, light * look->m_iconColor.y, light * look->m_iconColor.z);
 	IconShadows[icon].DrawOutline();
-	gfxRenderState::SetTexTransform(0, 0, false, 0, 0);
+	gfxRenderState::SetTexTransform(0, 0, false, gfxTexCoord0);
 	gfxRenderState::SetCull(gfxCullClockwise);
 }
 
@@ -332,7 +332,7 @@ void mcCheckpointMarker::Draw(int player)
 
 		matrix.Scale(1.0f, 0.5f, 1.0f);
 		gfxRenderState::SetWorld(matrix);
-		gfxRenderState::SetTexTransform(0, 2, false, 0, 0);
+		gfxRenderState::SetTexTransform(0, 2, false, gfxTexCoord0);
 		float visibility = GetVisibility(player);
 		if (visibility < 0.1f)
 			visibility = 0.1f;
@@ -358,7 +358,7 @@ void mcCheckpointMarker::Draw(int player)
 		if (SmokeModel)
 			SmokeModel->Draw(SmokeModel->Shaders, 1);
 		gfxRenderState::SetMaterial(&gfxMaterial::FlatWhite);
-		gfxRenderState::SetTexTransform(0, 0, false, 0, 0);
+		gfxRenderState::SetTexTransform(0, 0, false, gfxTexCoord0);
 	}
 
 	int icon = ICON_ARROW;
@@ -462,7 +462,7 @@ void mcCheckpointMarker::Draw(int player)
 		noise.a.Scale(0.25f);
 		noise.b.Scale(0.25f);
 		noise.d.Scale(0.25f);
-		gfxRenderState::SetTexTransform(0, 2, false, 0, 0);
+		gfxRenderState::SetTexTransform(0, 2, false, gfxTexCoord0);
 		gfxRenderState::SetTexMatrix(0, noise);
 		gfxRenderState::SetWorld(IconShadows[icon].Matrix);
 		gfxRenderState::SetMaterial(&IconMaterials[LookIndex]);
@@ -474,7 +474,7 @@ void mcCheckpointMarker::Draw(int player)
 		vglColor3f(alpha * look->m_iconColor.x, alpha * look->m_iconColor.y, alpha * look->m_iconColor.z);
 		IconShadows[icon].DrawOutline();
 	}
-	gfxRenderState::SetTexTransform(0, 0, false, 0, 0);
+	gfxRenderState::SetTexTransform(0, 0, false, gfxTexCoord0);
 
 	// The disc on the street.
 	gfxRenderState::Default();

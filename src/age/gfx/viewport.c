@@ -1,7 +1,5 @@
 // The file name follows viewport.obj in the Midtown Madness 2 linker map. For the names see viewport.h.
 #include "gfx/viewport.h"
-#include "gfx/d3d9.h"
-#include "gfx/dx9pipe.h"
 #include "gfx/pipeline.h"
 #include "gfx/rstate.h"
 #include "core/new.h"
@@ -45,9 +43,9 @@ void gfxViewport::Ortho(float left, float right, float bottom, float top, float 
 void gfxViewport::DoFlush()
 {
 	if (Flags & FlagWindow)
-		lpD3DDevice->SetViewport((D3DVIEWPORT9 *)&CurrentWindow);
+		gfxRenderState::SetWindow(CurrentWindow);
 	if (Flags & FlagProjection)
-		lpD3DDevice->SetTransform(D3DTS_PROJECTION, (D3DMATRIX *)&m_Projection);
+		gfxRenderState::SetProjection(m_Projection);
 	Flags = 0;
 }
 
@@ -202,7 +200,6 @@ void gfxViewport::SetWindow(int x, int y, int width, int height, float nearDepth
 	farDepth *= 0.999999f;
 	CurrentWindow.Near = nearDepth;
 	CurrentWindow.Far = farDepth;
-	gfxRenderState::SetScissorRect(x, y, width, height);
 	Screen.a.Set((float)(width >> 1), 0.0f, 0.0f, 0.0f);
 	Screen.b.Set(0.0f, (float)(-height >> 1), 0.0f, 0.0f);
 	Screen.c.Set(0.0f, 0.0f, farDepth - nearDepth, 0.0f);

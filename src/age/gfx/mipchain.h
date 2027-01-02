@@ -4,16 +4,14 @@
 
 #include "gfx/image.h"
 
-struct IDirect3DTexture9;
-
 // The pixels of a texture with its mipmaps. Several textures can use the same.
 class gfxMipChain {
 public:
-	gfxMipChain(int width, int height, gfxImage::gfxImageFormat type, int mipmaps, IDirect3DTexture9 *texture);
+	gfxMipChain(int width, int height, gfxImage::gfxImageFormat type, int mipmaps, unsigned int texture);
 	~gfxMipChain();
 
 	static gfxMipChain *Create(int width, int height, gfxImage::gfxImageFormat type, int mipmaps);
-	static gfxMipChain *Create(IDirect3DTexture9 *texture, int width, int height, gfxImage::gfxImageFormat type, int mipmaps);
+	static gfxMipChain *Create(unsigned int texture, int width, int height, gfxImage::gfxImageFormat type, int mipmaps);
 	static gfxMipChain *CreateRenderTarget(int width, int height, gfxImage::gfxImageFormat type);
 
 	void Load(gfxImage *image);
@@ -29,7 +27,7 @@ public:
 
 	int RefCount;                                        // +0x00
 	gfxMipChain *Next;                                   // +0x04
-	IDirect3DTexture9 *Texture;                          // +0x08
+	unsigned int Texture;                                // +0x08, the name for OpenGL
 	unsigned char Type;                                  // +0x0C
 	unsigned char Mipmaps;                               // +0x0D
 	unsigned short Width;                                // +0x0E

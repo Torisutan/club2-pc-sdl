@@ -1,7 +1,7 @@
 // For the names see model.h. The file name is in the exe.
 #include "gfx/model.h"
 #include "gfx/cpv.h"
-#include "gfx/dx9pipe.h"
+#include "gfx/fvf.h"
 #include "gfx/geometry.h"
 #include "gfx/shader.h"
 #include "core/new.h"
@@ -15,12 +15,11 @@
 #include "gfx/color.h"
 #include "gfx/material.h"
 #include "gfx/matlib.h"
-#include "gfx/vshaders.h"
 #include "data/string.h"
 #include "vector/vector2.h"
 
 
-void (*gfxModelBindHook)(int fvf);
+void (*gfxModelBindHook)();
 static HashTable ModelHash(0);
 int gfxModelHeap = 2;									// 0x0067552C
 const char *ModelFolder = "mod";							// also the extension of the files
@@ -37,31 +36,20 @@ gfxModel::gfxModel()
 }
 
 // 0x005F2540
-void gfxModel::Bind(bool set) const
+void gfxModel::Bind() const
 {
-	if (set) {
-		if (gfxModelBindHook)
-			gfxModelBindHook(Fvf);
-		else if (DeclarationFvf != Fvf) {
-			gfxSetVertexShader(VertexShader);
-			lpD3DDevice->SetVertexDeclaration(Declaration);
-		}
-		else {
-			gfxSetVertexShader(0);
-			lpD3DDevice->SetFVF(Fvf);
-		}
-		lpD3DDevice->SetStreamSource(0, VertexBuffer, 0, Stride);
-	}
-	gfxModelVertexBuffer = VertexBuffer;
-	gfxModelIndexBuffer = IndexBuffer;
-	if (set)
-		lpD3DDevice->SetIndices(IndexBuffer);
+	if (gfxModelBindHook)
+		gfxModelBindHook();
+	else
+		gfxRenderState::SetVertexProgram(Program);
+	gfxSetVertices(VertexBuffer, Layout);
+	gfxSetIndices(IndexBuffer);
 }
 
 // 0x005F25F0
 void gfxModel::Draw(gfxShader **shaders, int pass)
 {
-	Bind(true);
+	Bind();
 	for (int i = 0; i < ShaderCount; i++) {
 		if (!shaders || shaders[i]->Begin(pass)) {
 			Geometries[i]->Draw();
@@ -74,8 +62,8 @@ void gfxModel::Draw(gfxShader **shaders, int pass)
 // 0x005F2650
 void gfxModel::Draw(const gfxCPVChannel *cpv, gfxShader **shaders, int pass)
 {
-	Bind(true);
-	lpD3DDevice->SetStreamSource(1, gfxCpvBuffer, cpv->Offset, sizeof(unsigned int));
+	gfxSetColors(gfxCpvBuffer, cpv->Offset);
+	Bind();
 	for (int i = 0; i < ShaderCount; i++) {
 		if (!shaders || shaders[i]->Begin(pass)) {
 			cpv = Geometries[i]->Draw(cpv);
@@ -88,7 +76,7 @@ void gfxModel::Draw(const gfxCPVChannel *cpv, gfxShader **shaders, int pass)
 // 0x005F26D0
 void gfxModel::Draw(const Matrix44 *bones, gfxShader **shaders, int pass)
 {
-	Bind(true);
+	Bind();
 	for (int i = 0; i < ShaderCount; i++) {
 		if (!shaders || shaders[i]->Begin(pass)) {
 			Geometries[i]->DrawSkinned(bones);
@@ -101,7 +89,7 @@ void gfxModel::Draw(const Matrix44 *bones, gfxShader **shaders, int pass)
 // 0x005F2760
 void gfxModel::Draw(const Matrix34 *bones, gfxShader **shaders, int pass)
 {
-	Bind(true);
+	Bind();
 	for (int i = 0; i < ShaderCount; i++) {
 		if (!shaders || shaders[i]->Begin(pass)) {
 			Geometries[i]->DrawSkinned(bones);
@@ -156,10 +144,9 @@ int gfxModel::GetVertexCount() const
 // 0x005F29C0
 void gfxModel::ReadVertex(void *buffer, int size, int vertex, unsigned int part) const
 {
-	Bind(false);
 	for (int i = 0; i < ShaderCount; i++) {
 		if (vertex < Geometries[i]->VertexCount) {
-			Geometries[i]->ReadVertex(buffer, size, vertex, part, this);
+			Geometries[i]->ReadVertex(buffer, size, vertex, part, VertexBuffer);
 			return;
 		}
 		vertex -= Geometries[i]->VertexCount;
@@ -169,7 +156,7 @@ void gfxModel::ReadVertex(void *buffer, int size, int vertex, unsigned int part)
 // 0x005F2A20
 Vector3 &gfxModel::GetVertex(Vector3 &position, int vertex) const
 {
-	ReadVertex(&position, sizeof(position), vertex, D3DFVF_XYZ);
+	ReadVertex(&position, sizeof(position), vertex, gfxFvfPosition);
 	return position;
 }
 
@@ -221,16 +208,14 @@ gfxCPVChannel *gfxCPVChannel::Load(const char *dir, const char *name, const gfxM
 		file->ReadInt(block->Colors, count);
 	}
 	gfxCPVChannel *channel = NEW gfxCPVChannel;
-	char *data;
-	gfxCpvBuffer->Lock(0, 0, (void **)&data, 0);
+	glBindBuffer(GL_ARRAY_BUFFER, gfxCpvBuffer);
 	while (first) {
 		CpvBlock *next = first->Next;
 		total -= first->Count;
-		memcpy(data + channel->Offset + total * sizeof(unsigned int), first->Colors, first->Count * sizeof(unsigned int));
+		glBufferSubData(GL_ARRAY_BUFFER, channel->Offset + total * sizeof(unsigned int), first->Count * sizeof(unsigned int), first->Colors);
 		gfxCpvBufferUsed += first->Count * sizeof(unsigned int);
 		first = next;
 	}
-	gfxCpvBuffer->Unlock();
 	file->Close();
 	return channel;
 }
@@ -244,12 +229,8 @@ gfxModel::~gfxModel()
 	}
 	delete[] Geometries;
 	delete[] Shaders;
-	if (VertexBuffer) {
-		gfxReleaseResource(VertexBuffer);
-		gfxModelBufferCount--;
-	}
-	if (IndexBuffer)
-		gfxReleaseResource(IndexBuffer);
+	gfxDeleteBuffer(VertexBuffer);
+	gfxDeleteBuffer(IndexBuffer);
 }
 
 
@@ -262,8 +243,6 @@ extern int Ps2BoneCount;
 enum { IllumEmit, IllumDiffuse };
 
 enum { AttributeBool, AttributeInt, AttributeFloat, AttributeVector, AttributeString };
-
-enum { D3DFVF_POSITION_MASK_LOW = 0xf };
 
 static inline unsigned int GetTexSetCount(unsigned int fvf) { return fvf >> 8 & 0xf; }
 
@@ -279,21 +258,21 @@ bool gfxModel::Read(datBaseTokenizer &t, unsigned int flags, unsigned int fvf, b
 	int tex1Count = t.MatchInt("tex1s:");
 	int tex2Count = t.MatchInt("tex2s:");
 	if (!fvf) {
-		fvf = D3DFVF_XYZ;
+		fvf = gfxFvfPosition;
 		if (normalCount > 1)
-			fvf |= D3DFVF_NORMAL;
+			fvf |= gfxFvfNormal;
 		if (colorCount > 1)
-			fvf |= D3DFVF_DIFFUSE;
+			fvf |= gfxFvfColor;
 		if (tex1Count > 1) {
 			if (tex2Count > 1)
-				fvf |= D3DFVF_TEX2;
+				fvf |= gfxFvfTex2;
 			else
-				fvf |= D3DFVF_TEX1;
+				fvf |= gfxFvfTex1;
 		}
 	}
-	if (fvf & D3DFVF_TEX1 && tex2Count > 1) {
-		fvf &= ~D3DFVF_TEX1;
-		fvf |= D3DFVF_TEX2;
+	if (fvf & gfxFvfTex1 && tex2Count > 1) {
+		fvf &= ~gfxFvfTex1;
+		fvf |= gfxFvfTex2;
 	}
 	t.MatchInt("tangents:");
 	ShaderCount = t.MatchInt("materials:");
@@ -447,11 +426,11 @@ bool gfxModel::Read(datBaseTokenizer &t, unsigned int flags, unsigned int fvf, b
 	}
 
 	Geometries = NEW gfxGeometry *[ShaderCount];
-	if (fvf & D3DFVF_POSITION_MASK_LOW)
+	if (fvf & gfxFvfPositionMask)
 		ComputeSphere(vertices, vertexCount, Sphere);
 	for (int i = 0; i < ShaderCount; i++)
 		Geometries[i] = gfxGeometry::Create(t, binary ? version : 0, (flags >> 1 & 1) != 0, (flags >> 4 & 1) != 0, packetCounts[i],
-			fvf & D3DFVF_POSITION_MASK_LOW ? vertices : 0, fvf & D3DFVF_NORMAL ? normals : 0, fvf & D3DFVF_DIFFUSE ? colors : 0,
+			fvf & gfxFvfPositionMask ? vertices : 0, fvf & gfxFvfNormal ? normals : 0, fvf & gfxFvfColor ? colors : 0,
 			GetTexSetCount(fvf) ? tex1s : 0, GetTexSetCount(fvf) > 1 ? tex2s : 0,
 			BoneCount ? (flags & Unlit ? 1 : 3) : 0, 0, 0);
 
@@ -477,8 +456,8 @@ bool gfxModel::Read(datBaseTokenizer &t, unsigned int flags, unsigned int fvf, b
 	}
 	if (Shaders) {
 		loader->SetVariable("$model", model);
-		loader->SetVariable("$normals", fvf & D3DFVF_NORMAL ? "1" : "0");
-		loader->SetVariable("$cpvs", fvf & D3DFVF_DIFFUSE ? "1" : "0");
+		loader->SetVariable("$normals", fvf & gfxFvfNormal ? "1" : "0");
+		loader->SetVariable("$cpvs", fvf & gfxFvfColor ? "1" : "0");
 		int texSets = GetTexSetCount(fvf);
 		loader->SetVariable("$texsets", texSets == 2 ? "2" : texSets == 1 ? "1" : "0");
 		loader->SetVariable("$skinned", BoneCount ? "1" : "0");
@@ -522,27 +501,25 @@ bool gfxModel::Read(datBaseTokenizer &t, unsigned int flags, unsigned int fvf, b
 	delete[] drawOrders;
 	LeaveStringHeap();
 
-	gfxGeometry::CreateBuffers(BoneCount || flags & Instanced, false, &VertexBuffer, &IndexBuffer, &Fvf, &Stride);
-	if (fvf != Fvf) {
+	unsigned int actual = gfxGeometry::CreateBuffers(VertexBuffer, IndexBuffer);
+	if (fvf != actual) {
 		Warningf("Requested FVF and actual FVF from model do not match - correcting!!!!");
-		fvf = Fvf;
+		fvf = actual;
 	}
-	if (flags & Instanced && fvf & D3DFVF_TEX2) {
-		VertexShader = 0;
-		Declaration = gfxCpvInstanceDeclaration2;
-	}
-	else if (flags & Instanced) {
-		VertexShader = 0;
-		Declaration = gfxCpvInstanceDeclaration;
-	}
+	static const gfxVertexLayout InstanceLayout = { false, true, 0, { 0, -1, 12, -1, -1, -1 } };
+	static const gfxVertexLayout InstanceLayout2 = { false, true, 0, { 0, -1, 12, 20, -1, -1 } };
+	static const gfxVertexLayout SkinnedLayout = { false, false, 0, { 0, 12, 28, -1, 16, -1 } };
+	static const gfxVertexLayout Skinned3Layout = { false, false, 0, { 0, 12, 36, -1, 24, 16 } };
+	Program = gfxVertexModel;
+	if (flags & Instanced)
+		Layout = fvf & gfxFvfTex2 ? InstanceLayout2 : InstanceLayout;
 	else if (BoneCount) {
-		Declaration = flags & Unlit ? gfxUnlitSkinnedDeclaration : gfxLitSkinned3Declaration;
-		VertexShader = flags & Unlit ? gfxLitSkinnedShader : gfxLitSkinned3Shader;
+		Layout = flags & Unlit ? SkinnedLayout : Skinned3Layout;
+		Program = flags & Unlit ? gfxVertexSkinned : gfxVertexSkinned3;
 	}
-	else {
-		VertexShader = 0;
-		DeclarationFvf = fvf;
-	}
+	else
+		Layout = gfxMakeLayout(fvf);
+	Layout.Stride = gfxGetVertexSize(fvf);
 	CurrentHeap = heap;
 	return true;
 }

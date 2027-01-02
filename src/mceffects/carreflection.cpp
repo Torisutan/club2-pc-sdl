@@ -1,14 +1,11 @@
-// The light of the headlights on the world, and what the cars reflect. The file name and the names are ours, the shaders are named after
-// the messages.
+// The light of the headlights on the world, and what the cars reflect. The file name and the names are ours.
 #include "mceffects/carreflection.h"
 #include "mceffects/mceffects.h"
 
 #include "core/output.h"
 #include "gfx/cubemap.h"
-#include "gfx/dx9pipe.h"
 #include "gfx/rstate.h"
 #include "gfx/shader.h"
-#include "gfx/mipchain.h"
 #include "gfx/texture.h"
 #include "vector/matrix44.h"
 
@@ -21,18 +18,6 @@
 #include "vector/matrix34.h"
 
 
-// The byte code of the shaders.
-extern const DWORD FresnelHeadlightsCode[];              // 0x00648658
-extern const DWORD ProjectedMaskCode[];                  // 0x00648970
-extern const DWORD ProjectedMaskWindowsCode[];           // 0x00648A00
-extern const DWORD ProjectedMaskCarCode[];               // 0x00648A98
-extern const DWORD ProjectedMaskDetailMapCode[];         // 0x00648B18
-
-IDirect3DVertexShader9 *FresnelHeadlightsShader;         // 0x006C2354
-IDirect3DPixelShader9 *ProjectedMaskShader;              // 0x006C2358
-IDirect3DPixelShader9 *ProjectedMaskWindowsShader;       // 0x006C235C
-IDirect3DPixelShader9 *ProjectedMaskCarShader;           // 0x006C2360
-IDirect3DPixelShader9 *ProjectedMaskDetailMapShader;     // 0x006C2364
 gfxTexture *HeadlightMask;                               // 0x006C238C
 gfxTexture *DetailMap;                                   // 0x006C2390
 Matrix44 HeadlightTexMatrix;                             // 0x006C2398
@@ -44,28 +29,15 @@ float HeadlightAspect = 2.2f;                            // 0x00662E40
 float HeadlightFar = 200.0f;                             // 0x00662E44
 float HeadlightNear;                                     // 0x006C2394
 bool UseMakeProjection = true;                           // 0x00662E5C
-DWORD DetailLodBias = 0xc0000000;                         // 0x00662E48, -2 as a float
 float DetailScale = 0.9f;                                // 0x00662E4C
 float ProjectionSign = -1.0f;                            // 0x00662E58
 
 int mcCarReflection::Mode;
-gfxTexture *mcCarReflection::Textures[4];
-unsigned int mcCarReflection::TexEnvs[4];
 gfxTexture *mcCarReflection::CarTextures[mcRaceConfig::MaxPlayers];
 
 // 0x00511BC0
 void LoadHeadlights()
 {
-	if (FAILED(gfxCreateVertexShader(FresnelHeadlightsCode, &FresnelHeadlightsShader)))
-		Displayf("Failed to create fresnel headlights Vertex Shader");
-	if (FAILED(gfxCreatePixelShader(ProjectedMaskCode, &ProjectedMaskShader)))
-		Displayf("Failed to create projectedmask Pixel Shader");
-	if (FAILED(gfxCreatePixelShader(ProjectedMaskWindowsCode, &ProjectedMaskWindowsShader)))
-		Displayf("Failed to create projectedmaskwindows Pixel Shader");
-	if (FAILED(gfxCreatePixelShader(ProjectedMaskCarCode, &ProjectedMaskCarShader)))
-		Displayf("Failed to create projectedmaskcar Pixel Shader");
-	if (FAILED(gfxCreatePixelShader(ProjectedMaskDetailMapCode, &ProjectedMaskDetailMapShader)))
-		Displayf("Failed to create projectedmaskdetailmap Pixel Shader");
 	HeadlightMask = gfxGetTexture("fx_headlight_mask", true, 0);
 	if (HeadlightMask)
 		HeadlightMask->SetTexEnv(HeadlightMask->TexEnv | gfxTexEnvClamp);
@@ -77,26 +49,6 @@ void FreeHeadlights()
 {
 	gfxReleaseTexture(HeadlightMask);
 	gfxReleaseTexture(DetailMap);
-	if (FresnelHeadlightsShader) {
-		gfxReleaseShader(FresnelHeadlightsShader);
-		FresnelHeadlightsShader = 0;
-	}
-	if (ProjectedMaskShader) {
-		gfxReleaseShader(ProjectedMaskShader);
-		ProjectedMaskShader = 0;
-	}
-	if (ProjectedMaskWindowsShader) {
-		gfxReleaseShader(ProjectedMaskWindowsShader);
-		ProjectedMaskWindowsShader = 0;
-	}
-	if (ProjectedMaskDetailMapShader) {
-		gfxReleaseShader(ProjectedMaskDetailMapShader);
-		ProjectedMaskDetailMapShader = 0;
-	}
-	if (ProjectedMaskCarShader) {
-		gfxReleaseShader(ProjectedMaskCarShader);
-		ProjectedMaskCarShader = 0;
-	}
 }
 
 
@@ -199,45 +151,15 @@ void mcCarReflection::FUN_00511e20()
 // 0x00512440
 void mcCarReflection::End()
 {
-	if (Mode == MODE_CAR)
+	if (Mode == MODE_CAR || Mode == MODE_OFF)
 		return;
-	switch (Mode) {
-	case MODE_OFF:
-		return;
-	case MODE_WINDOWS:
-		gfxRenderState::SetTexture(1, 0);
-		gfxRenderState::SetTexMatrix(1, M44_IDENTITY);
-		gfxSetTextureStageState(1, D3DTSS_TEXCOORDINDEX, 1);
-		gfxSetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_DISABLE);
-		gfxSetTextureStageState(1, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
+	if (Mode == MODE_WINDOWS)
 		gfxBeginShader = 0;
-		break;
-	case MODE_CAR:
-		gfxCubeMap::SetVertexShader(0);
-		gfxCubeMap::SetPixelShader(0);
-		break;
-	case MODE_DETAIL:
-		gfxRenderState::SetTexture(1, 0);
-		gfxRenderState::SetTexMatrix(1, M44_IDENTITY);
-		gfxSetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_DISABLE);
-		gfxSetTextureStageState(1, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
-		gfxSetTextureStageState(1, D3DTSS_TEXCOORDINDEX, 1);
-		gfxSetTextureStageState(1, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_COUNT2);
-		break;
+	gfxRenderState::SetPixelProgram(gfxPixelTexture);
+	for (int stage = 1; stage < 4; stage++) {
+		gfxRenderState::SetTexture(stage, 0);
+		gfxRenderState::SetTexTransform(stage, 0, false, gfxTexCoord1);
 	}
-	gfxSetPixelShader(0);
-	gfxRenderState::SetTexture(2, 0);
-	gfxRenderState::SetTexMatrix(2, M44_IDENTITY);
-	gfxSetTextureStageState(2, D3DTSS_COLOROP, D3DTOP_DISABLE);
-	gfxSetTextureStageState(2, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
-	gfxSetTextureStageState(2, D3DTSS_TEXCOORDINDEX, 1);
-	gfxSetTextureStageState(2, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_DISABLE);
-	gfxRenderState::SetTexture(3, 0);
-	gfxRenderState::SetTexMatrix(3, M44_IDENTITY);
-	gfxSetTextureStageState(3, D3DTSS_COLOROP, D3DTOP_DISABLE);
-	gfxSetTextureStageState(3, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
-	gfxSetTextureStageState(3, D3DTSS_TEXCOORDINDEX, 1);
-	gfxSetTextureStageState(3, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_DISABLE);
 	gfxDisableNextStage = true;
 	Mode = MODE_OFF;
 }
@@ -247,7 +169,7 @@ void mcCarReflection::SetDetailMap()
 {
 	if (!UseDetailMap)
 		return;
-	gfxSetSamplerState(1, D3DSAMP_MIPMAPLODBIAS, DetailLodBias);
+	gfxRenderState::SetTexSharp(1, true);
 	gfxRenderState::SetTexture(1, DetailMap);
 	Matrix44 unused;
 	unused.Identity();
@@ -263,47 +185,15 @@ void mcCarReflection::SetDetailMap()
 	Matrix44 matrix;
 	matrix.Dot(rotation, camera);
 	gfxRenderState::SetTexMatrix(1, matrix);
-	gfxSetTextureStageState(1, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_COUNT2);
-	gfxSetTextureStageState(1, D3DTSS_TEXCOORDINDEX, D3DTSS_TCI_CAMERASPACEPOSITION);
-}
-
-// 0x00512850
-void mcCarReflection::SetTexture(int stage, gfxTexture *texture)
-{
-	if (Textures[stage] == texture)
-		return;
-	if (!texture) {
-		lpD3DDevice->SetTexture(stage, 0);
-	} else {
-		lpD3DDevice->SetTexture(stage, texture->MipChain->Texture);
-		unsigned int env = texture->TexEnv;
-		if (env != TexEnvs[stage]) {
-			gfxSetSamplerState(stage, D3DSAMP_ADDRESSU, (env & 1) << 1 | 1);
-			gfxSetSamplerState(stage, D3DSAMP_ADDRESSV, (env & 0x10000) >> 15 | 1);
-			gfxSetSamplerState(stage, D3DSAMP_MIPFILTER, env & gfxTexEnvMipmaps ? D3DTEXF_LINEAR : D3DTEXF_POINT);
-			D3DTEXTUREFILTERTYPE filter = env & gfxTexEnvSmooth ? D3DTEXF_LINEAR : D3DTEXF_POINT;
-			gfxSetSamplerState(stage, D3DSAMP_MINFILTER, filter);
-			gfxSetSamplerState(stage, D3DSAMP_MAGFILTER, filter);
-			TexEnvs[stage] = env;
-		}
-	}
-	Textures[stage] = texture;
+	gfxRenderState::SetTexTransform(1, 2, false, gfxTexEyePosition);
 }
 
 // 0x00512960
 void mcCarReflection::BeginShader(gfxMaterial *material, gfxTexture *texture0, gfxTexture *texture1)
 {
-	SetTexture(0, texture0);
-	if (texture1) {
-		if (Textures[1] == texture1)
-			return;
-		if (!Textures[1])
-			gfxSetPixelShader(ProjectedMaskWindowsShader);
-		SetTexture(1, texture1);
-	} else {
-		gfxSetPixelShader(ProjectedMaskShader);
-		SetTexture(1, 0);
-	}
+	gfxRenderState::SetTexture(0, texture0);
+	gfxRenderState::SetTexture(1, texture1);
+	gfxRenderState::SetPixelProgram(texture1 ? gfxPixelHeadlightsWindows : gfxPixelHeadlights);
 }
 
 // 0x00512BE0
@@ -315,51 +205,25 @@ void mcCarReflection::Begin(int mode)
 	gfxDisableNextStage = false;
 	switch (mode) {
 	case MODE_WINDOWS:
-		Textures[1] = 0;
-		Textures[0] = 0;
-		TexEnvs[1] = 0;
-		TexEnvs[0] = 0;
 		gfxRenderState::SetTexture(0, 0);
-		gfxSetTextureStageState(0, D3DTSS_TEXCOORDINDEX, 0);
 		gfxRenderState::SetTexture(1, 0);
-		gfxSetTextureStageState(1, D3DTSS_TEXCOORDINDEX, 1);
-		gfxRenderState::SetTexMatrix(1, M44_IDENTITY);
-		gfxSetSamplerState(1, D3DSAMP_MIPMAPLODBIAS, 0);
+		gfxRenderState::SetTexTransform(1, 0, false, gfxTexCoord1);
+		gfxRenderState::SetTexSharp(1, false);
 		gfxBeginShader = BeginShader;
-		gfxSetPixelShader(ProjectedMaskShader);
+		gfxRenderState::SetPixelProgram(gfxPixelHeadlights);
 		break;
-	case MODE_CAR: {
-		gfxCubeMap::SetVertexShader(FresnelHeadlightsShader);
-		gfxCubeMap::SetPixelShader(ProjectedMaskCarShader);
-		Matrix44 headlight;
-		headlight = HeadlightTexMatrix;
-		headlight.Transpose();
-		Matrix44 view;
-		view = ViewTexMatrix;
-		view.Transpose();
-		lpD3DDevice->SetVertexShaderConstantF(23, &headlight.a.x, 4);
-		lpD3DDevice->SetVertexShaderConstantF(27, &view.a.x, 4);
-		gfxRenderState::SetTexture(2, HeadlightMask);
-		gfxRenderState::SetTexMatrix(2, HeadlightTexMatrix);
-		gfxSetTextureStageState(2, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_DISABLE);
-		gfxSetTextureStageState(2, D3DTSS_TEXCOORDINDEX, 2);
-		gfxRenderState::SetTexture(3, CarTextures[0]);
-		gfxRenderState::SetTexMatrix(3, ViewTexMatrix);
-		gfxSetTextureStageState(3, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_DISABLE);
-		gfxSetTextureStageState(3, D3DTSS_TEXCOORDINDEX, 3);
-		return;
-	}
+	case MODE_CAR:
+		gfxCubeMap::SetPrograms(gfxVertexFresnelHeadlights, gfxPixelHeadlightsCar);
+		break;
 	case MODE_DETAIL:
 		SetDetailMap();
-		gfxSetPixelShader(ProjectedMaskDetailMapShader);
+		gfxRenderState::SetPixelProgram(gfxPixelHeadlightsDetail);
 		break;
 	}
 	gfxRenderState::SetTexture(2, HeadlightMask);
 	gfxRenderState::SetTexMatrix(2, HeadlightTexMatrix);
-	gfxSetTextureStageState(2, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_COUNT3);
-	gfxSetTextureStageState(2, D3DTSS_TEXCOORDINDEX, D3DTSS_TCI_CAMERASPACEPOSITION);
+	gfxRenderState::SetTexTransform(2, 3, false, gfxTexEyePosition);
 	gfxRenderState::SetTexture(3, CarTextures[0]);
 	gfxRenderState::SetTexMatrix(3, ViewTexMatrix);
-	gfxSetTextureStageState(3, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_PROJECTED | D3DTTFF_COUNT3);
-	gfxSetTextureStageState(3, D3DTSS_TEXCOORDINDEX, D3DTSS_TCI_CAMERASPACEPOSITION);
+	gfxRenderState::SetTexTransform(3, 3, true, gfxTexEyePosition);
 }

@@ -1,7 +1,6 @@
 // The window of the game. The file name is in the exe, the names are from fireboyd78 and the Midtown Madness 2 linker map (winpipe.obj),
 // but for gfxWindow, which was the name of its class.
 #include "gfx/pipeline.h"
-#include "gfx/d3d9.h"
 #include "gfx/palmode.h"
 #include "gfx/viewport.h"
 #include "core/new.h"
@@ -15,8 +14,6 @@
 #include <SDL3/SDL.h>
 
 
-IDirect3D9 *lpD3D9;                                      // 0x00858368, name from fireboyd78
-IDirect3DDevice9 *lpD3DDevice;
 gfxViewport *gfxPipeline::VP;                            // 0x00858378
 gfxViewport *gfxPipeline::OrthoVP;                       // 0x00858394
 gfxViewport *gfxPipeline::m_Viewport;                    // 0x008583A0
@@ -40,8 +37,13 @@ void gfxPipeline::gfxWindowCreate(const char *title)
 	if (!SDL_InitSubSystem(SDL_INIT_VIDEO))
 		Quitf("No video: %s", SDL_GetError());
 
+	SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
+	SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3);
+	SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
+	SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 0);
+
 	// The window of a test run is never seen and never takes the focus.
-	SDL_WindowFlags flags = (inWindow ? 0 : SDL_WINDOW_BORDERLESS) | (datRegress::IsActive() ? SDL_WINDOW_HIDDEN : 0);
+	SDL_WindowFlags flags = SDL_WINDOW_OPENGL | (inWindow ? 0 : SDL_WINDOW_BORDERLESS) | (datRegress::IsActive() ? SDL_WINDOW_HIDDEN : 0);
 	gfxWindow = SDL_CreateWindow(windowTitle ? windowTitle : title, m_iWidth, m_iHeight, flags);
 	if (!gfxWindow)
 		Quitf("No window: %s", SDL_GetError());

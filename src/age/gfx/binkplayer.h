@@ -33,6 +33,7 @@ private:
 
 	BINK *Bink;                                          // +0x00
 	gfxTexture *Texture;                                 // +0x04
+	char *Pixels;                                        // where Bink writes each frame, our name
 	float Volume;                                        // +0x08
 	bool Loop;                                           // +0x0C
 };

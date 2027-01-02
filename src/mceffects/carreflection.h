@@ -21,12 +21,9 @@ public:
 
 private:
 	static void SetDetailMap();                          // 0x005125D0
-	static void SetTexture(int stage, gfxTexture *texture);	// 0x00512850
 	static void BeginShader(gfxMaterial *material, gfxTexture *texture0, gfxTexture *texture1);	// 0x00512960
 
 	static int Mode;                                     // 0x006C2368
-	static gfxTexture *Textures[4];                      // 0x006C2330, what SetTexture set last
-	static unsigned int TexEnvs[4];                      // 0x006C2340
 };
 
 #endif

@@ -1,20 +1,33 @@
 #include "gfx/mipchain.h"
-#include "gfx/copy.h"
-#include "gfx/dx9pipe.h"
+#include "gfx/glpipe.h"
 #include "core/new.h"
 #include <string.h>
 
 
-// The Direct3D format for each gfxImageFormat.
-static const D3DFORMAT TextureFormats[] = {              // 0x00675450
-	D3DFMT_UNKNOWN, D3DFMT_A8R8G8B8, D3DFMT_X8R8G8B8, D3DFMT_A1R5G5B5, D3DFMT_X1R5G5B5, D3DFMT_D32, D3DFMT_D24X8, D3DFMT_D16, D3DFMT_DXT1,
-	D3DFMT_DXT3, D3DFMT_DXT5
+// How OpenGL stores and reads each gfxImageFormat.
+struct TextureFormat {
+	GLenum Stored;
+	GLenum Format;                                       // 0 if it is compressed
+	GLenum Type;
+};
+static const TextureFormat TextureFormats[] = {          // 0x00675450
+	{ 0, 0, 0 },
+	{ GL_RGBA8, GL_RGBA, GL_UNSIGNED_BYTE },
+	{ GL_RGB8, GL_RGB, GL_UNSIGNED_BYTE },
+	{ GL_RGB5_A1, GL_BGRA, GL_UNSIGNED_SHORT_1_5_5_5_REV },
+	{ GL_RGB5, GL_BGRA, GL_UNSIGNED_SHORT_1_5_5_5_REV },
+	{ GL_DEPTH24_STENCIL8, GL_DEPTH_STENCIL, GL_UNSIGNED_INT_24_8 },
+	{ GL_DEPTH24_STENCIL8, GL_DEPTH_STENCIL, GL_UNSIGNED_INT_24_8 },
+	{ GL_DEPTH24_STENCIL8, GL_DEPTH_STENCIL, GL_UNSIGNED_INT_24_8 },
+	{ GL_COMPRESSED_RGBA_S3TC_DXT1_EXT, 0, 0 },
+	{ GL_COMPRESSED_RGBA_S3TC_DXT3_EXT, 0, 0 },
+	{ GL_COMPRESSED_RGBA_S3TC_DXT5_EXT, 0, 0 }
 };
 
 gfxMipChain *gfxMipChain::First;                         // 0x0085AE88
 
 // 0x005F5180
-gfxMipChain::gfxMipChain(int width, int height, gfxImage::gfxImageFormat type, int mipmaps, IDirect3DTexture9 *texture)
+gfxMipChain::gfxMipChain(int width, int height, gfxImage::gfxImageFormat type, int mipmaps, unsigned int texture)
 {
 	RefCount = 1;
 	Next = First;
@@ -33,166 +46,60 @@ gfxMipChain::~gfxMipChain()
 	while (*link && *link != this)
 		link = &(*link)->Next;
 	*link = Next;
-	gfxReleaseResource(Texture);
+	gfxDeleteTexture(Texture);
+}
+
+static GLuint CreateTexture(int mipmaps)
+{
+	GLuint texture;
+	glGenTextures(1, &texture);
+	gfxBindTexture(0, GL_TEXTURE_2D, texture);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, mipmaps);
+	return texture;
 }
 
 // 0x005F5200
 gfxMipChain *gfxMipChain::Create(int width, int height, gfxImage::gfxImageFormat type, int mipmaps)
 {
-	IDirect3DTexture9 *texture = 0;
-	if (FAILED(gfxCreateTexture(width, height, mipmaps + 1, 0, TextureFormats[type], D3DPOOL_MANAGED, &texture)))
-		return 0;
-	return NEW gfxMipChain(width, height, type, mipmaps, texture);
+	return NEW gfxMipChain(width, height, type, mipmaps, CreateTexture(mipmaps));
 }
 
 // 0x005F5280
-gfxMipChain *gfxMipChain::Create(IDirect3DTexture9 *texture, int width, int height, gfxImage::gfxImageFormat type, int mipmaps)
+gfxMipChain *gfxMipChain::Create(unsigned int texture, int width, int height, gfxImage::gfxImageFormat type, int mipmaps)
 {
 	return NEW gfxMipChain(width, height, type, mipmaps, texture);
-}
-
-// 0x005F52C0
-void gfxCopyRGBA(unsigned char *dest, const unsigned char *source, int width)
-{
-	for (; width; width--) {
-		dest[0] = source[2];
-		dest[1] = source[1];
-		dest[2] = source[0];
-		dest[3] = source[3];
-		dest += 4;
-		source += 4;
-	}
-}
-
-// 0x005F5300
-void gfxCopyRGB(unsigned char *dest, const unsigned char *source, int width)
-{
-	for (; width; width--) {
-		dest[0] = source[2];
-		dest[1] = source[1];
-		dest[2] = source[0];
-		dest += 3;
-		source += 3;
-	}
-}
-
-// 0x005F5330
-void gfxCopyRGBToRGBA(unsigned char *dest, const unsigned char *source, int width)
-{
-	for (; width; width--) {
-		dest[0] = source[2];
-		dest[1] = source[1];
-		dest[2] = source[0];
-		dest[3] = 255;
-		dest += 4;
-		source += 3;
-	}
-}
-
-// 0x005F5370
-void gfxCopy16(unsigned char *dest, const unsigned char *source, int width)
-{
-	memcpy(dest, source, width * 2);
-}
-
-// 0x005F53A0
-void gfxCopy8(unsigned char *dest, const unsigned char *source, int width)
-{
-	memcpy(dest, source, width);
-}
-
-// 0x005F53C0
-void gfxCopy4(unsigned char *dest, const unsigned char *source, int width)
-{
-	memcpy(dest, source, width >> 1);
 }
 
 // 0x005F53F0
 void gfxMipChain::Load(gfxImage *image)
 {
-	int level = 0;
-	while (image) {
-		D3DLOCKED_RECT locked;
-		if (FAILED(Texture->LockRect(level, &locked, 0, 0)))
-			break;
-		D3DSURFACE_DESC desc;
-		Texture->GetLevelDesc(level, &desc);
-
-		gfxCopyLine copy = 0;
-		switch (desc.Format) {
-		case D3DFMT_R8G8B8:
-			copy = gfxCopyRGB;
-			break;
-		case D3DFMT_A8R8G8B8:
-			copy = gfxCopyRGBA;
-			break;
-		case D3DFMT_X8R8G8B8:
-			copy = gfxCopyRGBToRGBA;
-			break;
-		case D3DFMT_R5G6B5:
-		case D3DFMT_X1R5G5B5:
-		case D3DFMT_A1R5G5B5:
-			copy = gfxCopy16;
-			break;
-		case D3DFMT_DXT3:
-		case D3DFMT_DXT5:
-			copy = gfxCopy8;
-			break;
-		case D3DFMT_DXT1:
-			copy = gfxCopy4;
-			break;
+	gfxBindTexture(0, GL_TEXTURE_2D, Texture);
+	for (int level = 0; image && level <= gfxLastMipmap; level++) {
+		const TextureFormat &format = TextureFormats[image->Type];
+		if (format.Format)
+			glTexImage2D(GL_TEXTURE_2D, level, format.Stored, image->Width, image->Height, 0, format.Format, format.Type, image->ImageData);
+		else {
+			// The image has less than a block for the smallest mipmaps.
+			int blockSize = image->Type == gfxImage::DXT1 ? 8 : 16;
+			int pitch = (image->Width + 3) / 4 * blockSize;
+			int size = (image->Height + 3) / 4 * pitch;
+			unsigned char *blocks = new unsigned char[size + 16];
+			memset(blocks, 0, size);
+			for (int i = 0; i < image->Height; i++)
+				memcpy(blocks + i * (pitch / 4), image->ImageData + i * image->BytesPerRow, image->BytesPerRow);
+			glCompressedTexImage2D(GL_TEXTURE_2D, level, format.Stored, image->Width, image->Height, 0, size, blocks);
+			delete[] blocks;
 		}
-
-		int height = image->Height;
-		const unsigned char *source = image->ImageData;
-		unsigned char *dest = (unsigned char *)locked.pBits;
-		// A line of a compressed texture is a line of blocks, 4 pixels high.
-		bool compressed = (image->Type == gfxImage::DXT5) | (image->Type == gfxImage::DXT3) | (image->Type == gfxImage::DXT1);
-		if (compressed)
-			locked.Pitch >>= 2;
-		for (int i = height; i; i--) {
-			copy(dest, source, image->Width);
-			dest += locked.Pitch;
-			source += image->BytesPerRow;
-		}
-		Texture->UnlockRect(level);
 		image = image->Next;
-		if (++level > gfxLastMipmap)
-			break;
 	}
 }
 
 // 0x005F5570
 gfxMipChain *gfxMipChain::CreateRenderTarget(int width, int height, gfxImage::gfxImageFormat type)
 {
-	D3DFORMAT fallback, format;
-	gfxImage::gfxImageFormat preferred;
-	if (type == gfxImage::Depth32 || type == gfxImage::Depth16) {
-		format = D3DFMT_D24S8;
-		fallback = D3DFMT_D16;
-		preferred = gfxImage::Depth32;
-	} else {
-		format = D3DFMT_A8R8G8B8;
-		fallback = D3DFMT_R5G6B5;
-		preferred = gfxImage::RGBA8888;
-	}
-
-	gfxMipChain *chain = NEW gfxMipChain(width, height, type, 0, 0);
-	HRESULT result;
-	if (preferred != gfxImage::Depth16 && preferred != gfxImage::Depth32) {
-		result = gfxCreateTexture(width, height, 1, D3DUSAGE_RENDERTARGET, type == preferred ? format : fallback, D3DPOOL_DEFAULT, &chain->Texture);
-		if (FAILED(result))
-			result = gfxCreateTexture(width, height, 1, D3DUSAGE_RENDERTARGET, type != preferred ? format : fallback, D3DPOOL_DEFAULT, &chain->Texture);
-	} else {
-		result = gfxCreateDepthStencilSurface(width, height, type == preferred ? format : fallback, D3DMULTISAMPLE_NONE,
-			(IDirect3DSurface9 **)&chain->Texture);
-		if (FAILED(result))
-			result = gfxCreateDepthStencilSurface(width, height, type != preferred ? format : fallback, D3DMULTISAMPLE_NONE,
-				(IDirect3DSurface9 **)&chain->Texture);
-	}
-	if (FAILED(result)) {
-		delete chain;
-		return 0;
-	}
+	gfxMipChain *chain = Create(width, height, type, 0);
+	const TextureFormat &format = TextureFormats[type == gfxImage::Depth32 || type == gfxImage::Depth24 || type == gfxImage::Depth16 ?
+		gfxImage::Depth32 : gfxImage::RGBA8888];
+	glTexImage2D(GL_TEXTURE_2D, 0, format.Stored, width, height, 0, format.Format, format.Type, 0);
 	return chain;
 }

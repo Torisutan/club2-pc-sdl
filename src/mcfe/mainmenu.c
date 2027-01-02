@@ -150,11 +150,11 @@ bool mcFeMainMenu::Unknown44()
 // 0x00426FE0
 static void SetResolution(int mode)
 {
-	int width, height, depth;
+	int width, height;
 	Displayf("Mark: switch my resolution to mode %d", mode);
 	gfxSetMode(mode);
-	gfxGetModeSize(0, mode, width, height, depth);
-	PCOptions.SetScreenDepth(depth);
+	gfxGetModeSize(mode, width, height);
+	PCOptions.SetScreenDepth(32);
 	PCOptions.SetScreenWidth(width);
 	PCOptions.SetScreenHeight(height);
 	HUB->UpdateWindow();
@@ -1943,14 +1943,12 @@ void mcFeMainMenu::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	items->Resolution->SetEnterMethod((Group::EnterMethod)&mcFeMainMenu::ResolutionEntered, this);
 	items->Resolution->SetNext(items->FullScreenEffects);
 	items->Resolution->SetHelpText("CM_Resolution_Grp_Help");
-	for (unsigned int mode = 0; mode < gfxGetModeCount(0); mode++) {
-		int width, height, depth;
-		gfxGetModeSize(0, mode, width, height, depth);
-		if (depth != 16) {
-			const wchar_t *format = STRINGTABLE.Get("CM_ResolutionSelection")->Text;
-			swprintf(resolution, format, width, height, depth);
-			items->Resolution->AddOption(resolution, "ui_pc_icon_resolution", mode, 0, -1, 0);
-		}
+	for (int mode = 0; mode < gfxGetModeCount(); mode++) {
+		int width, height;
+		gfxGetModeSize(mode, width, height);
+		const wchar_t *format = STRINGTABLE.Get("CM_ResolutionSelection")->Text;
+		swprintf(resolution, format, width, height, 32);
+		items->Resolution->AddOption(resolution, "ui_pc_icon_resolution", mode, 0, -1, 0);
 	}
 	items->BigIcons->AddPicture(PicturesResolution, "ui_pc_img_resolution", 0, -1);
 	items->BigIcons->AddPicture(PicturesFullScreenEffects, "ui_pc_img_fullscreenfx", 0, -1);

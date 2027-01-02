@@ -11,7 +11,7 @@ enum gfxCullStatus { gfxCulled = 0, gfxInside, gfxClipped, gfxClippedNear, gfxCl
 
 class gfxViewport {
 public:
-	// The same layout as D3DVIEWPORT9. Our names.
+	// Our names.
 	struct Window {
 		unsigned int X, Y, Width, Height;
 		float Near, Far;                                 // the range in the depth buffer

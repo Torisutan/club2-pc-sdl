@@ -32,4 +32,5 @@ What the retail program does wrong by itself. Repaired only where the code or th
 | `mcOptions::ReadCommandLine` (0x0053E810) | `-controlcfg2` sets the controls of a second profile, there is one | overwrites the option behind it; development argument only | open |
 | `mcRaceEditor::mcRaceEditor` (0x004122B0) | clears eight cars of opponents, there are six | the two members behind them are cleared too, which the constructor does anyway | repaired |
 | `CreateFont` (0x005F9DE0) | tells the device to release the font each time it is made, `ReleaseFont` (0x005F9DA0) does not ask if there is one | the program crashes at the very end if the font was made twice | repaired |
-| `ListAdapters` (0x005F1170) | goes on without a graphics card that Direct3D can use | crash at the start, for example on a desktop that is not shown | goes with Direct3D 9 |
+| `ListAdapters` (0x005F1170) | goes on without a graphics card that Direct3D can use | crash at the start, for example on a desktop that is not shown | gone with Direct3D 9: without OpenGL 3.3 the program says so and ends |
+| `mcGlow`, the flare of a glow (0x00519FD0) | draws four triangles of a strip with four corners, which are two | reads two corners behind the array, none seen | repaired |

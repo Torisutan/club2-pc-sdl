@@ -8,7 +8,6 @@
 #include "data/replay.h"
 #include "data/timemgr.h"
 #include "gfx/cubemap.h"
-#include "gfx/dx9pipe.h"
 #include "gfx/model.h"
 #include "gfx/rstate.h"
 #include "gfx/shader.h"
@@ -397,7 +396,7 @@ void mcCarModel::FUN_004c5030(int color, int icon, const wchar_t *name, bool fla
 	texMatrix.a.Scale(0.25f);
 	texMatrix.b.Scale(0.25f);
 	texMatrix.d.Scale(0.25f);
-	gfxRenderState::SetTexTransform(0, 2, false, 0, 0);
+	gfxRenderState::SetTexTransform(0, 2, false, gfxTexCoord0);
 	gfxRenderState::SetTexMatrix(0, texMatrix);
 	gfxRenderState::SetBlendSet(gfxBlendAddAll, 128);
 	gfxRenderState::SetWorld(shadow->Matrix);
@@ -422,7 +421,7 @@ void mcCarModel::FUN_004c5030(int color, int icon, const wchar_t *name, bool fla
 		shadow->DrawOutline();
 	if (NETMGR->IsActive() && name)
 		DrawIconText(color, Matrix->d, name);
-	gfxRenderState::SetTexTransform(0, 0, false, 0, 0);
+	gfxRenderState::SetTexTransform(0, 0, false, gfxTexCoord0);
 	gfxRenderState::SetColor(0xffffffff);
 }
 
@@ -844,20 +843,8 @@ void mcCarModel::BeginReflection(bool envMap)
 		gfxRenderState::SetLighting(false);
 		gfxRenderState::SetBlendSet(gfxBlendAdd, 128);
 		gfxRenderState::SetZWriteEnable(false);
-		gfxSetPixelShader(0);
-		gfxSetRenderState(D3DRS_TEXTUREFACTOR, 0x4B4B4B4B);
-		gfxSetTextureStageState(1, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
-		gfxSetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_MODULATE);
-		gfxSetTextureStageState(1, D3DTSS_COLORARG1, D3DTA_TEXTURE);
-		gfxSetTextureStageState(1, D3DTSS_COLORARG2, D3DTA_TFACTOR);
-		gfxSetTextureStageState(1, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_COUNT2);
-		gfxSetTextureStageState(1, D3DTSS_TEXCOORDINDEX, D3DTSS_TCI_CAMERASPACENORMAL);
-		gfxSetSamplerState(1, D3DSAMP_ADDRESSU, D3DTADDRESS_CLAMP);
-		gfxSetSamplerState(1, D3DSAMP_ADDRESSV, D3DTADDRESS_CLAMP);
-		gfxSetSamplerState(1, D3DSAMP_MINFILTER, D3DTEXF_LINEAR);
-		gfxSetSamplerState(1, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR);
-		gfxSetTextureStageState(2, D3DTSS_COLOROP, D3DTOP_DISABLE);
-		gfxSetTextureStageState(2, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
+		gfxRenderState::SetPixelProgram(gfxPixelStealth);
+		gfxRenderState::SetTexTransform(1, 2, false, gfxTexEyeNormal);
 		Matrix44 matrix;
 		matrix.Identity();
 		matrix.a.x = 0.5f;
@@ -865,8 +852,6 @@ void mcCarModel::BeginReflection(bool envMap)
 		matrix.c.x = 0.5f;
 		matrix.c.y = 0.5f;
 		gfxRenderState::SetTexMatrix(1, matrix);
-		lpD3DDevice->SetTexture(2, 0);
-		lpD3DDevice->SetTexture(3, 0);
 		gfxDisableNextStage = false;
 	} else {
 		gfxRenderState::SetZWriteEnable(true);
@@ -884,10 +869,9 @@ void mcCarModel::EndReflection()
 		gfxCubeMap::EndReflection();
 		mcCarReflection::End();
 	} else {
-		lpD3DDevice->SetTexture(1, 0);
-		gfxSetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_DISABLE);
-		gfxSetTextureStageState(1, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
-		gfxRenderState::SetTexMatrix(1, M44_IDENTITY);
+		gfxRenderState::SetPixelProgram(gfxPixelTexture);
+		gfxRenderState::SetTexture(1, 0);
+		gfxRenderState::SetTexTransform(1, 0, false, gfxTexCoord1);
 	}
 	gfxRenderState::SetAlphaBlend(SavedAlphaBlend);
 	gfxRenderState::SetBlendSet(SavedBlendSet, 128);
@@ -1618,7 +1602,7 @@ void mcCarModel::Draw(int pass)
 			gfxRenderState::SetZWriteEnable(false);
 			gfxRenderState::SetFog(false);
 			gfxRenderState::SetBlendSet(gfxBlendAdd, 128);
-			gfxRenderState::SetTexTransform(0, 0, false, 0, 0);
+			gfxRenderState::SetTexTransform(0, 0, false, gfxTexCoord0);
 			gfxRenderState::SetLighting(lighting);
 			gfxRenderState::SetBlendSet(blendSet, 128);
 			gfxRenderState::SetAlphaCompare(alphaCompare);

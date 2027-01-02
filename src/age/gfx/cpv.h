@@ -2,7 +2,6 @@
 #ifndef GFX_CPV_H
 #define GFX_CPV_H
 
-struct IDirect3DVertexBuffer9;
 class gfxModel;
 
 // The colours of one object.
@@ -20,7 +19,7 @@ public:
 void gfxCreateCpvBuffer(int size);
 void gfxFreeCpvBuffer();
 
-extern IDirect3DVertexBuffer9 *gfxCpvBuffer;			// 0x0085B1F0
+extern unsigned int gfxCpvBuffer;						// 0x0085B1F0, the name for OpenGL
 extern int gfxCpvBufferUsed;
 
 #endif

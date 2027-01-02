@@ -7,7 +7,7 @@
 #include "core/output.h"
 #include "data/parser.h"
 #include "gfx/draw.h"
-#include "gfx/dx9pipe.h"
+#include "gfx/glpipe.h"
 #include "gfx/model.h"
 #include "gfx/pipeline.h"
 #include "gfx/rstate.h"
@@ -34,12 +34,6 @@ static int OffsetLeft;                                   // 0x006C26F0
 static int OffsetTop;                                    // 0x006C26F4
 static int OffsetRight;                                  // 0x006C26F8
 static int OffsetBottom;                                 // 0x006C26FC
-
-// 0x00519FD0
-HRESULT DrawPrimitive(D3DPRIMITIVETYPE type, int count, const void *vertices, int stride)
-{
-	return lpD3DDevice->DrawPrimitiveUP(type, count, vertices, stride);
-}
 
 // 0x0051A000
 void glowCondition::Reset()
@@ -218,20 +212,10 @@ void mcGlow::DownSample(int left, int top, int right, int bottom, glowSample *sa
 	bool alphaBlend = gfxRenderState::GetAlphaBlend();
 	gfxRenderState::SetAlphaBlend(false);
 	gfxRenderState::SetZCompare(gfxCompareAlways);
-	gfxFrameTexelWidth = 1.0f / gfxPipeline::m_iWidth;
-	gfxFrameTexelHeight = 1.0f / gfxPipeline::m_iHeight;
 	gfxPipeline::SetRenderTarget(DownSamples[0], 0, 0);
-	gfxSetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_MODULATE);
-	gfxSetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
-	gfxSetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_DISABLE);
-	gfxSetTextureStageState(1, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
-	gfxSetSamplerState(0, D3DSAMP_ADDRESSU, D3DTADDRESS_CLAMP);
-	gfxSetSamplerState(0, D3DSAMP_ADDRESSV, D3DTADDRESS_CLAMP);
-	gfxSetSamplerState(0, D3DSAMP_MIPFILTER, D3DTEXF_LINEAR);
-	gfxSetSamplerState(0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR);
-	gfxSetSamplerState(0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR);
-	lpD3DDevice->SetTexture(0, gfxGetFrameTexture());
-	gfxPipeline::ClearRect(0, 0, 128, 128, 0x64FF0000, 0.0f);
+	gfxRenderState::SetTexture(1, 0);
+	gfxRenderState::SetTexture(gfxGetFrameTexture());
+	gfxPipeline::ClearRect(0, 0, 128, 128, 0x64FF0000);
 	gfxDrawRect(5, 5, 69, 69, left + 1, top + 1, right - 1, bottom - 1, 0xFFFFFFFF, 0, 0, 0.0f);
 
 	int last = 64;
@@ -243,9 +227,9 @@ void mcGlow::DownSample(int left, int top, int right, int bottom, glowSample *sa
 		gfxPipeline::SetRenderTarget(DownSamples[i + 1], 0, 0);
 		gfxRenderState::SetTexture(DownSamples[i]);
 		if (i == 0)
-			gfxPipeline::ClearRect(0, 0, 64, 64, 0x64FF0000, 0.0f);
+			gfxPipeline::ClearRect(0, 0, 64, 64, 0x64FF0000);
 		else
-			gfxPipeline::ClearRect(0, 0, 32, 32, 0x64FF0000, 0.0f);
+			gfxPipeline::ClearRect(0, 0, 32, 32, 0x64FF0000);
 		gfxDrawRect(5, 5, size + 5, size + 5, OffsetLeft + 5, OffsetTop + 5, OffsetRight + last + 5, OffsetBottom + last + 5,
 			0xFFFFFFFF, 0, 0, 0.0f);
 		last = size;
@@ -910,20 +894,7 @@ void mcGlow::DrawFlare(const Matrix34 &matrix, const Vector4 &color, float size,
 	gfxRenderState::SetBlendSet(gfxBlendAdd, 0x80);
 	gfxRenderState::SetTexture(0, texture);
 	gfxRenderState::SetTexture(1, mask);
-	gfxSetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_MODULATE);
-	gfxSetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_DIFFUSE);
-	gfxSetTextureStageState(0, D3DTSS_COLORARG2, D3DTA_TEXTURE);
-	gfxSetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_DIFFUSE);
-	gfxSetTextureStageState(0, D3DTSS_ALPHAARG2, D3DTA_TEXTURE);
-	gfxSetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
-	gfxSetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
-	gfxSetTextureStageState(1, D3DTSS_COLORARG1, D3DTA_CURRENT);
-	gfxSetTextureStageState(1, D3DTSS_COLORARG2, D3DTA_TEXTURE);
-	gfxSetTextureStageState(1, D3DTSS_ALPHAARG1, D3DTA_CURRENT);
-	gfxSetTextureStageState(1, D3DTSS_ALPHAARG2, D3DTA_TEXTURE);
-	gfxSetTextureStageState(1, D3DTSS_ALPHAOP, D3DTOP_SELECTARG2);
-	gfxSetTextureStageState(2, D3DTSS_COLOROP, D3DTOP_DISABLE);
-	gfxSetTextureStageState(2, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
+	gfxRenderState::SetPixelProgram(gfxPixelMasked);
 
 	flareVertex vertices[4];
 	vertices[0].Position = matrix.d - right - up;
@@ -950,11 +921,10 @@ void mcGlow::DrawFlare(const Matrix34 &matrix, const Vector4 &color, float size,
 	vertices[3].t = 1.0f;
 	vertices[3].MaskS = (float)sample.Left / mask->Width;
 	vertices[3].MaskT = (float)sample.Top / mask->Height;
-	gfxSetVertexShader(0);
-	lpD3DDevice->SetFVF(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX2);
-	DrawPrimitive(D3DPT_TRIANGLESTRIP, 4, vertices, sizeof(flareVertex));
-	gfxSetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_DISABLE);
-	gfxSetTextureStageState(1, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
+	static const gfxVertexLayout Layout = { false, false, sizeof(flareVertex), { 0, 12, 16, 24, -1, -1 } };
+	gfxRenderState::SetVertexProgram(gfxVertexModel);
+	gfxDrawVertices(gfxTriangleStrip, vertices, 4, Layout);
+	gfxRenderState::SetPixelProgram(gfxPixelTexture);
 	gfxRenderState::SetTexture(1, 0);
 
 	if (Unknown190) {

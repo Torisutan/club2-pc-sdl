@@ -1,6 +1,6 @@
 // The file name and all names are ours: nothing in the exe names these functions.
 #include "gfx/sprites.h"
-#include "gfx/dx9pipe.h"
+#include "gfx/glpipe.h"
 #include "gfx/pipeline.h"
 #include "gfx/rstate.h"
 #include "gfx/viewport.h"
@@ -17,13 +17,12 @@ struct SpriteTexels {
 };
 
 struct SpriteVertex {
-	enum { Format = D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1 };
-
 	float X, Y, Z, Rhw;
 	unsigned int Color;
 	float U, V;
 };
 
+static const gfxVertexLayout Layout = { true, false, sizeof(SpriteVertex), { 0, 16, 20, -1, -1, -1 } };
 static bool SavedLighting;
 static int CurrentCorners;
 // The scale of the projection that Corners is for.
@@ -36,12 +35,6 @@ static SpriteTexels Texels2[2 * 2];
 static SpriteTexels Texels4[4 * 4];
 static SpriteTexels Texels8[8 * 8];
 static SpriteTexels *TexelTables[9] = { 0, Texels1, Texels2, 0, Texels4, 0, 0, 0, Texels8 };
-
-// Two triangles for each sprite.
-#define QUAD(i) (i) * 4, (i) * 4 + 1, (i) * 4 + 2, (i) * 4 + 2, (i) * 4 + 1, (i) * 4 + 3
-#define QUADS4(i) QUAD(i), QUAD((i) + 1), QUAD((i) + 2), QUAD((i) + 3)
-#define QUADS16(i) QUADS4(i), QUADS4((i) + 4), QUADS4((i) + 8), QUADS4((i) + 12)
-static unsigned short Indices[BatchSize * 6] = { QUADS16(0), QUADS16(16), QUADS16(32), QUADS16(48) };
 
 static int NextCorners = 1;
 static bool FirstTime = true;
@@ -114,14 +107,12 @@ void gfxBeginSprites()
 // 0x005FB810
 void gfxDrawSprites(int gridSize, const gfxSprite *sprites, const gfxSpriteFrame *frames, int count)
 {
-	gfxRenderState::SetClipping(false);
-	gfxSetVertexShader(0);
-	lpD3DDevice->SetFVF(SpriteVertex::Format);
+	gfxRenderState::SetVertexProgram(gfxVertexModel);
 	const Matrix44 &composite = gfxRenderState::GetComposite();
 	const SpriteTexels *texels = TexelTables[gridSize];
 	const Matrix44 &screen = gfxPipeline::m_Viewport->Screen;
 	for (int start = 0; start < count; start += BatchSize) {
-		SpriteVertex vertices[BatchSize * 4];
+		SpriteVertex vertices[BatchSize * 6];				// two triangles for each
 		int batch = count - start;
 		if (batch > BatchSize)
 			batch = BatchSize;
@@ -168,15 +159,17 @@ void gfxDrawSprites(int gridSize, const gfxSprite *sprites, const gfxSpriteFrame
 			vertices[vertexCount + 0].V = vertices[vertexCount + 1].V = texels[frame].Top;
 			vertices[vertexCount + 1].U = vertices[vertexCount + 3].U = texels[frame].Right;
 			vertices[vertexCount + 2].V = vertices[vertexCount + 3].V = texels[frame].Bottom;
-			vertexCount += 4;
+			// The third and second corner again, for the other triangle.
+			vertices[vertexCount + 5] = vertices[vertexCount + 3];
+			vertices[vertexCount + 3] = vertices[vertexCount + 2];
+			vertices[vertexCount + 4] = vertices[vertexCount + 1];
+			vertexCount += 6;
 		}
 		sprites += batch;
 		frames += batch;
 		if (vertexCount > 0)
-			lpD3DDevice->DrawIndexedPrimitiveUP(D3DPT_TRIANGLELIST, 0, vertexCount, vertexCount >> 1, Indices, D3DFMT_INDEX16, vertices,
-				sizeof(SpriteVertex));
+			gfxDrawVertices(gfxTriangles, vertices, vertexCount, Layout);
 	}
-	gfxRenderState::SetClipping(true);
 }
 
 // 0x005FBD50

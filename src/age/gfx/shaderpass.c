@@ -1,6 +1,5 @@
 // The file name is ours: the exe has these functions between those of fvf.c and sprites.c, away from shader.c. The names are ours too.
 #include "gfx/shader.h"
-#include "gfx/dx9pipe.h"
 #include "gfx/material.h"
 #include "gfx/rstate.h"
 #include "gfx/texture.h"
@@ -19,18 +18,19 @@ bool gfxSetShaderTexture(int stage, gfxTexture *texture)
 		gfxRenderState::SetTexture(stage, texture);
 	else
 		gfxRenderState::SetTexture(stage, 0);
-	if (gfxDisableNextStage && stage < 2) {
-		gfxSetTextureStageState(stage + 1, D3DTSS_COLOROP, D3DTOP_DISABLE);
-		gfxSetTextureStageState(stage + 1, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
-	}
+	if (gfxDisableNextStage && stage < 2)
+		gfxRenderState::SetTexture(stage + 1, 0);
 	return true;
 }
+
+static bool ShowsBothSides;                              // for the shader that Begin has set
 
 // 0x005FB4B0
 bool gfxShader::Begin(int)
 {
-	if (gfxRenderState::GetCull() == gfxCullClockwise && Texture0 && Texture0->TexEnv & gfxTexEnvTwoSided)
-		lpD3DDevice->SetRenderState(D3DRS_CULLMODE, gfxCullNone);
+	ShowsBothSides = gfxRenderState::GetCull() == gfxCullClockwise && Texture0 && Texture0->TexEnv & gfxTexEnvTwoSided;
+	if (ShowsBothSides)
+		gfxRenderState::SetCull(gfxCullNone);
 	if (gfxBeginShader)
 		gfxBeginShader(Material, Texture0, Texture1);
 	else
@@ -43,8 +43,8 @@ bool gfxShader::Begin(int)
 // 0x005FB520
 void gfxShader::End()
 {
-	if (gfxRenderState::GetCull() == gfxCullClockwise && Texture0 && Texture0->TexEnv & gfxTexEnvTwoSided)
-		lpD3DDevice->SetRenderState(D3DRS_CULLMODE, gfxCullClockwise);
+	if (ShowsBothSides)
+		gfxRenderState::SetCull(gfxCullClockwise);
 	if (gfxEndShader)
 		gfxEndShader(Material, Texture0, Texture1);
 	if (!Texture0)

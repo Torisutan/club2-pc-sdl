@@ -84,7 +84,7 @@ void mcParticleFog::Draw()
 	gfxRenderState::SetZCompare(gfxCompareLessEqual);
 	gfxRenderState::SetZWriteEnable(false);
 	gfxRenderState::SetColor(0xffffffff);
-	gfxRenderState::SetTexTransform(0, 0, false, 0, 0);
+	gfxRenderState::SetTexTransform(0, 0, false, gfxTexCoord0);
 	gfxRenderState::SetWorld(M34_IDENTITY);
 	gfxBeginSprites();
 	gfxDrawSprites(1, Sprites, Frames, 50);

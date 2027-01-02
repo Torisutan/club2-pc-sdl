@@ -2,7 +2,7 @@
 #include "mceffects/turboblurx.h"
 #include "data/random.h"
 #include "data/timemgr.h"
-#include "gfx/dx9pipe.h"
+#include "gfx/glpipe.h"
 #include "gfx/pipeline.h"
 #include "gfx/rstate.h"
 #include "gfx/vgl.h"
@@ -52,12 +52,8 @@ void mcTurboBlur::Draw(int view)
 	gfxRenderState::SetZWriteEnable(false);
 	gfxCullMode cull = gfxRenderState::GetCull();
 	gfxRenderState::SetCull((gfxCullMode)1);
-	gfxSetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_MODULATE2X);
-	gfxSetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
-	gfxSetSamplerState(0, D3DSAMP_ADDRESSU, D3DTADDRESS_CLAMP);
-	gfxSetSamplerState(0, D3DSAMP_ADDRESSV, D3DTADDRESS_CLAMP);
-	IDirect3DTexture9 *frame = gfxGetLastFrameTexture();
-	lpD3DDevice->SetTexture(0, frame);
+	gfxRenderState::SetPixelProgram(gfxPixelBright);
+	gfxRenderState::SetTexture(0, gfxGetLastFrameTexture());
 
 	int left = gfxPipeline::m_Viewport->CurrentWindow.X;
 	int right = left + gfxPipeline::m_Viewport->CurrentWindow.Width - 1;
@@ -86,7 +82,8 @@ void mcTurboBlur::Draw(int view)
 	vglEnd();
 	vglSetScreenMode(false);
 
-	lpD3DDevice->SetTexture(0, 0);
+	gfxRenderState::SetPixelProgram(gfxPixelTexture);
+	gfxRenderState::SetTexture(0, 0);
 	gfxRenderState::SetZCompare(gfxCompareLessEqual);
 	gfxRenderState::SetZWriteEnable(true);
 	gfxRenderState::SetCull(cull);

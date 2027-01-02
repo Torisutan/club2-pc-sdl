@@ -215,7 +215,7 @@ void DrawLoadingIcon()
 	gfxPipeline::BeginFrame();
 	gfxRenderState::SetZTestEnable(false);
 	int top = gfxPipeline::m_iHeight - 80;
-	gfxPipeline::ClearRect(0, top, gfxPipeline::m_iWidth, gfxPipeline::m_iHeight - top, 0xFF000000, 0);
+	gfxPipeline::ClearRect(0, top, gfxPipeline::m_iWidth, gfxPipeline::m_iHeight - top, 0xFF000000);
 
 	gfxTexture *texture = wave > 0.0f ? NowLoadingTexture : LogoTexture;
 	int y = top + 21;
@@ -247,6 +247,6 @@ void StopLoadingIcon(bool clear)
 	LoadingIconActive = false;
 	if (clear) {
 		int top = gfxPipeline::m_iHeight - 80;
-		gfxPipeline::ClearRect(0, top, gfxPipeline::m_iWidth, gfxPipeline::m_iHeight - top, 0xFF000000, 0);
+		gfxPipeline::ClearRect(0, top, gfxPipeline::m_iWidth, gfxPipeline::m_iHeight - top, 0xFF000000);
 	}
 }

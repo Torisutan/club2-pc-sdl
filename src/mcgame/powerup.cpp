@@ -350,7 +350,7 @@ void mcPowerUpShield::Draw(mcCar *car, const Vector3 *position)
 {
 	float radius = car->Archetype->Bound->GetOverhang();
 	gfxRenderState::SetZWriteEnable(false);
-	gfxRenderState::SetTexTransform(0, 3, true, 0, 0);
+	gfxRenderState::SetTexTransform(0, 3, true, gfxTexCoord0);
 	gfxRenderState::SetBlendSet(gfxBlendAdd, 128);
 	Vector3 center = car->Archetype->Bound->GetWorldOffset(car->Matrix);
 	Matrix34 world = car->Matrix;
@@ -427,7 +427,7 @@ void mcPowerUpShield::Draw(mcCar *car, const Vector3 *position)
 	}
 	gfxRenderState::SetBlendSet(gfxBlendAdd, 128);
 	gfxRenderState::SetColorWrite(true, true);
-	gfxRenderState::SetTexTransform(0, 0, false, 0, 0);
+	gfxRenderState::SetTexTransform(0, 0, false, gfxTexCoord0);
 	gfxRenderState::SetWorld(M34_IDENTITY);
 	gfxRenderState::SetColor(0);
 }

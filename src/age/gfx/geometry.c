@@ -1,7 +1,7 @@
 // For the names see geometry.h. The exe can still make the display lists of the PlayStation 2: they go to a file.
 #include "gfx/geometry.h"
 #include "gfx/cpv.h"
-#include "gfx/dx9pipe.h"
+#include "gfx/glpipe.h"
 #include "gfx/fvf.h"
 #include "gfx/rstate.h"
 #include "core/new.h"
@@ -35,65 +35,68 @@ int Ps2PositionBits = 32;                                // 0x006754D4
 int Ps2PositionFraction = 10;
 int Ps2BoneCount;                                        // 0x0085B1CC
 
-IDirect3DVertexBuffer9 *gfxModelVertexBuffer;
 int Ps2Size;                                             // not static: AddPs2Packet does not move its loads over calls
 static int *Ps2Write;
 static int TotalVertices;
 static int TotalIndices;
 static Stream *Ps2File;
-int gfxModelBufferCount;
-IDirect3DIndexBuffer9 *gfxModelIndexBuffer;
 static unsigned int CurrentFvf;
 static PacketData *FirstData;
 static int *Ps2Start;
 static bool WritePs2;
 static int *Ps2Sphere;
-IDirect3DVertexBuffer9 *gfxCpvBuffer;
-static int CpvBufferSize;
+unsigned int gfxCpvBuffer;
 int gfxCpvBufferUsed;
-
-inline int gfxPacket::GetPrimitiveCount() const
-{
-	return Type == D3DPT_TRIANGLESTRIP ? IndexCount - 2 : IndexCount / 3;
-}
 
 // 0x005F7720
 void gfxGeometry::Draw() const
 {
-	for (int i = 0; i < PacketCount; i++) {
-		const gfxPacket &packet = Packets[i];
-		lpD3DDevice->DrawIndexedPrimitive((D3DPRIMITIVETYPE)packet.Type, 0, packet.FirstVertex, packet.VertexCount, packet.FirstIndex,
-			packet.GetPrimitiveCount());
-	}
+	for (int i = 0; i < PacketCount; i++)
+		gfxDrawIndexed((gfxDrawMode)Packets[i].Type, Packets[i].FirstIndex, Packets[i].IndexCount);
 }
 
 // 0x005F77A0
 const gfxCPVChannel *gfxGeometry::Draw(const gfxCPVChannel *cpv) const
 {
+	Draw();
+	return cpv;
+}
+
+static void GetRows(Matrix44 &rows, const Matrix34 &matrix)
+{
+	rows.FromMatrix34(matrix);
+	rows.Transpose();
+}
+
+static void GetRows(Matrix44 &rows, const Matrix44 &matrix)
+{
+	rows = matrix;
+	rows.Transpose();
+}
+
+template <class Matrix> void gfxGeometry::DrawWithBones(const Matrix *matrices) const
+{
+	gfxRenderState::Update();
 	for (int i = 0; i < PacketCount; i++) {
 		const gfxPacket &packet = Packets[i];
-		lpD3DDevice->DrawIndexedPrimitive((D3DPRIMITIVETYPE)packet.Type, 0, packet.FirstVertex, packet.VertexCount, packet.FirstIndex,
-			packet.GetPrimitiveCount());
+		Vector4 bones[gfxMaxBones * 3];
+		int count = packet.Matrices[0];
+		for (int j = 0; j < count; j++) {
+			Matrix44 rows;
+			GetRows(rows, matrices[packet.Matrices[j + 1]]);
+			bones[j * 3] = rows.a;
+			bones[j * 3 + 1] = rows.b;
+			bones[j * 3 + 2] = rows.c;
+		}
+		gfxUploadBones(bones, count);
+		gfxDrawIndexed((gfxDrawMode)packet.Type, packet.FirstIndex, packet.IndexCount);
 	}
-	return cpv;
 }
 
 // 0x005F7820
 void gfxGeometry::DrawSkinned(const Matrix34 *matrices) const
 {
-	for (int i = 0; i < PacketCount; i++) {
-		const gfxPacket &packet = Packets[i];
-		int count = packet.Matrices[0];
-		lpD3DDevice->SetVertexShaderConstantF(4, &gfxRenderState::GetCompositeTranspose().a.x, 4);
-		for (int j = 0; j < count; j++) {
-			Matrix44 matrix;
-			matrix.FromMatrix34(matrices[packet.Matrices[j + 1]]);
-			matrix.Transpose();
-			lpD3DDevice->SetVertexShaderConstantF(16 + j * 3, &matrix.a.x, 3);
-		}
-		lpD3DDevice->DrawIndexedPrimitive((D3DPRIMITIVETYPE)packet.Type, 0, packet.FirstVertex, packet.VertexCount, packet.FirstIndex,
-			packet.GetPrimitiveCount());
-	}
+	DrawWithBones(matrices);
 }
 
 
@@ -145,7 +148,7 @@ void gfxGeometry::AddPacket(int packet, unsigned int fvf, const void *vertices, 
 	gfxPacket &p = Packets[packet];
 	p.IndexCount = indexCount;
 	p.VertexCount = vertexCount;
-	p.Type = strip ? D3DPT_TRIANGLESTRIP : D3DPT_TRIANGLELIST;
+	p.Type = strip ? gfxTriangleStrip : gfxTriangles;
 	p.Fvf = fvf;
 	p.Stride = stride;
 	p.Flags = 0;
@@ -246,7 +249,7 @@ void gfxGeometry::AddPs2Packet(int packet, unsigned int fvf, const void *vertice
 	*p++ = VifOffsetOff;
 	*p++ = VifCycle3;
 	*p++ = 0x6c010000 | address & 0x3ff;
-	*p++ = (fvf & D3DFVF_NORMAL ? 2 : 0) | (matrixCount ? 4 : 0);
+	*p++ = (fvf & gfxFvfNormal ? 2 : 0) | (matrixCount ? 4 : 0);
 	int *blendTotal = p++;
 	*p++ = (unsigned short)fvf;
 	*p++ = 0;
@@ -259,9 +262,9 @@ void gfxGeometry::AddPs2Packet(int packet, unsigned int fvf, const void *vertice
 	Ps2Size += 52;
 	*blendTotal = 0;
 
-	if (fvf & D3DFVF_TEX1) {
+	if (fvf & gfxFvfTex1) {
 		int destination = address + 2;
-		int offset = gfxGetVertexOffset(fvf, D3DFVF_TEX1);
+		int offset = gfxGetVertexOffset(fvf, gfxFvfTex1);
 		*p++ = VifMask;
 		*p++ = 0x50505050;
 		Ps2Size += 8;
@@ -304,9 +307,9 @@ void gfxGeometry::AddPs2Packet(int packet, unsigned int fvf, const void *vertice
 	}
 
 	Ps2Write[7] |= (p - Ps2Write) << 16;
-	if (fvf & D3DFVF_DIFFUSE) {
+	if (fvf & gfxFvfColor) {
 		int destination = address + 3;
-		int offset = gfxGetVertexOffset(fvf, D3DFVF_DIFFUSE);
+		int offset = gfxGetVertexOffset(fvf, gfxFvfColor);
 		if (gfxGeometryHeap == 8) {
 			*p++ = VIF_UNPACK(0x6e004000, destination, indexCount);
 			for (unsigned int i = 0; i < indexCount; i++)
@@ -323,8 +326,8 @@ void gfxGeometry::AddPs2Packet(int packet, unsigned int fvf, const void *vertice
 		}
 		Ps2Size += 4;
 	}
-	if (fvf & D3DFVF_NORMAL && !(fvf & D3DFVF_DIFFUSE)) {
-		int offset = gfxGetVertexOffset(fvf, D3DFVF_NORMAL);
+	if (fvf & gfxFvfNormal && !(fvf & gfxFvfColor)) {
+		int offset = gfxGetVertexOffset(fvf, gfxFvfNormal);
 		int destination = address + 3;
 		*p++ = VifMask;
 		*p++ = 0x40404040;
@@ -515,20 +518,6 @@ void gfxGeometry::End()
 		EndPackets();
 }
 
-// 0x005F8A30
-void *gfxPacket::Lock(const gfxModel *) const
-{
-	void *data = 0;
-	gfxModelVertexBuffer->Lock(FirstVertex * Stride, VertexCount * Stride, &data, 0);
-	return data;
-}
-
-// 0x005F8A70
-void gfxPacket::Unlock() const
-{
-	gfxModelVertexBuffer->Unlock();
-}
-
 // 0x00482D30, merged by LINK with others
 gfxPacket::gfxPacket()
 {
@@ -541,40 +530,17 @@ gfxPacket::~gfxPacket()
 	delete[] Matrices;
 }
 
-// 0x005F8A90
-void gfxPacket::Access(void *data, int vertex, unsigned int part, void *buffer, int size, bool write) const
-{
-	char *address = (char *)data + gfxGetVertexOffset(Fvf, part) + vertex * Stride;
-	if (write)
-		memcpy(address, buffer, size);
-	else
-		memcpy(buffer, address, size);
-}
-
-// 0x005F8B00
-void gfxPacket::Read(void *data, void *buffer, int size, int vertex, unsigned int part) const
-{
-	Access(data, vertex, part, buffer, size, false);
-}
-
-// 0x005F8B30
-const gfxPacket *gfxPacket::GetNext() const
-{
-	return Flags & Last ? 0 : this + 1;
-}
-
 // 0x005F8B40
 void gfxCreateCpvBuffer(int size)
 {
-	gfxCreateVertexBuffer(size, D3DUSAGE_WRITEONLY, 0, D3DPOOL_MANAGED, &gfxCpvBuffer);
-	CpvBufferSize = size;
+	gfxCpvBuffer = gfxCreateBuffer(size, 0);
 	gfxCpvBufferUsed = 0;
 }
 
 // 0x005F8B70
 void gfxFreeCpvBuffer()
 {
-	gfxCpvBuffer->Release();
+	gfxDeleteBuffer(gfxCpvBuffer);
 	gfxCpvBuffer = 0;
 }
 
@@ -587,19 +553,7 @@ gfxCPVChannel::gfxCPVChannel()
 // 0x005F8BA0
 void gfxGeometry::DrawSkinned(const Matrix44 *matrices) const
 {
-	for (int i = 0; i < PacketCount; i++) {
-		const gfxPacket &packet = Packets[i];
-		int count = packet.Matrices[0];
-		lpD3DDevice->SetVertexShaderConstantF(4, &gfxRenderState::GetCompositeTranspose().a.x, 4);
-		for (int j = 0; j < count; j++) {
-			Matrix44 matrix;
-			matrix = matrices[packet.Matrices[j + 1]];
-			matrix.Transpose();
-			lpD3DDevice->SetVertexShaderConstantF(16 + j * 3, &matrix.a.x, 3);
-		}
-		lpD3DDevice->DrawIndexedPrimitive((D3DPRIMITIVETYPE)packet.Type, 0, packet.FirstVertex, packet.VertexCount, packet.FirstIndex,
-			packet.GetPrimitiveCount());
-	}
+	DrawWithBones(matrices);
 }
 
 // 0x005F8D40
@@ -620,27 +574,20 @@ void gfxGeometry::Begin(int packetCount, const Vector4 *sphere)
 }
 
 // 0x005F8DF0
-void gfxGeometry::CreateBuffers(bool programmed, bool dynamic, IDirect3DVertexBuffer9 **vertexBuffer, IDirect3DIndexBuffer9 **indexBuffer,
-	unsigned short *fvf, unsigned short *stride)
+unsigned int gfxGeometry::CreateBuffers(unsigned int &vertexBuffer, unsigned int &indexBuffer)
 {
-	DWORD usage = dynamic ? D3DUSAGE_DYNAMIC : 0;
-	D3DPOOL pool = dynamic ? D3DPOOL_DEFAULT : D3DPOOL_MANAGED;
-	*fvf = CurrentFvf;
-	*stride = gfxGetVertexSize(CurrentFvf);
-
-	unsigned short *indices;
-	gfxCreateIndexBuffer(TotalIndices * sizeof(unsigned short), usage, D3DFMT_INDEX16, pool, indexBuffer);
-	(*indexBuffer)->Lock(0, 0, (void **)&indices, 0);
-	char *vertices;
-	gfxCreateVertexBuffer(TotalVertices * *stride, usage, programmed ? 0 : CurrentFvf, pool, vertexBuffer);
-	gfxModelBufferCount++;
-	(*vertexBuffer)->Lock(0, 0, (void **)&vertices, 0);
-
+	int stride = gfxGetVertexSize(CurrentFvf);
+	EnterStringHeap();
+	unsigned short *indices = NEW unsigned short[TotalIndices];
+	char *vertices = NEW char[TotalVertices * stride];
+	LeaveStringHeap();
+	int indexCount = TotalIndices;
+	int vertexCount = TotalVertices;
 	while (FirstData) {
 		PacketData *next = FirstData->Next;
-		TotalVertices -= FirstData->Size / *stride;
+		TotalVertices -= FirstData->Size / stride;
 		TotalIndices -= FirstData->IndexCount;
-		memcpy(vertices + TotalVertices * *stride, FirstData->Vertices, FirstData->Size);
+		memcpy(vertices + TotalVertices * stride, FirstData->Vertices, FirstData->Size);
 		unsigned short *dest = indices + TotalIndices;
 		const unsigned short *source = FirstData->Indices;
 		for (int i = FirstData->IndexCount; i; i--)
@@ -648,9 +595,13 @@ void gfxGeometry::CreateBuffers(bool programmed, bool dynamic, IDirect3DVertexBu
 		delete FirstData;
 		FirstData = next;
 	}
-
-	(*vertexBuffer)->Unlock();
-	(*indexBuffer)->Unlock();
+	vertexBuffer = gfxCreateBuffer(vertexCount * stride, vertices);
+	indexBuffer = gfxCreateBuffer(indexCount * sizeof(unsigned short), indices);
+	EnterStringHeap();
+	delete[] vertices;
+	delete[] indices;
+	LeaveStringHeap();
+	return CurrentFvf;
 }
 
 
@@ -659,10 +610,10 @@ extern int CurrentHeap;
 extern int gfxModelHeap;                                 // 0x0067552C
 
 static unsigned int BlendFvfs[] = {
-	D3DFVF_XYZ,
-	D3DFVF_XYZB1 | D3DFVF_LASTBETA_UBYTE4,
-	D3DFVF_XYZB2 | D3DFVF_LASTBETA_UBYTE4,
-	D3DFVF_XYZB3 | D3DFVF_LASTBETA_UBYTE4
+	gfxFvfPosition,
+	gfxFvfBlend1 | gfxFvfBlendBytes,
+	gfxFvfBlend2 | gfxFvfBlendBytes,
+	gfxFvfBlend3 | gfxFvfBlendBytes
 };
 
 struct BlendVertex {
@@ -698,23 +649,23 @@ gfxGeometry *gfxGeometry::Create(datBaseTokenizer &t, int version, bool noColors
 	int normalOffset = 0;
 	int colorOffset = 0;
 	if (normals && !colors) {
-		fvf |= D3DFVF_NORMAL;
-		normalOffset = gfxGetVertexOffset(fvf, D3DFVF_NORMAL);
+		fvf |= gfxFvfNormal;
+		normalOffset = gfxGetVertexOffset(fvf, gfxFvfNormal);
 	}
 	else if (colors) {
-		fvf |= D3DFVF_DIFFUSE;
-		colorOffset = gfxGetVertexOffset(fvf, D3DFVF_DIFFUSE);
+		fvf |= gfxFvfColor;
+		colorOffset = gfxGetVertexOffset(fvf, gfxFvfColor);
 	}
 	if (noColors)
 		colorOffset = 0;
 	if (tex1s) {
-		tex1Offset = gfxGetVertexOffset(fvf, D3DFVF_TEX1);
+		tex1Offset = gfxGetVertexOffset(fvf, gfxFvfTex1);
 		if (tex2s) {
-			fvf |= D3DFVF_TEX2;
-			tex2Offset = gfxGetVertexOffset(fvf, D3DFVF_TEX2);
+			fvf |= gfxFvfTex2;
+			tex2Offset = gfxGetVertexOffset(fvf, gfxFvfTex2);
 		}
 		else
-			fvf |= D3DFVF_TEX1;
+			fvf |= gfxFvfTex1;
 	}
 	int stride = gfxGetVertexSize(fvf);
 
@@ -870,16 +821,15 @@ gfxGeometry *gfxGeometry::Create(datBaseTokenizer &t, int version, bool noColors
 }
 
 // 0x005F9A30
-void gfxGeometry::ReadVertex(void *buffer, int size, int vertex, unsigned int part, const gfxModel *model) const
+void gfxGeometry::ReadVertex(void *buffer, int size, int vertex, unsigned int part, unsigned int vertexBuffer) const
 {
 	const gfxPacket *packet = GetFirstPacket();
 	while (vertex >= packet->VertexCount) {
 		vertex -= packet->VertexCount;
-		packet = packet->GetNext();
+		packet++;
 	}
-	void *data = packet->Lock(model);
-	packet->Read(data, buffer, size, vertex, part);
-	packet->Unlock();
+	glBindBuffer(GL_ARRAY_BUFFER, vertexBuffer);
+	glGetBufferSubData(GL_ARRAY_BUFFER, (packet->FirstVertex + vertex) * packet->Stride + gfxGetVertexOffset(packet->Fvf, part), size, buffer);
 }
 
 // 0x005F9A90

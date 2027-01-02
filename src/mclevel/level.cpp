@@ -129,7 +129,6 @@ void CellToPosition(int x, int z, Vector3 &center)
 // 0x00517DA0
 void mcLevel::SetFog(bool forLights)
 {
-	gfxRenderState::SetFogMode(gfxFogLinear);
 	float indoor = 0.0f;                                 // 1 would be the fog of a room
 	Vector3 lightning(1.0f, 1.0f, 1.0f);
 	Vector3 color;

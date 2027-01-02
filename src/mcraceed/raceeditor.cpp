@@ -1790,7 +1790,6 @@ void mcRaceEditor::DrawPoints()
 		}
 		gfxDrawRect(x, y, x + width, y + height, 0, height, width, 0, color, 0, 0, 0.0f);
 
-		gfxRenderState::SetScissorRect(ZoomLeft, ZoomTop, ZoomSize + 4, ZoomSize + 4);
 		Vector2 position;
 		position = point.ScreenPosition;
 		position.Subtract(MapOffset);
@@ -1804,7 +1803,6 @@ void mcRaceEditor::DrawPoints()
 				gfxDrawRect(x - half - 4, y - half - 4, x + half + 4, y + half + 4, 0, height, width, 0, PackColor(155, 155, 155, PointAlpha * 3 / 4), 0, 0, 0.0f);
 			gfxDrawRect(x - half, y - half, x + half, y + half, 0, height, width, 0, color, 0, 0, 0.0f);
 		}
-		gfxRenderState::SetScissorRect(0, 0, Width, Height);
 	}
 
 	Vector2 cursor;
@@ -1815,7 +1813,6 @@ void mcRaceEditor::DrawPoints()
 	int x = (int)cursor.x - width / 2;
 	int y = (int)cursor.y - height / 2;
 	gfxDrawRect(x, y, x + width, y + height, 0, height, width, 0, cursorColor, 0, 0, 0.0f);
-	gfxRenderState::SetScissorRect(ZoomLeft, ZoomTop, ZoomSize + 4, ZoomSize + 4);
 	cursor.Set(Cursor);
 	position = cursor;
 	position.Subtract(MapOffset);
@@ -1827,7 +1824,6 @@ void mcRaceEditor::DrawPoints()
 		int y = (int)(position.y * Zoom) + ZoomTop;
 		gfxDrawRect(x - half, y - half, x + half, y + half, 0, height, width, 0, cursorColor, 0, 0, 0.0f);
 	}
-	gfxRenderState::SetScissorRect(0, 0, Width, Height);
 
 	for (i = 0; i < mcRacePoint::GetCount(); i++) {
 		txtFontTex *font = SmallFont;
@@ -1881,7 +1877,6 @@ void mcRaceEditor::DrawPoints()
 		int y = (int)point.ScreenPosition.y - height / 2;
 		gfxDrawRect(x, y, x + width, y + height, 0, textureHeight, textureWidth, 0, color, 0, 0, 0.0f);
 
-		gfxRenderState::SetScissorRect(ZoomLeft, ZoomTop, ZoomSize + 4, ZoomSize + 4);
 		position = point.ScreenPosition;
 		position.Subtract(MapOffset);
 		position.Scale(512.0f / MapSize);
@@ -1904,7 +1899,6 @@ void mcRaceEditor::DrawPoints()
 			}
 			font->Draw(x - textWidth / 2, y - textHeight / 2, text, textScale, textScale, &format, false, 0);
 		}
-		gfxRenderState::SetScissorRect(0, 0, Width, Height);
 
 		format.SetPosition(0, 0);
 		if (point.Selected)

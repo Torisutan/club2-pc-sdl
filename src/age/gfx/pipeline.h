@@ -10,7 +10,7 @@ class Vector4;
 
 class gfxPipeline {
 public:
-	enum { CLEAR_COLOR = 1, CLEAR_Z = 2, CLEAR_ALL = 3 };		// our names
+	enum { CLEAR_COLOR = 1, CLEAR_Z = 2, CLEAR_ALL = 3, CLEAR_STENCIL = 4 };		// our names
 	enum { FLAG_QUIT = 1, FLAG_INACTIVE = 2, FLAG_UNKNOWN8 = 8, FLAG_KEEP_RUNNING = 0x10 };	// our names
 
 	static void SetRes(int width, int height, int depth, int zDepth, bool unknown);
@@ -24,7 +24,7 @@ public:
 	static void EndFrame();
 	static void Clear(unsigned int flags, unsigned int color, float z, unsigned int stencil);
 	static void Manage();
-	static void ClearRect(int x, int y, int width, int height, unsigned int color, float z);
+	static void ClearRect(int x, int y, int width, int height, unsigned int color);
 	static void CopyBitmap(int x, int y, gfxBitmap *bitmap);
 	// Rectangles of the texture, each with the place of its left top corner on the screen (x, y) and what it shows (x, y, width, height
 	// in pixels). BlitText takes places in 1/16 pixel, with the width and height; smooth: leaves out the edge.
@@ -37,13 +37,9 @@ public:
 	static gfxViewport *CreateViewport();
 	static void SetViewport(gfxViewport *viewport);
 
-	// The brightness of the screen goes from one value to the other, 1 for the full one, in the given time.
-	static void StartFade(float from, float to, float seconds);
-	static void UpdateFade();				// our name
-
-	// A picture of the screen, height 0 for all of it. Readback fills it; x and y are not used, and 0 for the size is the whole screen.
-	static gfxImage *CreateReadbackImage(int height);
-	static void Readback(gfxImage *image, int x, int y, int width, int height);
+	// A picture of the screen, as it was shown last.
+	static gfxImage *CreateReadbackImage();
+	static void Readback(gfxImage *image);
 
 	static int GetFrameInterval() { return FrameInterval; }	// our name
 	static void SetFrameInterval(int interval)		// our name
@@ -66,7 +62,6 @@ public:
 	static gfxViewport *OrthoVP;
 	static gfxViewport *m_Viewport;
 	static bool Unknown0085AE84;
-	static float FadeLevel;                              // our name, 0x0085ADFC
 
 private:
 	static void gfxWindowCreate(const char *title);
@@ -77,10 +72,6 @@ private:
 	static float m_fHeight;
 	static const gfxTexture *m_RenderTarget;
 	static const gfxTexture *m_DepthTarget;              // our name
-	static float FadeSpeed;
-	static float EndFadeLevel;                           // our name, EndFadeColor in Midtown Madness 2
-	static float StartFadeLevel;                         // our name, the same
-	static float FadeValue;                              // 0 to 1
 };
 
 // True if the game is not full screen. Name from fireboyd78.
@@ -92,19 +83,19 @@ extern float gfxPixelAspect;
 // EndFrame calls gfxFrameCallbacks. Our name.
 extern bool gfxCallFrameCallbacks;
 
-// The modes of a graphics card for the full screen. Our names.
-int gfxGetModeCount(int adapter);                       // 0x005F02E0
+// The sizes that the screen can have. Our names.
+int gfxGetModeCount();                                  // 0x005F02E0
 int gfxGetMode();                                       // 0x005F0300, the one that is used
-void gfxGetModeSize(int adapter, int mode, int &width, int &height, int &depth);	// 0x005F0310
+void gfxGetModeSize(int mode, int &width, int &height);	// 0x005F0310
 bool gfxSetMode(int mode);                              // 0x005F12A0, false if it does not work. The last one is used again then
 
 void RequestScreenShot(const char *name);               // 0x005F2390, writes the next frame to a file
 void gfxUpdateScreenShot();                             // 0x005F2400, our name. Does it
 
-// Begins and ends the frame blending: frames are drawn to a texture, which can be mixed with the one of the frame before.
+// Begins and ends the frame blending: the texture of the frame before is kept and can be mixed with the next.
 void gfxBeginFrameBlending();
 void gfxEndFrameBlending();
 
-extern int gfxFrameCount;                                // 0x0085A1CC, of dx9pipe.c, our name
+extern int gfxFrameCount;                                // 0x0085A1CC, of glpipe.c, our name
 
 #endif

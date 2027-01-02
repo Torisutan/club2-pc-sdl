@@ -2,11 +2,12 @@
 #include "gfx/binkplayer.h"
 #include "gfx/bink.h"
 #include "gfx/draw.h"
-#include "gfx/dx9pipe.h"
+#include "gfx/glpipe.h"
 #include "gfx/mipchain.h"
 #include "gfx/rstate.h"
 #include "gfx/texture.h"
 #include "agesnd/system_miles.h"
+#include "core/new.h"
 #include "core/output.h"
 #include "data/asset.h"
 #include <string.h>
@@ -20,6 +21,7 @@ binkPlayer::binkPlayer()
 {
 	Bink = 0;
 	Texture = 0;
+	Pixels = 0;
 	Volume = 1.0f;
 }
 
@@ -33,14 +35,9 @@ int binkPlayer::NextFrame()
 		return PLAYING;
 	}
 	BinkDoFrame(Bink);
-	IDirect3DTexture9 *texture = Texture->MipChain->Texture;
-	D3DLOCKED_RECT rect;
-	if (SUCCEEDED(texture->LockRect(0, &rect, 0, 0))) {
-		BinkCopyToBuffer(Bink, rect.pBits, TextureWidth * 4, Bink->Height, 0, 0, BINKSURFACE32);
-		texture->UnlockRect(0);
-	} else {
-		Errorf("gfxMPEG::NextFrame - lock failed");
-	}
+	BinkCopyToBuffer(Bink, Pixels, TextureWidth * 4, Bink->Height, 0, 0, BINKSURFACE32);
+	gfxBindTexture(0, GL_TEXTURE_2D, Texture->MipChain->Texture);
+	glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, TextureWidth, TextureHeight, GL_BGRA, GL_UNSIGNED_BYTE, Pixels);
 	BinkNextFrame(Bink);
 	while (BinkWait(Bink))
 		;
@@ -94,28 +91,20 @@ bool binkPlayer::Play(const char *name, bool loop)
 	for (int i = 0; i < bink->NumTracks; i++)
 		BinkSetVolume(bink, i, (int)(Volume * 32768.0f));
 
-	IDirect3DTexture9 *texture;
-	if (SUCCEEDED(gfxCreateTexture(TextureWidth, TextureHeight, 1, 0, D3DFMT_X8R8G8B8, D3DPOOL_MANAGED, &texture))) {
-		gfxMipChain *mipChain = gfxMipChain::Create(texture, bink->Width, bink->Height, gfxImage::RGB888, 0);
-		Texture = gfxTexture::CreateFromMipChain(mipChain);
-		mipChain->Release();
-		Texture->SetTexEnv(Texture->TexEnv | 0x10001);
-		Bink = bink;
-
-		D3DLOCKED_RECT rect;
-		if (SUCCEEDED(texture->LockRect(0, &rect, 0, 0))) {
-			memset(rect.pBits, 0, rect.Pitch * bink->Height);
-			texture->UnlockRect(0);
-		}
-		SkipFrame = false;
-		NextFrame();
-		Loop = loop;
-		SkipFrame = true;
-		return true;
-	}
-	Errorf("Couldn't create texture????");
-	BinkClose(bink);
-	return false;
+	Pixels = NEW char[TextureWidth * TextureHeight * 4];
+	memset(Pixels, 0, TextureWidth * TextureHeight * 4);
+	gfxMipChain *mipChain = gfxMipChain::Create(bink->Width, bink->Height, gfxImage::RGB888, 0);
+	gfxBindTexture(0, GL_TEXTURE_2D, mipChain->Texture);
+	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB8, TextureWidth, TextureHeight, 0, GL_BGRA, GL_UNSIGNED_BYTE, 0);
+	Texture = gfxTexture::CreateFromMipChain(mipChain);
+	mipChain->Release();
+	Texture->SetTexEnv(Texture->TexEnv | 0x10001);
+	Bink = bink;
+	SkipFrame = false;
+	NextFrame();
+	Loop = loop;
+	SkipFrame = true;
+	return true;
 }
 
 // 0x005ECFB0
@@ -129,6 +118,8 @@ void binkPlayer::Stop()
 		Texture->Release();
 		Texture = 0;
 	}
+	delete[] Pixels;
+	Pixels = 0;
 }
 
 // 0x005ECFF0

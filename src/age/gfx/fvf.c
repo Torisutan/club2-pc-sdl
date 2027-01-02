@@ -1,55 +1,54 @@
 // The file name is ours.
 #include "gfx/fvf.h"
-#include "gfx/d3d9.h"
 
 
-// Indexed by the bits of D3DFVF_POSITION_MASK. Our name.
+// Indexed by the bits of the position. Our name.
 static const unsigned char PositionSizes[] = { 0, 0, 12, 0, 16, 0, 16, 0, 20, 0, 24, 0, 28, 0, 32, 0 };	// 0x0067551C
 
 // 0x005FB350
 int gfxGetVertexSize(unsigned int fvf)
 {
-	int size = PositionSizes[fvf & 15];
-	if (fvf & D3DFVF_NORMAL)
+	int size = PositionSizes[fvf & gfxFvfPositionMask];
+	if (fvf & gfxFvfNormal)
 		size += 12;
-	if (fvf & D3DFVF_PSIZE)
+	if (fvf & gfxFvfPointSize)
 		size += 4;
-	if (fvf & D3DFVF_DIFFUSE)
+	if (fvf & gfxFvfColor)
 		size += 4;
-	if (fvf & D3DFVF_SPECULAR)
+	if (fvf & gfxFvfSpecular)
 		size += 4;
-	return size + ((fvf >> D3DFVF_TEXCOUNT_SHIFT & 7) << 3);
+	return size + ((fvf >> gfxFvfTexCountShift & 7) << 3);
 }
 
 // 0x005FB390
 int gfxGetVertexOffset(unsigned int fvf, unsigned int part)
 {
-	if (part == D3DFVF_XYZ)
+	if (part == gfxFvfPosition)
 		return 0;
-	int offset = PositionSizes[fvf & 15];
-	if (part == D3DFVF_NORMAL)
+	int offset = PositionSizes[fvf & gfxFvfPositionMask];
+	if (part == gfxFvfNormal)
 		return offset;
-	if (fvf & D3DFVF_NORMAL)
+	if (fvf & gfxFvfNormal)
 		offset += 12;
-	if (part == D3DFVF_PSIZE)
+	if (part == gfxFvfPointSize)
 		return offset;
-	if (fvf & D3DFVF_PSIZE)
+	if (fvf & gfxFvfPointSize)
 		offset += 4;
-	if (part == D3DFVF_DIFFUSE)
+	if (part == gfxFvfColor)
 		return offset;
-	if (fvf & D3DFVF_DIFFUSE)
+	if (fvf & gfxFvfColor)
 		offset += 4;
-	if (part == D3DFVF_SPECULAR)
+	if (part == gfxFvfSpecular)
 		return offset;
-	if (fvf & D3DFVF_SPECULAR)
+	if (fvf & gfxFvfSpecular)
 		offset += 4;
-	if (part == D3DFVF_TEX1)
+	if (part == gfxFvfTex1)
 		return offset;
 	offset += 8;
-	if (part == D3DFVF_TEX2)
+	if (part == gfxFvfTex2)
 		return offset;
 	offset += 8;
-	if (part == D3DFVF_TEX3)
+	if (part == gfxFvfTex3)
 		return offset;
 	return offset + 8;
 }

@@ -6,40 +6,14 @@
 #include "gfx/viewport.h"
 #include "core/output.h"
 #include "data/stream.h"
-#include "data/timemgr.h"
 #include "data/timer.h"
 #include <string.h>
 
 
-float gfxFrameTexelWidth;								// 0x0085AE4C
-float gfxFrameTexelHeight;
 bool gfxPipeline::Unknown0085AE84;
 
 static int FramesToScreenShot;
-float gfxPipeline::FadeLevel;
 static char ScreenShotName[64];
-float gfxPipeline::FadeSpeed;
-float gfxPipeline::EndFadeLevel;
-float gfxPipeline::StartFadeLevel;
-float gfxPipeline::FadeValue;
-
-// 0x005F2270
-void gfxPipeline::StartFade(float from, float to, float seconds)
-{
-	StartFadeLevel = from;
-	EndFadeLevel = to;
-	FadeValue = 0.0f;
-	FadeSpeed = seconds ? 1.0f / seconds : 1.0f;
-}
-
-// 0x005F22C0
-void gfxPipeline::UpdateFade()
-{
-	FadeValue += datTimeManager::GetSeconds() * FadeSpeed;
-	if (FadeValue >= 1.0f)
-		FadeValue = 1.0f;
-	FadeLevel = (EndFadeLevel - StartFadeLevel) * FadeValue + StartFadeLevel;
-}
 
 // 0x005F2310
 void gfxPipeline::ForceSetViewport(gfxViewport *viewport)
@@ -81,20 +55,15 @@ void gfxPipeline::SetViewport(gfxViewport *viewport)
 void gfxUpdateScreenShot()
 {
 	if (FramesToScreenShot == 1) {
-		int height = gfxPipeline::m_iHeight;
-		int y = 0;
-		gfxImage *image = gfxPipeline::CreateReadbackImage(height);
+		gfxImage *image = gfxPipeline::CreateReadbackImage();
 		Timer timer;
 		Stream *stream = Stream::Create(ScreenShotName);
 		if (stream) {
 			Displayf("Saving screenshot to '%s'", ScreenShotName);
 			gfxWriteBmpHeader(stream, gfxPipeline::m_iWidth, gfxPipeline::m_iHeight);
-			while (y < gfxPipeline::m_iHeight) {
-				gfxPipeline::Readback(image, 0, gfxPipeline::m_iHeight - y - height, 0, height);
-				image->Flip();
-				gfxWriteBmpPixels(stream, image);
-				y += height;
-			}
+			gfxPipeline::Readback(image);
+			image->Flip();
+			gfxWriteBmpPixels(stream, image);
 			stream->Close();
 		}
 		else

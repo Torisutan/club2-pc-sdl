@@ -3,7 +3,6 @@
 #define GFX_BITMAP_H
 
 class gfxImage;
-struct IDirect3DSurface9;
 
 // A picture that can be copied to the screen.
 class gfxBitmap {
@@ -19,12 +18,12 @@ public:
 		return 0;
 	}
 
-	IDirect3DSurface9 *Surface;                          // +0x00
+	unsigned char *Pixels;                               // +0x00, RGBA with the first line on top
 	unsigned short Width;                                // +0x04
 	unsigned short Height;                               // +0x06
 
 private:
-	gfxBitmap(gfxImage *image, IDirect3DSurface9 *surface);
+	gfxBitmap(gfxImage *image, unsigned char *pixels);
 	~gfxBitmap();
 
 	int RefCount;                                        // +0x08

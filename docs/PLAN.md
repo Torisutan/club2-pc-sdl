@@ -147,12 +147,18 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** Phase 2, the OpenGL renderer on its branch: context, buffers, textures, then the programs. What is left of Phase 1 waits for the user's word on the numbers below 1.2e-38.
+- **Next:** Phase 2, on the branch `opengl`. The renderer draws everything, without Direct3D; see **OpenGL** for what is open before the item can be ticked. What is left of Phase 1 waits for the user's word on the numbers below 1.2e-38.
 - **Modern builds against retail** (MSVC, clang and gcc alike, every field of every frame): menu, cruise, battle, checkpoint and the sweep equal. Motorcycle differs in 11
   frames from 921 on and police in 38 from 1536 on, each in one body that comes to rest, only in numbers below 1.2e-38 or in the sign of a zero; after that
   they are equal to the end. The registers of the x87 have a wider exponent, so retail rounds such numbers later. SSE2 cannot do that without extra code.
 - **Pictures** (`--shots`): two runs of one program can differ by a few steps of 255 in some pixels (seen in motorcycle and in Los Angeles at dawn), so a difference is
   judged by repeating both.
+- **OpenGL:** on a GeForce MX130 menu, cruise, battle and checkpoint equal retail with the three compilers, the sweep with clang; 56 pictures differ from those of
+  Direct3D on the same card by less than 0.1 of 255 on average. Open: (1) with the first version the driver of an Intel UHD 620 hung four times in two rounds of
+  runs and was restarted by Windows, one run crashed in it and one picture was black. The samplers were changed for each texture then; not run there since, so
+  not known to be repaired. (2) One run of about 150 ended with an access violation within a second of its start, not seen again in 40 starts. (3) The
+  Ferris wheel in Paris (motorcycle, frame 1500) is a little darker in one part. (4) Frame time measured against Direct3D.
+- **Graphics card of the runs:** "environment" in `local.json` keeps test runs away from the card that draws the desktop.
 - **Arithmetic:** the retail code runs the x87 in single precision, so each operation rounds as in SSE2. What differs: the order in which the original
   compiler adds and multiplies (the steps of a loop it unrolled can each have their own), quotients by a constant, which it turns into products with the rounded
   reciprocal, results of the C library that it uses before they are rounded (`Unrounded`, `OneMinusCos` in `mathutil.h`), asin, acos and exp of its library

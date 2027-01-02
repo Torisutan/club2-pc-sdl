@@ -17,7 +17,6 @@
 #include "vector/vector4.h"
 #include <stdio.h>
 #include <string.h>
-#include "gfx/dx9pipe.h"
 #include "gfx/rstate.h"
 #include "vector/mathutil.h"
 #include <malloc.h>
@@ -78,9 +77,7 @@ int DefaultChar = '?';                                     // 0x006745A8, our na
 void txtFontTex::Draw(float x, float y, const wchar_t *text, float scaleX, float scaleY, txtFormat *format, bool measureOnly, txtDrawBuffer *buffer)
 {
 	if (!HalfPixel && !buffer) {
-		gfxSetSamplerState(0, D3DSAMP_MAGFILTER, D3DTEXF_POINT);
-		gfxSetSamplerState(0, D3DSAMP_MINFILTER, D3DTEXF_POINT);
-		gfxSetSamplerState(0, D3DSAMP_MIPFILTER, D3DTEXF_POINT);
+		gfxRenderState::SetTexFilter(0, false, false, false);
 	}
 	if (buffer)
 		buffer->HalfPixel = HalfPixel;
@@ -395,8 +392,6 @@ void txtFontTex::Draw(float x, float y, const wchar_t *text, float scaleX, float
 						buffer->Add(image, rects, texels, used);
 					else {
 						gfxRenderState::SetTexture(image);
-						if (format && format->BlendSet != 4)
-							gfxRenderState::SetTexOp(0, format->BlendSet);
 						gfxPipeline::BlitText(position, &rects[0].X, &texels[0].X, used, color, HalfPixel);
 					}
 				}
@@ -414,9 +409,7 @@ void txtFontTex::Draw(float x, float y, const wchar_t *text, float scaleX, float
 		}
 	}
 	if (!HalfPixel && !buffer) {
-		gfxSetSamplerState(0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR);
-		gfxSetSamplerState(0, D3DSAMP_MINFILTER, D3DTEXF_POINT);
-		gfxSetSamplerState(0, D3DSAMP_MIPFILTER, D3DTEXF_POINT);
+		gfxRenderState::SetTexFilter(0, false, true, false);
 	}
 }
 

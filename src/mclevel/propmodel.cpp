@@ -256,7 +256,7 @@ void mcPropModelType::Draw(const mcPropModel *prop, int pass)
 		int lod = prop->Lod;
 		if (Data->Models[lod]) {
 			if (prop->Flags & mcPropModel::FLAG_ANIM_TEXTURE) {
-				gfxRenderState::SetTexTransform(0, 3, true, 0, 0);
+				gfxRenderState::SetTexTransform(0, 3, true, gfxTexCoord0);
 				Matrix44 matrix;
 				matrix.Identity();
 				matrix.c.y = fmodf(datTimeManager::GetElapsedTime(), 1.0f);
@@ -272,7 +272,7 @@ void mcPropModelType::Draw(const mcPropModel *prop, int pass)
 				Matrix44 matrix;
 				matrix.Identity();
 				gfxRenderState::SetTexMatrix(0, matrix);
-				gfxRenderState::SetTexTransform(0, 0, false, 0, 0);
+				gfxRenderState::SetTexTransform(0, 0, false, gfxTexCoord0);
 			}
 		}
 	} else if (Data->NumLights && pass == 0x40) {

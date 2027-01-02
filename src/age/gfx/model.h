@@ -1,6 +1,7 @@
 #ifndef GFX_MODEL_H
 #define GFX_MODEL_H
 
+#include "gfx/glpipe.h"
 #include "gfx/rstate.h"
 #include "vector/vector3.h"
 
@@ -9,10 +10,6 @@ class gfxGeometry;
 class gfxShader;
 class gfxShaderLoader;
 class datBaseTokenizer;
-struct IDirect3DIndexBuffer9;
-struct IDirect3DVertexBuffer9;
-struct IDirect3DVertexDeclaration9;
-struct IDirect3DVertexShader9;
 
 // The names of the class, its constructor and Load are from fireboyd78, the other names are ours.
 class gfxModel {
@@ -54,28 +51,22 @@ public:
 	unsigned short RefCount;                             // +0x02
 	gfxShader **Shaders;                                 // +0x04
 	gfxGeometry **Geometries;                            // +0x08, one for each shader
-	IDirect3DVertexBuffer9 *VertexBuffer;                // +0x0C
-	IDirect3DVertexShader9 *VertexShader;                // +0x10
-	union {                                              // +0x14
-		IDirect3DVertexDeclaration9 *Declaration;
-		unsigned int DeclarationFvf;                     // the same as Fvf if there is no declaration
-	};
-	unsigned short Fvf;                                  // +0x18
-	unsigned short Stride;                               // +0x1A
-	IDirect3DIndexBuffer9 *IndexBuffer;                  // +0x1C
+	GLuint VertexBuffer;
+	GLuint IndexBuffer;
+	gfxVertexLayout Layout;
+	gfxVertexProgram Program;
 	Vector4 Sphere;                                      // +0x20, around the vertices: the centre, and in w the radius
 
 private:
-	// Makes the buffers the current ones, and with set those of the device.
-	void Bind(bool set) const;
+	void Bind() const;
 	void ReadVertex(void *buffer, int size, int vertex, unsigned int part) const;
 	bool Read(datBaseTokenizer &t, unsigned int flags, unsigned int fvf, bool binary, int version, gfxShaderLoader *loader);	// 0x005F2C80
 };
 
-// If it is set, it sets the vertex declaration and shader of a model in place of Bind.
-extern void (*gfxModelBindHook)(int fvf);				// 0x0085AE5C
+// If it is set, it sets the vertex program of a model in place of Bind.
+extern void (*gfxModelBindHook)();						// 0x0085AE5C
 
-// Loads a model of a folder, or returns the one that is loaded already. fvf: what a vertex has, as in Direct3D. Our names.
+// Loads a model of a folder, or returns the one that is loaded already. fvf: what a vertex has, see fvf.h. Our names.
 gfxModel *gfxGetModel(const char *folder, const char *name, int, unsigned int fvf);	// 0x005F3D30
 gfxModel *gfxGetModel(const char *name, int, unsigned int fvf);	// 0x005F3E50, from the folder model
 extern int gfxModelHeap;                                // 0x0067552C, for the models that are read, our name

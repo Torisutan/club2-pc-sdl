@@ -103,7 +103,7 @@ void mcExhaust::Draw()
 		for (int i = 0; i < NumPipes; i++) {
 			if (!Models[i])
 				continue;
-			gfxRenderState::SetTexTransform(0, 2, false, 0, 0);
+			gfxRenderState::SetTexTransform(0, 2, false, gfxTexCoord0);
 			float angle = fmodf(datTimeManager::GetElapsedTime() * RotRate, 1.0f);
 			Matrix44 rotation;
 			rotation.Identity();
@@ -124,7 +124,7 @@ void mcExhaust::Draw()
 			gfxRenderState::SetWorld(matrix);
 			Models[i]->Draw(Models[i]->Shaders, 1);
 			gfxRenderState::SetTexMatrix(0, M44_IDENTITY);
-			gfxRenderState::SetTexTransform(0, 0, false, 0, 0);
+			gfxRenderState::SetTexTransform(0, 0, false, gfxTexCoord0);
 			gfxRenderState::SetWorld(M34_IDENTITY);
 		}
 

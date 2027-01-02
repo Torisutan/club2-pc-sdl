@@ -20,7 +20,6 @@
 #include <algorithm>
 #include "gfx/color.h"
 #include "gfx/draw.h"
-#include "gfx/dx9pipe.h"
 #include "gfx/light.h"
 #include "gfx/model.h"
 #include "gfx/rstate.h"
@@ -446,8 +445,7 @@ void mcUiVehicle3d::RenderIcon(int icon, float alpha, bool current)
 			CubeMap->BeginSide(camera, side);
 			gfxPipeline::Clear(7, PackColor(0.0f, 0.0f, 0.0f, 1.0f), 1.0f, 0);
 			gfxRenderState::SetTexture(ReflectionMap);
-			gfxSetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_DISABLE);
-			gfxSetTextureStageState(1, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
+			gfxRenderState::SetTexture(1, 0);
 			int left = gfxPipeline::m_Viewport->CurrentWindow.X;
 			int right = left + gfxPipeline::m_Viewport->CurrentWindow.Width;
 			int up = gfxPipeline::m_Viewport->CurrentWindow.Y;
@@ -477,12 +475,12 @@ void mcUiVehicle3d::RenderIcon(int icon, float alpha, bool current)
 		gfxRenderState::SetColorWrite(false, true);
 		gfxRenderState::SetAlphaCompare((gfxCompare)7);
 		DrawModels(models);
-		gfxSetTextureStageState(1, D3DTSS_TEXCOORDINDEX, 1);
+		gfxRenderState::SetTexTransform(1, 0, false, gfxTexCoord1);
 
 		gfxRenderState::SetCull(lastCull);
 		gfxPipeline::SetRenderTarget(lastTarget, lastDepth, 0);
 		gfxPipeline::SetViewport(lastViewport);
-		gfxRenderState::SetTexTransform(0, 0, false, 0, 0);
+		gfxRenderState::SetTexTransform(0, 0, false, gfxTexCoord0);
 		gfxRenderState::SetBlendSet(gfxBlendNormal, 0x80);
 		gfxRenderState::SetZWriteEnable(false);
 		gfxRenderState::SetZTestEnable(false);

@@ -13,8 +13,6 @@ class Matrix34;
 class Matrix44;
 class Vector2;
 class Vector4;
-struct IDirect3DIndexBuffer9;
-struct IDirect3DVertexBuffer9;
 
 // Triangles that are drawn with one call.
 class gfxPacket {
@@ -24,21 +22,12 @@ public:
 	gfxPacket();
 	~gfxPacket();
 
-	int GetPrimitiveCount() const;
-
 	const gfxPacket *GetNext() const;
-
-	// The vertices, from the vertex buffer of gfxModel::Bind.
-	void *Lock(const gfxModel *model) const;
-	void Unlock() const;
-	// Copies a part of a vertex, see gfxGetVertexOffset, to or from data, which comes from Lock.
-	void Access(void *data, int vertex, unsigned int part, void *buffer, int size, bool write) const;
-	void Read(void *data, void *buffer, int size, int vertex, unsigned int part) const;
 
 	unsigned short Flags;                                // +0x00
 	unsigned short Fvf;                                  // +0x02
 	unsigned short Stride;                               // +0x04
-	unsigned short Type;                                 // +0x06, D3DPRIMITIVETYPE
+	unsigned short Type;                                 // +0x06, gfxDrawMode
 	unsigned short VertexCount;                          // +0x08
 	unsigned short IndexCount;                           // +0x0A
 	unsigned short FirstVertex;                          // +0x0C
@@ -70,9 +59,8 @@ public:
 		int matrixCount, const unsigned char *matrices, bool strip, bool sphere, int weightCount, const gfxBoneWeight *weights);
 	void End();
 
-	// Makes the buffers for all that was added since the last call.
-	static void CreateBuffers(bool programmed, bool dynamic, IDirect3DVertexBuffer9 **vertexBuffer, IDirect3DIndexBuffer9 **indexBuffer,
-		unsigned short *fvf, unsigned short *stride);
+	// Makes the buffers for all that was added since the last call. Returns what the vertices have, see fvf.h.
+	static unsigned int CreateBuffers(unsigned int &vertexBuffer, unsigned int &indexBuffer);
 
 	void Draw() const;
 	const gfxCPVChannel *Draw(const gfxCPVChannel *cpv) const;
@@ -81,7 +69,8 @@ public:
 
 	const gfxPacket *GetFirstPacket() const;             // 0x005D82A0, merged by LINK with others
 
-	void ReadVertex(void *buffer, int size, int vertex, unsigned int part, const gfxModel *model) const;
+	// Copies a part of a vertex, see gfxGetVertexOffset.
+	void ReadVertex(void *buffer, int size, int vertex, unsigned int part, unsigned int vertexBuffer) const;
 
 	unsigned short PacketCount;                          // +0x00
 	unsigned short VertexCount;                          // +0x02
@@ -89,6 +78,7 @@ public:
 	gfxPacket *Packets;                                  // +0x08
 
 private:
+	template <class Matrix> void DrawWithBones(const Matrix *matrices) const;
 	void AddPacket(int packet, unsigned int fvf, const void *vertices, unsigned short vertexCount, const unsigned short *indices, unsigned short indexCount,
 		int matrixCount, const unsigned char *matrices, bool strip);
 	void AddPs2Packet(int packet, unsigned int fvf, const void *vertices, const unsigned short *indices, unsigned short indexCount,
@@ -97,10 +87,5 @@ private:
 	void BeginPs2(int size, const Vector4 *sphere);
 	gfxPacket *EndPackets();
 };
-
-// The buffers of the current model.
-extern IDirect3DVertexBuffer9 *gfxModelVertexBuffer;		// 0x0085B1AC
-extern IDirect3DIndexBuffer9 *gfxModelIndexBuffer;		// 0x0085B1C8
-extern int gfxModelBufferCount;							// 0x0085B1C4
 
 #endif
