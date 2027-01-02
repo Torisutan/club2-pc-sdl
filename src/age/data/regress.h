@@ -31,6 +31,8 @@ public:
 	static bool IsShotFrame();                           // the picture of this frame is wanted
 	static void SaveShot(int width, int height, const void *pixels, int pitch);	// 32 bits each: blue, green, red
 
+	static void NotePacket(const void *data, int size);	// one that is sent: a line in packets.txt when several instances take turns
+
 	// Parts of this frame's line.
 	static void Begin(const char *name);
 	static void Add(const void *data, int size);

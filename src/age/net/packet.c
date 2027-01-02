@@ -2,6 +2,7 @@
 // see packet.h.
 #include "net/packet.h"
 #include "net/crypt.h"
+#include "data/regress.h"
 
 
 // The digest is that of the whole packet with a digest of 0.
@@ -10,6 +11,7 @@ void netPacket::MakeDigest()
 {
 	netMD5 md5;
 	memset(Digest, 0, sizeof(Digest));
+	datRegress::NotePacket(this, Size);
 	md5.Init();
 	md5.Update((unsigned char *)this, Size);
 	md5.Final((unsigned char *)Digest);

@@ -91,6 +91,18 @@ void datRegress::WaitForTurn()
 		Fail("no turn", "stdin has ended");
 }
 
+void datRegress::NotePacket(const void *data, int size)
+{
+	static FILE *file;
+	if (!Turns || (!file && !(file = fopen("packets.txt", "w"))))
+		return;
+	fprintf(file, "%u ", Frame);
+	for (int i = 0; i < size; i++)
+		fprintf(file, "%02x", ((const unsigned char *)data)[i]);
+	fprintf(file, "\n");
+	fflush(file);
+}
+
 // The first call comes from a static object: the timers start before Main.
 void datRegress::Init()
 {

@@ -91,7 +91,7 @@ Carried over from the Rayman ports:
 - [x] results of the C library (sine, power, ..) in physics, cars, traffic and camera rounded where retail rounds them; the shared products of vectors and matrices in the order that
       retail uses most
 - [x] the single products whose order in retail is another one, physics first (decision 3)
-- [ ] numbers below 1.2e-38, which the x87 rounds later than SSE2 (State): reproduced or accepted, the user decides (decision 3)
+- [ ] numbers below 1.2e-38, which the x87 rounds later than SSE2 (State): reproduced, as the user decided (decision 3)
 - [x] results of the C library in HUD, menus, drawing, editors and sound rounded where retail rounds them
 - [x] gcc (x86, MinGW) builds the game and gives the same lines as MSVC and clang
 - [x] the import libraries and the data that the build takes from the game are made without the old compiler, whose tools leave
@@ -125,7 +125,7 @@ Carried over from the Rayman ports:
 ### Phase 4: LAN
 - [x] map of the protocol (`docs/NETWORK.md`)
 - [x] two instances: host, join, race to the end, leave, host quits (scenarios `lan_*`)
-- [ ] port against retail; packets recorded as test data
+- [x] port against retail; packets recorded as test data
 - [ ] proof: an unattended LAN scenario that later phases run as a gate
 
 ### Phase 5: Linux, robustness, names
@@ -155,7 +155,7 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** the port against retail (Phase 4), on the branch `opengl`. Phase 2 waits for a run on the Intel card, which needs the user's word; see **OpenGL**. What is left of Phase 1 waits for the user's word on the numbers below 1.2e-38.
+- **Next:** on the branch `opengl`: the numbers below 1.2e-38 (Phase 1), then the run on the Intel card (Phase 2, the user allows it; see **OpenGL**), then the proof of Phase 4.
 - **Modern builds against retail** (MSVC, clang and gcc alike, every field of every frame): menu, cruise, battle, checkpoint and the sweep equal. Motorcycle differs in 11
   frames from 921 on and police in 38 from 1536 on, each in one body that comes to rest, only in numbers below 1.2e-38 or in the sign of a zero; after that
   they are equal to the end. The registers of the x87 have a wider exponent, so retail rounds such numbers later. SSE2 cannot do that without extra code.
@@ -176,9 +176,12 @@ Carried over from the Rayman ports:
 - **Two players** (scenario `twoplayers`, as a network game would have it) equals retail with the three compilers. The first player has the whole window
   although the layout is split: that is retail's own behavior, see `docs/BUGS.md`.
 - **Network games** (scenarios `lan_*`: two instances on this computer go through the menus into one race and take turns, so each run repeats): MSVC, clang and gcc
-  give the same lines on both sides, in `lan_battle` over a whole Capture The Flag of five minutes up to the table of results. The client leaves, the host
+  give the lines of retail on both sides; so does clang in `lan_battle`, over a whole Capture The Flag of five minutes up to the table of results. The client leaves, the host
   leaves, the host is gone without a word: the other side says so and goes on. `lan_battle` takes 14 minutes with three compilers at once, so it runs at the end of a phase, the others always.
-  Not compared with retail yet, as retail's lines need a program that takes turns.
+  Every packet of these games goes out in the same frame as retail's with the same bytes, except the port and bytes that nothing sets (alignment, what follows the
+  end of a text, the filling of the last encrypted block). `packets.txt` in the folder of an instance has them as they are before the encryption. Retail's lines and packets are in
+  `build/reference_lan`. Retail has to take turns for them: its harness needs `WaitForTurn` and `NotePacket` of `regress.cpp`, and `gethostname`, `sendto` and
+  `netPacket::MakeDigest` (0x005E6D20) replaced. Retail and the port were also seen to play with each other (`--joins=EXE`).
 - **Test runs without `--shots` draw no pixels** (the card was what limited them). What is drawn is only tested with pictures, and times are only true with them.
 - **Graphics card of the runs:** "environment" in `local.json` keeps test runs away from the card that draws the desktop.
 - **Arithmetic:** the retail code runs the x87 in single precision, so each operation rounds as in SSE2. What differs: the order in which the original

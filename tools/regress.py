@@ -1,13 +1,13 @@
 """Play scenarios in a build and compare the state of each frame.
 
-    python -I tools/regress.py EXE [SCENARIO ..] [--runs=2] [--against=DIR] [--shots=300,900] [--save=DIR] [--jobs=6] [--sound]
+    python -I tools/regress.py EXE [SCENARIO ..] [--runs=2] [--against=DIR] [--shots=300,900] [--save=DIR] [--jobs=6] [--sound] [--joins=EXE]
 
 A scenario is tools/scenarios/NAME.txt: "args:" and "frames:", then the script (src/age/data/regress.h). Without names: all. "sweep"
 stands for a drive through each city at each time of day in each weather. Each run has a folder
 of its own, build/run/BUILD/NAME.K, with the data of the game from a copy in build/game and without the user's settings. The runs are compared with
 each other, and with DIR/NAME.txt; --save keeps the lines there. Pictures: FRAME.bmp in the run's folder.
 A scenario with several parts, each begun by a line "peer:", is one network game: an instance for each part, all on this computer. They take
-turns, so that the game repeats exactly. Their lines follow each other and begin with PEER/FRAME.
+turns, so that the game repeats exactly. Their lines follow each other and begin with PEER/FRAME. --joins: another program for all but the host.
 --sound plays in real time and keeps the sound in sound.raw there (44100 Hz, stereo, float), and in clock.txt when each frame was.
 No sound device is opened.
 """
@@ -89,11 +89,11 @@ def free_ports():
             last.close()
 
 
-def play_network(exe, name, k, shots, frames, more):
+def play_network(exe, joins, name, k, shots, frames, more):
     """As play, for a game of several instances."""
     port, held = free_ports()
     parts = re.split(r"^peer:.*\n", script(name), flags=re.M)[1:]
-    peers = [start(exe, name, f"{k}.{i}", shots, frames, dict(more, MC2_REGRESS_TURNS="1"), part, f" -netport={port}", stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+    peers = [start(joins if i else exe, name, f"{k}.{i}" if joins == exe else f"{k}.{i}.{exe.parent.name}+{joins.parent.name}", shots, frames, dict(more, MC2_REGRESS_TURNS="1"), part, f" -netport={port}", stdin=subprocess.PIPE, stdout=subprocess.PIPE)
              for i, part in enumerate(parts)]
     logs = [open(folder / "log.txt", "ab") for folder, _, _ in peers]
     times = {}
@@ -142,10 +142,10 @@ def play_network(exe, name, k, shots, frames, more):
     return "; ".join(wrong), all_lines
 
 
-def play(exe, name, *args):
+def play(exe, joins, name, *args):
     """What is wrong with a run, or an empty text, and its lines."""
     if re.search("^peer:", script(name), re.M):
-        return play_network(exe, name, *args)
+        return play_network(exe, joins, name, *args)
     folder, frames, process = start(exe, name, *args)
     try:
         code = process.wait(TIMEOUT)
@@ -171,13 +171,13 @@ def difference(a, b):
 def main():
     options = dict(a[2:].partition("=")[::2] for a in sys.argv[1:] if a.startswith("--"))
     exe, *names = [a for a in sys.argv[1:] if not a.startswith("--")]
-    exe = pathlib.Path(exe).resolve()
+    exe, joins = (pathlib.Path(p).resolve() for p in (exe, options.get("joins", exe)))
     names = [n for name in names for n in (SWEEP if name == "sweep" else [name])] or sorted(p.stem for p in SCENARIOS.glob("*.txt"))
     game_data()
     begun = time.time()
     failed, results = False, {}
     with concurrent.futures.ThreadPoolExecutor(int(options.get("jobs", 6))) as pool:
-        runs = {(name, k): pool.submit(play, exe, name, k, options.get("shots", ""), None, SOUND if "sound" in options else {}) for name in names for k in range(int(options.get("runs", 2)))}
+        runs = {(name, k): pool.submit(play, exe, joins, name, k, options.get("shots", ""), None, SOUND if "sound" in options else {}) for name in names for k in range(int(options.get("runs", 2)))}
         for (name, k), run in runs.items():
             wrong, results[name, k] = run.result()
             if wrong:
