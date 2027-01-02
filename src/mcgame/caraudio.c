@@ -1289,14 +1289,14 @@ void mcCarAudio::Update()
 	float ratio = (rpm - idle) / (engine->MaxRPM - idle);
 	if (ratio < 0.0f)
 		ratio = 0.0f;
-	ratio = (float)pow(ratio, RPMCurve);
+	Unrounded curved = pow(ratio, RPMCurve);
 	float throttle = engine->ThrottleInput;
 	if (throttle > Throttle)
 		Throttle = throttle;
 	else
 		Throttle = (throttle - Throttle) * 0.15f + Throttle;
-	float average = (ratio + Throttle) * 0.5f;
-	average += (ratio - average) * ratio;
+	float average = (float)(curved + Throttle) * 0.5f;
+	average += Mul((float)(curved - average), curved);
 	ratio = average;
 	ratio *= Clamp((Car->GetSim()->Speed - 20.0f) * 0.025f, 0.0f, 1.0f) * 0.15f + 0.85f;
 	float rate = ratio * (1.0f / 0.75f);

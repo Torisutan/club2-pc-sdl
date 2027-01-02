@@ -95,25 +95,25 @@ void FUN_0057bca0()
 	for (int i = 0; i < TurnCount; i++) {
 		float angle = i / (float)TurnCount;
 		angle *= 2.0f * PI;
-		float c = (float)cos(angle);
+		Unrounded c = cos(angle);
 		float s = (float)sin(angle);
 		float t = OneMinusCos(angle);
 		Matrix34 turn;
-		turn.a.x = CameraForward.x * CameraForward.x * t + c;
-		turn.b.y = CameraForward.y * CameraForward.y * t + c;
-		turn.c.z = CameraForward.z * CameraForward.z * t + c;
+		turn.a.x = (float)(CameraForward.x * CameraForward.x * t + c);
+		turn.b.y = (float)(CameraForward.y * CameraForward.y * t + c);
+		turn.c.z = (float)(CameraForward.z * CameraForward.z * t + c);
 		turn.a.y = CameraForward.x * CameraForward.y * t + CameraForward.z * s;
 		turn.b.x = CameraForward.x * CameraForward.y * t - CameraForward.z * s;
 		turn.a.z = CameraForward.x * CameraForward.z * t - CameraForward.y * s;
 		turn.c.x = CameraForward.x * CameraForward.z * t + CameraForward.y * s;
 		turn.b.z = CameraForward.y * CameraForward.z * t + CameraForward.x * s;
 		turn.c.y = CameraForward.y * CameraForward.z * t - CameraForward.x * s;
-		TurnedAxes[i].Right.Dot3x3(CameraRight, turn);
-		{
-			TurnedAxes[i].Up.x = (CameraUp.y * turn.b.x + CameraUp.z * turn.c.x) + CameraUp.x * turn.a.x;
-			TurnedAxes[i].Up.y = (CameraUp.y * turn.b.y + CameraUp.z * turn.c.y) + CameraUp.x * turn.a.y;
-			TurnedAxes[i].Up.z = (CameraUp.y * turn.b.z + CameraUp.z * turn.c.z) + CameraUp.x * turn.a.z;
-		}
+		TurnedAxes[i].Right.Set((CameraRight.y * turn.b.x + CameraRight.z * turn.c.x) + CameraRight.x * turn.a.x,
+			(CameraRight.x * turn.a.y + CameraRight.z * turn.c.y) + CameraRight.y * turn.b.y,
+			(CameraRight.x * turn.a.z + CameraRight.y * turn.b.z) + CameraRight.z * turn.c.z);
+		TurnedAxes[i].Up.Set((CameraUp.y * turn.b.x + CameraUp.z * turn.c.x) + CameraUp.x * turn.a.x,
+			(CameraUp.y * turn.b.y + CameraUp.z * turn.c.y) + CameraUp.x * turn.a.y,
+			(CameraUp.y * turn.b.z + CameraUp.z * turn.c.z) + CameraUp.x * turn.a.z);
 	}
 }
 

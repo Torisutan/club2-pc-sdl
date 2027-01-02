@@ -36,7 +36,7 @@ private:
 	// How bright the lightning is so many seconds after it began.
 	float GetFlash(float time) const
 	{
-		return (time < 3.0f * PI / 40.0f ? ((float)cos(time * 40.0f) + 1.0f) * 0.5f : 0.0f) * LightningStrength;
+		return (time < 3.0f * PI / 40.0f ? (float)(cos(time * 40.0f) + 1.0f) * 0.5f : 0.0f) * LightningStrength;
 	}
 
 public:

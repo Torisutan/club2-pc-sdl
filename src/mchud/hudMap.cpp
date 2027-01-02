@@ -290,7 +290,7 @@ void hudMapLocal::DrawBorder(const Vector2 &direction)
 	matrix.b.y = direction.y;
 	Vector4 color;
 	if (IsChasedByCops()) {
-		float t = Abs((float)sin(datTimeManager::GetElapsedTime() * shared->CopWarningBlinkSpeedModifier));
+		Unrounded t = fabs(sin(datTimeManager::GetElapsedTime() * shared->CopWarningBlinkSpeedModifier));
 		color.Lerp(t, shared->CopWarningBorderColor1, shared->CopWarningBorderColor2);
 	} else {
 		int type = CurrentRace.RaceType;
@@ -684,7 +684,7 @@ void hudMap::DrawCheckpoints(const Matrix44 &view, const Matrix34 &player, bool 
 		Vector4 color(progress->LapsLeft < 2 && current == &race->Checkpoints[numCheckpoints - 1] ?
 			shared->LastCheckpointColor : shared->ActiveCheckointColor);
 		Vector4 background(!current->DifferentHeight ? shared->RegularHeightBkgColor : shared->DifferentHeightBkgColor);
-		float blink = (Abs((float)sin(datTimeManager::GetElapsedTime() * shared->ActiveCheckpointBlinkSpeedModifier)) + 1.0f) * 0.5f;
+		float blink = (float)(fabs(sin(datTimeManager::GetElapsedTime() * shared->ActiveCheckpointBlinkSpeedModifier)) + 1.0f) * 0.5f;
 		matrix.d = current->Position;
 		color.w *= blink;
 		background.w *= blink;

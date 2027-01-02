@@ -227,7 +227,7 @@ void milesStream::SetPan(int pan)
 		float side = fabsf(Pan * 10000 / 64 * 0.0001f);
 		int level;
 		if (1.0 - side > 0.00001)
-			level = (int)((float)log10(1.0f - side) * 2000.0f);
+			level = (int)Mul(log10(1.0f - side), 2000.0f);
 		else
 			level = -10000;
 		if (Pan > 0)

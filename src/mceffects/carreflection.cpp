@@ -111,7 +111,7 @@ void FreeHeadlights()
 // 0x00511D80
 void MakeProjection(float fov, float aspect, float nearClip, float farClip, Matrix44 &matrix)
 {
-	float scale = 1.0f / (float)tan(fov * (3.14159265f / 180.0f) * 0.5f);
+	float scale = (float)(1.0f / tan(fov * (3.14159265f / 180.0f) * 0.5f));
 	matrix.Zero();
 	matrix.a.x = scale / aspect;
 	matrix.b.y = scale;

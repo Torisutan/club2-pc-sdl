@@ -1424,7 +1424,7 @@ void mcCarModel::Draw(int pass)
 									cold.Zero();
 								Vector4 hot(1.0f, 0.4f, 0.2f, 1.0f);
 								Vector4 color;
-								color.Lerp(EaseOut(BrakeGlow), cold, hot);
+								color.Lerp((float)EaseOut(BrakeGlow), cold, hot);
 								gfxRenderState::SetAmbient(PackColor(color.x, color.y, color.z));
 								GetType()->BrakeDiscs[i]->Draw(GetType()->BrakeDiscs[i]->Shaders, 0);
 								gfxRenderState::SetAmbient(ambient);

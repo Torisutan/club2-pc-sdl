@@ -2,6 +2,7 @@
 #include "agesnd/song_dx.h"
 #include "core/output.h"
 #include "data/unicode.h"
+#include "vector/mathutil.h"
 
 #include <dmusici.h>
 #include <math.h>
@@ -165,7 +166,7 @@ bool dxSong::Update()
 void dxSong::SetVolume(int volume)
 {
 	float level = (volume + 5000) * 0.0002f;
-	int decibels = (int)(level > 0.00001 ? log10(level) * 2000.0 : -9600.0);
+	int decibels = (int)(level > 0.00001 ? Mul(log10(level), 2000.0) : -9600.0f);
 	if (decibels < -9600)
 		decibels = -9600;
 	AudioPath->SetVolume(decibels, 0);

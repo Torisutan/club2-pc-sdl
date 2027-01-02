@@ -5,6 +5,7 @@
 
 #include "agesnd/agesnd.h"
 #include "agesnd/miles.h"
+#include "vector/mathutil.h"
 #include <windows.h>
 #undef GetClassName	// it would rename the virtual functions of the classes that follow
 #include <mmreg.h>
@@ -18,7 +19,7 @@ class zipFile;
 inline int milesDecibels(float volume)
 {
 	if (volume > 0.00001)
-		return (int)((float)log10(volume) * 2000.0f);
+		return (int)Mul(log10(volume), 2000.0f);
 	return -10000;
 }
 

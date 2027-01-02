@@ -291,8 +291,7 @@ float mcUiIconMenu::GetChangeLength(const mcUiFlowControl::Path *path)
 			index = group->GetCount() - 1;
 	} while (group->GetItem(index).Option->Disabled == true);
 	float t = (float)Min(next, previous) / LeftRightNumLockedIconsForMaxSpeed;
-	t = EaseOut(Min(t, 1.0f));
-	return Lerp(t, LeftRightAnimLength, LeftRightMinimalAnimLength);
+	return LeftRightAnimLength + Mul(EaseOut(Min(t, 1.0f)), LeftRightMinimalAnimLength - LeftRightAnimLength);
 }
 
 // 0x00464290
@@ -713,7 +712,7 @@ void mcUiIconMenu::Draw()
 						FlyInSound->Play();
 						FlyInSoundPlayed = true;
 					}
-					float t = EaseOut((time - (AnimStart + SlideInInitialPauseLength)) / SlideInSlidePartLength);
+					float t = (float)EaseOut((time - (AnimStart + SlideInInitialPauseLength)) / SlideInSlidePartLength);
 					Blend(From, To, Blended, t);
 					DrawLayout(Blended, 1.0f, true);
 				} else if (SlideInAnimLength + AnimStart > time) {

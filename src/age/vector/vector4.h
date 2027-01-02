@@ -24,12 +24,12 @@ public:
 	void Scale(float s) { x *= s; y *= s; z *= s; w *= s; }
 	void Multiply(const Vector4 &v) { x *= v.x; y *= v.y; z *= v.z; w *= v.w; }
 	void Scale(const Vector4 &v, float s) { x = v.x * s; y = v.y * s; z = v.z * s; w = v.w * s; }
-	void Lerp(float t, const Vector4 &a, const Vector4 &b)
+	void Lerp(Unrounded t, const Vector4 &a, const Vector4 &b)
 	{
-		x = (b.x - a.x) * t + a.x;
-		y = (b.y - a.y) * t + a.y;
-		z = (b.z - a.z) * t + a.z;
-		w = (b.w - a.w) * t + a.w;
+		x = Mul(b.x - a.x, t) + a.x;
+		y = Mul(b.y - a.y, t) + a.y;
+		z = Mul(b.z - a.z, t) + a.z;
+		w = Mul(b.w - a.w, t) + a.w;
 	}
 	float Dot(const Vector4 &v) const { return w * v.w + z * v.z + y * v.y + x * v.x; }
 	void SubtractScaled(const Vector4 &v, float s) { x -= v.x * s; y -= v.y * s; z -= v.z * s; w -= v.w * s; }

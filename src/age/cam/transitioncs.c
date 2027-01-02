@@ -127,7 +127,7 @@ void camTransitionCS::Update()
 			Amount = EaseIn(Amount);
 			break;
 		case camViewCS::TransitionEaseOut:
-			Amount = EaseOut(Amount);
+			Amount = (float)EaseOut(Amount);
 			break;
 		case camViewCS::TransitionEaseBoth:
 			Amount = EaseInOut(Amount);

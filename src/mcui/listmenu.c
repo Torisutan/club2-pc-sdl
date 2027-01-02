@@ -750,7 +750,7 @@ void mcUiListMenu::Draw()
 		int x = X;
 		int y = Y;
 		int rowHeight = RowHeight;
-		float pulse = (1.0f - CursorMinPulseValue) * Abs((float)sin(datTimeManager::GetElapsedTime() * CursorPulseSpeed)) + CursorMinPulseValue;
+		float pulse = Mul(fabs(sin(datTimeManager::GetElapsedTime() * CursorPulseSpeed)), 1.0f - CursorMinPulseValue) + CursorMinPulseValue;
 		switch (Animation) {
 		case MovingUp:
 		case MovingDown: {
@@ -781,8 +781,8 @@ void mcUiListMenu::Draw()
 					SlideInSoundPlayed = true;
 				}
 				int start = SlideInOffScreenPos;
-				x = (int)(start + (X - start) * EaseOut((datTimeManager::GetElapsedTime() - (SlideInInitialPauseLength + AnimationStart)) /
-					(SlideInAnimLength - SlideInInitialPauseLength)));
+				x = (int)(start + Mul(X - start, EaseOut((datTimeManager::GetElapsedTime() - (SlideInInitialPauseLength + AnimationStart)) /
+					(SlideInAnimLength - SlideInInitialPauseLength))));
 			} else {
 				Animation = NoAnimation;
 			}

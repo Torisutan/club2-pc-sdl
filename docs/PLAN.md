@@ -92,7 +92,7 @@ Carried over from the Rayman ports:
       retail uses most
 - [x] the single products whose order in retail is another one, physics first (decision 3)
 - [ ] numbers below 1.2e-38, which the x87 rounds later than SSE2 (State): reproduced or accepted, the user decides (decision 3)
-- [ ] results of the C library in HUD, menus, drawing, editors and sound rounded where retail rounds them
+- [x] results of the C library in HUD, menus, drawing, editors and sound rounded where retail rounds them
 - [ ] gcc (x86, MinGW) builds the game and gives the same lines as MSVC and clang
 - [ ] a sweep that loads and runs all three cities at every time of day and weather, once under AddressSanitizer too
 - [ ] proof: scenarios and sweep equal retail in every field, with both compilers
@@ -145,7 +145,7 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** Phase 1, results of the C library outside the physics; then gcc.
+- **Next:** Phase 1, gcc.
 - **Modern builds against retail** (MSVC and clang alike, every field of every frame): menu, cruise, battle and checkpoint equal. Motorcycle differs in 11
   frames from 921 on and police in 38 from 1536 on, each in one body that comes to rest, only in numbers below 1.2e-38 or in the sign of a zero; after that
   they are equal to the end. The registers of the x87 have a wider exponent, so retail rounds such numbers later. SSE2 cannot do that without extra code.

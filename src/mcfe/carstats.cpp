@@ -245,10 +245,10 @@ void mcFeCarStats::Update()
 		float speed = (vehicle == -1 ? 0.0f : Vehicles[vehicle].Speed) - LastSpeed;
 		float handling = (vehicle == -1 ? 0.0f : Vehicles[vehicle].Handling) - LastHandling;
 		float acceleration = (vehicle == -1 ? 0.0f : Vehicles[vehicle].Acceleration) - LastAcceleration;
-		float grown = EaseOut(t);
-		Speed = speed * grown + LastSpeed;
-		Handling = handling * grown + LastHandling;
-		Acceleration = acceleration * grown + LastAcceleration;
+		Unrounded grown = EaseOut(t);
+		Speed = Mul(speed, grown) + LastSpeed;
+		Handling = Mul(handling, grown) + LastHandling;
+		Acceleration = Mul(acceleration, grown) + LastAcceleration;
 		if (LastNitros != Nitros)
 			NitrosOpacity = 1.0f - EaseInOutAndBack(t);
 		else
