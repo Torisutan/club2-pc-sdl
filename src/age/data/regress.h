@@ -8,6 +8,7 @@
 //   MC2_REGRESS_INPUT=FILE   the script, lines "FIRST LAST KEY[,KEY..]" with the keys that are down from frame FIRST to LAST; # starts a comment
 //   MC2_REGRESS_ARGS=ARGS    arguments behind those that Main sets
 //   MC2_REGRESS_SHOTS=N,N..  frames whose picture is saved as FRAME.bmp in the current folder
+//   MC2_REGRESS_CLOCK=FILE   no more than 60 frames a second, as the sound plays in real time. Lines "FRAME MILLISECONDS" say when each ended
 //
 // Time is virtual: it stands still within a frame and moves on by 1/60 second from one to the next. The window stays behind the
 // others and never takes the focus; mouse and joysticks are not read.

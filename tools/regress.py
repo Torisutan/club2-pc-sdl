@@ -1,11 +1,13 @@
 """Play scenarios in a build and compare the state of each frame.
 
-    python -I tools/regress.py EXE [SCENARIO ..] [--runs=2] [--against=DIR] [--shots=300,900] [--save=DIR] [--jobs=6]
+    python -I tools/regress.py EXE [SCENARIO ..] [--runs=2] [--against=DIR] [--shots=300,900] [--save=DIR] [--jobs=6] [--sound]
 
 A scenario is tools/scenarios/NAME.txt: "args:" and "frames:", then the script (src/age/data/regress.h). Without names: all. "sweep"
 stands for a drive through each city at each time of day in each weather. Each run has a folder
 of its own, build/run/BUILD/NAME.K, with the data of the game from a copy in build/game and without the user's settings. The runs are compared with
 each other, and with DIR/NAME.txt; --save keeps the lines there. Pictures: FRAME.bmp in the run's folder.
+--sound plays in real time and keeps the sound in sound.raw there (44100 Hz, stereo, float), and in clock.txt when each frame was.
+No sound device is opened.
 """
 import concurrent.futures, json, os, pathlib, re, shutil, subprocess, sys, time
 
@@ -29,6 +31,9 @@ def game_data():
     game = pathlib.Path(json.loads((ROOT / "local.json").read_text())["game"])
     shutil.copytree(game, DATA, ignore=shutil.ignore_patterns("*.exe", "video", "userdata"), dirs_exist_ok=True)
     done.touch()
+
+
+SOUND = {"MC2_REGRESS_CLOCK": "clock.txt", "SDL_AUDIO_DRIVER": "disk", "SDL_AUDIO_DISK_OUTPUT_FILE": "sound.raw"}
 
 
 def start(exe, name, k, shots, frames=None, more={}):
@@ -58,7 +63,7 @@ def start(exe, name, k, shots, frames=None, more={}):
     local = json.loads((ROOT / "local.json").read_text())
     # "environment" can choose a graphics card that no desktop depends on: {"SHIM_MCCOMPAT": "0x800000001"} is the NVIDIA one of a laptop.
     env = dict(os.environ, **local.get("environment", {}), MC2_REGRESS_OUT="lines.txt", MC2_REGRESS_INPUT="input.txt", MC2_REGRESS_FRAMES=str(frames),
-               MC2_REGRESS_ARGS="-window -novblank -width=640 -height=480 -noaudio " + setting("args"), MC2_REGRESS_SHOTS=shots, **more)
+               MC2_REGRESS_ARGS="-window -novblank -width=640 -height=480 " + ("" if "MC2_REGRESS_CLOCK" in more else "-noaudio ") + setting("args"), MC2_REGRESS_SHOTS=shots, **more)
     launcher = local.get("launcher", [])  # ["wine"] on Linux
     with open(folder / "log.txt", "w") as log:
         return folder, frames, subprocess.Popen([*launcher, str(folder / exe.name)], cwd=folder, env=env, stdin=subprocess.DEVNULL,
@@ -90,7 +95,7 @@ def difference(a, b):
 
 
 def main():
-    options = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--"))
+    options = dict(a[2:].partition("=")[::2] for a in sys.argv[1:] if a.startswith("--"))
     exe, *names = [a for a in sys.argv[1:] if not a.startswith("--")]
     exe = pathlib.Path(exe).resolve()
     names = [n for name in names for n in (SWEEP if name == "sweep" else [name])] or sorted(p.stem for p in SCENARIOS.glob("*.txt"))
@@ -98,7 +103,7 @@ def main():
     begun = time.time()
     failed, results = False, {}
     with concurrent.futures.ThreadPoolExecutor(int(options.get("jobs", 6))) as pool:
-        runs = {(name, k): pool.submit(play, exe, name, k, options.get("shots", "")) for name in names for k in range(int(options.get("runs", 2)))}
+        runs = {(name, k): pool.submit(play, exe, name, k, options.get("shots", ""), None, SOUND if "sound" in options else {}) for name in names for k in range(int(options.get("runs", 2)))}
         for (name, k), run in runs.items():
             wrong, results[name, k] = run.result()
             if wrong:

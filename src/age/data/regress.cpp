@@ -1,3 +1,4 @@
+#include <SDL3/SDL_timer.h>
 #include <SDL3/SDL_video.h>
 #include "data/regress.h"
 #include <stdarg.h>
@@ -20,6 +21,7 @@ unsigned int datRegress::Shots[MaxShots];
 int datRegress::NumShots;
 
 static FILE *Out;
+static FILE *Clock;
 static char Parts[4096];                                 // of the line, after the hash
 static int PartsLength;
 
@@ -93,6 +95,8 @@ void datRegress::Init()
 		NumFrames = atoi(name);
 	if ((name = getenv("MC2_REGRESS_INPUT")) != 0)
 		LoadScript(name);
+	if ((name = getenv("MC2_REGRESS_CLOCK")) != 0 && (Clock = fopen(name, "w")) == 0)
+		Fail("cannot write", name);
 	const char *shots = getenv("MC2_REGRESS_SHOTS");
 	while (shots && NumShots < MaxShots) {
 		Shots[NumShots++] = atoi(shots);
@@ -221,8 +225,18 @@ void datRegress::EndFrame()
 	Hash = FNV_START;
 	Frame++;
 	Time += TicksPerFrame;
+	if (Clock) {
+		static Uint64 next;
+		Uint64 now = SDL_GetTicksNS();
+		if (now < next)
+			SDL_DelayPrecise(next - now);
+		next = SDL_max(now, next) + SDL_NS_PER_SECOND / 60;
+		fprintf(Clock, "%u %u\n", Frame, (unsigned int)SDL_GetTicks());
+	}
 	if (Frame >= NumFrames) {
 		fclose(Out);
+		if (Clock)
+			fclose(Clock);
 		fflush(stdout);
 		SDL_GL_DestroyContext(SDL_GL_GetCurrentContext());	// else the driver waits seconds for its thread
 		_exit(0);

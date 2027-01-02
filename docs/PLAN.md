@@ -115,12 +115,12 @@ Carried over from the Rayman ports:
 - [x] timers through SDL3
 - [x] files through SDL3, names in UTF-8
 - [x] settings, controls, saves and races of the editor in a per-user folder, taken over from the folder of the game
-- [x] sound: samples and 3D sound through a mixer of our own on SDL3, which follows what Miles was measured to do; not heard in the game yet
+- [x] sound: samples and 3D sound through a mixer of our own on SDL3, which follows what Miles was measured to do
 - [x] sound: MP3 streams through the same mixer, decoded by dr_mp3; the streams of our own format, which nothing could play any more, are gone
-- [x] sound: Miles gone, its name too; until the videos are done Bink opens DirectSound for itself
-- [x] ambience and menu music: the segments and DLS banks of DirectMusic through a synthesizer of our own, which follows what DirectMusic was measured to do; not heard in the game yet
-- [x] videos: Bink through the reader and decoders of FFmpeg (LGPL parts only), compiled by our own build; no video seen in the game yet, as no scenario plays one
-- [ ] proof: scenarios unchanged; sound level per second compared with a recording from before
+- [x] sound: Miles gone, its name too
+- [x] ambience and menu music: the segments and DLS banks of DirectMusic through a synthesizer of our own, which follows what DirectMusic was measured to do
+- [x] videos: Bink through the reader and decoders of FFmpeg (LGPL parts only), compiled by our own build
+- [x] proof: scenarios unchanged; sound level per second compared with a recording from before
 
 ### Phase 4: LAN
 - [ ] map of the protocol (`docs/NETWORK.md`); two instances: host, join, race to the end, leave, host quits
@@ -154,7 +154,7 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** proof of the sound (Phase 3), on the branch `opengl`. Phase 2 waits for a run on the Intel card, which needs the user's word; see **OpenGL**. What is left of Phase 1 waits for the user's word on the numbers below 1.2e-38.
+- **Next:** the map of the protocol (Phase 4), on the branch `opengl`. Phase 2 waits for a run on the Intel card, which needs the user's word; see **OpenGL**. What is left of Phase 1 waits for the user's word on the numbers below 1.2e-38.
 - **Modern builds against retail** (MSVC, clang and gcc alike, every field of every frame): menu, cruise, battle, checkpoint and the sweep equal. Motorcycle differs in 11
   frames from 921 on and police in 38 from 1536 on, each in one body that comes to rest, only in numbers below 1.2e-38 or in the sign of a zero; after that
   they are equal to the end. The registers of the x87 have a wider exponent, so retail rounds such numbers later. SSE2 cannot do that without extra code.
@@ -167,6 +167,11 @@ Carried over from the Rayman ports:
   Frame time is that of Direct3D: cruise 4.95 ms (4.90, median of seven rounds), battle 7.2 ms (7.1, three rounds).
   A video and a larger window (1280 × 960) look right as well. Changing the mode of the window in the
   menu and back gives the same pictures, to the pixel, as a start in that mode. Not tried: full screen.
+- **Sound** (`tools/regress.py --sound` records a run in real time without a sound device): against the last build with Miles, which played into a fake device,
+  the whole of cruise and battle is within 0.1 dB, motorcycle 0.3 and menu 0.5. Single seconds differ by about as much as between two runs of one build. The
+  songs are not in that comparison, as DirectMusic would need a real device; they were compared with it on their own. The three videos of the start play in
+  the game with picture and sound. With sound on, the random numbers depend on when sounds are loaded, so the lines of such runs do not repeat.
+  Nobody has listened to it yet, and no real sound device was opened.
 - **Two players** (scenario `twoplayers`, as a network game would have it) equals retail with the three compilers. The first player has the whole window
   although the layout is split: that is retail's own behavior, see `docs/BUGS.md`.
 - **Graphics card of the runs:** "environment" in `local.json` keeps test runs away from the card that draws the desktop.
