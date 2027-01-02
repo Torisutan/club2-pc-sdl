@@ -1,5 +1,5 @@
 #include "mclevel/propdata.h"
-#include <new.h>
+#include <new>
 #include "gfx/model.h"
 
 

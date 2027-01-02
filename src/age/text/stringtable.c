@@ -9,7 +9,7 @@
 #include "data/asset.h"
 #include "data/stream.h"
 #include "data/unicode.h"
-#include <malloc.h>
+#include <SDL3/SDL_stdinc.h>
 #include <string.h>
 
 
@@ -54,14 +54,14 @@ bool txtStringData::Load(Stream *stream, int flagsMask)
 	stream->ReadInt(&length, 1);
 	char *fontName = 0;
 	if (length) {
-		fontName = (char *)_alloca(length + 1);
+		fontName = (char *)alloca(length + 1);
 		stream->Read(fontName, length);
 		fontName[length] = 0;
 	}
 
 	int textLength = 0;
 	stream->ReadInt(&textLength, 1);
-	wchar_t *text = (wchar_t *)_alloca((textLength + 1) * sizeof(wchar_t));
+	wchar_t *text = (wchar_t *)alloca((textLength + 1) * sizeof(wchar_t));
 	stream->ReadShort(text, textLength);
 
 	stream->ReadFloat(Scale, 2);
@@ -197,7 +197,7 @@ txtStringData *txtStringTable::Get(const char *identifier)
 		USES_UNICODE;
 		wchar_t *text;
 		if (MissingMode == MISSING_MARK) {
-			char *marked = (char *)_alloca(strlen(identifier) + 5);
+			char *marked = (char *)alloca(strlen(identifier) + 5);
 			strcpy(marked, "!!");
 			strcat(marked, identifier);
 			strcat(marked, "!!");

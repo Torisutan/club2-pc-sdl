@@ -4,6 +4,7 @@
 #include "data/args.h"
 #include "data/memory.h"
 #include "data/stream.h"
+#include <SDL3/SDL_assert.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -14,7 +15,6 @@ static const unsigned int UpperGuard = 0xAAAAAAAA;
 memMemoryAllocator *memMemoryAllocator::First;
 memMemoryAllocator *memMemoryAllocator::Current;
 
-extern "C" void __debugbreak();                         // of the compiler
 
 extern int CurrentHeap;
 
@@ -471,7 +471,7 @@ void *memMemoryAllocator::Allocate(unsigned int size, bool isArray, const char *
 {
 	if (++AllocCount == BreakAllocId) {
 		Displayf("Break on -allocid=%d", AllocCount);
-		__debugbreak();
+		SDL_TriggerBreakpoint();
 	}
 	if (!AllocCount)
 		Warningf("Wow, just did about four billion allocations... (wrapped %d time(s))", ++AllocCountWraps);

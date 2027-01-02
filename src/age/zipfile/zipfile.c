@@ -736,7 +736,7 @@ bool zipFile::Init(const char *name, coreFileMethods *methods, bool install)
 		if (result) {
 			stream->Close();
 			FileHandle = Methods->Open(name, true);
-			PagingHandle = SDL_AsyncIOFromFile(name, "r");
+			PagingHandle = SDL_AsyncIOFromFile(coreDiskName(name), "r");
 			return result;
 		}
 	}

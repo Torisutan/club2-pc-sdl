@@ -85,7 +85,7 @@ bool datAssetManager::IsRelative(const char *path)
 void datAssetManager::AddExtension(char *path, const char *name, const char *extension)
 {
 	strcat(path, name);
-	if (!strrchr(name, '.') || (*extension && _stricmp(strrchr(name, '.') + 1, extension))) {
+	if (!strrchr(name, '.') || (*extension && stricmp(strrchr(name, '.') + 1, extension))) {
 		strcat(path, ".");
 		strcat(path, extension);
 	}

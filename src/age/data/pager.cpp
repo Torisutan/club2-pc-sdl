@@ -160,7 +160,7 @@ bool datPager::Update()
 		datPager *pager = request.Pager;
 		if (request.State == REQUEST_WAITING) {
 			if (pager->FirstPage == 0)
-				pager->Handle = SDL_AsyncIOFromFile(pager->Name, "r");
+				pager->Handle = SDL_AsyncIOFromFile(coreDiskName(pager->Name), "r");
 			// Not past the end of the file: SDL takes a short read for a failure.
 			Sint64 offset = (Sint64)(pager->FirstPage + request.FirstPage) << PageShift;
 			Sint64 size = pager->Handle ? SDL_min(SDL_GetAsyncIOSize(pager->Handle) - offset, request.PageCount << PageShift) : 0;

@@ -20,7 +20,7 @@
 #include <string.h>
 #include "gfx/rstate.h"
 #include "vector/mathutil.h"
-#include <malloc.h>
+#include <SDL3/SDL_stdinc.h>
 
 
 
@@ -105,8 +105,8 @@ void txtFontTex::Draw(float x, float y, const wchar_t *text, float scaleX, float
 	}
 
 	// The glyph and the texture of each character.
-	short *glyphs = (short *)_alloca(count * sizeof(short));
-	char *textures = (char *)_alloca(count);
+	short *glyphs = (short *)alloca(count * sizeof(short));
+	char *textures = (char *)alloca(count);
 	short i;
 	for (i = 0; i < count; i++) {
 		wchar_t c = text[first + i];
@@ -191,7 +191,7 @@ void txtFontTex::Draw(float x, float y, const wchar_t *text, float scaleX, float
 	};
 	float cursorX = TextOffsetX;
 	float cursorY = TextOffsetY;
-	Place *places = (Place *)_alloca(count * sizeof(Place));
+	Place *places = (Place *)alloca(count * sizeof(Place));
 	float fixedAdvance = fixedSize;
 	short lineStarts[32];
 	float lineY[32];

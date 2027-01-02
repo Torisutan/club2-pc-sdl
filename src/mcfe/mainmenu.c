@@ -38,7 +38,6 @@
 #include "text/stringtable.h"
 #include "ui/base.h"
 
-#include <malloc.h>
 #include <stdio.h>
 
 

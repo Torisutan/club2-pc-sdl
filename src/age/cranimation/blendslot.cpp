@@ -4,7 +4,7 @@
 #include "cranimation/animation.h"
 #include "data/callback.h"
 #include "data/timemgr.h"
-#include <malloc.h>
+#include <SDL3/SDL_stdinc.h>
 #include <math.h>
 
 
@@ -70,7 +70,7 @@ void crBlenderSlot::Blend(crAnimFrame &frame)
 		return;
 
 	int count = frame.Count;
-	crTempAnimFrame temp(count, (short *)_alloca(crAnimFrame::RoundUp(count) * sizeof(short)));
+	crTempAnimFrame temp(count, (short *)alloca(crAnimFrame::RoundUp(count) * sizeof(short)));
 	if (Animation) {
 		float weight = Phase < BlendInEnd ? Phase / BlendInEnd
 			: Phase > BlendOutStart ? 1.0f - (Phase - BlendOutStart) / (1.0f - BlendOutStart) : 1.0f;

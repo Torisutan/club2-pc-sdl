@@ -196,8 +196,8 @@ int sdlSystem::LoadBank(int bank, int type, const char *name)
 							stream->Read(&sample->Size, 4);
 							unsigned char formatSize = sample->FormatSize;
 							stream->Read(&sample->Format, formatSize);
-							if (formatSize < sizeof(WAVEFORMATEX))
-								sample->Format.Format.cbSize = 0;
+							if (formatSize < offsetof(sdlFormat, Extra))
+								sample->Format.ExtraSize = 0;
 							sample->Data = Banks[bank].Data + sample->Offset;
 						}
 						delete[] sampleOffsets;

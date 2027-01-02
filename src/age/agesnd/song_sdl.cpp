@@ -1,5 +1,6 @@
 #include "agesnd/song_sdl.h"
 #include "agesnd/mixer.h"
+#include "core/file.h"
 #include "core/output.h"
 #include "data/stream.h"
 #include "vector/mathutil.h"
@@ -154,7 +155,7 @@ bool sdlSong::Read()
 	size_t size;
 	sndChunk segment;
 
-	File = (char *)SDL_LoadFile(FileName, &size);
+	File = (char *)SDL_LoadFile(coreDiskName(FileName), &size);
 	if (!File || !sndChunk::Find(File, size, ID_DMSG, segment)) {
 		Errorf("Couldn't open segment %s.", FileName);
 		return false;
@@ -172,7 +173,7 @@ bool sdlSong::Read()
 	}
 	if (!*name)
 		return true;	// has no instruments: silent
-	Bank = (char *)SDL_LoadFile(bank, &size);
+	Bank = (char *)SDL_LoadFile(coreDiskName(bank), &size);
 	if (!Bank || !Synth.Load(Bank, size)) {
 		Errorf("Couldn't load the instruments %s", bank);
 		return false;

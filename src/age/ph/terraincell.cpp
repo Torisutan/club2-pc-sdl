@@ -5,7 +5,6 @@
 #include "vector/geometry.h"
 #include "ph/polygon.h"
 #include "vector/vector4.h"
-#include <malloc.h>
 
 
 float phTerrainCell::MinSize = 0.01f;                    // 0x00674384

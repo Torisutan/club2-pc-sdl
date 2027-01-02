@@ -693,7 +693,7 @@ bool mcPlaylist::Load(const char *name)
 
 			bool found = false;
 			while (tokenizer.GetToken(token, sizeof(token))) {
-				if (!_stricmp(file, token)) {
+				if (!stricmp(file, token)) {
 					found = true;
 					break;
 				}
@@ -740,7 +740,7 @@ void mcPlaylist::AddAll(mcPlaylist *playlist)
 		if (playlist->GetName(i, name, sizeof(name))) {
 			bool found = false;
 			for (int j = 0; j < Names.GetCount() && !found; j++) {
-				if (!_stricmp(name, Names[j]))
+				if (!stricmp(name, Names[j]))
 					found = true;
 			}
 			if (!found)
@@ -885,9 +885,9 @@ static void AddUserFile(const char *name, bool isFolder, void *data)
 	strcpy(path, ".\\userdata\\mp3\\");
 	strncat(path, name, sizeof(path) - 16);
 	path[sizeof(path) - 1] = 0;
-	if (!_stricmp(&path[strlen(path) - 4], ".m3u"))
+	if (!stricmp(&path[strlen(path) - 4], ".m3u"))
 		((mcMusic *)data)->AddUserPlaylist(path);
-	else if (!_stricmp(&path[strlen(path) - 4], ".mp3"))
+	else if (!stricmp(&path[strlen(path) - 4], ".mp3"))
 		((mcMusic *)data)->AddUserSong(path);
 }
 

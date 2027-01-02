@@ -10,7 +10,7 @@
 #include "ph/polytree.h"
 #include "vector/vector4.h"
 #include "vector/sumorder.h"
-#include <malloc.h>
+#include <SDL3/SDL_stdinc.h>
 
 
 // 0x005BE030
@@ -81,15 +81,15 @@ void phBoundQuadtree::TestSmallBound(const phBoundPolygonal *bound, const Matrix
 	phEdgeIntersection *intersections, int *count, bool useLast) const
 {
 	int numVertices = bound->NumVertices;
-	phEdgeHit *edgeHits = (phEdgeHit *)_alloca(bound->NumEdges * sizeof(phEdgeHit));
+	phEdgeHit *edgeHits = (phEdgeHit *)alloca(bound->NumEdges * sizeof(phEdgeHit));
 	int numPoints = (numVertices + 3) & ~3;
-	float *dots = (float *)_alloca(numPoints * sizeof(float));
-	Vector4 *points = (Vector4 *)_alloca(numPoints * sizeof(Vector4));
+	float *dots = (float *)alloca(numPoints * sizeof(float));
+	Vector4 *points = (Vector4 *)alloca(numPoints * sizeof(Vector4));
 	int numCorners;
 	phCornerHit *cornerHits;
 	if (useLast) {
 		numCorners = numVertices;
-		cornerHits = (phCornerHit *)_alloca(numVertices * sizeof(phCornerHit));
+		cornerHits = (phCornerHit *)alloca(numVertices * sizeof(phCornerHit));
 	} else {
 		numCorners = 0;
 		cornerHits = 0;

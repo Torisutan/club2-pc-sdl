@@ -10,7 +10,7 @@
 #include "data/hash.h"
 #include "data/stream.h"
 #include "data/tokenizer.h"
-#include <malloc.h>
+#include <SDL3/SDL_stdinc.h>
 #include <string.h>
 #include "gfx/color.h"
 #include "gfx/material.h"

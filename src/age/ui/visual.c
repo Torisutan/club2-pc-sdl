@@ -3,8 +3,6 @@
 #include "ui/string.h"
 #include "core/output.h"
 #include "data/parser.h"
-#include <windows.h>
-#undef GetClassName	// it would rename the virtual functions of the classes that follow
 
 
 
@@ -29,10 +27,10 @@ void uiVisual::FileIO(datParser &parser)
 void uiVisualWithBlendColor::SetBlendColor(unsigned int argb, int item)
 {
 	Vector4 color;
-	color.x = LOBYTE(HIWORD(argb)) / 255.0f;
-	color.y = HIBYTE(LOWORD(argb)) / 255.0f;
-	color.z = LOBYTE(LOWORD(argb)) / 255.0f;
-	color.w = HIBYTE(HIWORD(argb)) / 255.0f;
+	color.x = (argb >> 16 & 0xff) / 255.0f;
+	color.y = (argb >> 8 & 0xff) / 255.0f;
+	color.z = (argb & 0xff) / 255.0f;
+	color.w = (argb >> 24) / 255.0f;
 	SetBlendColor(color, item);
 }
 

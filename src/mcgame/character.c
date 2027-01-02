@@ -23,7 +23,7 @@
 #include "ph/intersection.h"
 #include "ph/level.h"
 
-#include <malloc.h>
+#include <SDL3/SDL_stdinc.h>
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
@@ -947,9 +947,9 @@ void mcRider::Update()
 		}
 
 		int values = steer->ValueCount;
-		crTempAnimFrame frame(values, (short *)_alloca(crAnimFrame::RoundUp(values) * sizeof(short)));
+		crTempAnimFrame frame(values, (short *)alloca(crAnimFrame::RoundUp(values) * sizeof(short)));
 		if (index < count - 1) {
-			crTempAnimFrame from(values, (short *)_alloca(crAnimFrame::RoundUp(values) * sizeof(short)));
+			crTempAnimFrame from(values, (short *)alloca(crAnimFrame::RoundUp(values) * sizeof(short)));
 			if (fraction < 0.01f)
 				from = steer->Frames[index];
 			else if (fraction > 0.99f)
@@ -958,7 +958,7 @@ void mcRider::Update()
 				from.Blend(fraction, steer->Frames[index], steer->Frames[index + 1]);
 			MirrorSteering(from, Steer, NONE);
 			if (nextSteer) {
-				crTempAnimFrame to(values, (short *)_alloca(crAnimFrame::RoundUp(values) * sizeof(short)));
+				crTempAnimFrame to(values, (short *)alloca(crAnimFrame::RoundUp(values) * sizeof(short)));
 				if (nextFraction < 0.01f)
 					to = nextSteer->Frames[nextIndex];
 				else if (nextFraction > 0.99f)
@@ -1013,15 +1013,15 @@ void mcRider::Update()
 		if (Animation) {
 			short last = Animation->FrameCount - 1;
 			int actionValues = Animation->ValueCount;
-			crTempAnimFrame from(actionValues, (short *)_alloca(crAnimFrame::RoundUp(actionValues) * sizeof(short)));
-			crTempAnimFrame to(actionValues, (short *)_alloca(crAnimFrame::RoundUp(actionValues) * sizeof(short)));
+			crTempAnimFrame from(actionValues, (short *)alloca(crAnimFrame::RoundUp(actionValues) * sizeof(short)));
+			crTempAnimFrame to(actionValues, (short *)alloca(crAnimFrame::RoundUp(actionValues) * sizeof(short)));
 			if (Action != IDLE_LEAN_BACK && Action != IDLE_TURN_RIGHT && Action != IDLE_TURN_LEFT && Action != IDLE_FLIP_OFF) {
 				if (FramesPerPose == 1) {
 					frame.CopyAbove(Animation->Frames[Frame], 0.001f);
 				} else if (Frame != last && FrameStep != 0) {
 					from = Animation->Frames[Frame];
 					to = Animation->Frames[Frame + 1];
-					crTempAnimFrame blend(actionValues, (short *)_alloca(crAnimFrame::RoundUp(actionValues) * sizeof(short)));
+					crTempAnimFrame blend(actionValues, (short *)alloca(crAnimFrame::RoundUp(actionValues) * sizeof(short)));
 					blend.Blend((float)FrameStep / FramesPerPose, from, to);
 					frame.CopyAbove(blend, 0.001f);
 				} else {
@@ -1150,12 +1150,12 @@ void mcRider::Update()
 		}
 		if (Animation) {
 			int last = Animation->FrameCount - 1;
-			crTempAnimFrame frame(Animation->ValueCount, (short *)_alloca(crAnimFrame::RoundUp(Animation->ValueCount) * sizeof(short)));
+			crTempAnimFrame frame(Animation->ValueCount, (short *)alloca(crAnimFrame::RoundUp(Animation->ValueCount) * sizeof(short)));
 			if (FramesPerPose == 1) {
 				frame = Animation->Frames[Frame];
 			} else if (Frame != last && FrameStep != 0) {
-				crTempAnimFrame from(Animation->ValueCount, (short *)_alloca(crAnimFrame::RoundUp(Animation->ValueCount) * sizeof(short)));
-				crTempAnimFrame to(Animation->ValueCount, (short *)_alloca(crAnimFrame::RoundUp(Animation->ValueCount) * sizeof(short)));
+				crTempAnimFrame from(Animation->ValueCount, (short *)alloca(crAnimFrame::RoundUp(Animation->ValueCount) * sizeof(short)));
+				crTempAnimFrame to(Animation->ValueCount, (short *)alloca(crAnimFrame::RoundUp(Animation->ValueCount) * sizeof(short)));
 				from = Animation->Frames[Frame];
 				to = Animation->Frames[Frame + 1];
 				frame.Blend((float)FrameStep / FramesPerPose, from, to);
@@ -1190,7 +1190,7 @@ void mcRider::Virtual28(int)
 {
 	SetPaint(Paint);
 	if (Model && !(Flags & FLAG_ACTIVE)) {
-		Matrix44 *matrices = (Matrix44 *)_alloca(Skeleton->Data->BoneCount * sizeof(Matrix44));
+		Matrix44 *matrices = (Matrix44 *)alloca(Skeleton->Data->BoneCount * sizeof(Matrix44));
 		gfxRenderState::SetWorld(gfxIdentity);
 		Skeleton->Attach(matrices);
 		Model->Draw(matrices, Model->Shaders, 0);

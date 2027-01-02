@@ -648,7 +648,9 @@ bool gfxSetMode(int mode)
 bool gfxPipeline::BeginGfx()
 {
 	gfxWindowCreate("Midnight Club 2");
+#ifdef _WIN32
 	_controlfp(_PC_24, _MCW_PC);                         // as Direct3D left it: the game computes in single precision from here on
+#endif
 	Context = SDL_GL_CreateContext(gfxWindow);
 	const char *missing = Context ? gfxLoadGl() : 0;
 	if (!Context || missing) {

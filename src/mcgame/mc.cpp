@@ -25,8 +25,7 @@
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <windows.h>
-#undef GetClassName	// it would rename the virtual functions of the classes that follow
+#include <SDL3/SDL_main.h>
 
 
 int ExceptMain();
@@ -48,10 +47,12 @@ static coreFileMethods *DefaultFileMethods;
 static coreFileMethods LoadingFileMethods;
 
 // 0x00401010
-int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, char *commandLine, int show)
+int main(int argc, char **argv)
 {
+#ifdef _WIN32
 	// printf rounds ties away from zero, as the C library of the original.
 	*__local_stdio_printf_options() &= ~_CRT_INTERNAL_PRINTF_STANDARD_ROUNDING;
+#endif
 
 	static char memory[100000 + 16];
 	static void *alignedMemory = (void *)((int)(memory + 15) & ~15);
@@ -61,8 +62,8 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, char *commandLine, in
 	allocator.Init(alignedMemory, 100000, true, false);
 	memMemoryAllocator::SetCurrent(&allocator);
 
-	ArchInit(__argc, __argv);
-	datArgParser::Init(__argc, __argv);
+	ArchInit(argc, argv);
+	datArgParser::Init(argc, argv);
 	int result = ExceptMain();
 	datArgParser::Kill();
 	return result;

@@ -2,7 +2,7 @@
 #include "mclevel/propmodel.h"
 
 #include <math.h>
-#include <new.h>
+#include <new>
 #include <string.h>
 #include "core/new.h"
 #include "core/output.h"

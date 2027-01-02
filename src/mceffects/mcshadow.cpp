@@ -13,7 +13,7 @@
 #include "gfx/vgl.h"
 #include "mceffects/mceffects.h"
 #include "vector/vector4.h"
-#include <malloc.h>
+#include <SDL3/SDL_stdinc.h>
 #include <string.h>
 
 
@@ -235,7 +235,7 @@ void mcCarShadow::DrawVolume(const Matrix34 &matrix, Vector3 light, float, float
 			Models[Kind]->ClearShadows();
 		Models[Kind]->DrawVolume(&shadowLight, length, 1, &matrix, color, color, color, color, true, useStencil);
 		if (Kind && Rider && RiderModel && stencil) {
-			Matrix34 *bones = (Matrix34 *)_alloca(Rider->Data->BoneCount * sizeof(Matrix34));
+			Matrix34 *bones = (Matrix34 *)alloca(Rider->Data->BoneCount * sizeof(Matrix34));
 			gfxRenderState::SetWorld(gfxIdentity);
 			Rider->Attach(bones);
 			RiderModel->DrawVolume(&shadowLight, length, Rider->Data->BoneCount, bones, color, color, color, color, true, useStencil);
@@ -280,7 +280,7 @@ void mcShadowModel::Load(const char *name, bool neighbors)
 	t.MatchToken("materials:");
 	t.GetLine(buffer, sizeof(buffer));
 	t.MatchToken("adjuncts:");
-	int *adjuncts = (int *)_alloca(t.GetInt() * sizeof(int));
+	int *adjuncts = (int *)alloca(t.GetInt() * sizeof(int));
 	t.MatchToken("primitives:");
 	NumTriangles = t.GetInt();
 	Triangles = NEW Triangle[NumTriangles];

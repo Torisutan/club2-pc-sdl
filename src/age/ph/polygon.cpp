@@ -1,6 +1,7 @@
 #include "ph/polygon.h"
 #include "ph/intersection.h"
 #include "vector/geometry.h"
+#include <SDL3/SDL_stdinc.h>
 #include <string.h>
 
 
@@ -107,7 +108,7 @@ int phPolygon::TestSegmentUndirected(const Vector3 *vertices, const phSegment &s
 }
 
 
-__forceinline int DetectQuadDirected(const Vector3 &start, const Vector3 &end, const Vector3 &v0, const Vector3 &v1, const Vector3 &v2, const Vector3 &v3,
+SDL_FORCE_INLINE int DetectQuadDirected(const Vector3 &start, const Vector3 &end, const Vector3 &v0, const Vector3 &v1, const Vector3 &v2, const Vector3 &v3,
 	unsigned short isQuad)
 {
 	Vector3 dir, e1, e2, p;
@@ -167,7 +168,7 @@ int phPolygon::DetectSegmentDirected(const Vector3 *vertices, const Vector3 &sta
 }
 
 
-__forceinline int DetectQuadUndirected(const Vector3 &start, const Vector3 &end, const Vector3 &v0, const Vector3 &v1, const Vector3 &v2, const Vector3 &v3,
+SDL_FORCE_INLINE int DetectQuadUndirected(const Vector3 &start, const Vector3 &end, const Vector3 &v0, const Vector3 &v1, const Vector3 &v2, const Vector3 &v3,
 	unsigned short isQuad)
 {
 	Vector3 dir, e1, e2, p;

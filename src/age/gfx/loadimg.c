@@ -6,7 +6,6 @@
 #include "data/asset.h"
 #include "data/stream.h"
 #include <string.h>
-#include <windows.h>
 
 
 const char *TextureFolder = "texture";                   // our name; loadbink.c uses it too
@@ -403,57 +402,57 @@ gfxImage *gfxLoadTexImage(const char *name, bool mipmaps)
 // 0x005F7130
 gfxImage *gfxLoadBmpImage(const char *name, bool mipmaps)
 {
+	enum { OldHeaderSize = 12 };                         // that of OS/2, with 16 bits for width and height
+
 	Stream *stream = ASSETP->Open(TextureFolder, name, "bmp", true, true);
 	if (!stream)
 		return 0;
 
-	BITMAPFILEHEADER file;
-	stream->ReadShort(&file.bfType, 1);
-	stream->ReadInt(&file.bfSize, 1);
-	stream->ReadShort(&file.bfReserved1, 1);
-	stream->ReadShort(&file.bfReserved2, 1);
-	stream->ReadInt(&file.bfOffBits, 1);
-	if (file.bfType != 0x4D42) {
-		Errorf("Bitmap '%s' isn't a valid bitmap: %x != %x.", name, file.bfType, 0x4D42);
+	unsigned short magic;
+	int fileSize, reserved, dataOffset;
+	stream->ReadShort(&magic, 1);
+	stream->ReadInt(&fileSize, 1);
+	stream->ReadInt(&reserved, 1);
+	stream->ReadInt(&dataOffset, 1);
+	if (magic != 0x4D42) {
+		Errorf("Bitmap '%s' isn't a valid bitmap: %x != %x.", name, magic, 0x4D42);
 		stream->Close();
 		return 0;
 	}
 
-	BITMAPINFOHEADER info;
-	stream->ReadInt(&info.biSize, 1);
-	stream->ReadInt(&info.biWidth, 1);
-	stream->ReadInt(&info.biHeight, 1);
-	stream->ReadShort(&info.biPlanes, 1);
-	stream->ReadShort(&info.biBitCount, 1);
-	stream->ReadInt(&info.biCompression, 1);
-	stream->ReadInt(&info.biSizeImage, 1);
-	stream->ReadInt(&info.biXPelsPerMeter, 1);
-	stream->ReadInt(&info.biYPelsPerMeter, 1);
-	stream->ReadInt(&info.biClrUsed, 1);
-	stream->ReadInt(&info.biClrImportant, 1);
-
-	if (info.biSize == sizeof(BITMAPCOREHEADER)) {
-		BITMAPCOREHEADER core = *(BITMAPCOREHEADER *)&info;
-		info.biWidth = core.bcWidth;
-		info.biHeight = core.bcHeight;
-		info.biBitCount = core.bcBitCount;
+	int headerSize, width, height, compression = 0;
+	unsigned short planes, bitCount;
+	stream->ReadInt(&headerSize, 1);
+	if (headerSize == OldHeaderSize) {
+		unsigned short size[2];
+		stream->ReadShort(size, 2);
+		width = size[0];
+		height = size[1];
+		stream->ReadShort(&planes, 1);
+		stream->ReadShort(&bitCount, 1);
+	} else {
+		stream->ReadInt(&width, 1);
+		stream->ReadInt(&height, 1);
+		stream->ReadShort(&planes, 1);
+		stream->ReadShort(&bitCount, 1);
+		stream->ReadInt(&compression, 1);
 	}
-	if (info.biWidth & 1)
-		info.biWidth++;
+	if (width & 1)
+		width++;
 
-	if (info.biBitCount != 24) {
+	if (bitCount != 24) {
 		Errorf("Bitmap '%s' isn't 24bpp", name);
 		stream->Close();
 		return 0;
 	}
-	if (info.biCompression != BI_RGB) {
+	if (compression) {
 		Errorf("Don't support compression on bitmap '%s'", name);
 		stream->Close();
 		return 0;
 	}
 
-	gfxImage *image = gfxImage::Create(info.biWidth, info.biHeight, gfxImage::RGB888, 0);
-	stream->Seek(file.bfOffBits);
+	gfxImage *image = gfxImage::Create(width, height, gfxImage::RGB888, 0);
+	stream->Seek(dataOffset);
 	unsigned char *row = image->ImageData;
 	for (int i = image->Height; i; i--) {
 		unsigned char *dest = row;

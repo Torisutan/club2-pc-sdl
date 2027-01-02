@@ -110,8 +110,11 @@ public:
 private:
 	enum { LeafBit = 0x8000, MaxLevels = 20 };
 
+	phOctreeCell *GetFirstChild() const { return (phOctreeCell *)(HalfChildren << 1); }
+	void SetFirstChild(phOctreeCell *child) { HalfChildren = (unsigned int)child >> 1; }
+
 	union {
-		phOctreeCell *Children;
+		unsigned int HalfChildren;       // half of the address, which leaves the highest bit free wherever the heap is
 		struct {
 			unsigned short NumPolys;
 			unsigned short FirstPoly;
@@ -196,8 +199,11 @@ public:
 private:
 	enum { LeafBit = 0x8000, MaxLevels = 20 };
 
+	phQuadtreeCell *GetFirstChild() const { return (phQuadtreeCell *)(HalfChildren << 1); }
+	void SetFirstChild(phQuadtreeCell *child) { HalfChildren = (unsigned int)child >> 1; }
+
 	union {
-		phQuadtreeCell *Children;
+		unsigned int HalfChildren;       // half of the address, which leaves the highest bit free wherever the heap is
 		struct {
 			unsigned short NumPolys;
 			unsigned short FirstPoly;

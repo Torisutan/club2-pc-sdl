@@ -16,7 +16,7 @@
 #include "atl/array.h"
 #include "vector/sumorder.h"
 #include "vector/vector4.h"
-#include <malloc.h>
+#include <SDL3/SDL_stdinc.h>
 
 
 enum { MaxBatch = 1023 };

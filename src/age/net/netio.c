@@ -1,12 +1,11 @@
 // The file name follows the class netIO, which is in messages of the exe (0x005E6E90 to 0x005E733F).
 #include "net/netio.h"
 #include "core/output.h"
+#include "core/socket.h"
 #include "data/regress.h"
 #include "core/remote.h"
 #include <stdio.h>
 #include <string.h>
-#define WIN32_LEAN_AND_MEAN
-#include <winsock2.h>
 
 
 unsigned short netIO::BroadcastPort;     // 0x008582D4
@@ -31,7 +30,7 @@ void netIO::Init(unsigned short port, unsigned short broadcastPort)
 	LocalAddress.Reset();
 	Port = port;
 	BroadcastPort = broadcastPort;
-	Socket = INVALID_SOCKET;
+	Socket = NoSocket;
 	State = STATE_CLOSED;
 }
 
@@ -41,7 +40,7 @@ bool netIO::Open(int)
 {
 	InitWinSock();
 	Socket = socket(AF_INET, SOCK_DGRAM, 0);
-	if (Socket == INVALID_SOCKET) {
+	if (Socket == NoSocket) {
 		CloseWinSock();
 		State = STATE_FAILED;
 		return false;
@@ -70,10 +69,10 @@ bool netIO::Open(int)
 	address.sin_addr.s_addr = datRegress::IsActive() ? htonl(INADDR_LOOPBACK) : INADDR_ANY;
 	for (unsigned short port = Port; port < port + 10; port++) {
 		address.sin_port = SwapBytes(port);
-		if (bind(Socket, (sockaddr *)&address, sizeof(address)) == SOCKET_ERROR) {
+		if (bind(Socket, (sockaddr *)&address, sizeof(address)) < 0) {
 			if (port == port + 9) {
 				Errorf("bind failed");
-				closesocket(Socket);
+				CloseSocket(Socket);
 				CloseWinSock();
 				State = STATE_FAILED;
 				return false;
@@ -88,15 +87,14 @@ bool netIO::Open(int)
 	}
 
 	int broadcast = 1;
-	if (setsockopt(Socket, SOL_SOCKET, SO_BROADCAST, (char *)&broadcast, sizeof(broadcast)) == SOCKET_ERROR) {
-		closesocket(Socket);
+	if (setsockopt(Socket, SOL_SOCKET, SO_BROADCAST, (char *)&broadcast, sizeof(broadcast)) < 0) {
+		CloseSocket(Socket);
 		CloseWinSock();
 		State = STATE_FAILED;
 		return false;
 	}
-	unsigned long nonBlocking = 1;
-	if (ioctlsocket(Socket, FIONBIO, &nonBlocking) == SOCKET_ERROR) {
-		closesocket(Socket);
+	if (!SetNonBlocking(Socket)) {
+		CloseSocket(Socket);
 		CloseWinSock();
 		State = STATE_FAILED;
 		return false;
@@ -109,7 +107,7 @@ bool netIO::Open(int)
 // 0x005E71D0
 void netIO::Close()
 {
-	closesocket(Socket);
+	CloseSocket(Socket);
 	CloseWinSock();
 	State = STATE_CLOSED;
 }
@@ -121,12 +119,12 @@ int netIO::Recv(netAddress *from, void *data, unsigned int size)
 		Errorf("netIO::Recv - Max packet size is 512 bytes, not %d", size);
 		return -1;
 	}
-	int length = sizeof(*from);
+	socklen_t length = sizeof(*from);
 	int result = recvfrom(Socket, (char *)data, size, 0, (sockaddr *)from, &length);
-	if (result == 0 || (result == SOCKET_ERROR && WSAGetLastError() == WSAEWOULDBLOCK))
+	if (result == 0 || (result < 0 && IsNothingReceived()))
 		return 0;
-	if (result == SOCKET_ERROR)
-		Errorf("WSAGetLastError()=%d", WSAGetLastError());
+	if (result < 0)
+		Errorf("netIO::Recv - code %d", GetSocketError());
 	return result;
 }
 
@@ -141,7 +139,7 @@ int netIO::Send(const netAddress *to, const void *data, unsigned int size)
 		Warningf("Why am I sending a message to myself???");
 	int result = sendto(Socket, (const char *)data, size, 0, (const sockaddr *)to, sizeof(*to));
 	if (result < 0)
-		Errorf("netIO::Send - code %d", WSAGetLastError());
+		Errorf("netIO::Send - code %d", GetSocketError());
 	return result;
 }
 

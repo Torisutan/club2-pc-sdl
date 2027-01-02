@@ -6,7 +6,7 @@
 #include "ph/intersection.h"
 #include "vector/mathutil.h"
 #include <float.h>
-#include <malloc.h>
+#include <SDL3/SDL_stdinc.h>
 #include <string.h>
 
 

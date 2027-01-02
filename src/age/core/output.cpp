@@ -7,7 +7,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <windows.h>
+#include <SDL3/SDL_assert.h>
+#include <SDL3/SDL_messagebox.h>
 
 
 enum { LEVEL_PRINT, LEVEL_MESSAGE, LEVEL_DISPLAY, LEVEL_WARNING, LEVEL_ERROR, LEVEL_FATAL };
@@ -22,7 +23,7 @@ static bool ShowPopupQuits = true;
 unsigned int sOutputMask = 0xE;
 void (*PrintString)(const char *string) = ConsolePrintString;
 
-// The colors are escape sequences, which ConsolePrintString understands.
+// The colors are escape sequences, which ConsolePrintString leaves out.
 static const char *Prefixes[] = { "", "", "", "\033[33mWarning: ", "\033[31mError: ", "\033[31mFatal Error: " };
 static const char *Suffixes[] = { "", "\033[0m\n", "\033[0m\n", "\033[0m\n", "\033[0m\n", "\033[0m\n" };
 
@@ -55,7 +56,6 @@ static void ConsolePrintString(const char *string)
 	enum { TEXT_PLAIN, TEXT_ESCAPE, TEXT_CODE };
 
 	AddToHistory(string);
-	int code = 0;
 	int state = TEXT_PLAIN;
 	while (*string) {
 		int c = *string++;
@@ -64,30 +64,12 @@ static void ConsolePrintString(const char *string)
 		} else if (state == TEXT_ESCAPE) {
 			if (c == '[') {
 				state = TEXT_CODE;
-				code = 0;
 			} else {
 				state = TEXT_PLAIN;
 			}
 		} else if (state == TEXT_CODE) {
 			if (c == 'm') {
-				fflush(stdout);
-				int color = -1;
-				switch (code) {
-				case 0: color = FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE; break;
-				case 31: color = FOREGROUND_RED | FOREGROUND_INTENSITY; break;
-				case 32: color = FOREGROUND_GREEN | FOREGROUND_INTENSITY; break;
-				case 33: color = FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_INTENSITY; break;
-				case 34: color = FOREGROUND_BLUE | FOREGROUND_INTENSITY; break;
-				case 35: color = FOREGROUND_RED | FOREGROUND_BLUE | FOREGROUND_INTENSITY; break;
-				case 36: color = FOREGROUND_GREEN | FOREGROUND_BLUE | FOREGROUND_INTENSITY; break;
-				case 37: color = FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE | FOREGROUND_INTENSITY; break;
-				case 38: color = FOREGROUND_BLUE | FOREGROUND_INTENSITY; break;
-				}
-				if (color != -1)
-					SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), color);
 				state = TEXT_PLAIN;
-			} else {
-				code = code * 10 + c - '0';
 			}
 		} else {
 			fputc(c, stdout);
@@ -124,12 +106,10 @@ static void DefaultPrinter(int level, const char *format, va_list args)
 	vsprintf(message, format, args);
 	if (((ShowPopupErrors && level == LEVEL_ERROR) || (ShowPopupQuits && level == LEVEL_FATAL)) && !datRegress::IsActive()) {
 		datOutput::CallBeforeMsgBoxFunction();
-		MessageBox(0, message, Prefixes[level] + ColorLength, MB_ICONHAND);
+		SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, Prefixes[level] + ColorLength, message, 0);
 		if (level == LEVEL_ERROR)
 			datOutput::CallAfterMsgBoxFunction();
 	}
-	sprintf(line, "%s%s%s", *Prefixes[level] == ESCAPE ? Prefixes[level] + ColorLength : Prefixes[level], message, level ? "\n" : "");
-	OutputDebugString(line);
 	sprintf(line, "%s%s%s", Prefixes[level], message, Suffixes[level]);
 	PrintString(line);
 	if (LogFile) {
@@ -204,7 +184,7 @@ void Quitf(const char *format, ...)
 		sDefaultPrinter(LEVEL_FATAL, format, args);
 		if (ageExternalDebugHandler)
 			ageExternalDebugHandler();
-		DebugBreak();
+		SDL_TriggerBreakpoint();
 		exit(1);
 	}
 }
@@ -223,7 +203,7 @@ void Abortf(const char *format, ...)
 		sDefaultPrinter(LEVEL_FATAL, format, args);
 		if (ageExternalDebugHandler)
 			ageExternalDebugHandler();
-		DebugBreak();
+		SDL_TriggerBreakpoint();
 		*(volatile int *)0 = 0;    // without volatile, clang leaves it out
 	}
 }

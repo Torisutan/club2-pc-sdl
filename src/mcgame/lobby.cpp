@@ -2,10 +2,9 @@
 #include "mcgame/lobby.h"
 
 #include <string.h>
-#include <winsock.h>
-#undef GetClassName	// it would rename the virtual functions of the classes that follow
 #include "core/new.h"
 #include "core/output.h"
+#include "core/socket.h"
 #include "data/random.h"
 #include "data/string.h"
 #include "gamespy/natneg.h"
@@ -33,7 +32,7 @@ static int NumListFields = sizeof(ListFields);           // 0x00663060
 
 // The names of the players in the chat have a color each. Our name.
 // 0x00537B70
-unsigned int __fastcall HashName(const char *name)
+unsigned int HashName(const char *name)
 {
 	unsigned int hash = 0;
 	const char *s = name;

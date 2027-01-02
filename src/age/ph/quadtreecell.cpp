@@ -117,16 +117,16 @@ phQuadtreeCell::phQuadtreeCell()
 phQuadtreeCell::~phQuadtreeCell()
 {
 	if (IsParent())
-		delete[] Children;
+		delete[] GetFirstChild();
 }
 
 // 0x0059CA30
 void phQuadtreeCell::GetChildren(phQuadtreeCell **children) const
 {
-	children[0] = &Children[0];
-	children[1] = &Children[1];
-	children[2] = &Children[2];
-	children[3] = &Children[3];
+	children[0] = &GetFirstChild()[0];
+	children[1] = &GetFirstChild()[1];
+	children[2] = &GetFirstChild()[2];
+	children[3] = &GetFirstChild()[3];
 }
 
 // 0x0059CA60
@@ -135,7 +135,7 @@ void phQuadtreeCell::SaveASCII(datBaseTokenizer &tokenizer) const
 	if (IsParent()) {
 		tokenizer.PutDelimiter("s ");
 		for (int i = 0; i < 4; i++)
-			Children[i].SaveASCII(tokenizer);
+			GetFirstChild()[i].SaveASCII(tokenizer);
 	} else {
 		tokenizer.PutDelimiter("t ");
 		tokenizer.Put(GetNumPolys());
@@ -148,7 +148,7 @@ void phQuadtreeCell::SaveASCII(datBaseTokenizer &tokenizer) const
 // 0x0059CB20
 void phQuadtreeCell::Split()
 {
-	Children = NEW phQuadtreeCell[4];
+	SetFirstChild(NEW phQuadtreeCell[4]);
 }
 
 // 0x0059CB70
@@ -166,7 +166,7 @@ phQuadtreeCell *phQuadtreeCell::FindCell(const Vector3 &point)
 		int nextBox = 1 - CurrentBox;
 		GetChildBox(child, BoxMin[nextBox], BoxMax[nextBox], BoxMin[CurrentBox], BoxMax[CurrentBox], center);
 		CurrentBox = nextBox;
-		cell = &cell->Children[child];
+		cell = &cell->GetFirstChild()[child];
 	}
 	CurrentCell = cell;
 	return cell;
@@ -178,7 +178,7 @@ int phQuadtreeCell::CountCells() const
 	if (IsParent()) {
 		int count = 1;
 		for (int i = 0; i < 4; i++)
-			count += Children[i].CountCells();
+			count += GetFirstChild()[i].CountCells();
 		return count;
 	}
 	return 1;
@@ -213,23 +213,23 @@ void phQuadtreeCell::CollectPolys(bool useBox) const
 		if (inAll) {
 			for (int i = 0; i < 4; i++) {
 				GetChildBox(i, LevelMin[Level + 1], LevelMax[Level + 1], LevelMin[Level], LevelMax[Level], center);
-				Children[i].CollectPolys(useBox);
+				GetFirstChild()[i].CollectPolys(useBox);
 			}
 		} else {
 			if (inOtherX) {
 				int child = (1 - sideX) / 2 + sideZ + 1;
 				GetChildBox(child, LevelMin[Level + 1], LevelMax[Level + 1], LevelMin[Level], LevelMax[Level], center);
-				Children[child].CollectPolys(useBox);
+				GetFirstChild()[child].CollectPolys(useBox);
 			}
 			if (inOtherZ) {
 				int child = (sideX + 1) / 2 - sideZ + 1;
 				GetChildBox(child, LevelMin[Level + 1], LevelMax[Level + 1], LevelMin[Level], LevelMax[Level], center);
-				Children[child].CollectPolys(useBox);
+				GetFirstChild()[child].CollectPolys(useBox);
 			}
 			if (inOwn) {
 				int child = (sideX + 1) / 2 + sideZ + 1;
 				GetChildBox(child, LevelMin[Level + 1], LevelMax[Level + 1], LevelMin[Level], LevelMax[Level], center);
-				Children[child].CollectPolys(useBox);
+				GetFirstChild()[child].CollectPolys(useBox);
 			}
 		}
 	} else {
@@ -301,7 +301,7 @@ int phQuadtreeCell::LoadASCII(datBaseTokenizer &tokenizer, int numCells)
 		numCells--;
 		Split();
 		for (int i = 0; i < 4; i++)
-			numCells = Children[i].LoadASCII(tokenizer, numCells);
+			numCells = GetFirstChild()[i].LoadASCII(tokenizer, numCells);
 		return numCells;
 	}
 	tokenizer.CheckToken("t");

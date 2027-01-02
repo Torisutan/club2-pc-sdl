@@ -2,13 +2,12 @@
 #include "mcfe/lobbyderived.h"
 #include "core/new.h"
 #include "core/output.h"
+#include "core/socket.h"
 #include "data/unicode.h"
 #include "mcfe/internet.h"
 #include "mcgame/mcdata.h"
 #include "mcgame/netmgr.h"
 #include "net/netaddress.h"
-#include <winsock2.h>
-#undef GetClassName	// it would rename the virtual functions of the classes that follow
 
 
 

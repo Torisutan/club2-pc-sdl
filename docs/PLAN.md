@@ -133,7 +133,7 @@ Carried over from the Rayman ports:
 
 ### Phase 5: Linux, robustness, names
 - [x] wide characters with 16 bits on every system, with string functions of our own (`src/age/data/unicode.h`)
-- [ ] `windows.h` only where Windows itself is meant: heap, message box, crash report, images, sound format, start of the program, sockets
+- [x] `windows.h` only where Windows itself is meant: heap, message box, crash report, images, sound format, start of the program, sockets
 - [ ] 32-bit Linux build with clang and gcc, without warnings about types
 - [ ] the scenarios on Linux equal retail
 - [ ] extremely strict warnings as errors, module by module until all of `src` has them: MSVC `/W4 /permissive-` and more, clang `-Weverything` and gcc
@@ -167,7 +167,11 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** the Linux build (Phase 5): the files that include `windows.h`. The gate for the network is the four scenarios `lan_*` of `tools/regress.py`: equal to retail with the three compilers, the three
+- **Next:** the Linux build (Phase 5): presets, its warnings about types, a look at its pictures. Not tried on Linux yet: sound, LAN games, a window on a desktop.
+- **Linux, 32 bit** (gcc 15, clang 21, with Mesa in software and without a window): the scenarios run to the end with the state of retail, with clang the sweep too. The launcher `setarch -R` in
+  `local.json` keeps addresses the same in each run, on which the order of the physics depends. `GALLIUM_NOOP=true` in its "environment" makes Mesa skip all drawing: a minute instead of an hour, for
+  runs that only compare lines. The heap is above 2 GB there, so nothing may use the highest bit of an address.
+- **Gate for the network:** the four scenarios `lan_*` of `tools/regress.py`: equal to retail with the three compilers, the three
   short ones under AddressSanitizer without findings.
 - **Modern builds against retail** (MSVC, clang and gcc alike, every field of every frame): all scenarios and the sweep equal. Below 1.2e-38 a float has fewer bits, but the
   registers of the x87 have a wider exponent, so retail rounds such numbers only when it stores them. `Wide` (`src/age/vector/wide.h`) does the same, in

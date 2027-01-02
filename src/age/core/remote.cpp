@@ -2,8 +2,12 @@
 #include "core/remote.h"
 #include "core/file.h"
 #include "core/output.h"
+#include "core/socket.h"
 #include <string.h>
-#include <winsock2.h>
+#ifndef _WIN32
+#include <errno.h>
+#include <fcntl.h>
+#endif
 
 
 enum {
@@ -81,12 +85,15 @@ struct PrintPacket : public Packet {
 	char Text[512];
 };
 
+#ifdef _WIN32
 static int WinSockCount;
-static SOCKET RemoteSocket;
+#endif
+static unsigned int RemoteSocket;
 
 // 0x006189E0
 void InitWinSock()
 {
+#ifdef _WIN32
 	if (++WinSockCount > 1)
 		return;
 	WSADATA data;
@@ -96,13 +103,53 @@ void InitWinSock()
 		WSACleanup();
 		Quitf("InitWinSock - Couldn't find a usable WinSock DLL (version=%x)", data.wVersion);
 	}
+#endif
 }
 
 // 0x00618A50
 void CloseWinSock()
 {
+#ifdef _WIN32
 	if (--WinSockCount == 0)
 		WSACleanup();
+#endif
+}
+
+void CloseSocket(unsigned int socket)
+{
+#ifdef _WIN32
+	closesocket(socket);
+#else
+	close(socket);
+#endif
+}
+
+bool SetNonBlocking(unsigned int socket)
+{
+#ifdef _WIN32
+	unsigned long nonBlocking = 1;
+	return ioctlsocket(socket, FIONBIO, &nonBlocking) == 0;
+#else
+	return fcntl(socket, F_SETFL, O_NONBLOCK) == 0;
+#endif
+}
+
+int GetSocketError()
+{
+#ifdef _WIN32
+	return WSAGetLastError();
+#else
+	return errno;
+#endif
+}
+
+bool IsNothingReceived()
+{
+#ifdef _WIN32
+	return WSAGetLastError() == WSAEWOULDBLOCK;
+#else
+	return errno == EAGAIN || errno == EWOULDBLOCK;
+#endif
 }
 
 // 0x00618A60
@@ -148,16 +195,16 @@ static bool GetAddress(const char *host, int port, sockaddr_in *address)
 }
 
 // 0x00618BB0
-static SOCKET RequestConnection(const char *host, int port)
+static unsigned int RequestConnection(const char *host, int port)
 {
 	sockaddr_in address;
 	if (!GetAddress(host, port, &address))
 		Quitf("RequestConnection(%s) failed.", host);
-	SOCKET s = socket(AF_INET, SOCK_STREAM, 0);
-	if (s == INVALID_SOCKET)
+	unsigned int s = socket(AF_INET, SOCK_STREAM, 0);
+	if (s == NoSocket)
 		Quitf("socket failed.");
 	if (connect(s, (sockaddr *)&address, sizeof(address)) < 0) {
-		closesocket(s);
+		CloseSocket(s);
 		Quitf("connect failed.");
 	}
 	return s;

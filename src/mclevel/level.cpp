@@ -1,7 +1,7 @@
 // The file name is in the exe. The names are ours, except the ones in the files that are read here.
 #include "mclevel/level.h"
 
-#include <malloc.h>
+#include <SDL3/SDL_stdinc.h>
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
@@ -476,7 +476,7 @@ void mcLevel::GetCellCenter(int x, int z, Vector3 &center) const
 // 0x00519040
 void mcLevel::FindLights(const Vector3 &position, mcLight **lights, int count)
 {
-	float *distances = (float *)_alloca(count * sizeof(float));
+	float *distances = (float *)alloca(count * sizeof(float));
 	memset(lights, 0, count * sizeof(mcLight *));
 	FarthestLight = 0;
 	NumFoundLights = 0;

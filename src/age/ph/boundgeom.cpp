@@ -10,7 +10,7 @@
 #include "ph/materialmgr.h"
 #include "ph/polygon.h"
 #include <float.h>
-#include <malloc.h>
+#include <SDL3/SDL_stdinc.h>
 #include <string.h>
 
 
@@ -258,8 +258,8 @@ void phBoundGeometry::CalculateEdgeNormals()
 	unsigned short *firstPolygons;
 	bool isAllocated;
 	if (NumEdges <= 256) {
-		numPolygons = (char *)_alloca(NumEdges);
-		firstPolygons = (unsigned short *)_alloca(NumEdges * sizeof(unsigned short));
+		numPolygons = (char *)alloca(NumEdges);
+		firstPolygons = (unsigned short *)alloca(NumEdges * sizeof(unsigned short));
 		isAllocated = false;
 	} else {
 		Warningf("phBoundGeometry:CalculateEdgeNormals() - temporary dynamic memory allocation");

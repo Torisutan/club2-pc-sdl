@@ -45,7 +45,7 @@ static unsigned int AddHash(unsigned int hash, const void *data, int size)
 static void Fail(const char *what, const char *detail)
 {
 	fprintf(stderr, "regress: %s: %s\n", what, detail);
-	_exit(2);
+	_Exit(2);
 }
 
 void datRegress::LoadScript(const char *name)
@@ -266,7 +266,7 @@ void datRegress::EndFrame()
 			fclose(Clock);
 		fflush(stdout);
 		SDL_GL_DestroyContext(SDL_GL_GetCurrentContext());	// else the driver waits seconds for its thread
-		_exit(0);
+		_Exit(0);
 	}
 	WaitForTurn();
 }

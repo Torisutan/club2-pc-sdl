@@ -33,7 +33,7 @@
 #include "ui/table.h"
 #include "ui/text.h"
 #include "ui/variable.h"
-#include <malloc.h>
+#include <SDL3/SDL_stdinc.h>
 
 
 
@@ -476,7 +476,7 @@ void mcFeChatListMenu::AddItem(int player, const wchar_t *name, const char *text
 	const wchar_t *line = message;
 	float zoom = TextZoom;
 	int maxWidth = Columns[0].Width - 1;
-	short *glyphs = (short *)_alloca(length * sizeof(short));
+	short *glyphs = (short *)alloca(length * sizeof(short));
 	int nameLength = WStringLength(name) + 1;
 	int i;
 	for (i = 0; i < length; i++) {

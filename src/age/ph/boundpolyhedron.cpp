@@ -14,7 +14,7 @@
 #include "vector/vector4.h"
 #include "vector/sumorder.h"
 #include <float.h>
-#include <malloc.h>
+#include <SDL3/SDL_stdinc.h>
 #include "data/timemgr.h"
 
 
@@ -805,11 +805,11 @@ void phBoundPolygonal::TestBoundPolyPolyUseDotSmall(const phBoundPolygonal *othe
 	const Matrix34 *otherMatrix, const Matrix34 *lastOtherMatrix, float margin, phEdgeIntersection *intersections, int *count,
 	float minDot, const Vector3 *axis, bool useLast) const
 {
-	unsigned char *states = (unsigned char *)_alloca(NumVertices);
+	unsigned char *states = (unsigned char *)alloca(NumVertices);
 	int numPoints = (NumVertices + 3) & ~3;
-	Vector4 *points = (Vector4 *)_alloca(numPoints * sizeof(Vector4));
-	float *dots = (float *)_alloca(numPoints * sizeof(float));
-	Segment *segments = (Segment *)_alloca(NumEdges * sizeof(Segment));
+	Vector4 *points = (Vector4 *)alloca(numPoints * sizeof(Vector4));
+	float *dots = (float *)alloca(numPoints * sizeof(float));
+	Segment *segments = (Segment *)alloca(NumEdges * sizeof(Segment));
 	DispSegment *dispSegments;
 	Matrix34 inverse;
 	Matrix34 toOther;
@@ -817,7 +817,7 @@ void phBoundPolygonal::TestBoundPolyPolyUseDotSmall(const phBoundPolygonal *othe
 	inverse.FastInverse(*otherMatrix);
 	toOther.Dot(*matrix, inverse);
 	if (useLast) {
-		dispSegments = (DispSegment *)_alloca(NumVertices * sizeof(DispSegment));
+		dispSegments = (DispSegment *)alloca(NumVertices * sizeof(DispSegment));
 		inverse.FastInverse(*lastOtherMatrix);
 		lastToOther.Dot(*lastMatrix, inverse);
 	} else {
@@ -1123,8 +1123,8 @@ void phBoundPolygonal::TestBoundPolyPolyUseDot(const phBoundPolygonal *other, co
 {
 	phEdgeIntersection *intersection = intersections;
 	int room = MaxIntersections;
-	unsigned char *states = (unsigned char *)_alloca(NumVertices);
-	Vector3 *vertices = (Vector3 *)_alloca(NumVertices * sizeof(Vector3));
+	unsigned char *states = (unsigned char *)alloca(NumVertices);
+	Vector3 *vertices = (Vector3 *)alloca(NumVertices * sizeof(Vector3));
 	int vertex;
 	int edge;
 	Matrix34 start;

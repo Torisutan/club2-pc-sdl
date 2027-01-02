@@ -8,7 +8,7 @@
 #include "data/stream.h"
 #include "data/string.h"
 #include "vector/mathutil.h"
-#include <malloc.h>
+#include <SDL3/SDL_stdinc.h>
 #include <math.h>
 
 
@@ -153,7 +153,7 @@ bool crAnimation::Load(const char *dir, const char *name, bool binary)
 		Flags &= ~FLAG_LOOP;
 
 	if (compressed) {
-		crPackedValue *packed = (crPackedValue *)_alloca(ValueCount * sizeof(crPackedValue));
+		crPackedValue *packed = (crPackedValue *)alloca(ValueCount * sizeof(crPackedValue));
 		int i;
 		short unused, size;
 		for (i = 0; i < ValueCount; i++) {
@@ -163,7 +163,7 @@ bool crAnimation::Load(const char *dir, const char *name, bool binary)
 			stream->ReadShort(&unused, 1);
 		}
 		stream->ReadShort(&size, 1);
-		unsigned int *bits = (unsigned int *)_alloca(size * sizeof(unsigned int));
+		unsigned int *bits = (unsigned int *)alloca(size * sizeof(unsigned int));
 
 		Frames = NEW crAnimFrame[FrameCount];
 		for (i = 0; i < FrameCount; i++) {

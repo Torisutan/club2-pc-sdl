@@ -4,14 +4,23 @@
 #define AGESND_SYSTEM_SDL_H
 
 #include "agesnd/agesnd.h"
-#include <windows.h>
-#undef GetClassName	// it would rename the virtual functions of the classes that follow
-#include <mmreg.h>
 
 struct coreFileMethods;
 struct sndCaps;
 class datPager;
 class zipFile;
+
+// As WAVEFORMATEXTENSIBLE of Windows.
+struct sdlFormat {
+	unsigned short Tag;                  // +0x00
+	unsigned short ChannelCount;         // +0x02
+	unsigned int Rate;                   // +0x04, samples per second
+	unsigned int BytesPerSecond;         // +0x08
+	unsigned short BlockSize;            // +0x0C
+	unsigned short BitsPerSample;        // +0x0E
+	unsigned short ExtraSize;            // +0x10
+	unsigned char Extra[22];             // +0x12
+};
 
 // A piece of sound in a bank. The members without a name are read from the file, but not used.
 struct sdlSample {
@@ -29,7 +38,7 @@ struct sdlSample {
 	bool Looped;                         // +0x20
 	unsigned char FormatSize;            // +0x21
 	unsigned int Size;                   // +0x24
-	WAVEFORMATEXTENSIBLE Format;         // +0x28, only the first FormatSize bytes are in the file
+	sdlFormat Format;                    // +0x28, only the first FormatSize bytes are in the file
 	char *Data;                          // +0x50
 };
 

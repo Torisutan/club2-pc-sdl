@@ -121,14 +121,14 @@ phOctreeCell::phOctreeCell()
 // 0x0059E800
 void phOctreeCell::GetChildren(phOctreeCell **children) const
 {
-	children[0] = &Children[0];
-	children[1] = &Children[1];
-	children[2] = &Children[2];
-	children[3] = &Children[3];
-	children[4] = &Children[4];
-	children[5] = &Children[5];
-	children[6] = &Children[6];
-	children[7] = &Children[7];
+	children[0] = &GetFirstChild()[0];
+	children[1] = &GetFirstChild()[1];
+	children[2] = &GetFirstChild()[2];
+	children[3] = &GetFirstChild()[3];
+	children[4] = &GetFirstChild()[4];
+	children[5] = &GetFirstChild()[5];
+	children[6] = &GetFirstChild()[6];
+	children[7] = &GetFirstChild()[7];
 }
 
 // 0x0059E850
@@ -158,7 +158,7 @@ void phOctreeCell::SaveASCII(datBaseTokenizer &tokenizer) const
 // 0x0059E930
 void phOctreeCell::Split()
 {
-	Children = NEW phOctreeCell[8];
+	SetFirstChild(NEW phOctreeCell[8]);
 }
 
 // 0x0059E980
@@ -186,7 +186,7 @@ phOctreeCell *phOctreeCell::FindCell(const Vector3 &point)
 		center.z = (max.z + min.z) * 0.5f;
 		distance = center.z - point.z;
 		child += GetSignBit(distance) * 2;
-		cell = &cell->Children[child];
+		cell = &cell->GetFirstChild()[child];
 		int nextBox = 1 - CurrentBox;
 		GetChildBox(child, BoxMin[nextBox], BoxMax[nextBox], min, max, center);
 		CurrentBox = nextBox;
@@ -442,7 +442,7 @@ phOctreeCell *phOctreeCell::FindNextCell(const Vector3 &start, const Vector3 &di
 phOctreeCell::~phOctreeCell()
 {
 	if (IsParent())
-		delete[] Children;
+		delete[] GetFirstChild();
 }
 
 // 0x0059F920

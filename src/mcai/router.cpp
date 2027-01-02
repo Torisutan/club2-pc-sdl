@@ -2,7 +2,7 @@
 #include "mcai/railnetwork.h"
 
 #include <float.h>
-#include <malloc.h>
+#include <SDL3/SDL_stdinc.h>
 #include <string.h>
 
 #include "core/new.h"
@@ -700,7 +700,7 @@ bool aiRouter::Load(datTagFile &file)
 			if (NumRoads) {
 				NextRoads = NEW unsigned char *[NumRoads];
 				memset(NextRoads, 0, NumRoads * sizeof(unsigned char *));
-				nextRoads = (unsigned short *)_alloca(NumRoads * sizeof(unsigned short));
+				nextRoads = (unsigned short *)alloca(NumRoads * sizeof(unsigned short));
 			}
 			road = 0;
 			break;

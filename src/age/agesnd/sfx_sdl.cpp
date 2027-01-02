@@ -129,7 +129,7 @@ void sdlSfx::SetPitch(int pitch)
 	for (int i = 0; i < VoiceCount; i++) {
 		int cents = (Voices[i].Split->Transpose - Voices[i].Data->Note + Voices[i].Program->Transpose + Note) * 100
 			+ Voices[i].Data->FineTune + Voices[i].Split->FineTune + pitch + Voices[i].Program->FineTune;
-		unsigned int rate = (unsigned int)Mul(pow(2.0, cents * (1.0f / 1200.0f)), Voices[i].Data->Format.Format.nSamplesPerSec);
+		unsigned int rate = (unsigned int)Mul(pow(2.0, cents * (1.0f / 1200.0f)), Voices[i].Data->Format.Rate);
 		if (rate < 100)
 			rate = 100;
 		else if (rate > 200000)

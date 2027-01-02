@@ -28,7 +28,7 @@ void InitHeap(const char *path, int heapSize, bool setRes, bool hierarchical, bo
 
 	SafeHeap = NEW memSafeHeap;
 	Allocator = NEW memMemoryAllocator;
-	SafeHeap->Init(Allocator, heapSize << 20, true, true, datArgParser::Get("checkalloc"));
+	SafeHeap->Init(Allocator, heapSize << 20, true, datArgParser::Get("checkalloc"));
 	SavedAllocator = memMemoryAllocator::GetCurrent();
 	memMemoryAllocator::SetCurrent(Allocator);
 }

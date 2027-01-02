@@ -11,7 +11,7 @@
 #include "ph/octree.h"
 #include "vector/vector4.h"
 #include "vector/sumorder.h"
-#include <malloc.h>
+#include <SDL3/SDL_stdinc.h>
 
 
 
@@ -1302,14 +1302,14 @@ void phBoundTerrain::TestSmallBound(const phBoundPolygonal *bound, const Matrix3
 	phEdgeIntersection *intersections, int *count, Vector3 &position, bool useLast) const
 {
 	int numVertices = bound->NumVertices;
-	phEdgeHit *edgeHits = (phEdgeHit *)_alloca(bound->NumEdges * sizeof(phEdgeHit));
-	float *dots = (float *)_alloca(AlignVertices(numVertices) * sizeof(float));
-	Vector4 *points = (Vector4 *)_alloca(AlignVertices(numVertices) * sizeof(Vector4));
+	phEdgeHit *edgeHits = (phEdgeHit *)alloca(bound->NumEdges * sizeof(phEdgeHit));
+	float *dots = (float *)alloca(AlignVertices(numVertices) * sizeof(float));
+	Vector4 *points = (Vector4 *)alloca(AlignVertices(numVertices) * sizeof(Vector4));
 	int numCorners;
 	phCornerHit *cornerHits;
 	if (useLast) {
 		numCorners = numVertices;
-		cornerHits = (phCornerHit *)_alloca(numVertices * sizeof(phCornerHit));
+		cornerHits = (phCornerHit *)alloca(numVertices * sizeof(phCornerHit));
 	} else {
 		numCorners = 0;
 		cornerHits = 0;

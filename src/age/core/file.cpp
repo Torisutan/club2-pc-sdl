@@ -2,11 +2,55 @@
 #include "core/file.h"
 #include "core/output.h"
 #include <SDL3/SDL.h>
+#include <string.h>
 
 
 coreFileMethods coreFileStandard = {
 	coreRawOpenFile, coreRawCreateFile, coreRawReadFile, coreRawWriteFile, coreRawSeekFile, coreRawCloseFile, coreRawEnumFiles, 0, 0, 0
 };
+
+#ifndef _WIN32
+struct FindNameData {
+	char *Name;
+	int Length;
+};
+
+static SDL_EnumerationResult SDLCALL FindName(void *data, const char *folder, const char *name)
+{
+	FindNameData &wanted = *(FindNameData *)data;
+	if ((int)strlen(name) != wanted.Length || SDL_strncasecmp(name, wanted.Name, wanted.Length))
+		return SDL_ENUM_CONTINUE;
+	memcpy(wanted.Name, name, wanted.Length);
+	return SDL_ENUM_SUCCESS;
+}
+#endif
+
+coreDiskName::coreDiskName(const char *name)
+{
+	SDL_strlcpy(Name, name, sizeof(Name));
+#ifndef _WIN32
+	for (char *c = Name; *c; c++) {
+		if (*c == '\\')
+			*c = '/';
+	}
+	if (SDL_GetPathInfo(Name, 0))
+		return;
+	// Folder by folder; what is not there stays as it is, as the name of a new file.
+	for (char *part = Name; *part;) {
+		char *end = part + strcspn(part, "/");
+		char slash = *end;
+		*end = 0;
+		if (end > part && !SDL_GetPathInfo(Name, 0)) {
+			char folder[sizeof(Name)];
+			FindNameData wanted = { part, (int)(end - part) };
+			SDL_snprintf(folder, sizeof(folder), "%.*s", part > Name ? (int)(part - Name) : 2, part > Name ? Name : "./");
+			SDL_EnumerateDirectory(folder, FindName, &wanted);
+		}
+		*end = slash;
+		part = slash ? end + 1 : end;
+	}
+#endif
+}
 
 // The files that are open. A handle is an index.
 enum { MaxFiles = 64 };
@@ -16,7 +60,7 @@ static int AddFile(const char *name, const char *mode)
 {
 	for (int i = 0; i < MaxFiles; i++) {
 		if (!Files[i]) {
-			Files[i] = SDL_IOFromFile(name, mode);
+			Files[i] = SDL_IOFromFile(coreDiskName(name), mode);
 			return Files[i] ? i : -1;
 		}
 	}
@@ -89,7 +133,7 @@ static SDL_EnumerationResult SDLCALL EnumFile(void *data, const char *folder, co
 int coreRawEnumFiles(const char *path, coreEnumFilesCallback callback, void *data)
 {
 	EnumFilesData files = { callback, data, 0 };
-	SDL_EnumerateDirectory(path, EnumFile, &files);
+	SDL_EnumerateDirectory(coreDiskName(path), EnumFile, &files);
 	return files.Count;
 }
 

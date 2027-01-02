@@ -117,7 +117,7 @@ void ArchInit(int argc, char **argv)
 				for (datParam *param = datParam::First; param; param = param->Next)
 					if (!param->Index) {
 						int length = strlen(param->Name);
-						if (!_strnicmp(option, param->Name, length) && (!option[length] || option[length] == '=')) {
+						if (!strnicmp(option, param->Name, length) && (!option[length] || option[length] == '=')) {
 							param->Value = !option[length] ?
 								(i + 1 < argc && (argv[i + 1][0] != '-' || (argv[i + 1][1] >= '0' && argv[i + 1][1] <= '9')) ?
 									argv[i + 1] : NoValue) :

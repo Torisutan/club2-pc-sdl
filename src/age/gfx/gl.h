@@ -1,7 +1,8 @@
-// OpenGL 3.3 for the files of this library. opengl32.dll has only the functions of version 1.1, the others are asked from the driver.
+// OpenGL 3.3 for the files of this library. The library of the system has only the older functions, the others are asked from the driver.
 #ifndef GFX_GL_H
 #define GFX_GL_H
 
+#ifdef _WIN32
 // gl.h needs these two of windows.h, whose other macros would rename functions of the game.
 #ifndef _WINDOWS_
 #define APIENTRY __stdcall
@@ -13,21 +14,27 @@
 #undef APIENTRY
 #undef WINGDIAPI
 #endif
+#define GL_FUNCTIONS_1_4(FUNCTION) \
+	FUNCTION(PFNGLACTIVETEXTUREPROC, glActiveTexture) \
+	FUNCTION(PFNGLBLENDEQUATIONPROC, glBlendEquation) \
+	FUNCTION(PFNGLCOMPRESSEDTEXIMAGE2DPROC, glCompressedTexImage2D)
+#else
+#include <SDL3/SDL_opengl.h>
+#define GL_FUNCTIONS_1_4(FUNCTION)       // are in the library there
+#endif
 
 #define GL_FUNCTIONS(FUNCTION) \
-	FUNCTION(PFNGLACTIVETEXTUREPROC, glActiveTexture) \
+	GL_FUNCTIONS_1_4(FUNCTION) \
 	FUNCTION(PFNGLATTACHSHADERPROC, glAttachShader) \
 	FUNCTION(PFNGLBINDBUFFERPROC, glBindBuffer) \
 	FUNCTION(PFNGLBINDBUFFERRANGEPROC, glBindBufferRange) \
 	FUNCTION(PFNGLBINDFRAMEBUFFERPROC, glBindFramebuffer) \
 	FUNCTION(PFNGLBINDSAMPLERPROC, glBindSampler) \
 	FUNCTION(PFNGLBINDVERTEXARRAYPROC, glBindVertexArray) \
-	FUNCTION(PFNGLBLENDEQUATIONPROC, glBlendEquation) \
 	FUNCTION(PFNGLBLITFRAMEBUFFERPROC, glBlitFramebuffer) \
 	FUNCTION(PFNGLBUFFERDATAPROC, glBufferData) \
 	FUNCTION(PFNGLBUFFERSUBDATAPROC, glBufferSubData) \
 	FUNCTION(PFNGLCOMPILESHADERPROC, glCompileShader) \
-	FUNCTION(PFNGLCOMPRESSEDTEXIMAGE2DPROC, glCompressedTexImage2D) \
 	FUNCTION(PFNGLCREATEPROGRAMPROC, glCreateProgram) \
 	FUNCTION(PFNGLCREATESHADERPROC, glCreateShader) \
 	FUNCTION(PFNGLDELETEBUFFERSPROC, glDeleteBuffers) \

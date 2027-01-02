@@ -1,3 +1,5 @@
+// Only for Windows: what other systems say of a crash is enough.
+#ifdef _WIN32
 #include "data/stack.h"
 #include "core/output.h"
 #include <string.h>
@@ -128,3 +130,4 @@ long __stdcall datStack::ExceptionFilter(_EXCEPTION_POINTERS *exception)
 	Displayf("ExceptMain: Abnormal exit.");
 	return EXCEPTION_EXECUTE_HANDLER;
 }
+#endif

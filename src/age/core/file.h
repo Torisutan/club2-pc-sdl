@@ -32,6 +32,17 @@ extern coreFileMethods *CreateFileMethods;
 
 extern coreFileMethods coreFileStandard;	// plain files on disk
 
+// A name for the functions of SDL. The game writes \ or /, and capital letters where the file may have small ones, which only Windows
+// understands. Our name.
+class coreDiskName {
+public:
+	coreDiskName(const char *name);
+	operator const char *() const { return Name; }
+
+private:
+	char Name[512];
+};
+
 int coreRawOpenFile(const char *name, bool readOnly);
 int coreRawCreateFile(const char *name);
 int coreRawReadFile(int handle, void *data, int size);
