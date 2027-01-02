@@ -394,7 +394,7 @@ bool aiAmbientVehicle::FindNextRail()
 {
 	if (!Rail)
 		return false;
-	return ChooseNextRail() ? true : false;
+	return ChooseNextRail();
 }
 
 // 0x004EBFE0

@@ -16,7 +16,6 @@ public:
 	virtual const char *GetName();
 
 	mcFEHub *GetHub() const { return Hub; }
-	void FUN_005c3560();                                 // empty
 
 private:
 	mcFEHub *Hub;                                        // +0x14

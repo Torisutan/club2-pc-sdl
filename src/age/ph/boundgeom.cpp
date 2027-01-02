@@ -399,7 +399,7 @@ bool phBoundGeometry::LoadBinary_v110(datBaseTokenizer &tokenizer)
 		Warningf("phBoundGeom:Load() - found zero polygons in bound file");
 		return false;
 	}
-	bool readEdgeNormals = tokenizer.GetInt() == 1 ? true : false;
+	bool readEdgeNormals = tokenizer.GetInt() == 1;
 	if (numMaterialsStored == 0)
 		Init(NumVertices, 1, NumEdges, NumPolygons);
 	else
@@ -738,7 +738,7 @@ bool phBoundGeometry::LoadASCII_v110(datBaseTokenizer &tokenizer)
 	}
 	bool readEdgeNormals;
 	if (tokenizer.CheckIToken("readedgenormals:"))
-		readEdgeNormals = tokenizer.GetInt() == 1 ? true : false;
+		readEdgeNormals = tokenizer.GetInt() == 1;
 	else
 		readEdgeNormals = false;
 	if (numMaterialsStored == 0)
@@ -879,7 +879,7 @@ bool phBoundGeometry::Load(datBaseTokenizer &tokenizer, int version)
 			return false;
 		}
 		if (tokenizer.CheckIToken("readedgenormals:"))
-			readEdgeNormals = tokenizer.GetInt() == 1 ? true : false;
+			readEdgeNormals = tokenizer.GetInt() == 1;
 		else
 			readEdgeNormals = false;
 		if (numMaterialsStored == 0)

@@ -1748,7 +1748,6 @@ void mcCarModel::Draw(int pass)
 		break;
 	}
 	}
-	Timer::Ticks();                                      // the result is not used
 }
 
 // 0x004CDCB0

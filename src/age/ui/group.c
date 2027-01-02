@@ -11,7 +11,7 @@ void uiGroup::SetActive(bool active)
 {
 	bool wasActive = IsActive();
 	uiWidget::SetActive(active);
-	if (wasActive != active && active == true && ResetPending == true) {
+	if (wasActive != active && active && ResetPending) {
 		Reset();
 		ResetPending = false;
 	}

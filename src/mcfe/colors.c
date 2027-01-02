@@ -74,7 +74,7 @@ void mcFeColors::SetMessageMode(bool on, bool animate)
 {
 	MessageModeCount = on ? MessageModeCount + 1 : MessageModeCount - 1;
 	MessageModeCount = Max(0, MessageModeCount);
-	if ((on == true && MessageModeCount == 1) || (!on && MessageModeCount == 0)) {
+	if ((on && MessageModeCount == 1) || (!on && MessageModeCount == 0)) {
 		if (animate) {
 			float left = Max(0.0f, MsgModeTransitionEnd - datTimeManager::GetElapsedTime());
 			MsgModeTransitionEnd = datTimeManager::GetElapsedTime() + MsgModeTransitionDuration - left;

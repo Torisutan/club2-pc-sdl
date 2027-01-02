@@ -222,7 +222,7 @@ bool txtStringTable::Exists(const char *identifier)
 		Errorf("Must call STRINGTABLE.Init() or STRINGTABLE.Load() before txtStringTable::Exists()");
 		return false;
 	}
-	return Table->Access(txtHash(identifier)) ? true : false;
+	return Table->Access(txtHash(identifier));
 }
 
 // Empties the table and deletes the strings in it.

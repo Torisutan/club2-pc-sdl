@@ -150,7 +150,7 @@ void mcCarDamage::Update()
 	if (SendDelay > 0.0f)
 		SendDelay -= datTimeManager::GetSeconds();
 	if (Unknown60 > 0.0f) {
-		if (Exploded == true && !Car->GetModel()->GetType()->AllBroken && Unknown60 < DamageOutDelay - 0.25f)
+		if (Exploded && !Car->GetModel()->GetType()->AllBroken && Unknown60 < DamageOutDelay - 0.25f)
 			Car->GetModel()->GetType()->BreakAll();
 		Unknown60 -= datTimeManager::GetSeconds();
 		if (Unknown60 < 0.0f) {

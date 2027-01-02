@@ -470,7 +470,7 @@ bool netPeerManager::SendRefusal(const netAddress &address, int reason)
 {
 	netQuitPacket packet;
 	packet.Reason = (unsigned char)reason;
-	return SendToAddress(address, &packet) > 0 ? true : false;
+	return SendToAddress(address, &packet) > 0;
 }
 
 // 0x005E4BD0

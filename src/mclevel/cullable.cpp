@@ -443,7 +443,6 @@ void mcCullableManager::DrawAll()
 			gfxRenderState::SetColorWrite(true, false);
 		} else if (pass == PASS_ENVMAP && LEVEL->EnvMap) {
 			LEVEL->EnvMap->DrawLights();
-			LEVEL->EnvMap->FUN_005c3560();
 			LEVEL->EnvMap->RestoreFog();
 		}
 	}

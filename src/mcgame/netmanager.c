@@ -289,7 +289,6 @@ void mcNetManagerDerived::PhaseStarted(int phase)
 {
 	USES_UNICODE;
 	wchar_t text[256];
-	GetPhaseName(phase);                                 // the original does not use it, probably for a message that is gone
 	mcNetManager::PhaseStarted(phase);
 	if (phase == PHASE_LOADING_GAME && GAMESTATE->State == mcGameStateBase::STATE_GAME) {
 		bool otherRace;
@@ -312,7 +311,6 @@ void mcNetManagerDerived::PhaseStarted(int phase)
 // 0x00407370
 void mcNetManagerDerived::PhaseGone(int phase)
 {
-	GetPhaseName(phase);                                 // not used here either
 	mcNetManager::PhaseGone(phase);
 	if (phase == PHASE_LOADING_GAME) {
 		if (HUB) {

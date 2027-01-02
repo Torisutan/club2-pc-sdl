@@ -131,7 +131,7 @@ void uiWidget::RemoveReceiver(const uiRef<uiWidget> &receiver)
 void uiWidget::SetActive(bool active)
 {
 	if (IsActive() != active) {
-		if (active == true) {
+		if (active) {
 			Flags.Updated = false;
 			Flags.Active = true;
 			SendEvent(uiActivated, 0);
@@ -345,7 +345,7 @@ uiWidget::uiWidget(const char *name, const uiRef<uiMaster> &master, bool addToMa
 {
 	Flags.All = 7;                       // Active, CanSend, CanReceive
 	Master = master;
-	if (!master && addToMaster == true)
+	if (!master && addToMaster)
 		GetMaster();
 	RefCount++;
 	if (!name)
@@ -355,7 +355,7 @@ uiWidget::uiWidget(const char *name, const uiRef<uiMaster> &master, bool addToMa
 	if (giveId)
 		Id = uiBase::Get()->NameToId(Name->Get(), 0);
 	File.Widget = this;
-	if (addToMaster == true)
+	if (addToMaster)
 		AddToOwner();
 	RefCount--;
 }

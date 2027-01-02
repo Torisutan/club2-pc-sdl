@@ -88,7 +88,7 @@ void uiTimer::HandleEvent(const uiRef<uiWidget> &sender, unsigned int event, con
 				SetDuration(object, 0);
 			break;
 		}
-		if (RestartOnInput == true && event & uiInputEvent)
+		if (RestartOnInput && event & uiInputEvent)
 			Start();
 		uiWidget::HandleEvent(sender, event, data);
 	} else

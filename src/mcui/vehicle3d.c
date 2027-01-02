@@ -49,7 +49,7 @@ void mcUiVehicle3d::Hide()
 // 0x00457450
 bool mcUiVehicle3d::Unknown43()
 {
-	return IsActive() || Unknown48 == true;
+	return IsActive() || Unknown48;
 }
 
 // 0x00457470

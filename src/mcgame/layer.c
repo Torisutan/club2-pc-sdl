@@ -22,8 +22,6 @@
 #include <string.h>
 
 
-// A function without code, which LINK merged with others like it.
-void FUN_005c3560();
 
 // 0x00408FE0
 mcLayer::~mcLayer()
@@ -142,7 +140,6 @@ void mcLayer::DisplayLoadingText(char text)
 		font->Draw(5, 390, string->Text, 1.0f, 1.0f, &format, false, 0);
 	}
 	gfxEndFrame();
-	FUN_005c3560();
 	txtFreeFontTex(font);
 	STRINGTABLE.Kill();
 }
@@ -255,7 +252,6 @@ void mcLayer::DisplayLoadingScreen(char text, bool nextRace)
 			font->Draw(5, 390, string->Text, 1.0f, 1.0f, &format, false, 0);
 		}
 		gfxEndFrame();
-		FUN_005c3560();
 	}
 	if (image)
 		image->Release();

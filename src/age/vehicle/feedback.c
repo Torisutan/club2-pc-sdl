@@ -106,7 +106,7 @@ int vehFeedback::Reset(bool stopMotors)
 		Motors[1].Positions[i] = -1;
 		Motors[1].EffectCount = 0;
 	}
-	if (Device && stopMotors == true) {
+	if (Device && stopMotors) {
 		SetForce(0, 0.0f);
 		SetForce(1, 0.0f);
 	}

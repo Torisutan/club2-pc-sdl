@@ -31,7 +31,6 @@ public:
 	void SetTexture(int stage, int distorted);          // 0x00522890, a guess
 	void AddObject(int, gfxModel *model, const gfxCPVChannel *cpvs, const Matrix34 &matrix, mcCullable *object);	// 0x005228C0
 	void DrawLights();                                   // 0x005220D0, a guess
-	void FUN_005c3560();                                 // empty, merged by LINK with others
 	void RestoreFog();                                   // 0x005220C0
 
 	enum { MAX_OBJECTS = 256 };

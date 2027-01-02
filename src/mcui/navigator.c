@@ -11,7 +11,7 @@ void mcUiNavigator::HandleEvent(const uiRef<uiWidget> &sender, unsigned int even
 // 0x00459DA0
 bool mcUiNavigator::IsIdle(bool repeating)
 {
-	return ((!SkipsDisabled && !MovesLeft) || repeating == true) && (!Menu || Menu->IsIdle()) && (!IconMenu || IconMenu->IsIdle()) && (!Icons || Icons->IsIdle()) && (!Vehicles || Vehicles->IsIdle());
+	return ((!SkipsDisabled && !MovesLeft) || repeating) && (!Menu || Menu->IsIdle()) && (!IconMenu || IconMenu->IsIdle()) && (!Icons || Icons->IsIdle()) && (!Vehicles || Vehicles->IsIdle());
 }
 
 // 0x00459E10

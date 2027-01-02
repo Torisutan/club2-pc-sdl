@@ -60,7 +60,7 @@ void aiHookman::Init()
 // 0x004AF410
 bool aiHookman::IsOnMap()
 {
-	return NobodyFollows || FollowState != FOLLOW_NONE ? true : false;
+	return NobodyFollows || FollowState != FOLLOW_NONE;
 }
 
 // 0x004AF430

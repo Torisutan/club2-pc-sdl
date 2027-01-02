@@ -12,21 +12,20 @@
 #include "vector/vector4.h"
 
 
-// Not static: the compiler keeps the order of stores to them, as it does where others can change them.
-float LightningWidth = 0.1f;                             // 0x00662DEC
-datRandom LightningRandom;                               // 0x00662DF0
-int MaxDepth;                                            // 0x006B0998
-int Depth;                                               // 0x006B099C
-int NumPoints;                                           // 0x006B09A0
-float Spread;                                            // 0x006B09A4
-float Progress;                                          // 0x006B09A8
-float FadeDist2;                                         // 0x006B09AC
-float Time;                                              // 0x006B09B0
-gfxTexture *LightningTexture;                            // 0x006B09B4
-Vector4 TailColor;                                       // 0x006B09B8
-Vector3 Points[64];                                      // 0x006B09C8
-Vector4 HeadColor;                                       // 0x006B0CC8
-Vector3 Bias;                                            // 0x006B0CD8
+static float LightningWidth = 0.1f;                      // 0x00662DEC
+static datRandom LightningRandom;                        // 0x00662DF0
+static int MaxDepth;                                     // 0x006B0998
+static int Depth;                                        // 0x006B099C
+static int NumPoints;                                    // 0x006B09A0
+static float Spread;                                     // 0x006B09A4
+static float Progress;                                   // 0x006B09A8
+static float FadeDist2;                                  // 0x006B09AC
+static float Time;                                       // 0x006B09B0
+static gfxTexture *LightningTexture;                     // 0x006B09B4
+static Vector4 TailColor;                                // 0x006B09B8
+static Vector3 Points[64];                               // 0x006B09C8
+static Vector4 HeadColor;                                // 0x006B0CC8
+static Vector3 Bias;                                     // 0x006B0CD8
 
 // Splits the line at a point near its middle until MaxDepth is reached.
 // 0x0050A2F0

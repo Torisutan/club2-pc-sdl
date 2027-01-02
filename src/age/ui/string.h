@@ -30,7 +30,7 @@ public:
 			String = "";
 	}
 
-	bool operator<(const uiStringPointer &other) const { return strcmp(String, other.String) < 0 ? true : false; }
+	bool operator<(const uiStringPointer &other) const { return strcmp(String, other.String) < 0; }
 };
 
 // Holds a copy of a string, either in a buffer of a fixed size or in one that is as long as the string.

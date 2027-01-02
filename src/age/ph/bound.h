@@ -93,7 +93,7 @@ public:
 	float GetRadius() const { return Radius; }
 	const Vector3 &GetCentroid() const { return Centroid; }
 	float GetOverhang() const { return Unknown3C; }	// our name
-	bool IsCentroidSet() const { return HasCentroid ? true : false; }	// our name, 0x00591440
+	bool IsCentroidSet() const { return HasCentroid; }	// our name, 0x00591440
 	void GetWorldOffset(const Matrix34 &matrix, Vector3 &offset) const;
 	Vector3 GetWorldOffset(const Matrix34 &matrix) const;
 	void GetWorldCentroid(const Matrix34 &matrix, Vector3 &centroid) const;	// our name

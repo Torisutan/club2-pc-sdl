@@ -189,7 +189,6 @@ bool mcFeCheatCodes::EnterCode(const char *text)
 	char code[128];
 	EncodeCheat(code, text);
 	Displayf("CHEAT: %s", code);
-	uiRef<mcFeMainMenu> menu = HUB->GetMainMenu();       // not used
 	if (!strncmp(code, "\xB9\xBB\xB4\xAA\xB5\xAF\xBD", 7)) {	// tumbler
 		Cheats ^= CHEAT_GYRO;
 		return true;

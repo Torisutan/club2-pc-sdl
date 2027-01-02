@@ -1728,7 +1728,7 @@ bool mcRaceBase::LoadCheckpoints(datBaseTokenizer &tokenizer)
 		bool allowed = true;
 		if (tokenizer.CheckIToken("RespawnAllowed"))
 			allowed = tokenizer.GetInt() != 0;
-		Checkpoints[i].RespawnAllowed = allowed ? true : false;      // the exe compares the bool once more
+		Checkpoints[i].RespawnAllowed = allowed;
 	}
 	LinkCheckpoints();
 	return true;
@@ -1807,7 +1807,7 @@ void mcRaceBase::Unknown18()
 	for (int i = 0; i < PLAYERMGR->GetNumPlayers(); i++) {
 		if (!PLAYERMGR->IsValid(i))
 			continue;
-		if (Players[i].Finished == true)
+		if (Players[i].Finished)
 			PLAYERMGR->GetPlayer(i)->EnableInput(false, false);
 		else if (PLAYERMGR->GetPlayer(i)->GetCar()->GetSim()->Mode == 2) {
 			aiPursuit *pursuit = aiCopMgr::FindPursuit(PLAYERMGR->GetPlayer(i));

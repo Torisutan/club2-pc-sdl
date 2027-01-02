@@ -64,7 +64,7 @@ void aiHelicopterAmbient::LoadProperties(datBaseTokenizer &tokenizer)
 	Unknown81 = tokenizer.GetInt() > 0;
 	Speed = tokenizer.GetFloat();
 	SameSpeed = tokenizer.GetInt() > 0;
-	Unknown84 = tokenizer.CheckIToken("HeliSearching") != false;
+	Unknown84 = tokenizer.CheckIToken("HeliSearching");
 }
 
 // 0x004AD8C0

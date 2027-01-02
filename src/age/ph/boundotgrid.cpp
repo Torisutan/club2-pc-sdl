@@ -449,7 +449,7 @@ phMaterial *phBoundOTGrid::GetPartMaterial(int part) const
 // 0x005A55E0
 bool phBoundOTGrid::IsPolygonal(int part) const
 {
-	return part >= 0 ? true : false;
+	return part >= 0;
 }
 
 // 0x005A56D0

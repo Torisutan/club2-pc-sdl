@@ -221,7 +221,7 @@ int mcCarFeedback::Play(int effect)
 	motor0.Priorities = LowPriorities;
 	motor1.Priorities = LowPriorities;
 	int slot = -1;
-	if (GetEffect(effect, motor0, motor1) == true) {
+	if (GetEffect(effect, motor0, motor1)) {
 		for (int i = 0; i < MaxEffects; i++) {
 			if (!Motors[0].Forces[i]) {
 				Playing[i] = -1;

@@ -312,7 +312,7 @@ bool mcCityModel::Init(const char *city, const char *name)
 		ExtraCpvs[i] = 0;
 	}
 	Radius = Type->GetRadius();
-	return Type ? true : false;
+	return Type;
 }
 
 // 0x005268B0

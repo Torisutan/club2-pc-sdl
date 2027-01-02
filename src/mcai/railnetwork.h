@@ -158,7 +158,6 @@ public:
 	void GetCellsAhead(unsigned short cell, const Vector3 &position, float distance, const Vector3 &direction, aiObstacle **lists);	// 0x004FB580, only up to this distance
 	void GetMoreNeighborsAhead(unsigned short cell, const Vector3 &direction, aiObstacle **lists);	// 0x004FB870, those around it and three more in this direction, 12
 	void Draw();                                         // empty
-	void FUN_004fba90();                                 // walks through all lists and does nothing
 
 private:
 	int NumColumns;                                      // +0x00, 20 m each

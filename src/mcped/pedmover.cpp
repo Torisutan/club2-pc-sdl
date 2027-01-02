@@ -351,7 +351,7 @@ bool mcPedMover::Start(unsigned short rail, float part)
 	Position.Zero();
 	Direction.Zero();
 	Side.Zero();
-	Backward = irand() & 0x40 ? true : false;
+	Backward = (irand() & 0x40) != 0;
 	Rail = RAILNETWORK->GetRail(rail);
 	NextRail = ChooseNextRail(Rail);
 	if (!NextRail) {

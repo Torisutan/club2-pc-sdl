@@ -431,8 +431,3 @@ void phImpact::LimitImpulse(int index, const Matrix34 &matrix, const Vector3 &ve
 	}
 	ScaleImpulse(contact, speed, maxSpeed);
 }
-
-// 0x005C3560
-void phImpact::FUN_005c3560()
-{
-}

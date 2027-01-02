@@ -134,7 +134,7 @@ void mcPreRaceCam::GetSmoothed(float time, const mcPreRaceCamAnim *animation, Ve
 // 0x004970B0
 bool mcPreRaceCam::IsDone() const
 {
-	return State == STATE_DONE ? true : false;
+	return State == STATE_DONE;
 }
 
 // 0x004970C0

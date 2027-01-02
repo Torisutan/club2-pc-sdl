@@ -175,7 +175,7 @@ int datArgParser::SaveToArchive(char *archive)
 // 0x00612E40
 bool datArgParser::Get(const char *name)
 {
-	return ArgHash.Access(name) ? true : false;
+	return ArgHash.Access(name);
 }
 
 // 0x00612E60

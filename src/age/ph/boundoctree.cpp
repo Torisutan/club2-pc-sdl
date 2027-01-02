@@ -432,13 +432,13 @@ bool phBoundOctree::TestBoundTerrainPoly(phImpact *impact, phEdgeIntersection *i
 // 0x005C3310
 bool phBoundOctree::TestSegment(const phSegment *segment, phIntersection *intersection, float maxDistance) const
 {
-	return Octree->TestSegment(segment, intersection, maxDistance) ? true : false;
+	return Octree->TestSegment(segment, intersection, maxDistance);
 }
 
 // 0x005C3340
 bool phBoundOctree::TestSegments(phSegmentGroup &group) const
 {
-	return Octree->TestSegments(group) ? true : false;
+	return Octree->TestSegments(group);
 }
 
 // 0x005C33B0

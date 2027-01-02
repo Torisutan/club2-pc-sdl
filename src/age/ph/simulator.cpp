@@ -514,7 +514,7 @@ bool phSimulator::FUN_005818a0(phImpact *impact)
 		int third = -1;
 		least = FLT_MAX;
 		across.Cross(fastest, opposite);
-		bool isPlane = Dot123(across, across) > 0.1f ? true : false;
+		bool isPlane = Dot123(across, across) > 0.1f;
 		for (i = 0; i < count; i++) {
 			if (i != first && i != second) {
 				if (isA)
@@ -1500,7 +1500,6 @@ void phSimulator::FUN_00586eb0(phImpact *impact)
 					impact->StartContacts();
 				}
 				if (impact->NumContacts > 0) {
-					impact->FUN_005c3560();
 					FUN_00586c00(impact);
 				}
 			}
@@ -1600,7 +1599,6 @@ void phSimulator::Virtual0C()
 					}
 				}
 				if (impact.NumContacts > 0) {
-					impact.FUN_005c3560();
 					Virtual14(&impact);
 				}
 			}
@@ -1611,4 +1609,3 @@ void phSimulator::Virtual0C()
 	if (NumCollisions > 0)
 		FUN_00586eb0(&impact);
 }
-

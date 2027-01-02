@@ -560,7 +560,7 @@ void mcUiKeyboard::Hide(bool atOnce)
 // 0x0044E120
 bool mcUiKeyboard::IsFading()
 {
-	return (Visible == true && Alpha < 255.0f) || (!Visible && Alpha > 10.0f);
+	return (Visible && Alpha < 255.0f) || (!Visible && Alpha > 10.0f);
 }
 
 // 0x0044E160

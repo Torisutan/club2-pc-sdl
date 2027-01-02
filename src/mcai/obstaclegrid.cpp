@@ -336,15 +336,6 @@ void aiObstacleGrid::Update(aiObstacle *obstacle)
 	}
 }
 
-// 0x004FBA90
-void aiObstacleGrid::FUN_004fba90()
-{
-	for (int i = 0; i < NumCells; i++) {
-		for (const aiObstacle *obstacle = Cells[i]; obstacle; obstacle = obstacle->Next)
-			;
-	}
-}
-
 // LINK merged what follows with functions of other files.
 // 0x005C3560
 void aiObstacleGrid::Draw()

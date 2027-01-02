@@ -49,7 +49,7 @@ void mcUiFlowControl::Reset()
 // 0x0044C650
 void mcUiFlowControl::SkipDisabledAfter(const datRef<SelectionGroup> &group)
 {
-	if (group->GetSelectedItem().Option->Disabled == true)
+	if (group->GetSelectedItem().Option->Disabled)
 		return;
 	SelectionGroup *next = group->GetNextGroup();
 	while (next) {
@@ -440,7 +440,7 @@ void mcUiFlowControl::SelectionGroup::Select(int index)
 void mcUiFlowControl::SelectionGroup::SkipDisabled()
 {
 	int index = Selected;
-	while (GetItem(index).Option->Disabled == true) {
+	while (GetItem(index).Option->Disabled) {
 		if (++index == GetCount())
 			index = 0;
 	}

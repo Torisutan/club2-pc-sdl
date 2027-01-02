@@ -511,10 +511,8 @@ void mcUiCentralMenu::SetFlowControl(const datRef<mcUiFlowControl> &flowControl)
 // 0x004523F0
 void mcUiCentralMenu::SetLayout(Layout *layout, const mcUiFlowControl::Path *path)
 {
-	datRef<mcUiFlowControl::SelectionGroup> group;		// not used
 	int indentation = 0;
 	int current = path->Depth;
-	group = FlowControl->FirstGroup;
 	int i;
 	for (i = 0; i < path->Count; i++)
 		layout->Lines[i].Group = path->Groups[i];
@@ -625,9 +623,9 @@ void mcUiCentralMenu::MoveCursor(int direction, const mcUiFlowControl::Path *fro
 	Current = layout;
 	AnimStart = datTimeManager::GetElapsedTime();
 	Anim = ANIM_CURSOR;
-	if (direction == 0 && CursorMovedUp == true)
+	if (direction == 0 && CursorMovedUp)
 		UsesAnimLengthExt = false;
-	else if (direction == 1 && CursorMovedDown == true)
+	else if (direction == 1 && CursorMovedDown)
 		UsesAnimLengthExt = false;
 	else
 		UsesAnimLengthExt = true;
@@ -692,7 +690,6 @@ void mcUiCentralMenu::ChangeSelection(int direction, const mcUiFlowControl::Path
 // 0x00452B40
 void mcUiCentralMenu::Enter(int direction)
 {
-	datRef<mcUiFlowControl::SelectionGroup> group = FlowControl->CurrentGroup;	// not used
 	int side;
 	if (direction == 0) {
 		side = 1;
@@ -710,7 +707,6 @@ void mcUiCentralMenu::Enter(int direction)
 // 0x00452BE0
 void mcUiCentralMenu::Exit(int direction)
 {
-	datRef<mcUiFlowControl::SelectionGroup> group = FlowControl->CurrentGroup;	// not used
 	Anim = direction == 0 ? ANIM_EXIT_TO_LEFT : ANIM_EXIT_TO_RIGHT;
 	SetLayout(Last, FlowControl->CurrentPath);
 	SetLayout(Current, FlowControl->CurrentPath);

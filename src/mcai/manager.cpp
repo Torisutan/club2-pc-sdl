@@ -429,5 +429,5 @@ mcAutoCopNode *aiCopMgr::FindRespawnImmuneArea(const Vector3 &position, float &r
 // 0x004AAA60
 bool aiCopMgr::HasRoom(const aiPursuit *pursuit)
 {
-	return CountAll(pursuit) < MaxPursuers ? true : false;
+	return CountAll(pursuit) < MaxPursuers;
 }

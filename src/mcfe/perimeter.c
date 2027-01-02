@@ -241,8 +241,10 @@ void mcFePerimeter::SetLayout(int layout, int transition, bool animate)
 			ButtonPosSwitchTime = time;
 			StopSoundPlayed = true;
 		}
-		// The exe has the flag for the temporaries of a conditional expression, which if and else do not give.
-		Layouts[CurrentLayout].HasFlare ? hub->GetFlare()->Show(!animate) : hub->GetFlare()->Hide(!animate);
+		if (Layouts[CurrentLayout].HasFlare)
+			hub->GetFlare()->Show(!animate);
+		else
+			hub->GetFlare()->Hide(!animate);
 		Silent = false;
 	}
 }

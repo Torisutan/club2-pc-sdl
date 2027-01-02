@@ -246,14 +246,14 @@ void aiBrain::SetPersonality(const signed char *personality)
 		IsForPlayers(Personality[mcRaceOpponent::AVOID_SST]) ||
 		IsForPlayers(Personality[mcRaceOpponent::USE_SST]) ||
 		IsForPlayers(Personality[mcRaceOpponent::ATTACK_COPS]) ||
-		IsForPlayers(Personality[mcRaceOpponent::PERSONALITY_7]) ? true : false;
+		IsForPlayers(Personality[mcRaceOpponent::PERSONALITY_7]);
 	ReactsToOpponents = IsForOpponents(Personality[mcRaceOpponent::RAMS_PLAYER]) ||
 		IsForOpponents(Personality[mcRaceOpponent::FISHTAIL_PLAYER]) ||
 		IsForOpponents(Personality[mcRaceOpponent::BLOCK_PLAYER]) ||
 		IsForOpponents(Personality[mcRaceOpponent::AVOID_SST]) ||
 		IsForOpponents(Personality[mcRaceOpponent::USE_SST]) ||
 		IsForOpponents(Personality[mcRaceOpponent::ATTACK_COPS]) ||
-		IsForOpponents(Personality[mcRaceOpponent::PERSONALITY_7]) ? true : false;
+		IsForOpponents(Personality[mcRaceOpponent::PERSONALITY_7]);
 }
 
 // 0x004B2D40
@@ -452,7 +452,7 @@ void aiBrain::UpdateUnknown377()
 	Unknown377 = true;
 	while (Unknown378 > 16.0f)
 		Unknown378 -= 16.0f;
-	Unknown377 = Unknown378 < 10.0f ? true : false;
+	Unknown377 = Unknown378 < 10.0f;
 }
 
 // 0x004B33B0

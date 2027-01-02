@@ -281,7 +281,7 @@ float mcUiIconMenu::GetChangeLength(const mcUiFlowControl::Path *path)
 		index++;
 		if (index == group->GetCount())
 			index = 0;
-	} while (group->GetItem(index).Option->Disabled == true);
+	} while (group->GetItem(index).Option->Disabled);
 	int previous = -1;
 	index = path->Selected[path->Depth];
 	do {
@@ -289,7 +289,7 @@ float mcUiIconMenu::GetChangeLength(const mcUiFlowControl::Path *path)
 		index--;
 		if (index < 0)
 			index = group->GetCount() - 1;
-	} while (group->GetItem(index).Option->Disabled == true);
+	} while (group->GetItem(index).Option->Disabled);
 	float t = (float)Min(next, previous) / LeftRightNumLockedIconsForMaxSpeed;
 	return LeftRightAnimLength + Mul(EaseOut(Min(t, 1.0f)), LeftRightMinimalAnimLength - LeftRightAnimLength);
 }
@@ -350,7 +350,7 @@ void mcUiIconMenu::SetLayout(Layout *layout, const mcUiFlowControl::Path *path, 
 		if (index >= count)
 			index = 0;
 		option = group->GetItem(index).Option;
-		if (option->Disabled == true)
+		if (option->Disabled)
 			layout->Icons[i].Texture = LockedTexture;
 		else
 			layout->Icons[i].Texture = option->Icon;
@@ -465,7 +465,7 @@ void mcUiIconMenu::ChangeSelection(int direction, const mcUiFlowControl::Path *f
 	AnimStart = datTimeManager::GetElapsedTime();
 	if (LastAnim == ANIM_CHANGE)
 		AnimStart -= AnimOvertime;
-	if (group->GetItem(to->Selected[to->Depth]).Option->Disabled == true) {
+	if (group->GetItem(to->Selected[to->Depth]).Option->Disabled) {
 		LockedSound->Stop();
 		LockedSound->Play();
 	}
@@ -656,7 +656,7 @@ void mcUiIconMenu::DrawLayout(const Layout *layout, float alpha, bool drawCursor
 		icons[i] = &layout->Icons[i];
 	std::sort(icons, icons + layout->Count, IsBehind);
 	for (i = 0; i < layout->Count; i++) {
-		if (drawCursor == true || icons[i]->Index != INDEX_CURSOR) {
+		if (drawCursor || icons[i]->Index != INDEX_CURSOR) {
 			Vector4 color;
 			color = icons[i]->Rgba;
 			if (icons[i]->Highlighted) {

@@ -109,7 +109,7 @@ void uiBase::SetLanguage(const datRef<uiEventData> &data, bool loaded)
 		}
 		GlobalMaster->Refresh(1);
 		SendEvent(uiLanguageChanged, data);
-		if (Loaded == true && Initialized)
+		if (Loaded && Initialized)
 			Load();
 	}
 }

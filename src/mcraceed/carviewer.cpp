@@ -122,7 +122,7 @@ void mcCarViewer::Update()
 		CarPosition.y += y;
 		CarPosition.z += z;
 	}
-	if (Turning == true)
+	if (Turning)
 		Angles.y += 1.0f;
 
 	Vector3 radians(Angles.x * DEG_TO_RAD, Angles.y * DEG_TO_RAD, Angles.z * DEG_TO_RAD);

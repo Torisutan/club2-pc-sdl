@@ -62,9 +62,6 @@
 #include "vehicle/wheelptx.h"
 
 
-// Functions without code, which LINK merged into one.
-void FUN_005c3560();
-void FUN_005c3560(int, float);
 
 mcGame *GAME;
 
@@ -167,8 +164,6 @@ void mcGame::Draw()
 	}
 
 	float time = (FrameCount - TransitionStart) * (1.0f / 30.0f);
-	if (time < transition->FadeTime1 && TransitionActive)
-		FUN_005c3560(0, (transition->Alpha2 - transition->Alpha1) * (time / transition->FadeTime1) + transition->Alpha1);
 
 	if (PLAYERMGR)
 		PLAYERMGR->Draw();
@@ -184,7 +179,6 @@ void mcGame::Draw()
 			color = transition->FilterColor;
 			if (time > transition->FadeTime1) {
 				color.w *= 1.0f - (time - transition->FadeTime1) / (transition->FadeTime2 - transition->FadeTime1);
-				FUN_005c3560(0, 1.0f);
 				if (GAMESTATE->SimulationPaused) {
 					GAMESTATE->Post(mcGameStateBase::REQUEST_RESUME_SIMULATION);
 					float delay = AUDIOMGR->RaceIntro();
@@ -453,7 +447,6 @@ void mcGame::Execute()
 				if (netIO::IsOpen())
 					NETMGR->Update();
 				hub->Update();
-				layer->FUN_005c3560();
 				gfxEndUpdate();
 				if (gfxPipeline::Flags & gfxPipeline::FLAG_INACTIVE) {
 					Timer::Sleep(30);
@@ -499,7 +492,6 @@ void mcGame::Execute()
 			quit = true;
 			gfxBeginFrame(true);
 			gfxEndFrame();
-			FUN_005c3560();
 			gfxBeginFrame(false);
 			gfxEndFrame();
 			break;

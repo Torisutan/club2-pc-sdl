@@ -19,7 +19,7 @@ bool GetPivot(const char *dir, Matrix34 &pivot, const char *baseName, const char
 	formatf(name, sizeof(name), "%s_%s", baseName, pivotName);
 
 	const void *data;
-	if (PivotHash.Access(name, &data) == true) {
+	if (PivotHash.Access(name, &data)) {
 		if (data) {
 			pivot = *(const Matrix34 *)data;
 			return true;
@@ -48,7 +48,7 @@ bool PivotExists(const char *dir, const char *baseName, const char *pivotName)
 	formatf(name, sizeof(name), "%s_%s", baseName, pivotName);
 
 	const void *data = 0;
-	if (PivotHash.Access(name, &data) == true)
+	if (PivotHash.Access(name, &data))
 		return data != 0;
 	if (ASSETP->Exists(dir, name, "mtx"))
 		return true;

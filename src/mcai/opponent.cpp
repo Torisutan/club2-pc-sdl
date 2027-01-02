@@ -457,7 +457,7 @@ void aiOpponent::Update()
 					Goal.Direction.Set(to);
 					Goal.Direction.Subtract(from);
 					Goal.Direction.Normalize();
-					bool behind = FlatDot(Goal.Position - position, Goal.Direction) < 0.0f ? true : false;
+					bool behind = FlatDot(Goal.Position - position, Goal.Direction) < 0.0f;
 					Vector3 relative;
 					relative.Subtract(position, from);
 					float side = 2.0f - Goal.Direction.CrossY(relative);

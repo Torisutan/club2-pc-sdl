@@ -188,7 +188,7 @@ void mcFeMemCard::ShowSaves()
 	} else {
 		for (int i = 0; i < mcMemCard::MaxSaves; i++) {
 			if (i < count) {
-				if (entries[i].Valid == true) {
+				if (entries[i].Valid) {
 					Entries[i] = entries[i];
 					list->AddSavegame(i, Entries[i].PlayerName, Entries[i].Unknown34, Entries[i].Unknown38, 0);
 				} else {

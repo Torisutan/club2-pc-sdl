@@ -175,13 +175,13 @@ void vehTransmission::Update()
 				onGround = true;
 		}
 
-		if (CurrentGear < AutoNumGears - 1 && Engine->CurrentRPM > UpshiftRPM[CurrentGear] && onGround == true && grip == true && !Disengaged) {
+		if (CurrentGear < AutoNumGears - 1 && Engine->CurrentRPM > UpshiftRPM[CurrentGear] && onGround && grip && !Disengaged) {
 			SetCurrentGear(CurrentGear + 1);
 		} else {
 			int shifts = MaxDownshifts;
 			while (CurrentGear > GEAR_FIRST && --shifts >= 0) {
 				float rpm = Engine->ThrottleInput != 0.0f ? DownshiftMinRPM[CurrentGear] : DownshiftMaxRPM[CurrentGear];
-				if (rpm > Engine->CurrentRPM && onGround == true)
+				if (rpm > Engine->CurrentRPM && onGround)
 					SetCurrentGear(CurrentGear - 1);
 				else
 					break;

@@ -61,22 +61,6 @@ const char *GetResolutionName()
 	return ResolutionNames[GetMenuResolution()];
 }
 
-// These do something on a console only. That they belong here is a guess; LINK merged them with functions of other files.
-// 0x005C3560
-void FUN_005c3560()
-{
-}
-
-// 0x005C3560
-void FUN_005c3560(int)
-{
-}
-
-// 0x005C3560
-void FUN_005c3560(int, float)
-{
-}
-
 // 0x004AF3A0
 int FUN_004af3a0()
 {

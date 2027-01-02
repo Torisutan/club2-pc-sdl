@@ -36,8 +36,6 @@
 #include <new>
 
 
-// Several functions without code, which LINK merged into one.
-void FUN_005c3560();
 
 enum { NumRaceFonts = 4 };
 
@@ -73,7 +71,6 @@ void mcLayerRace::Load()
 		Fonts[i] = txtGetFontTex(RaceFontNames[i], false);
 
 	datShiplist::SetSection(":RL_PARSER");
-	FUN_005c3560();
 
 	datShiplist::SetSection(":RL_COPMGR");
 	aiCopMgr::Init();
@@ -96,7 +93,6 @@ void mcLayerRace::Load()
 	LoadCarShadows();
 
 	datShiplist::SetSection(":RL_EFFECTS");
-	FUN_005c3560();
 	LoadSparks();
 	LoadLightning();
 	LoadCheckpointModels();
@@ -131,15 +127,12 @@ void mcLayerRace::Load()
 	mcReplayMgr::Create();
 	FUN_00574d20();
 	GAME->CreateTransition();
-	FUN_005c3560();
 	Loaded = true;
 }
 
 // 0x0040A320
 void mcLayerRace::Unload()
 {
-	FUN_005c3560();
-	FUN_005c3560();
 	mcReplayMgr::Destroy();
 	mcPauseMenu::Destroy();
 	LEVEL->Reset();
@@ -148,7 +141,6 @@ void mcLayerRace::Unload()
 	mcRaceMgr::Destroy();
 	mcPopupMgr::Destroy();
 	FreeHandOfGod();
-	FUN_005c3560();
 	mcRacerList::Destroy();
 	mcPlayerManager::Destroy();
 	OPPONENTMGR->Shutdown();
@@ -170,7 +162,6 @@ void mcLayerRace::Unload()
 		txtFreeFontTex(Fonts[i]);
 	delete[] Fonts;
 	STRINGTABLE.Kill();
-	FUN_005c3560();
 	AUDIOMGR->UnloadRace();
 	if (datArgParser::Get("memsummary"))
 		memMemoryAllocator::GetCurrent()->WriteSummary(0);

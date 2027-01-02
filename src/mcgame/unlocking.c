@@ -33,13 +33,13 @@ bool mcUnlocking::IsCityOpen(int city, bool career) const
 {
 	if (career)
 		return IsUnlocked(ITEM_CITY, city);
-	return AllCitiesOpen == true ? true : IsUnlocked(ITEM_CITY, city);
+	return AllCitiesOpen ? true : IsUnlocked(ITEM_CITY, city);
 }
 
 // 0x0053E9B0
 bool mcUnlocking::IsRaceOpen(int city, int race) const
 {
-	if (AllRacesOpen == true)
+	if (AllRacesOpen)
 		return true;
 	int hookman;
 	if (mcConfig::FindHookman(city, race, hookman))
@@ -50,7 +50,7 @@ bool mcUnlocking::IsRaceOpen(int city, int race) const
 // 0x0053EA00
 bool mcUnlocking::IsRaceCustomizable(int city, int race) const
 {
-	if (AllCustomizationOpen == true)
+	if (AllCustomizationOpen)
 		return true;
 	int type = CityData[city].RaceInfo[race].Type;
 	if (type != mcRaceConfig::TYPE_ROAM && type != mcRaceConfig::TYPE_CTF && type != mcRaceConfig::TYPE_DETONATE)
@@ -168,7 +168,7 @@ bool mcUnlocking::ConvertRuleIdsToNumerical(const char *typeName, const char *na
 bool mcUnlocking::CheckRule(const Rule &rule) const
 {
 	bool open = true;
-	for (int i = 0; i < rule.NumConditions && open == true; i++) {
+	for (int i = 0; i < rule.NumConditions && open; i++) {
 		const Condition &condition = rule.Conditions[i];
 		switch (condition.Type) {
 		case CONDITION_RACE: {
@@ -233,7 +233,7 @@ bool mcUnlocking::IsUnlocked(int type, int id) const
 // 0x0053FCE0
 bool mcUnlocking::IsCarUnlocked(int car) const
 {
-	return AllVehiclesOpen == true ? true : IsUnlocked(ITEM_CAR, car);
+	return AllVehiclesOpen ? true : IsUnlocked(ITEM_CAR, car);
 }
 
 // 0x0053FD00
@@ -245,13 +245,13 @@ bool mcUnlocking::IsHookmanUnlocked(int city, int hookman) const
 // 0x0053FD30
 bool mcUnlocking::IsBoostUnlocked() const
 {
-	return AllAbilitiesOpen == true ? true : IsUnlocked(ITEM_NITRO, 0);
+	return AllAbilitiesOpen ? true : IsUnlocked(ITEM_NITRO, 0);
 }
 
 // 0x0053FD50
 bool mcUnlocking::IsTwoWheelUnlocked(bool permanently) const
 {
-	if (AllAbilitiesOpen == true)
+	if (AllAbilitiesOpen)
 		return true;
 	if (permanently)
 		return IsUnlocked(ITEM_TWO_WHEEL, 0);
@@ -261,7 +261,7 @@ bool mcUnlocking::IsTwoWheelUnlocked(bool permanently) const
 // 0x0053FDA0
 bool mcUnlocking::IsSlipstreamUnlocked(bool permanently) const
 {
-	if (AllAbilitiesOpen == true)
+	if (AllAbilitiesOpen)
 		return true;
 	if (permanently)
 		return IsUnlocked(ITEM_SLIPSTREAM, 0);
@@ -271,7 +271,7 @@ bool mcUnlocking::IsSlipstreamUnlocked(bool permanently) const
 // 0x0053FDF0
 bool mcUnlocking::IsBurnoutUnlocked(bool permanently) const
 {
-	if (AllAbilitiesOpen == true)
+	if (AllAbilitiesOpen)
 		return true;
 	if (permanently)
 		return IsUnlocked(ITEM_BURNOUT, 0);
@@ -281,7 +281,7 @@ bool mcUnlocking::IsBurnoutUnlocked(bool permanently) const
 // 0x0053FE40
 bool mcUnlocking::IsGyroUnlocked(bool permanently) const
 {
-	if (AllAbilitiesOpen == true)
+	if (AllAbilitiesOpen)
 		return true;
 	if (permanently)
 		return IsUnlocked(ITEM_GYRO, 0);
@@ -292,7 +292,7 @@ bool mcUnlocking::IsGyroUnlocked(bool permanently) const
 int mcUnlocking::GetLastUnlockedCar(bool, bool career) const
 {
 	for (int car = NUM_CARS - 1; car >= 0; car--)
-		if ((!career || IsCareerCar(car) == true) && IsCarUnlocked(car))
+		if ((!career || IsCareerCar(car)) && IsCarUnlocked(car))
 			return car;
 	return 0;
 }

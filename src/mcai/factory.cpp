@@ -87,7 +87,6 @@ void aiOpponentFactory::MakeModel()
 {
 	mcCar *car = GetCar();
 	mcCarModel *model = NEW mcCarModel;
-	datArgParser::Get("nohighlods");                     // without effect: these cars never have the high levels of detail
 	bool bike = false;
 	if (GetCar()->GetSim()->IsBike())
 		bike = true;

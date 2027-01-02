@@ -204,7 +204,7 @@ void aiRaceLine::FUN_004b5610()
 		pC.Add(pP, pN);
 		pC.Normalize();
 		if (HasThird) {
-			ThirdSameTurn = ((ut.y * pN.y + ut.z * pN.z) + ut.x * pN.x) >= 0.0f ? true : false;
+			ThirdSameTurn = ((ut.y * pN.y + ut.z * pN.z) + ut.x * pN.x) >= 0.0f;
 			pT.Set(-ut.z, 0.0f, ut.x);
 			if (((un.y * pT.y + un.z * pT.z) + un.x * pT.x) >= 0.0f)
 				pT.Negate();

@@ -48,7 +48,6 @@ public:
 	bool FindContacts();
 	void SetContactInsts();
 	void SetMaterials();
-	void FUN_005c3560();	// empty, the exe has one function for all of these. What it was for is not known.
 	void ApplyImpulses();
 	void ScaleImpulse(phImpactContact &contact, float speed, float maxSpeed) const;
 	// How far both objects move apart until Depth is gone. The matrices are the inverse masses. 0x00592730, our name.

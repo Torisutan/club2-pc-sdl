@@ -912,7 +912,7 @@ void mcFEHub::HideScreen(int screen, int next, bool opening)
 	mcFEHubWidgets *widgets = Widgets;
 	uiRef<mcUiGroup> widget;
 	bool stays = false;
-	if (opening == true && ((next & ScreenPopup) || next == ScreenGame))
+	if (opening && ((next & ScreenPopup) || next == ScreenGame))
 		stays = true;
 	widget = static_cast<mcUiGroup *>((uiWidget *)GetScreen(screen));
 	if (widget) {

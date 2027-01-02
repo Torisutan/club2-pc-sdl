@@ -178,14 +178,9 @@ void mcPlayerCamera::UpdateCar()
 			}
 		}
 	} else if (View->Current == WipeoutCamera) {
-		float distance = View->Current->Camera.d.Dist(Player->Car->GetPosition());
 		camCarCS *camera = Cameras[Current];
 		camera->Reset();
-		// The exe compares the distance, but does the same in both cases.
-		if (distance > 100.0f)
-			View->SetCam(camera);
-		else
-			View->SetCam(camera);
+		View->SetCam(camera);
 		if (Current == CAMERA_POV)
 			Player->Car->GetModel()->VisibleInOwnView = false;
 		else
@@ -453,7 +448,7 @@ void mcPlayerCamera::UpdateInput()
 		return;
 
 	phInst *inst = Player->Car->Sim->GetInst();
-	if (!View->IsActive(CinematicCamera) && UseCinematicCamera == true && !View->Transition->IsViewCSInTransition()) {
+	if (!View->IsActive(CinematicCamera) && UseCinematicCamera && !View->Transition->IsViewCSInTransition()) {
 		mcCar *car = Player->Car;
 		phIntersection intersection;
 		if (car->Gyro->PitchSign > 0 && !car->GetSim()->WheelFrontLeft->OnGround) {

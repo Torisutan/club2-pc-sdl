@@ -94,7 +94,6 @@ aiRoad *FindBoundingRoad(const aiRoad *isect, const aiRoad *road)
 void aiSteerSourceChase::AddTarget()
 {
 	if (!From) {
-		FUN_005c3560();
 		LastSegment++;
 		Segments[LastSegment].SetUnknownRoad();
 		Intersections[NumIntersections++] = LastSegment;
@@ -105,8 +104,6 @@ void aiSteerSourceChase::AddTarget()
 		aiSteerSphere sphere;
 		sphere.Set(center, 5.0f, -1.0f, true, 1);
 		AddSphere(LastSegment, sphere);
-		Segments[LastSegment].FUN_005c3560();
-		FUN_005c3560();
 	}
 }
 
@@ -366,7 +363,6 @@ bool aiSteerSourceChase::UpdateRoadPath()
 		FUN_004ac640(Position);
 		isFound = true;
 	}
-	FUN_005c3560();
 	return isFound;
 }
 

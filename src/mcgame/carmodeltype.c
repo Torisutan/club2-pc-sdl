@@ -47,7 +47,7 @@ void mcCarModelType::UpdatePanel(int panel, const Matrix34 &matrix, const Vector
 		return;
 	int state = PanelStates[panel];
 	if (state == PANEL_WHOLE || state == PANEL_DAMAGED) {
-		if (Panels[panel].Detached == true && Panels[panel].Archetype) {
+		if (Panels[panel].Detached && Panels[panel].Archetype) {
 			if (Panels[panel].LevelIndex != phInst::NoLevelIndex) {
 				PHLEVEL->DeleteObject(Panels[panel].LevelIndex);
 				Panels[panel].LevelIndex = phInst::NoLevelIndex;

@@ -841,14 +841,3 @@ void aiSteerSource::AddSegment(const aiSteerSegment &segment)
 	if (road->IsIntersection())
 		AddSpheresForSegment(LastSegment, last && last->IsIntersection(), 250.0f * MPH);
 }
-
-// LINK merged what follows with functions of other files.
-// 0x005C3560
-void aiSteerSegment::FUN_005c3560()
-{
-}
-
-// 0x005C3560
-void aiSteerSource::FUN_005c3560()
-{
-}

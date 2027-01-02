@@ -83,7 +83,7 @@ public:
 	bool SetCursor(long long key, int list);
 	int Find(long long key, int list);
 
-	bool HasCursor() const { return Cursors[CurrentList].Valid == true && Counts[CurrentList]; }
+	bool HasCursor() const { return Cursors[CurrentList].Valid && Counts[CurrentList]; }
 	bool IsAtLastRow() const { return Cursors[CurrentList].Row == Counts[CurrentList] - 1; }
 	int GetCursorRow() const { return Cursors[CurrentList].Row; }
 	long long GetCursorKey() const { return Cursors[CurrentList].Key; }

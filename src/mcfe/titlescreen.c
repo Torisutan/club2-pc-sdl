@@ -126,10 +126,8 @@ void mcFeTitleScreen::HandleEvent(const uiRef<uiWidget> &sender, unsigned int ev
 		GAMESTATE->Post(mcGameStateBase::REQUEST_MOVIE);
 		GameMode = MODE_CAREER;
 		mcLayerMgr *layers = mcLayerMgr::Get();
-		if (layers->GetLayer(mcLayerMgr::LAYER_FRONTEND)->IsLoaded()) {
-			layers->GetLayer(mcLayerMgr::LAYER_FRONTEND);    // the exe does ask twice; the result is not used
+		if (layers->GetLayer(mcLayerMgr::LAYER_FRONTEND)->IsLoaded())
 			AttractMode = true;
-		}
 	}
 }
 

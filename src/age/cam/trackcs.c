@@ -135,7 +135,7 @@ void camTrackCS::UpdateCar()
 				}
 			}
 		} else {
-			if (Reversing == true) {
+			if (Reversing) {
 				ReverseSide = Steering > 0.1f ? 1.0f : -1.0f;
 				if (fabsf(Swing->Angles.y) > PI - 0.001f)
 					Swing->Angles.y = ReverseSide * PI;

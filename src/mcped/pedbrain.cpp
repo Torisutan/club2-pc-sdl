@@ -293,7 +293,7 @@ void mcPedBrain::UpdateScared()
 		if (Ped->Controlled)
 			NextState = Ped->Mover.Path.IsRoute() ? STATE_CONTROLLED : STATE_STANDING;
 		else
-			NextState = Returning == true ? STATE_RETURNING : STATE_WALKING;
+			NextState = Returning ? STATE_RETURNING : STATE_WALKING;
 	}
 	Ped->Mover.UpdateScared();
 	Ped->Inst.UpdatePosition();

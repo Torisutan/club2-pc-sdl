@@ -61,7 +61,7 @@ void vehSplash::Init(vehSim *carSim, const Vector3 &min, const Vector3 &max)
 // 0x0056B8E0
 bool vehSplash::IsActive() const
 {
-	return (Flags & FLAG_ACTIVE) ? true : false;
+	return (Flags & FLAG_ACTIVE);
 }
 
 // 0x0056B8F0

@@ -11,7 +11,7 @@
 void phInertialCS::ApplyForce(const Vector3 &force, const Vector3 &position, bool turn)
 {
 	Force.Add(force);
-	if (turn == true) {
+	if (turn) {
 		Vector3 torque;
 		torque.Subtract(position, Matrix.d);
 		torque.Cross(force);

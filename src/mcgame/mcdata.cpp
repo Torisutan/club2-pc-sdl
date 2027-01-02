@@ -21,7 +21,6 @@
 #include "text/language.h"
 
 
-void FUN_005c3560(int);                                  // empty
 void InitVideoMode();                                    // 0x0053B9E0
 
 extern const char *TextureFolder;                        // 0x006754AC, in loadimg.c
@@ -389,8 +388,6 @@ void mcConfig::Begin(const char *archive)
 	TextureFolder = "texture_x";
 	ModelFolder = "xmod";
 	gfxCreateFont();
-	if (datArgParser::Get("memorylog"))
-		FUN_005c3560(6);
 }
 
 // 0x0053A8A0

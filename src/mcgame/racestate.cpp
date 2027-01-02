@@ -199,7 +199,6 @@ void mcRaceStateDerived::EnterCountdown()
 		}
 	}
 
-	RAILNETWORK->Obstacles->FUN_004fba90();
 	Unknown0069C7D4 = true;
 }
 
@@ -488,7 +487,7 @@ void mcRaceStateDerived::EnterSaveToMemCard()
 	StateTime = 0.0f;
 	mcRaceBase *race = RACEMGR->Race;
 	if (CurrentRace.NumViews <= 1 && GAMESTATE->State != mcGameStateBase::STATE_REPLAY) {
-		if (MEMCARD->NeedsSave() == true && MEMCARD->HasName()) {
+		if (MEMCARD->NeedsSave() && MEMCARD->HasName()) {
 			if (MEMCARD->Save(1, 0, 0, 0, 0)) {
 				Saving = true;
 				race->SaveError = 0;

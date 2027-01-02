@@ -702,7 +702,6 @@ void aiAmbientCreator::ChooseTypes(aiAmbientTraffic *traffic)
 		SetType(i, traffic->ChooseType(i, traffic->GetNumTypes()));
 }
 
-// The last statement of the loop does nothing. The exe has the call (0x004E759B), probably of a debug message that was compiled out.
 // 0x004E74D0
 bool aiAmbientTraffic::LoadTypes(const char *city)
 {
@@ -714,7 +713,6 @@ bool aiAmbientTraffic::LoadTypes(const char *city)
 			Types[i] = NEW aiAmbientVehicleType;
 			GetType(i)->Load(Table.GetEntry(i)->Name, (short)Table.GetEntry(i)->Count);
 			NumVehicles += Table.GetEntry(i)->Count;
-			Table.GetEntry(i);
 		}
 	}
 	if (count < 1) {
@@ -940,8 +938,6 @@ bool aiAmbientTraffic::Load(const char *city, int)
 		aiAmbientVehicle::CreateEffects();
 		aiAmbientCollider::Create();
 		parFileIO::Load();
-		int numPerType = -1;                             // not used
-		datArgParser::Get("npertraffictype", 0, numPerType);
 		LoadTypes(city);
 	}
 	if (RAILNETWORK->NumRails) {

@@ -218,7 +218,7 @@ datRef<mcUiFlowControl::SelectionGroup> mcFeRaceOptions::GetGroupAfterHeavyFlag(
 {
 	if (!Settings.Network && Settings.NumPlayers == 2)
 		return Items->SplitScreenTeamMode;
-	if (Settings.Network == true) {
+	if (Settings.Network) {
 		if (Settings.NumPlayers <= 2)
 			return 0;
 		return Items->NetworkTeamMode;
@@ -229,7 +229,7 @@ datRef<mcUiFlowControl::SelectionGroup> mcFeRaceOptions::GetGroupAfterHeavyFlag(
 // 0x004320D0
 datRef<mcUiFlowControl::SelectionGroup> mcFeRaceOptions::GetGroupAfterTeamMode(const datRef<Group> &group, int selected)
 {
-	if (Settings.Network == true)
+	if (Settings.Network)
 		return 0;
 	int mode = group->GetItem(selected).Option->Value;
 	if (mode == TEAM_MODE_MELEE) {
@@ -292,7 +292,7 @@ datRef<mcUiFlowControl::SelectionGroup> mcFeRaceOptions::GetGroupAfterAICars1(co
 // 0x004322D0
 datRef<mcUiFlowControl::SelectionGroup> mcFeRaceOptions::GetGroupAfterPowerUps(const datRef<Group> &group, int selected)
 {
-	if (Settings.Network == true) {
+	if (Settings.Network) {
 		if (!Settings.Lan)
 			return Items->AllowedCars;
 		else
@@ -647,7 +647,7 @@ void mcFeRaceSettings::Read()
 	uiRef<uiVariable> race = hub->FindVariable(mcFeNames::RaceVar);
 	uiRef<uiVariable> editorRace = hub->FindVariable(mcFeNames::RaceEditorRaceVar);
 	Network = selection->GetInteger() == mcFEHub::SELECTION_NETWORK;
-	Lan = networkType->GetInteger() == mcFEHub::NETWORK_LAN && Network == true;
+	Lan = networkType->GetInteger() == mcFEHub::NETWORK_LAN && Network;
 	RaceType = raceType->GetInteger();
 	uiRef<uiVariable> players;
 	if (Network)

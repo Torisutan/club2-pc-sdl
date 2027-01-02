@@ -466,7 +466,7 @@ void mcFeMainMenu::UpdateDescriptionTexts()
 		const char *color = "";
 		if (State == StateNormal || State == StateControllerConfig) {
 			bool disabled = items->FlowControl->CurrentGroup->GetSelectedItem().Option->Disabled;
-			if (disabled == true)
+			if (disabled)
 				return;
 			switch (LastSelection) {
 			case mcFEHub::SELECTION_CAREER:
@@ -1613,7 +1613,7 @@ void mcFeMainMenu::HideControllerConfig()
 void mcFeMainMenu::OptionEntered(const datRef<Group> &group, bool entered, const datRef<Group> &other)
 {
 	mcFeMainMenuWidgets *items = Items;
-	if (entered == true) {
+	if (entered) {
 		if (other == items->MainSelection)
 			ShowControllerConfig();
 	} else if (entered == false) {
@@ -1625,7 +1625,7 @@ void mcFeMainMenu::OptionEntered(const datRef<Group> &group, bool entered, const
 // 0x0042B9B0
 void mcFeMainMenu::MainSelectionEntered(const datRef<Group> &group, bool entered, const datRef<Group> &other)
 {
-	if (entered == true && group->GetSelectedItem().Option->Picture == SELECTION_OPTIONS) {
+	if (entered && group->GetSelectedItem().Option->Picture == SELECTION_OPTIONS) {
 		if (MEMCARD->HasName() && MEMCARD->NeedsSave())
 			HUB->GetMemCard()->Save(true);
 		PCOptions.SaveChanges();

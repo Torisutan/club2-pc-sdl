@@ -314,7 +314,7 @@ bool crRagdollType::Load(const crSkeletonData *skeleton, const char *name)
 		Archetype->AddRef();
 		Skeleton = skeleton;
 		strncpy(Name, name, NAME_SIZE);
-		return LoadParts() ? true : false;
+		return LoadParts();
 	}
 	return false;
 }

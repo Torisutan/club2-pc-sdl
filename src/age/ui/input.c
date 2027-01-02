@@ -245,7 +245,7 @@ bool uiInput::IsKeyDue(int key)
 			return true;
 		if (Repeats[key]) {
 			float time = uiBase::GetTime();
-			return FirstSend[key] == true ? Abs(SendTimes[key] - time) > RepeatDelay : Abs(SendTimes[key] - time) > RepeatInterval;
+			return FirstSend[key] ? Abs(SendTimes[key] - time) > RepeatDelay : Abs(SendTimes[key] - time) > RepeatInterval;
 		}
 	}
 	return false;
@@ -270,7 +270,7 @@ void uiInput::ReadStick(int pad, bool *down)
 
 	const ioPad &state = ioPad::GetPad(pad);
 	if (ioJoystick::GetStick(pad).HasDevice()) {
-		if (state.AreSticksOn() == true && state.IsConnected() && !ioJoystick::GetStick(pad).IsWheel()) {
+		if (state.AreSticksOn() && state.IsConnected() && !ioJoystick::GetStick(pad).IsWheel()) {
 			if (state.GetLeftY() < -StickThreshold)
 				down[Up] = true;
 			if (state.GetLeftY() > StickThreshold)
@@ -350,7 +350,7 @@ float uiInput::GetButtonStrength(int pad, int key)
 	float strength = 0.0f;
 	const ioPad &state = ioPad::GetPad(pad);
 	unsigned int buttons = state.GetButtons();
-	if (state.IsUnknown08() == true) {
+	if (state.IsUnknown08()) {
 		strength = Max(strength, GetPressure(state, Buttons[key]));
 		buttons &= ioPad::SELECT | ioPad::L3 | ioPad::R3 | ioPad::START;
 	}

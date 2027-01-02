@@ -617,7 +617,7 @@ void mcInput::UpdateKeyboard()
 		if (!GAMESTATE->PausedLocally && Control->GetValue(ACTION_NITRO) != 0.0f) {
 			carNitro *nitro = Car->GetSim()->Nitro;
 			carSSTurbo *turbo = Car->GetSim()->SSTurbo;
-			if (turbo->CanActivate() == true) {
+			if (turbo->CanActivate()) {
 				Flags &= ~FLAG_NITRO;
 				Flags |= FLAG_TURBO;
 			} else if (nitro && nitro->HasCharge() && !turbo->Active) {

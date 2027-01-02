@@ -477,13 +477,13 @@ bool phBoundQuadtree::TestBoundQuadtreePoly(phImpact *impact, phEdgeIntersection
 // 0x005C0AB0
 bool phBoundQuadtree::TestSegment(const phSegment *segment, phIntersection *intersection, float maxDistance) const
 {
-	return Quadtree->TestSegment(segment, intersection, maxDistance) ? true : false;
+	return Quadtree->TestSegment(segment, intersection, maxDistance);
 }
 
 // 0x005C0AE0
 bool phBoundQuadtree::TestSegments(phSegmentGroup &group) const
 {
-	return Quadtree->TestSegments(group) ? true : false;
+	return Quadtree->TestSegments(group);
 }
 
 // 0x005C0B00

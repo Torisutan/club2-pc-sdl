@@ -44,7 +44,7 @@ void uiString::Assign(const char *string, int length)
 	}
 
 	if (Size == 0) {
-		if (Owned == true)
+		if (Owned)
 			delete[] String;
 		if (string && *string) {
 			char *copy = NEW char[strlen(string) + 1];
@@ -64,7 +64,7 @@ void uiString::Assign(const char *string, int length)
 // 0x00566FB0
 void uiString::Take(char *string)
 {
-	if (Owned == true)
+	if (Owned)
 		delete[] String;
 	Size = 0;
 	if (string) {

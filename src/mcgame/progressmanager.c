@@ -211,7 +211,7 @@ void mcProgressManager::SetupRoam(int city)
 	NextRace.Players[0].Car = NextRace.Players[0].PaintedCar;
 	City = city;
 	for (int i = 0; i < CityData[city].NumHookmen; i++) {
-		if (!IsHookmanBeaten(city, i, true) && Progress.IsHookmanUnlocked(city, i) == true) {
+		if (!IsHookmanBeaten(city, i, true) && Progress.IsHookmanUnlocked(city, i)) {
 			Displayf("mcProgressManager - hookman '%s' unlocked", CityData[city].HookmanNames[i]);
 			mcRaceList &races = CityData[city].HookmanRaces[i];
 			if (races.CruiseRace < 0 && races.FollowRaces[Data.RacesWon[i]] < 0) {
@@ -299,7 +299,7 @@ int mcProgressManager::FindNextCity()
 {
 	for (int city = 0; city < mcProgressData::NUM_CITIES; city++)
 		for (int hookman = 0; hookman < CityData[city].NumHookmen; hookman++)
-			if (!IsHookmanBeaten(city, hookman, true) && Progress.IsHookmanUnlocked(city, hookman) == true)
+			if (!IsHookmanBeaten(city, hookman, true) && Progress.IsHookmanUnlocked(city, hookman))
 				return city;
 	Displayf("Yes, that's the end my friend. Now go back to work. (Or is it just a nasty bug?)");
 	return mcRaceConfig::CITY_NONE;
@@ -314,7 +314,7 @@ int mcProgressManager::GetTimesFinished()
 // 0x0053C280
 static bool NoMovies()
 {
-	return datArgParser::Get("nomovies") ? true : false;
+	return datArgParser::Get("nomovies");
 }
 
 // 0x0053C2A0
@@ -387,7 +387,7 @@ bool mcProgressManager::SetupMovieAfterRace()
 		bool canCruise = true;
 		int city = Data.City;
 		for (int i = 0; i < CityData[city].NumHookmen; i++)
-			if (!IsHookmanBeaten(city, i, true) && Progress.IsHookmanUnlocked(city, i) == true && CityData[city].HookmanRaces[i].CruiseRace < 0)
+			if (!IsHookmanBeaten(city, i, true) && Progress.IsHookmanUnlocked(city, i) && CityData[city].HookmanRaces[i].CruiseRace < 0)
 				canCruise = false;
 		other = !canCruise;
 	}

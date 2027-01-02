@@ -358,7 +358,7 @@ bool mcInstCityModel::Init(const char *city, const char *name, const char *owner
 		ExtraCpvs[i] = 0;
 	}
 	Radius = Type->GetRadius();
-	return Type ? true : false;
+	return Type;
 }
 
 // 0x00527A20

@@ -51,7 +51,7 @@ void mcMemCard::SetCallback(datBase *user, Callback callback)
 // 0x00405840
 bool mcMemCard::GetResult(int &result)
 {
-	if (State == STATE_IDLE && Finished == true) {
+	if (State == STATE_IDLE && Finished) {
 		Finished = false;
 		result = Result;
 		return true;
@@ -115,7 +115,7 @@ bool mcMemCard::ReadAll(Stream *stream)
 	size += stream->Read(&EditorRaces.RaceSize, sizeof(EditorRaces.RaceSize));
 	size += stream->Read(&EditorRaces.Initialized, sizeof(EditorRaces.Initialized));
 	size += stream->Read(EditorRaces.Races, sizeof(EditorRaces.Races));
-	return size == stream->Size() ? true : false;
+	return size == stream->Size();
 }
 
 // 0x004059C0
@@ -129,7 +129,7 @@ bool mcMemCard::ReadEntry(Stream *stream)
 	size += stream->Read(&races.RaceSize, sizeof(races.RaceSize));
 	size += stream->Read(&races.Initialized, sizeof(races.Initialized));
 	size += stream->Read(races.Races, sizeof(races.Races));
-	return size == stream->Size() ? true : false;
+	return size == stream->Size();
 }
 
 // 0x00405A90

@@ -138,11 +138,11 @@ void mcHudTimer::Draw()
 		color.Scale(Shared->RegularColor, amount);
 		other.Scale(Shared->RunningOutOfTimeColor, 1.0f - amount);
 		color.Add(other);
-		if (progress->ExtraTime == true) {
+		if (progress->ExtraTime) {
 			ExtraTimeAge = 0.0f;
 			ExtraTime = true;
 		}
-		if (ExtraTime == true) {
+		if (ExtraTime) {
 			if (!GAMESTATE->SimulationPaused)
 				ExtraTimeAge += RACESTATE->Seconds;
 			if (ExtraTimeAge >= Shared->ExtraTimeFadeOutDone)

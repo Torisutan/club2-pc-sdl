@@ -32,7 +32,6 @@ int ExceptMain();
 extern bool HashAutoRecompute;
 bool Unknown006CE211;                                    // next to the one of phConfig; nothing reads it
 int FUN_004af3a0();                                      // always 0; probably the language of a console
-void FUN_005c3560();                                     // empty
 
 static bool LoadingIconStopping;
 bool LoadingIconActive;
@@ -127,11 +126,9 @@ int Main()
 	if (datArgParser::Get("shiplist") && !datArgParser::Get("archive"))
 		datShiplist::Init("mc2_xbox.shiplist", NEW char[0x30000], 0x30000);
 	LogOtherFiles();
-	FUN_005c3560();
 
 	do {
 		mcConfig::Begin("assets_p.dat");
-		FUN_005c3560();
 
 		mcGame *game = mcGame::Create();
 		game->Init();

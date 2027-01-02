@@ -119,7 +119,7 @@ bool vehBound::LoadFile(const char *name)
 			loaded = false;
 		}
 	}
-	if (loaded == true) {
+	if (loaded) {
 		for (int i = 0; i < NumMaterials; i++)
 			Materials[i] = Material;
 		Unknown84 = 0;

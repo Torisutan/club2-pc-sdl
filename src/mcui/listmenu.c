@@ -61,7 +61,7 @@ void mcUiListMenu::Init()
 // 0x004606A0
 void mcUiListMenu::CreateTexts()
 {
-	int listCount = Buffered == true ? ListCount : 1;
+	int listCount = Buffered ? ListCount : 1;
 	if (!HasTexts) {
 		for (int i = 0; i < ColumnCount; i++) {
 			if (Columns[i].HasText)
@@ -418,7 +418,7 @@ void mcUiListMenu::RestoreCursor(const Cursor &cursor, int list, bool last)
 {
 	Cursor *target = last ? &LastCursors[list] : &Cursors[list];
 	target->Set(cursor);
-	if (cursor.Valid == true) {
+	if (cursor.Valid) {
 		int row = Find(cursor.Key, list);
 		if (row >= 0) {
 			target->Row = row;
@@ -580,7 +580,7 @@ void mcUiListMenu::DrawLists(int list, int lastList, int cursorRow, int cursorRo
 					format.Color = PackColor(textColor);
 					Font->Draw(left, rowY + Columns[column].OffsetY, cell->Text, TextZoom, TextZoom, &format, false, 0);
 				}
-				if (lastCell && fades == true) {	// the exe compares with 1 here
+				if (lastCell && fades) {
 					lastColor.w *= alpha;
 					format.SetPosition(0, 0);
 					format.Color = PackColor(lastColor);
@@ -674,7 +674,7 @@ mcUiListMenu::mcUiListMenu(const char *name, int columnCount, int maxItems, int 
 	UpWanted(false), LinesToGo(0), UpSound(0), DownSound(0), SlideInSound(0), SlideOutSound(0), SlideInSoundPlayed(true),
 	SlideOutSoundPlayed(true), MouseRow(-1), RepeatCount(0), Hiding(true)
 {
-	int listCount = buffered == true ? ListCount : 1;
+	int listCount = buffered ? ListCount : 1;
 	AddToMaster(priority);
 	SetTuned(true);
 	for (int i = 0; i < ListCount; i++) {
@@ -703,7 +703,7 @@ mcUiListMenu::mcUiListMenu(const char *name, int columnCount, int maxItems, int 
 void mcUiListMenu::Update()
 {
 	uiVisual::Update();
-	if (Changed == true && !CrossFading) {
+	if (Changed && !CrossFading) {
 		Cursor cursor, lastCursor;
 		if (!CursorChanged || !Buffered) {
 			int list = CurrentList;
@@ -755,7 +755,7 @@ void mcUiListMenu::Draw()
 		case MovingUp:
 		case MovingDown: {
 			float moved = Min(1.0f, Max(0.0f, (time - AnimationStart) / AnimationLength));
-			if (moved == 1.0f && ((UpWanted == true && Animation == MovingUp) || (DownWanted == true && Animation == MovingDown))) {
+			if (moved == 1.0f && ((UpWanted && Animation == MovingUp) || (DownWanted && Animation == MovingDown))) {
 				RepeatCount++;
 				Move();
 				moved = Min(1.0f, Max(0.0f, (time - AnimationStart) / AnimationLength));
@@ -812,7 +812,7 @@ void mcUiListMenu::Draw()
 		} else {
 			fade = 1.0f;
 		}
-		if (IsVisible() == true)
+		if (IsVisible())
 			DrawLists(CurrentList, LastList, Cursors[CurrentList].Row, Cursors[LastList].Row, 1.0f, Buffered ? fade : 1.0f, x, y, rowHeight,
 				progress, pulse, LastCursors[CurrentList].Row, LastCursors[LastList].Row);
 	}
