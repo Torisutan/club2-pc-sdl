@@ -42,6 +42,13 @@
    }
   },
   {
+   "name": "ubsan",
+   "inherits": "clang",
+   "cacheVariables": {
+    "CMAKE_CXX_FLAGS": "-m32 /EHsc -fsanitize=undefined -fsanitize-trap=undefined -fno-sanitize-merge"
+   }
+  },
+  {
    "name": "gcc",
    "inherits": "base",
    "cacheVariables": {
@@ -98,6 +105,10 @@
   {
    "name": "clang",
    "configurePreset": "clang"
+  },
+  {
+   "name": "ubsan",
+   "configurePreset": "ubsan"
   },
   {
    "name": "gcc",

@@ -146,7 +146,7 @@ Carried over from the Rayman ports:
 - [x] a number that is cut down needs a cast: clang `-Wimplicit-int-conversion -Wfloat-conversion -Wshorten-64-to-32` as errors
 - [x] the rest of clang's `-Weverything`, of MSVC and of gcc looked through; on as errors: formats against their arguments, negative constants for unsigned
       numbers (C4245), code that is never reached, conditions that repeat or contradict. Off is what is style: `override`, C casts, `int` for sizes
-- [ ] scenarios, sweep and LAN under AddressSanitizer and UBSan without findings; from then on a gate
+- [x] scenarios, sweep and LAN under AddressSanitizer and UBSan without findings; from then on a gate
 - [ ] names and traces of byte matching (decision 11), module by module
 - [ ] packets the same on every system; everything received is checked; decoders fuzzed
 - [ ] proof: a LAN race between Windows and Linux
@@ -190,7 +190,11 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** scenarios, sweep and LAN under AddressSanitizer and UndefinedBehaviorSanitizer as a gate (Phase 5). Not tried on Linux yet: sound, LAN games, a window on a desktop.
+- **Next:** names and traces of byte matching (Phase 5).
+- **Gate of the sanitizers:** the seven scenarios, the sweep and `lan_leave`, `lan_host_leaves`, `lan_lost` have no findings of AddressSanitizer (preset `asan`) and UBSan (`linux-ubsan`, which
+  names each place; `ubsan` on Windows, which stops there, for the LAN). `lan_battle` was not run with them. Under AddressSanitizer battle, motorcycle and checkpoint can differ from
+  retail, not the same ones each time: its addresses change the order of the physics.
+- Not tried on Linux yet: sound, LAN games, a window on a desktop.
 - **Linux, 32 bit** (gcc 15, clang 21, with Mesa in software and without a window): the scenarios and the sweep run to the end with the state of retail. Pictures of the menu and of cruise are those of
   Windows: 8 pixels differ by more than 16 of 255. The launcher `setarch -R` in
   `local.json` keeps addresses the same in each run, on which the order of the physics depends. `GALLIUM_NOOP=true` in its "environment" makes Mesa skip all drawing: a minute instead of an hour, for
