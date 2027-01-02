@@ -158,7 +158,11 @@ Carried over from the Rayman ports:
 
 ### Phase 7: player features
 - [ ] what the original has but cannot be reached: list in `docs/RESTORE.md`, the user decides what comes back, each behind a setting
-- [ ] widescreen with a correct interface, high resolutions; port settings
+- [ ] the whole interface (menus, HUD, texts, map, icons) grows with the height of the picture, so that in 4K it has the size it has at 640 × 480, sharp where the data allows; a setting for
+      a larger or smaller HUD (user, 2027-01-02)
+- [ ] widescreen: the view gets wider instead of stretched, each part of the HUD stands at its own border or corner of the real picture, also with two players; menus keep their proportions
+      (user, 2027-01-02). Pictures at 4:3, 16:9, 16:10, 21:9 and in 4K
+- [ ] port settings
 - [ ] gamepads (user, 2027-01-02): the layout of the original Xbox version as default, from a source that can be named (its manual), changeable as before; a device plugged in or out
       while the game runs is taken or let go, and the race pauses if it was the one in use
 - [ ] the help in menus and HUD names the keys of the device used last: Xbox buttons after the gamepad, keys after keyboard or mouse, changed at once. The PC data still has pictures for it
