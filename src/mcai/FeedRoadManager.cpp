@@ -67,11 +67,8 @@ int FeedRoadManager::GetRoad()
 // 0x005014E0
 bool FeedRoadManager::HasRoads()
 {
-	for (int i = 0; i < NumPlayers; i++) {               // there is only one list
-		if (Roads[i].GetCount())
-			return true;
-	}
-	return false;
+	// The original asks for a list of each player. There is only one, and behind it MaxTested looks like a second that is never empty.
+	return NumPlayers > 1 || (NumPlayers == 1 && Roads[0].GetCount());
 }
 
 // 0x00501510
