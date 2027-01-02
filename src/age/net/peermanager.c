@@ -825,7 +825,8 @@ bool netPeerManager::Send(netPacket *packet, unsigned int mask)
 		Errorf("Cannot call netPeerManager::Send, not connected!");
 		return false;
 	}
-	mask &= ~(1 << MyIndex);
+	if (MyIndex >= 0)
+		mask &= ~(1 << MyIndex);
 	int i;
 	for (i = 0; i < MaxPeers; i++) {
 		if ((mask & (1 << i) & ValidMask) && Peers[i].SendQueue.GetCount() == SendQueueSize) {
@@ -1023,7 +1024,8 @@ bool netPeerManager::SendRel(netPacket *packet, unsigned int mask)
 		Errorf("Cannot call netPeerManager::SendRel, not connected!");
 		return false;
 	}
-	mask &= ~(1 << MyIndex);
+	if (MyIndex >= 0)
+		mask &= ~(1 << MyIndex);
 	int i;
 	for (i = 0; i < MaxPeers; i++) {
 		if ((mask & (1 << i) & ValidMask) && Peers[i].SendQueue.GetCount() == SendQueueSize) {
@@ -1129,8 +1131,8 @@ void netPeerManager::UpdateIncoming()
 	if (!NetworkAvailable)
 		return;
 	netAddress from;
-	unsigned char data[MaxPacketSize];
-	unsigned char decrypted[MaxPacketSize];
+	alignas(8) unsigned char data[MaxPacketSize];        // both are read as packets
+	alignas(8) unsigned char decrypted[MaxPacketSize];
 	int size;
 	while ((size = netIO::Recv(&from, data, sizeof(data))) > 0) {
 		Traffic.BytesReceived += size;
