@@ -137,6 +137,10 @@ void mcUiCentralMenu::MakeShadow(int count, const BlurFrame *frame, BlurFrame *s
 		if (i == current)
 			shadow->Lines[i].Rgba.w = 0.0f;
 	}
+	shadow->Up = frame->Up;
+	shadow->Down = frame->Down;
+	shadow->Left = frame->Left;
+	shadow->Right = frame->Right;
 	shadow->Up.Rgba.w = shadow->Right.Rgba.w = shadow->Left.Rgba.w = shadow->Down.Rgba.w = 0.0f;
 }
 

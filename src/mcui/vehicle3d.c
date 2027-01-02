@@ -115,7 +115,7 @@ void mcUiVehicle3d::Draw()
 {
 	if (IsActive() && Unknown48) {
 		mcUiIconBase::Draw();
-		DrawIcons(&DisplayTypes[Vehicles[Last].DisplayTypeIdx], &DisplayTypes[Vehicles[Current].DisplayTypeIdx]);
+		DrawIcons(Last >= 0 ? &DisplayTypes[Vehicles[Last].DisplayTypeIdx] : 0, Current >= 0 ? &DisplayTypes[Vehicles[Current].DisplayTypeIdx] : 0);
 	}
 }
 

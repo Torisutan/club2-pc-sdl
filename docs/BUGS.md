@@ -57,3 +57,5 @@ What the retail program does wrong by itself. Repaired only where the code or th
 | `phBoundPolygonal::FindImpacts` (0x005B8800) | reads what `FindSlideEdge` leaves unset when it finds nothing early | the value of the edge before, or what was on the stack: 16 times in eight runs of retail, never 0. It decides which corners still get a contact | written out: starts as true, same in all compilers |
 | `DrawLightning` (0x0050A9A0) | divides by the length of a bolt that can be 0 | colors that are not a number | repaired: such a bolt is not visible |
 | `src/age/swptx/system.cpp`, drawing (0x00559A10 and two more) | the key for the age of a particle can be the one behind the last | one frame with the size and the color of what follows the keys | repaired: the last key |
+| `mcUiBigIcons::Draw`, `mcUiVehicle3D::Draw` | take the kind of display of icon -1 | the address is not used then | repaired |
+| `mcUiCentralMenu::MakeShadow` (0x00450720) | leaves the arrows of the shadow unset but for their opacity | invisible, but with colors and places from the stack | repaired |

@@ -55,7 +55,7 @@ void mcUiBigIcons::Draw()
 {
 	if (IsActive() && Unknown48) {
 		mcUiIconBase::Draw();
-		DrawIcons(&DisplayTypes[Icons[Last].DisplayTypeIdx], &DisplayTypes[Icons[Current].DisplayTypeIdx]);
+		DrawIcons(Last >= 0 ? &DisplayTypes[Icons[Last].DisplayTypeIdx] : 0, Current >= 0 ? &DisplayTypes[Icons[Current].DisplayTypeIdx] : 0);
 	}
 }
 
