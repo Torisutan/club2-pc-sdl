@@ -446,6 +446,7 @@ void mcMovieDirector::UpdateCamera(float seconds)
 mcMovieDirector::mcMovieDirector()
 {
 	CameraMan = NEW mcCameraMan;
+	HasFinish = false;
 	Frozen = false;
 	FreezeTime = 0.0f;
 	Unknown24 = false;

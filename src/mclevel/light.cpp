@@ -136,6 +136,8 @@ mcLight::mcLight(const Matrix34 &matrix, mcLightType *type, mcLight *next, short
 	Next = next;
 	Type = type;
 	Cell = cell;
+	// The memory manager fills new memory, so what nobody sets was true in the original.
+	On = true;
 	SetMatrix(matrix);
 	Flickers = LocalRandom.irand() % 50 == 0;
 }

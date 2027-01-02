@@ -782,6 +782,7 @@ mcRaceSpeech::mcRaceSpeech()
 	Bank = 0;
 	TrafficLeft = true;
 	ConditionsLeft = true;
+	Speaking = false;
 	SinceLine = 0.0f;
 	CameraIntroIndex = 0;
 	IntroIndex = 0;

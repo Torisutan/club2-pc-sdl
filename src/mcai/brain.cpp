@@ -725,6 +725,9 @@ aiBrain::aiBrain(aiOpponent *opponent, aiPathGraph *pathGraph, aiShortcut *preRa
 	Block = NEW aiStateBlock(this);
 	AvoidSST = NEW aiStateAvoidSST(this);
 	State = Idle;
+	// The memory manager fills new memory, so what nobody sets was true in the original.
+	ReactsToPlayers = true;
+	ReactsToOpponents = true;
 	PushToLine = false;
 	PushScale = 2.0f;
 	RaceLine = DefaultRaceLine;

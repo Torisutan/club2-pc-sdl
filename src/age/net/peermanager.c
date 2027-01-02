@@ -810,6 +810,7 @@ netPeerManager::netPeerManager(unsigned short port, int maxSendBuffers)
 {
 	Port = port;
 	PublicIP = 0;
+	Unknown68 = true;                                    // not set in the original: true from the filled memory
 	UnknownB4 = 0;
 	netSendBuffer::Init(maxSendBuffers);
 	Peers = NEW netPeer[MaxPeers];

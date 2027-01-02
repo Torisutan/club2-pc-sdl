@@ -54,6 +54,8 @@ mcAudioMgr::mcAudioMgr(bool enabled) : sndManager(enabled, true, 0x60000)
 	InsideReverb = 0.3f;
 	InsideReverbType = 4;
 	InFrontEnd = false;
+	InReplay = false;
+	FadeMusic = false;
 	Minimized = false;
 	PausedByWindow = false;
 	PausedByGame = false;
