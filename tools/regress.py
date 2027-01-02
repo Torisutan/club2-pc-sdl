@@ -1,12 +1,13 @@
 """Play scenarios in a build and compare the state of each frame.
 
-    python -I tools/regress.py EXE [SCENARIO ..] [--runs=2] [--against=DIR] [--shots=300,900] [--save=DIR]
+    python -I tools/regress.py EXE [SCENARIO ..] [--runs=2] [--against=DIR] [--shots=300,900] [--save=DIR] [--jobs=6]
 
-A scenario is tools/scenarios/NAME.txt: "args:" and "frames:", then the script (src/age/data/regress.h). Without names: all. Each run has a folder
+A scenario is tools/scenarios/NAME.txt: "args:" and "frames:", then the script (src/age/data/regress.h). Without names: all. "sweep"
+stands for a drive through each city at each time of day in each weather. Each run has a folder
 of its own, build/run/BUILD/NAME.K, with the data of the game from a copy in build/game and without the user's settings. The runs are compared with
 each other, and with DIR/NAME.txt; --save keeps the lines there. Pictures: FRAME.bmp in the run's folder.
 """
-import json, os, pathlib, re, shutil, subprocess, sys, time
+import concurrent.futures, json, os, pathlib, re, shutil, subprocess, sys, time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from archive import Archive
@@ -15,6 +16,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCENARIOS, DATA = ROOT / "tools/scenarios", ROOT / "build/game"
 IDLE = {"creationflags": 0x40} if os.name == "nt" else {}  # priority
 TIMEOUT = 600  # seconds
+CRUISES = {"losangeles": "lamauro_arcade_cruise", "paris": "paris_arcade_cruise", "tokyo": "tokyoarcade_arcade_cruise"}
+SWEEP = {f"sweep_{city}_{time}_{weather}": f"args: -nofe -level={city} -race={race} -tod={time} -weather={weather}\nframes: 600\n60 600 UP\n300 340 LEFT"
+         for city, race in CRUISES.items() for time in ("dawn", "midnight", "dusk") for weather in ("clear", "cloudy", "rainy")}
 
 
 def game_data():
@@ -28,7 +32,7 @@ def game_data():
 
 
 def start(exe, name, k, shots, frames=None, more={}):
-    lines = (SCENARIOS / f"{name}.txt").read_text().splitlines()
+    lines = (SWEEP.get(name) or (SCENARIOS / f"{name}.txt").read_text()).splitlines()
     setting = lambda key: next(l.split(":", 1)[1].strip() for l in lines if l.startswith(key + ":"))
     frames = frames or int(setting("frames"))
     folder = ROOT / f"build/run/{exe.parent.name}/{name}.{k}"
@@ -59,6 +63,21 @@ def start(exe, name, k, shots, frames=None, more={}):
                                                                  stdout=log, stderr=log, **IDLE)
 
 
+def play(*args):
+    """What is wrong with a run, or an empty text, and its lines."""
+    folder, frames, process = start(*args)
+    try:
+        code = process.wait(TIMEOUT)
+    except subprocess.TimeoutExpired:
+        process.kill()
+        process.wait()
+        code = "timeout"
+    out = folder / "lines.txt"
+    lines = out.read_text().splitlines() if out.exists() else []
+    wrong = code or len(lines) != frames
+    return f"FAILED, ended with {code} after {len(lines)} of {frames} frames, see {folder / 'log.txt'}" if wrong else "", lines
+
+
 def difference(a, b):
     """Where two lists of lines differ first, or an empty text."""
     for x, y in zip(a, b):
@@ -72,23 +91,17 @@ def main():
     options = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--"))
     exe, *names = [a for a in sys.argv[1:] if not a.startswith("--")]
     exe = pathlib.Path(exe).resolve()
-    names = names or sorted(p.stem for p in SCENARIOS.glob("*.txt"))
+    names = [n for name in names for n in (SWEEP if name == "sweep" else [name])] or sorted(p.stem for p in SCENARIOS.glob("*.txt"))
     game_data()
     begun = time.time()
-    runs = {(name, k): start(exe, name, k, options.get("shots", "")) for name in names for k in range(int(options.get("runs", 2)))}
     failed, results = False, {}
-    for (name, k), (folder, frames, process) in runs.items():
-        try:
-            code = process.wait(max(1, begun + TIMEOUT - time.time()))
-        except subprocess.TimeoutExpired:
-            process.kill()
-            process.wait()
-            code = "timeout"
-        out = folder / "lines.txt"
-        lines = results[name, k] = out.read_text().splitlines() if out.exists() else []
-        if code or len(lines) != frames:
-            failed = True
-            print(f"{name}.{k}: FAILED, ended with {code} after {len(lines)} of {frames} frames, see {folder / 'log.txt'}")
+    with concurrent.futures.ThreadPoolExecutor(int(options.get("jobs", 6))) as pool:
+        runs = {(name, k): pool.submit(play, exe, name, k, options.get("shots", "")) for name in names for k in range(int(options.get("runs", 2)))}
+        for (name, k), run in runs.items():
+            wrong, results[name, k] = run.result()
+            if wrong:
+                failed = True
+                print(f"{name}.{k}: {wrong}")
     for name in names:
         lines = results[name, 0]
         others = [(f"run {k}", results[name, k]) for k in range(1, int(options.get("runs", 2)))]

@@ -95,7 +95,8 @@ Carried over from the Rayman ports:
 - [x] results of the C library in HUD, menus, drawing, editors and sound rounded where retail rounds them
 - [x] gcc (x86, MinGW) builds the game and gives the same lines as MSVC and clang
 - [x] the import libraries and the data that the build takes from the game are made without the old compiler, whose tools leave
-- [ ] a sweep that loads and runs all three cities at every time of day and weather, once under AddressSanitizer too
+- [x] a sweep that loads and runs all three cities at every time of day and weather, once under AddressSanitizer too
+- [ ] the random numbers of the effects (`LocalRandom`) in the lines: a spark too many shows only later, when the camera shakes
 - [ ] proof: scenarios and sweep equal retail in every field, with the three compilers
 
 ### Phase 2: the OpenGL renderer
@@ -146,8 +147,8 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** Phase 1, the sweep over cities, times of day and weathers.
-- **Modern builds against retail** (MSVC, clang and gcc alike, every field of every frame): menu, cruise, battle and checkpoint equal. Motorcycle differs in 11
+- **Next:** Phase 1, the random numbers of the effects in the lines.
+- **Modern builds against retail** (MSVC, clang and gcc alike, every field of every frame): menu, cruise, battle, checkpoint and the sweep equal. Motorcycle differs in 11
   frames from 921 on and police in 38 from 1536 on, each in one body that comes to rest, only in numbers below 1.2e-38 or in the sign of a zero; after that
   they are equal to the end. The registers of the x87 have a wider exponent, so retail rounds such numbers later. SSE2 cannot do that without extra code.
 - **Arithmetic:** the retail code runs the x87 in single precision, so each operation rounds as in SSE2. What differs: the order in which the original
@@ -169,7 +170,8 @@ Carried over from the Rayman ports:
   `-Warray-bounds` find them. Its C++ headers bring float versions of `sin` and the like, which retail does not use: `CMakeLists.txt` keeps them out, except
   where `<algorithm>` comes before `<math.h>`.
 - **Reference:** retail's own lines in `build/reference`. The VC7 build of `f40f50b` gives them in all six scenarios, every frame; later ones need not.
-  Retail's lines: `tools/regress.py build/retail/mc2.exe --save=build/reference`. `src/age/vector/sumorder.h` holds the products whose sums need retail's order. 16 drafts still add in another order where
+  Retail's lines: `tools/regress.py build/retail/mc2.exe --save=build/reference`, with `sweep` for those of the sweep. The sweep is a drive of 600 frames
+  through each city at each time of day in each weather, 27 in all. `src/age/vector/sumorder.h` holds the products whose sums need retail's order. 16 drafts still add in another order where
   no scenario shows it (`docs/DECOMP_ERRORS.md`); the sweep of Phase 1 may.
 - **Decompilation:** ported up to `7bf2771`: 22 finished functions and 20 better drafts. 423 drafts are left.
   What it commits after that is ported the same way, by function, each finished one checked against the retail code.
