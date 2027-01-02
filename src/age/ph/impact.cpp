@@ -214,12 +214,12 @@ void phImpact::GetVelocities(int index, Vector3 &velocityA, Vector3 &velocityB) 
 void phImpact::GetDisplacement(int index, Vector3 &displacement) const
 {
 	if (ColliderA)
-		ColliderA->FUN_00591b20(Contacts[index].PositionA, displacement, Contacts[index].PartA);
+		ColliderA->GetLocalFilteredDisp(Contacts[index].PositionA, displacement, Contacts[index].PartA);
 	else
 		displacement.Zero();
 	if (ColliderB) {
 		Vector3 displacementB;
-		ColliderB->FUN_00591b20(Contacts[index].PositionB, displacementB, Contacts[index].PartB);
+		ColliderB->GetLocalFilteredDisp(Contacts[index].PositionB, displacementB, Contacts[index].PartB);
 		displacement.Subtract(displacementB);
 	}
 }

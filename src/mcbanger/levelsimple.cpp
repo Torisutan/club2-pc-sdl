@@ -155,14 +155,14 @@ void mcLevelSimple::FUN_00479680()
 float ImpulseScale = 1.0f;
 
 // 0x00479870
-bool mcSimulator::Virtual08()
+bool mcSimulator::MoveActive()
 {
 	mcBangerManager::Get()->FUN_00478270();
-	return phSimulator::Virtual08();
+	return phSimulator::MoveActive();
 }
 
 // 0x00479890
-void mcSimulator::Virtual14(phImpact *impact)
+void mcSimulator::HandleImpact(phImpact *impact)
 {
 	impact->SetMaterials();
 	if (!impact->HasImpulses) {
@@ -191,11 +191,11 @@ void mcSimulator::Virtual14(phImpact *impact)
 				push = false;
 			}
 		}
-		Virtual18(impact);
-		FUN_00586300(impact, push);
+		BeforeImpact(impact);
+		SolveContacts(impact, push);
 	}
 	if (impact->NumContacts > 0) {
-		Virtual04(impact);
+		AfterImpact(impact);
 		impact->ApplyImpulses();
 	}
 }
@@ -310,9 +310,9 @@ void mcSimulator::FUN_00479c40()
 }
 
 // 0x0047A0F0
-void mcSimulator::Virtual10()
+void mcSimulator::PushActive()
 {
-	phSimulator::Virtual10();
+	phSimulator::PushActive();
 	LimitCarVelocities();
 	FUN_00479c40();
 }
@@ -346,7 +346,7 @@ void GetEllipsoidPoint(Vector3 &point, const Vector3 &radii, const Vector3 &dire
 }
 
 // 0x0047A110
-void mcSimulator::Virtual04(phImpact *impact)
+void mcSimulator::AfterImpact(phImpact *impact)
 {
 	if (IsDeepWater(impact)) {
 		if (impact->ColliderB) {
@@ -363,7 +363,7 @@ void mcSimulator::Virtual04(phImpact *impact)
 						}
 					}
 					Vector3 position;
-					impact->FUN_0059ff70(position);
+					impact->GetAveragePosition(position);
 					splash->WaterLevel = position.y;
 					splash->Activate();
 					if (splash->IsActive()) {
@@ -400,6 +400,6 @@ void mcSimulator::Virtual04(phImpact *impact)
 		if (banger)
 			banger->PlayImpactSound(impact, inst);
 	}
-	phSimulator::Virtual04(impact);
+	phSimulator::AfterImpact(impact);
 }
 

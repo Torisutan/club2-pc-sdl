@@ -348,7 +348,7 @@ bool phLevelSimple::TestSweptSphere(const Vector3 &start, const Vector3 &end, fl
 	Vector3 direction;
 	float length;
 	Matrix34 box;
-	FUN_005ce950(start, end, box, direction, &length);
+	MatrixFromSegment(start, end, box, direction, &length);
 	bool isHit = false;
 	const Matrix34 *hitMatrix = 0;
 	float sphereRadius = length * 0.5f + radius;
@@ -369,7 +369,7 @@ bool phLevelSimple::TestSweptSphere(const Vector3 &start, const Vector3 &end, fl
 			for (phLevelInst *entry = Rooms[room].GetFirstFixed(Fixed); entry; entry = entry->GetNext(Fixed)) {
 				phInst *inst = entry->Inst;
 				if (inst != ignore && (inst->Archetype->TypeFlags & includeFlags)) {
-					if (FUN_005880f0(box.d, sphereRadius, inst, inst->Matrix, includeFlags)) {
+					if (IsInSphere(box.d, sphereRadius, inst, inst->Matrix, includeFlags)) {
 						const phBound *bound = inst->Archetype->Bound;
 						const Matrix34 &matrix = inst->Matrix;
 						UnTransformInOrder<132, 231, 231>(localStart, start, matrix);
@@ -394,7 +394,7 @@ bool phLevelSimple::TestSweptSphere(const Vector3 &start, const Vector3 &end, fl
 				phCollider *collider = entry->Collider;
 				archetype = collider->Inst->Archetype;
 				if (collider->Inst != ignore && (archetype->TypeFlags & includeFlags)) {
-					if (FUN_005880f0(box.d, sphereRadius, collider->Inst, collider->GetMatrix(), includeFlags)) {
+					if (IsInSphere(box.d, sphereRadius, collider->Inst, collider->GetMatrix(), includeFlags)) {
 						const Matrix34 &matrix = collider->GetMatrix();
 						const phBound *bound = archetype->Bound;
 						matrix.UnTransform(start, localStart);
@@ -419,7 +419,7 @@ bool phLevelSimple::TestSweptSphere(const Vector3 &start, const Vector3 &end, fl
 				phInst *inst = entry->Inst;
 				archetype = inst->Archetype;
 				if (inst != ignore && (archetype->TypeFlags & includeFlags)) {
-					if (FUN_005880f0(box.d, sphereRadius, inst, inst->Matrix, includeFlags)) {
+					if (IsInSphere(box.d, sphereRadius, inst, inst->Matrix, includeFlags)) {
 						const phBound *bound = archetype->Bound;
 						inst->Matrix.UnTransform(start, localStart);
 						UnTransform3x3InOrder<123, 231, 231>(localDirection, direction, inst->Matrix);
@@ -443,7 +443,7 @@ bool phLevelSimple::TestSweptSphere(const Vector3 &start, const Vector3 &end, fl
 				phInst *inst = entry->Inst;
 				archetype = inst->Archetype;
 				if (inst != ignore && (archetype->TypeFlags & includeFlags)) {
-					if (FUN_005880f0(box.d, sphereRadius, inst, inst->Matrix, includeFlags)) {
+					if (IsInSphere(box.d, sphereRadius, inst, inst->Matrix, includeFlags)) {
 						const phBound *bound = archetype->Bound;
 						inst->Matrix.UnTransform(start, localStart);
 						UnTransform3x3InOrder<123, 231, 231>(localDirection, direction, inst->Matrix);
@@ -621,7 +621,7 @@ phInst *phLevelSimple::GetNextCulled()
 {
 	while (CullRoomZ <= MaxCullRoomZ) {
 		while (CullRoomX <= MaxCullRoomX) {
-			phInst *inst = FUN_00589f80();
+			phInst *inst = GetNextInCullRoom();
 			if (inst)
 				return inst;
 			CullRoomX++;
@@ -665,7 +665,7 @@ void phLevelSimple::EndUpdate()
 	IsUpdating = false;
 	for (int i = GetFirstActive(); i != 0xffff; i = GetNextActive()) {
 		phLevelCollider *collider = &Active[i];
-		if (States[collider->Collider->LevelIndex] == STATE_ACTIVE && collider->Unknown07)
+		if (States[collider->Collider->LevelIndex] == STATE_ACTIVE && collider->IsToDeactivate)
 			DeactivateActive(i);
 		else if (States[collider->Collider->LevelIndex] == STATE_ASLEEP) {
 			DetachAsleep(collider);
@@ -809,31 +809,31 @@ bool phLevelSimple::CullSphere(const Vector3 &center, float radius, int types)
 			for (phLevelCollider *collider = Rooms[room].GetFirstActive(Active); collider; collider = collider->GetNext(Active)) {
 				const Matrix34 &matrix = *collider->Collider->Matrix;
 				const phInst *inst = collider->Collider->Inst;
-				if (FUN_005880f0(center, radius, inst, matrix, types))
+				if (IsInSphere(center, radius, inst, matrix, types))
 					CulledActive[NumCulledActive++] = (unsigned short)(collider - Active);
 			}
 			for (phLevelCollider *collider = Rooms[room].GetFirstAsleep(Active); collider; collider = collider->GetNext(Active)) {
 				const Matrix34 &matrix = *collider->Collider->Matrix;
 				const phInst *inst = collider->Collider->Inst;
-				if (FUN_005880f0(center, radius, inst, matrix, types))
+				if (IsInSphere(center, radius, inst, matrix, types))
 					CulledActive[NumCulledActive++] = (unsigned short)(collider - Active);
 			}
 		}
 		if (isInactive) {
 			for (phLevelInst *inst = Rooms[room].GetFirstInactive(Inactive); inst; inst = inst->GetNext(Inactive)) {
-				if (FUN_005880f0(center, radius, inst->Inst, inst->Inst->Matrix, types))
+				if (IsInSphere(center, radius, inst->Inst, inst->Inst->Matrix, types))
 					CulledInactive[NumCulledInactive++] = (unsigned short)(inst - Inactive);
 			}
 		}
 		if (isStatic) {
 			for (phLevelInst *inst = Rooms[room].GetFirstStatic(Static); inst; inst = inst->GetNext(Static)) {
-				if (FUN_005880f0(center, radius, inst->Inst, inst->Inst->Matrix, types))
+				if (IsInSphere(center, radius, inst->Inst, inst->Inst->Matrix, types))
 					CulledStatic[NumCulledStatic++] = (unsigned short)(inst - Static);
 			}
 		}
 		if (isFixed) {
 			for (phLevelInst *inst = Rooms[room].GetFirstFixed(Fixed); inst; inst = inst->GetNext(Fixed)) {
-				if (FUN_005880f0(center, radius, inst->Inst, inst->Inst->Matrix, types))
+				if (IsInSphere(center, radius, inst->Inst, inst->Inst->Matrix, types))
 					CulledFixed[NumCulledFixed++] = (unsigned short)(inst - Fixed);
 			}
 		}
@@ -860,31 +860,31 @@ bool phLevelSimple::CullCircle(const Vector3 &center, float radius, int types)
 			for (phLevelCollider *collider = Rooms[room].GetFirstActive(Active); collider; collider = collider->GetNext(Active)) {
 				const Matrix34 &matrix = *collider->Collider->Matrix;
 				const phInst *inst = collider->Collider->Inst;
-				if (FUN_00588180(center, radius, inst, matrix, types))
+				if (IsInCircle(center, radius, inst, matrix, types))
 					CulledActive[NumCulledActive++] = (unsigned short)(collider - Active);
 			}
 			for (phLevelCollider *collider = Rooms[room].GetFirstAsleep(Active); collider; collider = collider->GetNext(Active)) {
 				const Matrix34 &matrix = *collider->Collider->Matrix;
 				const phInst *inst = collider->Collider->Inst;
-				if (FUN_00588180(center, radius, inst, matrix, types))
+				if (IsInCircle(center, radius, inst, matrix, types))
 					CulledActive[NumCulledActive++] = (unsigned short)(collider - Active);
 			}
 		}
 		if (isInactive) {
 			for (phLevelInst *inst = Rooms[room].GetFirstInactive(Inactive); inst; inst = inst->GetNext(Inactive)) {
-				if (FUN_00588180(center, radius, inst->Inst, inst->Inst->Matrix, types))
+				if (IsInCircle(center, radius, inst->Inst, inst->Inst->Matrix, types))
 					CulledInactive[NumCulledInactive++] = (unsigned short)(inst - Inactive);
 			}
 		}
 		if (isStatic) {
 			for (phLevelInst *inst = Rooms[room].GetFirstStatic(Static); inst; inst = inst->GetNext(Static)) {
-				if (FUN_00588180(center, radius, inst->Inst, inst->Inst->Matrix, types))
+				if (IsInCircle(center, radius, inst->Inst, inst->Inst->Matrix, types))
 					CulledStatic[NumCulledStatic++] = (unsigned short)(inst - Static);
 			}
 		}
 		if (isFixed) {
 			for (phLevelInst *inst = Rooms[room].GetFirstFixed(Fixed); inst; inst = inst->GetNext(Fixed)) {
-				if (FUN_00588180(center, radius, inst->Inst, inst->Inst->Matrix, types))
+				if (IsInCircle(center, radius, inst->Inst, inst->Inst->Matrix, types))
 					CulledFixed[NumCulledFixed++] = (unsigned short)(inst - Fixed);
 			}
 		}
@@ -1053,7 +1053,7 @@ phInst *phLevelSimple::GetFirstCulled()
 }
 
 // 0x00589EB0
-void phLevelSimple::FUN_00589eb0(int levelIndex)
+void phLevelSimple::RemoveFromCull(int levelIndex)
 {
 	int state = States[levelIndex];
 	if (CullState == state) {
@@ -1088,7 +1088,7 @@ void phLevelSimple::FUN_00589eb0(int levelIndex)
 }
 
 // 0x00589F80
-phInst *phLevelSimple::FUN_00589f80()
+phInst *phLevelSimple::GetNextInCullRoom()
 {
 	phLevelRoom *room = &Rooms[GetRoomIndex(CullRoomX, CullRoomZ)];
 	switch (CullState) {
@@ -1555,7 +1555,7 @@ void phLevelSimple::ReleaseActive(phLevelCollider *collider)
 		ReleaseInactive(collider->InactiveInst);
 	collider->Collider = &collider->OwnCollider;
 	collider->StaysAwake = false;
-	collider->Unknown07 = false;
+	collider->IsToDeactivate = false;
 	collider->InactiveInst = 0;
 	collider->Room = phLevelRoom::EMPTY;
 	Rooms[FREE_ROOM].AddActive(collider, Active, FREE_ROOM);
@@ -1572,7 +1572,7 @@ int phLevelSimple::AddActiveObject(phCollider *collider, bool disabled)
 			collider->Inst->LevelIndex = levelIndex;
 		object->Collider = collider;
 		object->StaysAwake = true;
-		object->Unknown07 = false;
+		object->IsToDeactivate = false;
 		phLevelInst *inactive = GetFreeInactive();
 		inactive->Inst = object->Collider->Inst;
 		object->InactiveInst = inactive;
@@ -1597,7 +1597,7 @@ bool phLevelSimple::DeactivateActive(int index)
 	phLevelCollider *collider = &Active[index];
 	if (IsUpdating) {
 		if (!collider->StaysAwake) {
-			collider->Unknown07 = true;
+			collider->IsToDeactivate = true;
 			return true;
 		}
 		return false;
@@ -1727,7 +1727,7 @@ bool phLevelSimple::TestSphere(const Vector3 &center, float radius, phIntersecti
 			for (phLevelInst *entry = Rooms[room].GetFirstFixed(Fixed); entry; entry = entry->GetNext(Fixed)) {
 				phInst *inst = entry->Inst;
 				if (inst != ignore && (inst->Archetype->TypeFlags & includeFlags)) {
-					if (FUN_005880f0(center, radius, inst, inst->Matrix, includeFlags)) {
+					if (IsInSphere(center, radius, inst, inst->Matrix, includeFlags)) {
 						const Matrix34 &matrix = inst->Matrix;
 						const phBound *bound = inst->Archetype->Bound;
 						matrix.UnTransform(center, local);
@@ -1750,7 +1750,7 @@ bool phLevelSimple::TestSphere(const Vector3 &center, float radius, phIntersecti
 				phCollider *collider = entry->Collider;
 				archetype = collider->Inst->Archetype;
 				if (collider->Inst != ignore && (archetype->TypeFlags & includeFlags)) {
-					if (FUN_005880f0(center, radius, collider->Inst, collider->GetMatrix(), includeFlags)) {
+					if (IsInSphere(center, radius, collider->Inst, collider->GetMatrix(), includeFlags)) {
 						const Matrix34 &matrix = collider->GetMatrix();
 						const phBound *bound = archetype->Bound;
 						matrix.UnTransform(center, local);
@@ -1773,7 +1773,7 @@ bool phLevelSimple::TestSphere(const Vector3 &center, float radius, phIntersecti
 				phInst *inst = entry->Inst;
 				archetype = inst->Archetype;
 				if (inst != ignore && (archetype->TypeFlags & includeFlags)) {
-					if (FUN_005880f0(center, radius, inst, inst->Matrix, includeFlags)) {
+					if (IsInSphere(center, radius, inst, inst->Matrix, includeFlags)) {
 						const Matrix34 &matrix = inst->Matrix;
 						const phBound *bound = archetype->Bound;
 						matrix.UnTransform(center, local);
@@ -1796,7 +1796,7 @@ bool phLevelSimple::TestSphere(const Vector3 &center, float radius, phIntersecti
 				phInst *inst = entry->Inst;
 				archetype = inst->Archetype;
 				if (inst != ignore && (archetype->TypeFlags & includeFlags)) {
-					if (FUN_005880f0(center, radius, inst, inst->Matrix, includeFlags)) {
+					if (IsInSphere(center, radius, inst, inst->Matrix, includeFlags)) {
 						const Matrix34 &matrix = inst->Matrix;
 						const phBound *bound = archetype->Bound;
 						matrix.UnTransform(center, local);
@@ -1913,7 +1913,7 @@ int phLevelSimple::GetNextActive()
 }
 
 // 0x005880F0
-bool phLevelSimple::FUN_005880f0(const Vector3 &center, float radius, const phInst *inst, const Matrix34 &matrix, int includeFlags) const
+bool phLevelSimple::IsInSphere(const Vector3 &center, float radius, const phInst *inst, const Matrix34 &matrix, int includeFlags) const
 {
 	const phArchetype *archetype = inst->Archetype;
 	if ((includeFlags & archetype->TypeFlags) && (archetype->IncludeFlags & 2)) {
@@ -1931,7 +1931,7 @@ bool phLevelSimple::FUN_005880f0(const Vector3 &center, float radius, const phIn
 }
 
 // 0x00588180
-bool phLevelSimple::FUN_00588180(const Vector3 &center, float radius, const phInst *inst, const Matrix34 &matrix, int includeFlags) const
+bool phLevelSimple::IsInCircle(const Vector3 &center, float radius, const phInst *inst, const Matrix34 &matrix, int includeFlags) const
 {
 	const phArchetype *archetype = inst->Archetype;
 	if ((includeFlags & archetype->TypeFlags) && (archetype->IncludeFlags & 2)) {
@@ -1996,7 +1996,7 @@ bool phLevelSimple::TestSegments(int count, const phSegment *const *segments, co
 					const phBound *bound = archetype->Bound;
 					bound->GetWorldOffset(instMatrix, group.BoundCenter);
 					group.BoundMatrix = &instMatrix;
-					if (FUN_005880f0(group.Center, group.Radius, inst, instMatrix, includeFlags) && bound->TestSegments(group)) {
+					if (IsInSphere(group.Center, group.Radius, inst, instMatrix, includeFlags) && bound->TestSegments(group)) {
 						for (int j = 0; j < group.NumHits; j++) {
 							int hit = hits[j];
 							matrices[hit] = &instMatrix;
@@ -2015,7 +2015,7 @@ bool phLevelSimple::TestSegments(int count, const phSegment *const *segments, co
 					const phBound *bound = archetype->Bound;
 					bound->GetWorldOffset(instMatrix, group.BoundCenter);
 					group.BoundMatrix = &instMatrix;
-					if (FUN_005880f0(group.Center, group.Radius, inst, instMatrix, includeFlags) && bound->TestSegments(group)) {
+					if (IsInSphere(group.Center, group.Radius, inst, instMatrix, includeFlags) && bound->TestSegments(group)) {
 						for (int j = 0; j < group.NumHits; j++) {
 							int hit = hits[j];
 							matrices[hit] = &instMatrix;
@@ -2034,7 +2034,7 @@ bool phLevelSimple::TestSegments(int count, const phSegment *const *segments, co
 					const phBound *bound = archetype->Bound;
 					bound->GetWorldOffset(instMatrix, group.BoundCenter);
 					group.BoundMatrix = &instMatrix;
-					if (FUN_005880f0(group.Center, group.Radius, inst, instMatrix, includeFlags) && bound->TestSegments(group)) {
+					if (IsInSphere(group.Center, group.Radius, inst, instMatrix, includeFlags) && bound->TestSegments(group)) {
 						for (int j = 0; j < group.NumHits; j++) {
 							int hit = hits[j];
 							matrices[hit] = &instMatrix;
@@ -2053,7 +2053,7 @@ bool phLevelSimple::TestSegments(int count, const phSegment *const *segments, co
 					const phBound *bound = archetype->Bound;
 					bound->GetWorldOffset(instMatrix, group.BoundCenter);
 					group.BoundMatrix = &instMatrix;
-					if (FUN_005880f0(group.Center, group.Radius, inst, instMatrix, includeFlags) && bound->TestSegments(group)) {
+					if (IsInSphere(group.Center, group.Radius, inst, instMatrix, includeFlags) && bound->TestSegments(group)) {
 						for (int j = 0; j < group.NumHits; j++) {
 							int hit = hits[j];
 							matrices[hit] = &instMatrix;
@@ -2200,7 +2200,7 @@ int phLevelSimple::AddActiveObject(phInst *inst, bool staysAwake)
 		collider->Collider->Init(inactive->Inst, ics, &collider->OwnSleep);
 		collider->OwnSleep.Init(ics);
 		collider->StaysAwake = staysAwake;
-		collider->Unknown07 = false;
+		collider->IsToDeactivate = false;
 		AttachActive(collider);
 		collider->Collider->Inst->Activated(this);
 		UpdateRoomOverhang(inst->Archetype->Bound->GetOverhang());
@@ -2230,7 +2230,7 @@ phCollider *phLevelSimple::ActivateInactive(int index)
 		collider->Collider->IsSlow = true;
 		collider->OwnSleep.Init(ics);
 		collider->StaysAwake = false;
-		collider->Unknown07 = false;
+		collider->IsToDeactivate = false;
 		AttachActive(collider);
 		collider->Collider->Inst->Activated(this);
 		return collider->Collider;
@@ -2261,7 +2261,7 @@ phCollider *phLevelSimple::ActivateStatic(int index)
 		collider->Collider->IsSlow = true;
 		collider->OwnSleep.Init(ics);
 		collider->StaysAwake = false;
-		collider->Unknown07 = false;
+		collider->IsToDeactivate = false;
 		States[levelIndex] = STATE_ACTIVE;
 		Indices[levelIndex] = (unsigned short)(collider - Active);
 		AttachActive(collider);
@@ -2274,7 +2274,7 @@ phCollider *phLevelSimple::ActivateStatic(int index)
 // 0x0058E5A0
 void phLevelSimple::DeleteObject(int levelIndex)
 {
-	FUN_00589eb0(levelIndex);
+	RemoveFromCull(levelIndex);
 	phCollider *collider = 0;
 	phInst *inst = 0;
 	switch (States[levelIndex]) {

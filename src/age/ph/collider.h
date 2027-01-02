@@ -102,8 +102,8 @@ class phCollider {
 public:
 	phCollider();
 	virtual ~phCollider();
-	virtual void Virtual04(); // moves the object, once per frame
-	virtual void Virtual08(); // only the pushes
+	virtual void Update(); // moves the object, once per frame
+	virtual void MoveByPush(); // only the pushes
 	virtual void Reset();
 	virtual void ResetLast();
 	virtual void ApplyGravity();
@@ -123,13 +123,13 @@ public:
 	void UpdateInst();
 	void SaveLast();
 	void SetLastMatrix(const Matrix34 &matrix) { LastMatrix.Set(matrix); }	// our name
-	void FUN_00591890(float seconds);
-	void FUN_00591cc0();
+	void UpdateOversample(float seconds);
+	void UpdateICS();
 	void GetLastMatrix(Matrix34 &matrix, const phCollider *other) const;
 	bool ComputeMaxMove();
 	void GetSphere(Vector3 &center, float &radius) const;
 	void TakeInstVelocity();
-	void FUN_00591b20(const Vector3 &position, Vector3 &displacement, int part) const;
+	void GetLocalFilteredDisp(const Vector3 &position, Vector3 &displacement, int part) const;
 	void GetInvMassMatrix(const phImpactContact &contact, Matrix34 &matrix, bool isA) const;
 	void GetInvMassMatrix(const phImpactContact &contact, const Vector3 &pushPosition, Matrix34 &matrix, bool isA) const;
 	void SetMaxPush(const Vector3 &push, const phCollider *other);
@@ -152,7 +152,7 @@ public:
 	const phInst *LastPushInst;          // +0x70
 	bool IsReset;                        // +0x74
 	bool IsSlow;                         // +0x75
-	bool Unknown76;                      // +0x76
+	bool IsOversampled;                  // +0x76
 };
 
 #endif

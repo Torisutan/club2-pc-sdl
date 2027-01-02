@@ -45,7 +45,7 @@ phBoundPolygonal::phBoundPolygonal()
 	Vertices = 0;
 	Polygons = 0;
 	Edges = 0;
-	Unknown58 = 0;
+	UsesLists = 0;
 	NumListPolygons = -1;
 	ListPolygons = 0;
 	NumListEdges = -1;
@@ -111,7 +111,7 @@ float phBoundPolygonal::GetExtent(const Vector3 &direction) const
 
 // Whether the edge of a polygon, seen along an axis, passes a box around the origin at more than a distance.
 // 0x005B3FC0
-bool FUN_005b3fc0(float x1, float y1, float x2, float y2, float distance, float halfX, float halfY)
+bool IsEdgeOutsideBox(float x1, float y1, float x2, float y2, float distance, float halfX, float halfY)
 {
 	float normalX = y2 - y1;
 	float normalY = x1 - x2;
@@ -131,7 +131,7 @@ bool FUN_005b3fc0(float x1, float y1, float x2, float y2, float distance, float 
 
 
 // 0x005B4080
-bool FUN_005b4080(const Vector3 &dir, const Vector3 &start, const Vector3 &halfSize, float distance)
+bool IsSegmentPastCorner(const Vector3 &dir, const Vector3 &start, const Vector3 &halfSize, float distance)
 {
 	float t;
 	Vector3 closest;
@@ -168,7 +168,7 @@ bool phBoundPolygonal::FindEdgeIntersections(phImpact *impact, const Vector3 &of
 	float distanceA = min - (matrixA->d.z * offset.z + matrixA->d.y * offset.y + matrixA->d.x * offset.x);
 	const Matrix34 *lastA = &impact->LastMatrixA;
 	const Matrix34 *lastB = &impact->LastMatrixB;
-	bool useLast = impact->Unknown08;
+	bool useLast = impact->UseLastMatrices;
 	TestBoundPolyPolyUseDotSmall(other, matrixA, lastA, matrixB, lastB, impact->Tolerance, IntersectionsA,
 		&countA, distanceA, &axisA, useLast);
 	other->TestBoundPolyPolyUseDotSmall(this, matrixB, lastB, matrixA, lastA, impact->Tolerance,
@@ -259,58 +259,58 @@ int phBoundPolygonal::GetNextSegment(phSegment &segment, int *index, const Matri
 
 // 0x005B46F0
 void phBoundPolygonal::CheckSaveEdgeEdge(phEdgeIntersection *intersection, int index, bool isFirst, bool isSaved,
-	const Vector3 &unknown74, const Vector3 &position, const Vector3 &point, const Vector3 &unknown80, float unknown8c, float distance2,
-	bool unknown90_2, float unknown68, float maxUnknown68)
+	const Vector3 &otherPosition, const Vector3 &position, const Vector3 &point, const Vector3 &otherNormal, float otherDepth, float distance2,
+	bool isOutside, float time, float maxTime)
 {
-	if (intersection->IsInterior || intersection->Unknown90_7)
+	if (intersection->IsInterior || intersection->IsCovered)
 		return;
 	float dot;
 	if (isFirst) {
 		Vector3 offset(point);
 		offset.Subtract(intersection->Position);
 		dot = offset.Dot(intersection->Normal);
-		if (intersection->Unknown6C >= 0 && dot <= intersection->Unknown70 && intersection->Unknown68 <= maxUnknown68
-			&& intersection->Unknown90_2)
+		if (intersection->OtherIndex >= 0 && dot <= intersection->OtherDistance && intersection->Time <= maxTime
+			&& intersection->IsOtherOutside)
 			return;
 	} else {
 		if (isSaved)
 			return;
-		if (intersection->Depth * 1.2f < unknown8c)
+		if (intersection->Depth * 1.2f < otherDepth)
 			return;
-		if (intersection->Unknown68 <= maxUnknown68)
+		if (intersection->Time <= maxTime)
 			return;
 		Vector3 offset(point);
 		offset.Subtract(intersection->Position);
 		dot = offset.Dot(intersection->Normal);
-		if (intersection->Unknown6C >= 0) {
+		if (intersection->OtherIndex >= 0) {
 			if (dot * dot + distance2 * 4.0f
-				>= Square(intersection->Unknown70) + Square(intersection->Unknown8C) * 4.0f)
+				>= Square(intersection->OtherDistance) + Square(intersection->OtherDepth) * 4.0f)
 				return;
 		} else {
 			if (dot * dot + distance2 >= intersection->Depth * intersection->Depth)
 				return;
 		}
 	}
-	intersection->Unknown68 = unknown68;
-	intersection->Unknown80 = unknown80;
-	intersection->Unknown90_2 = unknown90_2;
-	intersection->Unknown8C = unknown8c;
-	intersection->Unknown74 = unknown74;
-	intersection->Unknown70 = dot;
-	intersection->Unknown6C = index;
+	intersection->Time = time;
+	intersection->OtherNormal = otherNormal;
+	intersection->IsOtherOutside = isOutside;
+	intersection->OtherDepth = otherDepth;
+	intersection->OtherPosition = otherPosition;
+	intersection->OtherDistance = dot;
+	intersection->OtherIndex = index;
 	intersection->Position.Set(position);
 }
 
 
-bool FUN_005b3fc0(float x1, float y1, float x2, float y2, float distance, float halfX, float halfY);
+bool IsEdgeOutsideBox(float x1, float y1, float x2, float y2, float distance, float halfX, float halfY);
 
 void BackupDispByPenetration(Vector3 &start, const Vector3 &end, float penetration);
 
 void MakeBsInside(phEdgeIntersection *intersections, int count);
 
-void FUN_005bdd50(const Matrix34 &last, const Matrix34 &matrix, const Vector3 &point, Vector3 &moved);
+void GetDisp(const Matrix34 &last, const Matrix34 &matrix, const Vector3 &point, Vector3 &moved);
 
-void FUN_005bd9d0(const Vector3 &startA, const Vector3 &endA, const Vector3 &directionA, const Vector3 &startB, const Vector3 &endB,
+void SegSegDistNorm(const Vector3 &startA, const Vector3 &endA, const Vector3 &directionA, const Vector3 &startB, const Vector3 &endB,
 	const Vector3 &directionB, Vector3 &normal, Vector3 &positionA, Vector3 &positionB, float *distance, bool *isHit);
 
 static const float CosineFactor = 0.04f;
@@ -420,7 +420,7 @@ bool FindSlideEdge(const phEdgeIntersection *intersection, const Vector3 &moveme
 	edgeDirection.Subtract(intersection->StartPos);
 	Vector3 positionA, positionB;
 	bool isHit;
-	FUN_005bd9d0(start, end, sideDirection, intersection->StartPos, intersection->EndPos, edgeDirection, normal, positionA, positionB,
+	SegSegDistNorm(start, end, sideDirection, intersection->StartPos, intersection->EndPos, edgeDirection, normal, positionA, positionB,
 		depth, &isHit);
 	if (isHit) {
 		const phBoundPolygonal *edgeBound = (const phBoundPolygonal *)intersection->EdgeBound;
@@ -538,7 +538,7 @@ void phBoundPolygonal::GetNextEdgeIsect(int &index, phEdgeIntersection *&interse
 void phBoundPolygonal::AddVertexContact(const phEdgeIntersection *intersection, phImpactContact *&contact, int &room, bool isA)
 {
 	// The original takes the length of the start minus itself, so that the last test is always false.
-	if (room > 0 && (intersection->Unknown90_6 || intersection->Distance > 0.75f
+	if (room > 0 && (intersection->IsSoon || intersection->Distance > 0.75f
 		|| Square(intersection->Depth) < intersection->StartPos.Dist2(intersection->StartPos) * 0.04f)) {
 		if (isA) {
 			contact->Type = phImpactContact::POINT_FACE;
@@ -1065,9 +1065,9 @@ bool phBoundPolygonal::TestImpactSphere(phImpact *impact)
 	ComputeRelativeMovement(matrixA, impact->LastMatrixA, impact->LastMatrixB, offset, worldMovement);
 	UnTransform3x3InOrder<123, 231, 231>(movement, worldMovement, matrixA);
 	bool isHit = false;
-	int numPolygons = !Unknown58 ? NumPolygons : NumListPolygons;
+	int numPolygons = !UsesLists ? NumPolygons : NumListPolygons;
 	for (int i = 0; i < numPolygons; i++) {
-		int index = Unknown58 ? ListPolygons[i] : i;
+		int index = UsesLists ? ListPolygons[i] : i;
 		int numVertices = Polygons[index].GetNumVertices();
 		Vector3 vertices[4];
 		for (int j = 0; j < numVertices; j++)
@@ -1192,10 +1192,10 @@ void DoEndPtSearch(int vertex, phEdgeIntersection *intersections, int count, phI
 	float maxTime = datTimeManager::GetSeconds() * 1.5f;
 	float invSeconds = datTimeManager::GetInvSeconds();
 	Vector3 velocityA;
-	FUN_005bdd50(*impact->MatrixA, impact->LastMatrixA, intersections->EndPos, velocityA);
+	GetDisp(*impact->MatrixA, impact->LastMatrixA, intersections->EndPos, velocityA);
 	velocityA.Scale(invSeconds);
 	Vector3 velocity;
-	FUN_005bdd50(*impact->MatrixB, impact->LastMatrixB, intersections->EndPos, velocity);
+	GetDisp(*impact->MatrixB, impact->LastMatrixB, intersections->EndPos, velocity);
 	velocity.Scale(invSeconds);
 	velocity.Subtract(velocityA);
 	if (!isA)
@@ -1214,30 +1214,30 @@ void DoEndPtSearch(int vertex, phEdgeIntersection *intersections, int count, phI
 	phEdgeIntersection *next = intersections;
 	float time;
 	for (int i = 0; i < count; i++) {
-		if (next->Vertex1 == vertex && !next->Unknown91_0 && !next->IsInterior)
+		if (next->Vertex1 == vertex && !next->HasContact && !next->IsInterior)
 			isOpen = true;
 		if (next->Vertex2 == vertex && !next->IsInterior) {
-			if (next->Unknown90_5)
+			if (next->IsPaired)
 				isOpen = true;
-			next->Unknown90_3 = true;
+			next->IsEndTested = true;
 			float depth = next->Depth - impact->Tolerance;
 			if (next->IsVertex) {
-				next->Unknown90_6 = true;
+				next->IsSoon = true;
 				time = (1.0f - next->Distance) * datTimeManager::GetSeconds() * 0.9f;
 			} else if (depth < 0.0f) {
 				time = 0.0f;
-				next->Unknown90_6 = true;
+				next->IsSoon = true;
 			} else {
 				float speed = Dot132(velocity, next->Normal);
 				if (speed <= 0.0f) {
 					time = FLT_MAX;
-					next->Unknown90_6 = false;
+					next->IsSoon = false;
 				} else {
 					time = depth / speed;
-					next->Unknown90_6 = time < maxTime;
+					next->IsSoon = time < maxTime;
 				}
 			}
-			int isHit = next->IsVertex || (next->Unknown90_6 && time < bestTime)
+			int isHit = next->IsVertex || (next->IsSoon && time < bestTime)
 				|| (bestTime > maxTime && next->Depth < bestDepth && next->Distance > 0.001f && !isOpen);
 			if (isHit) {
 				Vector3 end(next->EndPos);
@@ -1290,21 +1290,21 @@ void DoEndPtSearch(int vertex, phEdgeIntersection *intersections, int count, phI
 					} else {
 						isInside = true;
 						if (time > 1e-5f) {
-							if (next->Unknown90_6)
-								isInside = next->Unknown91_0;
-							else if (!next->Unknown91_0)
+							if (next->IsSoon)
+								isInside = next->HasContact;
+							else if (!next->HasContact)
 								isInside = false;
 						}
 					}
 				}
-			} else if (((next->Unknown90_6 && time < secondTime)
+			} else if (((next->IsSoon && time < secondTime)
 				|| (secondTime > maxTime && next->Depth < secondDepth && next->Distance > 0.001f && !isOpen))
 				&& isFound && next->Index != contact->IndexB) {
 				secondTime = time;
 				secondDepth = next->Depth;
 				second = i;
 			}
-			next->Unknown68 = time;
+			next->Time = time;
 		}
 		next++;
 	}
@@ -1323,7 +1323,7 @@ void DoEndPtSearch(int vertex, phEdgeIntersection *intersections, int count, phI
 				Vector3 edge;
 				if (next->Vertex2 == vertex) {
 					if (next->Index == contact->IndexB) {
-						next->Unknown90_7 = true;
+						next->IsCovered = true;
 						continue;
 					}
 					if (j == best || (!next->IsVertex && next->Edge == bestEdge))
@@ -1331,7 +1331,7 @@ void DoEndPtSearch(int vertex, phEdgeIntersection *intersections, int count, phI
 					edge.Subtract(next->EndPos, next->StartPos);
 				} else if (next->Vertex1 == vertex && intersections[best].IsVertex) {
 					if (next->Index == contact->IndexB) {
-						next->Unknown90_7 = true;
+						next->IsCovered = true;
 						continue;
 					}
 					if (j == best)
@@ -1343,7 +1343,7 @@ void DoEndPtSearch(int vertex, phEdgeIntersection *intersections, int count, phI
 				time = edge.Dot(contact->Normal);
 				if (Square(time) > (edge.x * edge.x + edge.y * edge.y + edge.z * edge.z) * CosineFactor) {
 					if (time < 0.0f)
-						next->Unknown90_7 = true;
+						next->IsCovered = true;
 					else if (time > 0.0f)
 						isBetween = true;
 				}
@@ -1387,13 +1387,13 @@ bool phBoundPolygonal::FindImpacts(const phBoundPolygonal *boundB, const Vector3
 	for (i = 0; i < countA; i++) {
 		if (!IntersectionsA[i].IsVertex && !IntersectionsA[i].IsInterior)
 			numEdgesA++;
-		if (!IntersectionsA[i].Unknown90_3 && room > 0)
+		if (!IntersectionsA[i].IsEndTested && room > 0)
 			DoEndPtSearch(IntersectionsA[i].Vertex2, IntersectionsA, countA, impact, contact, room, true);
 	}
 	for (i = 0; i < countB; i++) {
 		if (!IntersectionsB[i].IsVertex)
 			numEdgesB++;
-		if (!IntersectionsB[i].Unknown90_3 && !IntersectionsB[i].Unknown90_5 && room > 0)
+		if (!IntersectionsB[i].IsEndTested && !IntersectionsB[i].IsPaired && room > 0)
 			DoEndPtSearch(IntersectionsB[i].Vertex2, IntersectionsB, countB, impact, contact, room, false);
 	}
 
@@ -1403,11 +1403,11 @@ bool phBoundPolygonal::FindImpacts(const phBoundPolygonal *boundB, const Vector3
 	for (i = 0; i < countA - 1; i++) {
 		next = intersection + 1;
 		if (intersection->Edge == next->Edge) {
-			if (intersection->Unknown90_7)
-				next->Unknown90_7 = true;
-			else if (next->Unknown90_7)
-				intersection->Unknown90_7 = true;
-			next->Unknown68 = intersection->Unknown68 = ::Min(intersection->Unknown68, next->Unknown68);
+			if (intersection->IsCovered)
+				next->IsCovered = true;
+			else if (next->IsCovered)
+				intersection->IsCovered = true;
+			next->Time = intersection->Time = ::Min(intersection->Time, next->Time);
 			next++;
 			i++;
 		}
@@ -1417,11 +1417,11 @@ bool phBoundPolygonal::FindImpacts(const phBoundPolygonal *boundB, const Vector3
 	for (i = 0; i < countB - 1; i++) {
 		next = intersection + 1;
 		if (intersection->Edge == next->Edge) {
-			if (intersection->Unknown90_7)
-				next->Unknown90_7 = true;
-			else if (next->Unknown90_7)
-				intersection->Unknown90_7 = true;
-			next->Unknown68 = intersection->Unknown68 = ::Min(intersection->Unknown68, next->Unknown68);
+			if (intersection->IsCovered)
+				next->IsCovered = true;
+			else if (next->IsCovered)
+				intersection->IsCovered = true;
+			next->Time = intersection->Time = ::Min(intersection->Time, next->Time);
 			next++;
 			i++;
 		}
@@ -1459,11 +1459,11 @@ bool phBoundPolygonal::FindImpacts(const phBoundPolygonal *boundB, const Vector3
 					continue;
 				}
 				isPairA = indexA < countA - 1 && a->Edge == a[1].Edge;
-				if ((b->IsInterior || b->Unknown90_7) && (a->IsInterior || a->Unknown90_7))
+				if ((b->IsInterior || b->IsCovered) && (a->IsInterior || a->IsCovered))
 					continue;
 				Vector3 directionA;
 				directionA.Subtract(a->EndPos, a->StartPos);
-				FUN_005bd9d0(a->StartPos, a->EndPos, directionA, b->StartPos, b->EndPos, directionB, normal, positionA, positionB, &distance,
+				SegSegDistNorm(a->StartPos, a->EndPos, directionA, b->StartPos, b->EndPos, directionB, normal, positionA, positionB, &distance,
 					&isHit);
 				if (!isHit && !FindImpactMovingEdgeToEdge(a->StartPos, a->EndPos, directionA, b->StartPos, b->EndPos, directionB, movement, &positionA,
 					&positionB, &distance))
@@ -1502,9 +1502,9 @@ bool phBoundPolygonal::FindImpacts(const phBoundPolygonal *boundB, const Vector3
 				bool isParallel = distance2 * lengthB2 > cross2 || directionA.Mag2() * distance2 > cross2;
 				if (distance != 0.0f) {
 					Vector3 velocity;
-					FUN_005bdd50(*matrixA, *lastMatrixA, positionA, velocity);
+					GetDisp(*matrixA, *lastMatrixA, positionA, velocity);
 					Vector3 velocityB;
-					FUN_005bdd50(*matrixB, *lastMatrixB, positionB, velocityB);
+					GetDisp(*matrixB, *lastMatrixB, positionB, velocityB);
 					velocity.Subtract(velocityB);
 					velocity.Scale(invSeconds);
 					float speed = velocity.Dot(normal);
@@ -1546,12 +1546,12 @@ bool phBoundPolygonal::FindImpacts(const phBoundPolygonal *boundB, const Vector3
 		impact->NumContacts = numContacts;
 		a = IntersectionsA;
 		for (indexA = 0; indexA < countA; a++, indexA++) {
-			indexB = a->Unknown6C;
-			if (indexB >= 0 && a->Unknown90_2
-				&& !(indexA > 0 && a[-1].Edge == a->Edge && a[-1].Unknown6C == indexB)) {
+			indexB = a->OtherIndex;
+			if (indexB >= 0 && a->IsOtherOutside
+				&& !(indexA > 0 && a[-1].Edge == a->Edge && a[-1].OtherIndex == indexB)) {
 				const phEdgeIntersection &otherB = IntersectionsB[indexB];
-				if (!otherB.Unknown90_7) {
-					a->Unknown91_0 = true;
+				if (!otherB.IsCovered) {
+					a->HasContact = true;
 					if (room > 0) {
 						contact->Type = phImpactContact::EDGE_EDGE;
 						contact->PartA = -1;
@@ -1559,11 +1559,11 @@ bool phBoundPolygonal::FindImpacts(const phBoundPolygonal *boundB, const Vector3
 						contact->IndexA = a->Edge;
 						contact->IndexB = otherB.Edge;
 						contact->PositionA.Set(a->Position);
-						contact->PositionB.Subtract(a->Unknown74, a->Position);
+						contact->PositionB.Subtract(a->OtherPosition, a->Position);
 						contact->PositionB.Scale(2.0f);
 						contact->PositionB.Add(a->Position);
-						contact->Normal.Negate(a->Unknown80);
-						contact->Depth = a->Unknown8C;
+						contact->Normal.Negate(a->OtherNormal);
+						contact->Depth = a->OtherDepth;
 						impact->ContactAdded();
 						int numRemoved = RemoveVertexContacts(impact, numContacts, a->Edge, otherB.Edge);
 						room += numRemoved - 1;
@@ -1575,24 +1575,24 @@ bool phBoundPolygonal::FindImpacts(const phBoundPolygonal *boundB, const Vector3
 		}
 		b = IntersectionsB;
 		for (indexB = 0; indexB < countB; b++, indexB++) {
-			indexA = b->Unknown6C;
+			indexA = b->OtherIndex;
 			bool isSecond = indexB > 0 && b[-1].Edge == b->Edge;
-			if (indexA >= 0 && b->Unknown90_2 && !(isSecond && b[-1].Unknown6C == indexA)) {
+			if (indexA >= 0 && b->IsOtherOutside && !(isSecond && b[-1].OtherIndex == indexA)) {
 				const phEdgeIntersection *otherA = &IntersectionsA[indexA];
-				if (!otherA->Unknown90_7) {
-					b->Unknown91_0 = true;
+				if (!otherA->IsCovered) {
+					b->HasContact = true;
 					int first = isSecond ? indexB - 1 : indexB;
-					if (otherA->Unknown6C != first && !(indexA < countA - 1 && otherA[1].Edge == otherA->Edge && otherA[1].Unknown6C == first) && room > 0) {
+					if (otherA->OtherIndex != first && !(indexA < countA - 1 && otherA[1].Edge == otherA->Edge && otherA[1].OtherIndex == first) && room > 0) {
 						contact->Type = phImpactContact::EDGE_EDGE;
 						contact->PartA = -1;
 						contact->PartB = -1;
 						contact->IndexA = otherA->Edge;
 						contact->IndexB = b->Edge;
-						contact->PositionA.Subtract(b->Unknown74, b->Position);
-						contact->PositionA.Add(b->Unknown74);
+						contact->PositionA.Subtract(b->OtherPosition, b->Position);
+						contact->PositionA.Add(b->OtherPosition);
 						contact->PositionB.Set(b->Position);
-						contact->Normal.Negate(b->Unknown80);
-						contact->Depth = b->Unknown8C;
+						contact->Normal.Negate(b->OtherNormal);
+						contact->Depth = b->OtherDepth;
 						impact->ContactAdded();
 						int numRemoved = RemoveVertexContacts(impact, numContacts, otherA->Edge, b->Edge);
 						room += numRemoved - 1;
@@ -1664,21 +1664,21 @@ bool phBoundPolygonal::FindImpacts(const phBoundPolygonal *boundB, const Vector3
 				continue;
 			}
 			isPair = index < count - 1 && intersection->Edge == intersection[1].Edge;
-			if (intersection->Unknown90_7)
+			if (intersection->IsCovered)
 				continue;
 			Vector3 direction;
 			direction.Subtract(intersection->EndPos, intersection->StartPos);
 			direction.Normalize();
 			Vector3 velocity;
-			FUN_005bdd50(*matrix, *lastMatrix, intersection->Position, velocity);
+			GetDisp(*matrix, *lastMatrix, intersection->Position, velocity);
 			Vector3 otherVelocity;
-			FUN_005bdd50(*otherMatrix, *lastOtherMatrix, intersection->Position, otherVelocity);
+			GetDisp(*otherMatrix, *lastOtherMatrix, intersection->Position, otherVelocity);
 			velocity.Subtract(otherVelocity);
 			velocity.Scale(invSeconds);
 			int edge = -1;
 			if (FindSlideEdge(intersection, velocity, impact->Tolerance, *otherMatrix, inverse, direction, normal, middle, &distance, &edge,
 				&isOnWay)) {
-				intersection->Unknown91_0 = true;
+				intersection->HasContact = true;
 				if (room > 0) {
 					contact->Type = phImpactContact::EDGE_EDGE;
 					if (isA) {
@@ -1705,14 +1705,14 @@ bool phBoundPolygonal::FindImpacts(const phBoundPolygonal *boundB, const Vector3
 			else
 				ResetVertNeedsH(intersection, 0, isPair, false, distance);
 			if (isPair) {
-				FUN_005bdd50(*matrix, *lastMatrix, intersection[1].Position, velocity);
-				FUN_005bdd50(*otherMatrix, *lastOtherMatrix, intersection[1].Position, otherVelocity);
+				GetDisp(*matrix, *lastMatrix, intersection[1].Position, velocity);
+				GetDisp(*otherMatrix, *lastOtherMatrix, intersection[1].Position, otherVelocity);
 				velocity.Subtract(otherVelocity);
 				velocity.Scale(invSeconds);
 				int nextEdge;
 				if (FindSlideEdge(intersection + 1, velocity, impact->Tolerance, *otherMatrix, inverse, direction, normal, middle, &distance,
 					&nextEdge, &isOnWay)) {
-					intersection->Unknown91_0 = true;
+					intersection->HasContact = true;
 					if (nextEdge != edge && room > 0) {
 						contact->Type = phImpactContact::EDGE_EDGE;
 						if (isA) {
@@ -1743,11 +1743,11 @@ bool phBoundPolygonal::FindImpacts(const phBoundPolygonal *boundB, const Vector3
 	}
 
 	for (i = 0; i < countA; i++) {
-		if (IntersectionsA[i].NeedsH && !IntersectionsA[i].Unknown90_7 && !IntersectionsA[i].Unknown91_0 && room > 0)
+		if (IntersectionsA[i].NeedsH && !IntersectionsA[i].IsCovered && !IntersectionsA[i].HasContact && room > 0)
 			AddVertexContact(&IntersectionsA[i], contact, room, true);
 	}
 	for (i = 0; i < countB; i++) {
-		if (IntersectionsB[i].NeedsH && !IntersectionsB[i].Unknown90_7 && !IntersectionsB[i].Unknown91_0 && room > 0)
+		if (IntersectionsB[i].NeedsH && !IntersectionsB[i].IsCovered && !IntersectionsB[i].HasContact && room > 0)
 			AddVertexContact(&IntersectionsB[i], contact, room, false);
 	}
 	impact->NumContacts = phImpact::MaxContacts - room;
@@ -1761,9 +1761,9 @@ int phBoundPolygonal::FindIntersections(const phSegment *segment, phIntersection
 	float inDistance = 2.0f;
 	float outDistance = -1.0f;
 	int count = 0;
-	int numPolygons = !Unknown58 ? NumPolygons : NumListPolygons;
+	int numPolygons = !UsesLists ? NumPolygons : NumListPolygons;
 	for (int i = numPolygons - 1; i >= 0; i--) {
-		int index = !Unknown58 ? i : ListPolygons[i];
+		int index = !UsesLists ? i : ListPolygons[i];
 		phEdgeIntersection hit;
 		const phPolygon &polygon = Polygons[index];
 		if (polygon.TestSegmentUndirected(Vertices, *segment, &hit, inDistance, outDistance)) {
@@ -1895,12 +1895,12 @@ bool phBoundPolygonal::TestImpactHotdog(phImpact *impact)
 		direction.Subtract(ends[0], boxCenter);
 		point.Subtract(ends[1], boxCenter);
 	}
-	if (FUN_005b3fc0(direction.x, direction.y, point.x, point.y, radius, halfSize.x, halfSize.y)
-		|| FUN_005b3fc0(direction.y, direction.z, point.y, point.z, radius, halfSize.y, halfSize.z)
-		|| FUN_005b3fc0(direction.x, direction.z, point.x, point.z, radius, halfSize.x, halfSize.z))
+	if (IsEdgeOutsideBox(direction.x, direction.y, point.x, point.y, radius, halfSize.x, halfSize.y)
+		|| IsEdgeOutsideBox(direction.y, direction.z, point.y, point.z, radius, halfSize.y, halfSize.z)
+		|| IsEdgeOutsideBox(direction.x, direction.z, point.x, point.z, radius, halfSize.x, halfSize.z))
 		return false;
 	point.Subtract(direction);
-	if (FUN_005b4080(point, direction, halfSize, radius))
+	if (IsSegmentPastCorner(point, direction, halfSize, radius))
 		return false;
 	Vector3 movement;
 	{
@@ -1921,9 +1921,9 @@ bool phBoundPolygonal::TestImpactHotdog(phImpact *impact)
 	phSegment segment;
 
 	// The corners of this bound in the hotdog.
-	int count = Unknown58 ? NumListVertices : NumVertices;
+	int count = UsesLists ? NumListVertices : NumVertices;
 	for (i = 0; i < count; i++) {
-		int vertex = Unknown58 ? ListVertices[i] : i;
+		int vertex = UsesLists ? ListVertices[i] : i;
 		{
 			offset.x = ((Vertices[vertex].x * matrixA.a.x + Vertices[vertex].y * matrixA.b.x) + Vertices[vertex].z * matrixA.c.x) + matrixA.d.x;
 			offset.y = ((Vertices[vertex].x * matrixA.a.y + Vertices[vertex].y * matrixA.b.y) + Vertices[vertex].z * matrixA.c.y) + matrixA.d.y;
@@ -1993,9 +1993,9 @@ bool phBoundPolygonal::TestImpactHotdog(phImpact *impact)
 	lastEnds[0].Add(offset);
 	lastEnds[1].Add(offset);
 	Vector3 vertices[4];
-	count = Unknown58 ? NumListPolygons : NumPolygons;
+	count = UsesLists ? NumListPolygons : NumPolygons;
 	for (i = 0; i < count && !isFull; i++) {
-		int poly = Unknown58 ? ListPolygons[i] : i;
+		int poly = UsesLists ? ListPolygons[i] : i;
 		const phPolygon &polygon = Polygons[poly];
 		int numVertices = polygon.GetNumVertices();
 		int j;
@@ -2053,9 +2053,9 @@ bool phBoundPolygonal::TestImpactHotdog(phImpact *impact)
 	// The shaft of the hotdog and the edges of this bound.
 	bool isFound = false;
 	Vector3 shaftPosition(ORIGIN);
-	count = Unknown58 ? NumListEdges : NumEdges;
+	count = UsesLists ? NumListEdges : NumEdges;
 	for (i = 0; i < count && !isFull; i++) {
-		int edge = Unknown58 ? ListEdges[i] : i;
+		int edge = UsesLists ? ListEdges[i] : i;
 		const phPolyPair &pair = Edges[edge];
 		vertices[0].Set(Vertices[pair.Vertex1]);
 		vertices[1].Set(Vertices[pair.Vertex2]);

@@ -288,7 +288,7 @@ void phContactMgr::Reset()
 	NumHeldContacts = 0;
 	UsesOversampleTime = false;
 	phContact::LastSeconds = 0.0f;
-	phContact::Unknown6C9028 = 0;
+	phContact::NumStepSamples = 0;
 }
 
 
@@ -342,7 +342,7 @@ bool phContactMgr::CalcContact(const phImpact &impact, int index, const Vector3 
 	} else {
 		contact = &Contacts[number];
 	}
-	contact->Unknown54 = false;
+	contact->IsFromHeld = false;
 
 	bool isHeld;
 	phInst *instA = impact.GetInstA(-1);
@@ -363,9 +363,9 @@ bool phContactMgr::CalcContact(const phImpact &impact, int index, const Vector3 
 		return false;
 	}
 	if (contact->LastState != phContact::HELD && contact->LastState != phContact::STARTED) {
-		contact->Unknown70 = 0.0f;
-		contact->Unknown6C = 0.0f;
-		contact->Unknown68 = 0.0f;
+		contact->LastStiffness = 0.0f;
+		contact->LastSlideShare = 0.0f;
+		contact->LastShare = 0.0f;
 		contact->State = phContact::STARTED;
 		if (impact.ColliderA && impact.ColliderA->InertialCS)
 			impact.ColliderA->InertialCS->HasContacts = true;
@@ -454,7 +454,7 @@ void phContactMgr::CalcHeldContact(int held, const int &contact, const Vector3 &
 	const Vector3 &velocityB, Vector3 &force, Matrix34 &gradient)
 {
 	phContact *entry = &Contacts[contact];
-	entry->Unknown54 = true;
+	entry->IsFromHeld = true;
 	float unused;
 	if (!entry->CalcContactForce(0, 0, velocity, velocityA, velocityB, false, force, gradient, &unused, GetCMSeconds(),
 		GetCMInvSeconds())) {

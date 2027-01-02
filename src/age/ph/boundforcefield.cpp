@@ -42,7 +42,7 @@ void phBoundForceField::CalculateExtents()
 	Max.x += Radius;
 	Max.y += Radius;
 	Max.z += Radius;
-	Unknown3C = Radius;
+	Overhang = Radius;
 }
 
 // 0x005A2330

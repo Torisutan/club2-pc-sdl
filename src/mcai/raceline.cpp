@@ -15,7 +15,7 @@
 
 
 // Of x * x + b * x + c = 0. Returns how many there are.
-int FUN_005cec40(float b, float c, float *first, float *second, float tolerance);
+int SolveQuadratic(float b, float c, float *first, float *second, float tolerance);
 
 // Where the car is after it has driven the distance on a circle.
 void FollowCircle(Vector3 &newPosition, Vector3 &newDirection, Vector3 center, float radius, Vector3 position, Vector3 direction,
@@ -333,7 +333,7 @@ bool IdealTurn(Vector3 &center, float &radius, Vector3 &tangent, const Vector3 &
 	float b = (across.x * direction.x + across.z * direction.z) * -2.0f;
 	float c = -(across.x * across.x + across.z * across.z);
 	float first, second;
-	if (FUN_005cec40(b * a, c * a, &first, &second, 0.001f) != 2) {
+	if (SolveQuadratic(b * a, c * a, &first, &second, 0.001f) != 2) {
 		Errorf("IdealTurn - failed, not two solutions!");
 		return false;
 	}

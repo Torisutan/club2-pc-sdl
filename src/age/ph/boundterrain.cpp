@@ -318,10 +318,10 @@ bool phBoundTerrain6::TestBoundTerrainPoly(phImpact *impact, phEdgeIntersection 
 	const phBoundPolygonal *boundB = (const phBoundPolygonal *)impact->BoundB;
 	Vector3 offset(matrixB.d);
 	offset.Subtract(matrixA.d);
-	bool unknown08 = impact->Unknown08;
+	bool useLast = impact->UseLastMatrices;
 	TestEdges(boundB, matrixA, matrixB, intersectionsA, countA);
 	boundB->TestBoundPolyPolyUseDot(this, &matrixB, &impact->LastMatrixB, &matrixA, &impact->LastMatrixA, impact->Tolerance,
-		intersectionsB, countB, -FLT_MAX, &offset, unknown08);
+		intersectionsB, countB, -FLT_MAX, &offset, useLast);
 	return *countA + *countB > 0;
 }
 
@@ -1546,15 +1546,15 @@ bool phBoundTerrain::TestBoundTerrainPoly(phImpact *impact, phEdgeIntersection *
 	const phBoundPolygonal *boundB = (const phBoundPolygonal *)impact->BoundB;
 	const Matrix34 &matrixB = *impact->MatrixB;
 	const Matrix34 &lastMatrixB = impact->LastMatrixB;
-	bool unknown08 = impact->Unknown08;
+	bool useLast = impact->UseLastMatrices;
 	TestEdges(boundB, matrixB, intersectionsA, countA);
 	Vector3 position;	// not set in the first case
 	if (boundB->NumVertices <= 30) {
-		TestSmallBound(boundB, matrixB, lastMatrixB, impact->Tolerance, intersectionsB, countB, position, unknown08);
+		TestSmallBound(boundB, matrixB, lastMatrixB, impact->Tolerance, intersectionsB, countB, position, useLast);
 	} else {
 		Vector3 axis(matrixB.d);
 		boundB->TestBoundPolyPolyUseDot(this, &matrixB, &lastMatrixB, impact->MatrixA, &impact->LastMatrixA, impact->Tolerance,
-			intersectionsB, countB, -FLT_MAX, &axis, unknown08);
+			intersectionsB, countB, -FLT_MAX, &axis, useLast);
 	}
 	return *countA + *countB > 0;
 }

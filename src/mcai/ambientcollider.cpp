@@ -61,7 +61,7 @@ int aiAmbientCollider::GetNumUnusedWheels() const
 
 
 // 0x004E99C0
-void aiAmbientCollider::Virtual08()
+void aiAmbientCollider::MoveByPush()
 {
 	aiAmbientVehicle *vehicle = Vehicle;
 	bool hasTrailer = vehicle->Trailer != 0;

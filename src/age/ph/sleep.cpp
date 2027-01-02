@@ -115,7 +115,7 @@ bool phSleep::HasNotMoved() const
 // 0x0058FC90
 void phSleep::Restart()
 {
-	Unknown10 = false;
+	TestedAsleep = false;
 	Reset();
 }
 

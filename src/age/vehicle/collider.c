@@ -3,15 +3,15 @@
 
 
 // 0x00574E00
-void vehCollider::Virtual08()
+void vehCollider::MoveByPush()
 {
-	phCollider::Virtual08();
+	phCollider::MoveByPush();
 	Sim->UpdateForces();
 }
 
 // 0x00574E20
-void vehCollider::Virtual04()
+void vehCollider::Update()
 {
-	phCollider::Virtual04();
+	phCollider::Update();
 	Sim->Update();
 }

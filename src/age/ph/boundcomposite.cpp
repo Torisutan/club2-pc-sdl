@@ -62,7 +62,7 @@ void phBoundComposite::SetBound(int index, phBound *bound)
 }
 
 // 0x005A5E40
-void phBoundComposite::FUN_005a5e40()
+void phBoundComposite::ComputeExtents()
 {
 	Min.Set(FLT_MAX, FLT_MAX, FLT_MAX);
 	Max.Set(-FLT_MAX, -FLT_MAX, -FLT_MAX);
@@ -87,7 +87,7 @@ void phBoundComposite::FUN_005a5e40()
 	}
 	Offset.Average(Min, Max);
 	IsOffset = Offset.IsNonZero();
-	Unknown3C = sqrtf(::Max(Max.Length2(), Min.Length2()));
+	Overhang = sqrtf(::Max(Max.Length2(), Min.Length2()));
 	UpdateTolerance();
 }
 
@@ -485,7 +485,7 @@ bool phBoundComposite::LoadASCII_v110(datBaseTokenizer &tokenizer)
 // 0x005A77D0
 void phBoundComposite::Update()
 {
-	FUN_005a5e40();
+	ComputeExtents();
 	Radius = ComputeRadius(Matrices);
 }
 

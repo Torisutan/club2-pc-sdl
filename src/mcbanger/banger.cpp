@@ -271,7 +271,7 @@ void mcBangerFixed::AddParticles(int index, float strength)
 
 
 // 0x00474FC0
-bool mcBangerFixed::Virtual18(phImpact *impact, phInst *other)
+bool mcBangerFixed::OnImpact(phImpact *impact, phInst *other)
 {
 	float force = impact->GetTotalImpulse(this).Length2();
 	float strength = force * 0.00001f;
@@ -325,7 +325,7 @@ void mcBanger::AddParticles(int index, float strength)
 		matrix = &Matrix;
 	} else {
 		// where it stood, without its rotation
-		start.d.Set(Unknown44, Unknown42 * 0.01f - 200.0f, Unknown48);
+		start.d.Set(StartX, StartHeight * 0.01f - 200.0f, StartZ);
 		start.a.Set(1.0f, 0.0f, 0.0f);
 		start.b.Set(0.0f, 1.0f, 0.0f);
 		start.c.Set(0.0f, 0.0f, 1.0f);
@@ -436,7 +436,7 @@ void mcBanger::AddSparks(float strength)
 	position.Dot(matrix);
 	Vector3 velocity(0.0f, 0.0f, 0.0f);
 
-	if (Unknown0F) {
+	if (BreakFlags) {
 		phCollider *collider;
 		if (numParts)
 			collider = PHLEVEL->GetCollider(Parts[0].LevelIndex);
@@ -522,7 +522,7 @@ float mcBangerFixed::GetSize(Vector2 &size)
 void mcBanger::InitLights()
 {
 	Model.Prop.InitLights();
-	for (int i = 0; i < Unknown0E; i++)
+	for (int i = 0; i < PartCount; i++)
 		Parts[i].Prop.InitLights();
 }
 
@@ -549,7 +549,7 @@ bool mcBanger::IsPlayerNear(float distance2) const
 bool mcBanger::CanPutBack() const
 {
 	float distance2 = Unknown00662800 * Unknown00662800;
-	if (Unknown0F & FLAG_BROKEN) {
+	if (BreakFlags & FLAG_BROKEN) {
 		if (IsPlayerNear(distance2))
 			return false;
 		return true;
@@ -565,27 +565,27 @@ void mcBanger::Remove(bool delete_)
 		PHLEVEL->DeleteInst(this);
 	else if (LevelIndex != NoLevelIndex && LevelIndex != StartLevelIndex)
 		PHLEVEL->DisableObject(LevelIndex);
-	for (int i = 0; i < Unknown0E; i++) {
+	for (int i = 0; i < PartCount; i++) {
 		Parts[i].Prop.SetVisible(false);
 		if (Parts[i].LevelIndex != NoLevelIndex)
 			PHLEVEL->DeleteObject(Parts[i].LevelIndex);
 	}
-	Unknown0F = FLAG_GONE;
+	BreakFlags = FLAG_GONE;
 }
 
 // 0x004745D0
 void mcBanger::GetStartMatrix(Matrix34 &matrix) const
 {
-	matrix.d.Set(Unknown44, Unknown42 * 0.01f - 200.0f, Unknown48);
+	matrix.d.Set(StartX, StartHeight * 0.01f - 200.0f, StartZ);
 	Vector3 angles;
-	FUN_00473ea0(angles, Unknown4C);
+	FUN_00473ea0(angles, StartAngles);
 	matrix.FromEulersZXY(angles);
 }
 
 // 0x00474630
 float mcBanger::GetTimeSinceBreak() const
 {
-	return fmodf(datTimeManager::GetElapsedTime() - Unknown0C * (1.0f / 30.0f), 2180.0f);
+	return fmodf(datTimeManager::GetElapsedTime() - BreakTime * (1.0f / 30.0f), 2180.0f);
 }
 
 // 0x00474660
@@ -648,7 +648,7 @@ const Matrix34 &mcBanger::GetMatrix() const
 bool Unknown00696858;
 
 // 0x004748E0
-bool mcBanger::Virtual14(phImpact *impact, phInst *other)
+bool mcBanger::BeforeImpact(phImpact *impact, phInst *other)
 {
 	if (Unknown00696858 && other && other->GetType() != BANGER) {
 		if (impact->GetInstA(-1) == other)
@@ -660,7 +660,7 @@ bool mcBanger::Virtual14(phImpact *impact, phInst *other)
 }
 
 // 0x00475260
-float mcBanger::Virtual20() const
+float mcBanger::GetBreakImpulse2() const
 {
 	if (!Model.Type->Constrained) {
 		if (Model.Type->FixedObject)
@@ -770,7 +770,7 @@ void mcBangerPart::Activated(phLevel *level)
 	phCollider *collider = level->GetCollider(LevelIndex);
 	phSleep *sleep = collider->Sleep;
 	if (sleep && FUN_004752f0(collider->Bound))
-		sleep->SetUnknown10(true);
+		sleep->SetTestedAsleep(true);
 }
 
 // 0x00475FB0
@@ -851,14 +851,14 @@ void mcBangerBirthRule::FileIO(datParser &parser)
 mcBanger::mcBanger()
 {
 	Parts = 0;
-	Unknown0E = 0;
-	Unknown0F = 0;
-	Unknown0C = 0;
-	Unknown44 = 0.0f;
-	Unknown48 = 0.0f;
-	Unknown4C = 0;
+	PartCount = 0;
+	BreakFlags = 0;
+	BreakTime = 0;
+	StartX = 0.0f;
+	StartZ = 0.0f;
+	StartAngles = 0;
 	Animation = 0;
-	Unknown42 = 20000;
+	StartHeight = 20000;
 }
 
 // 0x004762B0
@@ -866,10 +866,10 @@ void mcBanger::Init(const char *name, mcBangerType *type)
 {
 	Model.Init(LEVEL->PropFolder, type, name);
 	if (!Model.Type->Animated) {
-		Unknown0E = type->NumParts;
-		if (Unknown0E) {
-			Parts = NEW mcBangerPart[Unknown0E];
-			for (int i = 0; i < Unknown0E; i++) {
+		PartCount = type->NumParts;
+		if (PartCount) {
+			Parts = NEW mcBangerPart[PartCount];
+			for (int i = 0; i < PartCount; i++) {
 				Parts[i].Prop.InitPart(LEVEL->PropFolder, type->Parts[i]->GetName());
 				Parts[i].Offset = type->Parts[i]->GetOffset();
 				Parts[i].Matrix.Set(Matrix);
@@ -903,12 +903,12 @@ void mcBanger::Init(const char *name, mcBangerType *type)
 
 	Matrix34 matrix;
 	matrix.Set(Matrix);
-	Unknown44 = matrix.d.x;
-	Unknown42 = (unsigned short)((matrix.d.y + 200.0f) * 100.0f);
-	Unknown48 = matrix.d.z;
+	StartX = matrix.d.x;
+	StartHeight = (unsigned short)((matrix.d.y + 200.0f) * 100.0f);
+	StartZ = matrix.d.z;
 	Vector3 angles;
 	angles = matrix.GetEulers("zxy");
-	Unknown4C = PackAngles(angles);
+	StartAngles = PackAngles(angles);
 
 	SetArchetype(mcArchetypeBreak::Get(Model.GetName()));
 	if (!Archetype) {
@@ -945,7 +945,7 @@ void mcBanger::Update(bool addParticles)
 			mcBangerBirthRule *rule = Model.Type->BirthRules[i];
 			if (rule->AlwaysOn) {
 				AddParticles(i, 1.0f);
-			} else if (rule->SprayAfterBroken && Unknown0F) {
+			} else if (rule->SprayAfterBroken && BreakFlags) {
 				if (rule->SpewTimeLimit == 0.0f || GetTimeSinceBreak() < rule->SpewTimeLimit)
 					AddParticles(i, 1.0f);
 			}
@@ -954,18 +954,18 @@ void mcBanger::Update(bool addParticles)
 			const mcBangerBirthRule *rule = Model.Type->Spark;
 			if (rule->AlwaysOn)
 				AddSparks(1.0f);
-			else if (rule->SprayAfterBroken && Unknown0F && (rule->SpewTimeLimit == 0.0f || !(GetTimeSinceBreak() > rule->SpewTimeLimit)))
+			else if (rule->SprayAfterBroken && BreakFlags && (rule->SpewTimeLimit == 0.0f || !(GetTimeSinceBreak() > rule->SpewTimeLimit)))
 				AddSparks(0.5f);
 		}
 	}
 
-	if (Unknown0F & FLAG_BROKEN) {
+	if (BreakFlags & FLAG_BROKEN) {
 		Model.Prop.SetMatrix(&Matrix, Model.Type->Far);
-		if (Unknown0F & FLAG_BROKEN && Archetype->GetType() == mcArchetypeBreak::ARCHETYPE_BREAK) {
+		if (BreakFlags & FLAG_BROKEN && Archetype->GetType() == mcArchetypeBreak::ARCHETYPE_BREAK) {
 			int seconds = ((mcArchetypeBreak *)Archetype)->DisappearsAfterBreak;
 			if (seconds > 0) {
 				float time = seconds;
-				if ((time > 1.0f || !Unknown0E) && GetTimeSinceBreak() >= time)
+				if ((time > 1.0f || !PartCount) && GetTimeSinceBreak() >= time)
 					Remove(false);
 			}
 		}
@@ -1020,13 +1020,13 @@ bool mcBanger::Break(phImpact *impact, phLevel *level, phBreakResult &result)
 			result.Type = phBreakResult::GONE;
 			Model.Prop.SetVisible(false);
 			Unknown00696854++;
-			Unknown0F = FLAG_GONE;
+			BreakFlags = FLAG_GONE;
 			return true;
 		}
 	}
 
-	Unknown0F = FLAG_BROKEN;
-	Unknown0C = (unsigned short)(datTimeManager::GetElapsedTime() * 30.0f);
+	BreakFlags = FLAG_BROKEN;
+	BreakTime = (unsigned short)(datTimeManager::GetElapsedTime() * 30.0f);
 	if (Model.Type->HasEffect(mcBangerType::EXPLOSION))
 		FUN_00508dd0(Matrix, 0.2f, 4.0f, 24000.0f, 7);
 
@@ -1136,11 +1136,11 @@ bool mcBanger::Break(phImpact *impact, phLevel *level, phBreakResult &result)
 			Model.Type->BirthRules[i]->Velocity = ruleVelocity;
 	}
 
-	if (Unknown0E) {
+	if (PartCount) {
 		result.Type = phBreakResult::PARTS;
-		result.Count = Unknown0E;
+		result.Count = PartCount;
 		Model.Prop.SetVisible(false);
-		for (i = 0; i < Unknown0E; i++) {
+		for (i = 0; i < PartCount; i++) {
 			mcBangerPart *part = &Parts[i];
 			part->Matrix.Set(Matrix);
 			Vector3 position;
@@ -1263,14 +1263,14 @@ void mcBanger::Reset()
 			PHLEVEL->DeleteObject(LevelIndex);
 		PHLEVEL->EnableObject(StartLevelIndex, 0);
 	}
-	for (int i = 0; i < Unknown0E; i++) {
+	for (int i = 0; i < PartCount; i++) {
 		Parts[i].Prop.SetVisible(false);
 		if (Parts[i].LevelIndex != NoLevelIndex)
 			PHLEVEL->DeleteObject(Parts[i].LevelIndex);
 	}
 	for (int i = 0; i < Model.Type->NumParticles; i++)
 		BANGERPTX->Reset();
-	Unknown0F = 0;
+	BreakFlags = 0;
 }
 
 // 0x004778D0
@@ -1304,5 +1304,5 @@ void mcBanger::Activated(phLevel *level)
 	phCollider *collider = level->GetCollider(LevelIndex);
 	phSleep *sleep = collider->Sleep;
 	if (sleep && FUN_004752f0(collider->Bound))
-		sleep->SetUnknown10(true);
+		sleep->SetTestedAsleep(true);
 }

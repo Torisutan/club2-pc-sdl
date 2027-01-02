@@ -21,7 +21,7 @@ public:
 	virtual int GetType() const;                         // 0x004F75F0
 	virtual const Matrix34 &GetMatrix() const;           // 0x004F7640, that of the last frame
 	virtual void GetLocalVelocity(const Vector3 &position, Vector3 &velocity) const;	// 0x004F7610
-	virtual float Virtual20() const;                     // 0x004F7600
+	virtual float GetBreakImpulse2() const;              // 0x004F7600
 	virtual bool Break(phImpact *, phLevel *, phBreakResult &) { return false; }
 
 	Matrix34 LastMatrix;                                 // +0x50

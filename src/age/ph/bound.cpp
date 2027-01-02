@@ -44,7 +44,7 @@ void phBound::CalculateSpheres()
 	corner.x = ::Max(fabsf(Max.x), fabsf(Min.x));
 	corner.y = ::Max(fabsf(Max.y), fabsf(Min.y));
 	corner.z = ::Max(fabsf(Max.z), fabsf(Min.z));
-	Unknown3C = corner.Mag();
+	Overhang = corner.Mag();
 }
 
 // 0x005A3CC0
@@ -221,7 +221,7 @@ phBound::phBound()
 	HasCentroid = false;
 	Centroid.Zero();
 	Radius = 0.0f;
-	Unknown3C = 0.0f;
+	Overhang = 0.0f;
 	Tolerance = BoundTolerance;
 	ContactTolerance = ::ContactTolerance;
 }

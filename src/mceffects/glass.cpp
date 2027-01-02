@@ -219,7 +219,7 @@ void mcGlass::Shatter()
 // 0x00510BF0
 void mcGlass::Draw()
 {
-	if (!Banger->Unknown0F) {
+	if (!Banger->BreakFlags) {
 		float width = Banger->Model.GetType()->Glass->Width * 0.5f;
 		float height = Banger->Model.GetType()->Glass->Height * 0.5f;
 		Vector4 sphere(Matrix.d.x, Matrix.d.y, Matrix.d.z, width + height);

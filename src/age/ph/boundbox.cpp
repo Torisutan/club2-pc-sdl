@@ -60,7 +60,7 @@ static const unsigned short EdgeFaces[12][2] = {
 };
 
 // Moves a point with a body, from its last matrix to its new one. In another file, the names of the parameters are ours.
-void FUN_005bdd50(const Matrix34 &last, const Matrix34 &matrix, const Vector3 &point, Vector3 &moved);
+void GetDisp(const Matrix34 &last, const Matrix34 &matrix, const Vector3 &point, Vector3 &moved);
 
 static int NumBoxImpacts;                // -1 if the boxes are apart
 static float BestTime;
@@ -83,10 +83,10 @@ int FindEdge(int face1, int face2)
 
 inline bool HasSameSign(float a, float b) { return (GetSignBit(a) ^ ~GetSignBit(b)) & 1; }
 
-void FUN_005bd9d0(const Vector3 &startA, const Vector3 &endA, const Vector3 &directionA, const Vector3 &startB, const Vector3 &endB,
+void SegSegDistNorm(const Vector3 &startA, const Vector3 &endA, const Vector3 &directionA, const Vector3 &startB, const Vector3 &endB,
 	const Vector3 &directionB, Vector3 &normal, Vector3 &positionA, Vector3 &positionB, float *distance, bool *isHit);
 
-void FUN_005bdd50(const Matrix34 &last, const Matrix34 &matrix, const Vector3 &point, Vector3 &moved);
+void GetDisp(const Matrix34 &last, const Matrix34 &matrix, const Vector3 &point, Vector3 &moved);
 
 int FindEdge(int face1, int face2);
 
@@ -537,7 +537,7 @@ void phBoundBox::CalculateExtents()
 	Radius = Max.Length();
 	Max.Add(Offset);
 	Min.Add(Offset);
-	Unknown3C = sqrtf(::Max(Max.Length2(), Min.Length2()));
+	Overhang = sqrtf(::Max(Max.Length2(), Min.Length2()));
 	UpdateTolerance();
 }
 
@@ -816,8 +816,8 @@ bool IsBetterImpact(const Vector3 &point, const Vector3 &normal, float depth, co
 	const Matrix34 &b, float tolerance)
 {
 	Vector3 pointA, pointB, way;
-	FUN_005bdd50(lastA, a, point, pointA);
-	FUN_005bdd50(lastB, b, point, pointB);
+	GetDisp(lastA, a, point, pointA);
+	GetDisp(lastB, b, point, pointB);
 	way.Subtract(pointB, pointA);
 	float distance = way.Dot(normal);
 	float penetration = depth - tolerance;
@@ -1954,7 +1954,7 @@ bool phBoundBox::TestImpactBox(phImpact *impact)
 			endA.Multiply(temp, VertexNormals[vertexA2]);
 			float depth;
 			bool isHit;
-			FUN_005bd9d0(startA, endA, directionA, OtherVertices[vertexB1], OtherVertices[vertexB2], directionB, normal, positionA, temp, &depth, &isHit);
+			SegSegDistNorm(startA, endA, directionA, OtherVertices[vertexB1], OtherVertices[vertexB2], directionB, normal, positionA, temp, &depth, &isHit);
 			if (!isHit)
 				continue;
 			if (normal.Dot(otherNormals[faceB1]) > 0.0f) {

@@ -207,7 +207,7 @@ int mcTrainInst::GetType() const
 }
 
 // 0x004F7600
-float mcTrainInst::Virtual20() const
+float mcTrainInst::GetBreakImpulse2() const
 {
 	return -1.0f;
 }

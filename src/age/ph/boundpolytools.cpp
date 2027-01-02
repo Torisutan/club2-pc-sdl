@@ -22,7 +22,7 @@ bool IsSimilar(const float &a, const float &b)
 
 
 // 0x005BD9D0
-void FUN_005bd9d0(const Vector3 &startA, const Vector3 &endA, const Vector3 &directionA, const Vector3 &startB, const Vector3 &endB,
+void SegSegDistNorm(const Vector3 &startA, const Vector3 &endA, const Vector3 &directionA, const Vector3 &startB, const Vector3 &endB,
 	const Vector3 &directionB, Vector3 &normal, Vector3 &positionA, Vector3 &positionB, float *distance, bool *isHit)
 {
 	normal.Cross(directionA, directionB);
@@ -80,7 +80,7 @@ void FUN_005bd9d0(const Vector3 &startA, const Vector3 &endA, const Vector3 &dir
 
 // How far a point moved, from the matrices of the last frame and of this one. The point is in the world, in this frame.
 // 0x005BDD50
-void FUN_005bdd50(const Matrix34 &last, const Matrix34 &matrix, const Vector3 &point, Vector3 &moved)
+void GetDisp(const Matrix34 &last, const Matrix34 &matrix, const Vector3 &point, Vector3 &moved)
 {
 	Vector3 local;
 	local.Subtract(point, last.d);
@@ -117,16 +117,16 @@ void MakeBsInside(phEdgeIntersection *intersections, int count)
 {
 	for (int i = 0; i < count; i++) {
 		phEdgeIntersection &intersection = intersections[i];
-		intersection.Unknown90_3 = false;
+		intersection.IsEndTested = false;
 		intersection.NeedsH = false;
-		intersection.Unknown90_5 = false;
-		intersection.Unknown90_6 = false;
-		intersection.Unknown90_7 = false;
-		intersection.Unknown91_0 = false;
-		intersection.Unknown68 = FLT_MAX;
-		intersection.Unknown6C = -1;
+		intersection.IsPaired = false;
+		intersection.IsSoon = false;
+		intersection.IsCovered = false;
+		intersection.HasContact = false;
+		intersection.Time = FLT_MAX;
+		intersection.OtherIndex = -1;
 		if (intersection.IsInterior) {
-			intersection.Unknown90_3 = true;
+			intersection.IsEndTested = true;
 		} else {
 			if (!intersection.IsFront) {
 				intersection.IsFront = true;
@@ -138,13 +138,13 @@ void MakeBsInside(phEdgeIntersection *intersections, int count)
 				phEdgeIntersection &last = intersections[i - 1];
 				if (last.Edge == intersection.Edge && last.Vertex2 == intersection.Vertex1) {
 					if (1.03f - last.Distance < intersection.Distance) {
-						last.Unknown90_7 = true;
-						last.Unknown91_0 = true;
-						intersection.Unknown90_7 = true;
-						intersection.Unknown91_0 = true;
+						last.IsCovered = true;
+						last.HasContact = true;
+						intersection.IsCovered = true;
+						intersection.HasContact = true;
 					} else {
-						last.Unknown90_5 = true;
-						intersection.Unknown90_5 = true;
+						last.IsPaired = true;
+						intersection.IsPaired = true;
 					}
 				}
 			}

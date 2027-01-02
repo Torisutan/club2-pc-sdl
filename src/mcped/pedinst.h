@@ -13,8 +13,8 @@ public:
 	mcPedStaticInst();                                   // 0x00543060
 	virtual ~mcPedStaticInst();                          // 0x00542C90
 	virtual int GetType() const { return 10; }
-	virtual bool Virtual18(phImpact *impact, phInst *other);
-	virtual float Virtual20() const { return 500.0f; }
+	virtual bool OnImpact(phImpact *impact, phInst *other);
+	virtual float GetBreakImpulse2() const { return 500.0f; }
 	virtual bool Break(phImpact *impact, phLevel *level, phBreakResult &result);
 	virtual void PutBack(phLevel *level);
 

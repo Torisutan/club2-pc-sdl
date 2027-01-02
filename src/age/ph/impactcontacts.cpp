@@ -64,7 +64,7 @@ phInst *phImpact::GetInstA(int index) const
 // 0x0059FB10
 void phImpact::Reset()
 {
-	Unknown08 = false;
+	UseLastMatrices = false;
 	HasImpulses = false;
 	NumContacts = 0;
 	NumOldContacts = 0;
@@ -171,7 +171,7 @@ void phImpact::GetPushB(Vector3 &push) const
 }
 
 // 0x0059FF70
-void phImpact::FUN_0059ff70(Vector3 &position) const
+void phImpact::GetAveragePosition(Vector3 &position) const
 {
 	position.Zero();
 	for (int i = 0; i < NumContacts; i++) {

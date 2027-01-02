@@ -25,10 +25,10 @@ class mcSimulator : public phSimulator {
 public:
 	mcSimulator() {}
 
-	virtual void Virtual04(phImpact *impact);            // 0x0047A110
-	virtual bool Virtual08();                            // 0x00479870
-	virtual void Virtual10();
-	virtual void Virtual14(phImpact *impact);
+	virtual void AfterImpact(phImpact *impact);          // 0x0047A110
+	virtual bool MoveActive();                           // 0x00479870
+	virtual void PushActive();
+	virtual void HandleImpact(phImpact *impact);
 
 private:
 	bool IsDeepWater(phImpact *impact);

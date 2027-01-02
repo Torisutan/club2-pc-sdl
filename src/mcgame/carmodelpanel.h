@@ -12,7 +12,7 @@ class mcCarPanel;
 class mcCarPanelInst : public phInst {
 public:
 	virtual int GetType() const { return 8; }            // 0x004E57E0
-	virtual bool Virtual18(phImpact *impact, phInst *other);	// 0x004E57B0
+	virtual bool OnImpact(phImpact *impact, phInst *other);	// 0x004E57B0
 
 	mcCarPanel *Panel;                                   // +0x40
 };

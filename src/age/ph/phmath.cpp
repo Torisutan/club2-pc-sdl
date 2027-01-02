@@ -24,7 +24,7 @@ Matrix34 MatrixFromRotation(const Vector3 &position, const Vector3 &rotation)
 
 
 // 0x005CE950
-void FUN_005ce950(const Vector3 &start, const Vector3 &end, Matrix34 &matrix, Vector3 &direction, float *length)
+void MatrixFromSegment(const Vector3 &start, const Vector3 &end, Matrix34 &matrix, Vector3 &direction, float *length)
 {
 	matrix.d.x = (start.x + end.x) * 0.5f;
 	matrix.d.y = (start.y + end.y) * 0.5f;
@@ -50,7 +50,7 @@ void FUN_005ce950(const Vector3 &start, const Vector3 &end, Matrix34 &matrix, Ve
 
 
 // 0x005CEAE0
-bool FUN_005ceae0(const Vector3 *vertices)
+bool IsBaseAcute(const Vector3 *vertices)
 {
 	bool isAcute = true;
 	Vector3 side;
@@ -70,7 +70,7 @@ bool FUN_005ceae0(const Vector3 *vertices)
 }
 
 // 0x005CEB90
-Unrounded FUN_005ceb90(float x)
+Unrounded CubeRoot(float x)
 {
 	if (x > 0.0f)
 		return pow(x, 1.0f / 3.0f);
@@ -80,7 +80,7 @@ Unrounded FUN_005ceb90(float x)
 }
 
 // 0x005CEBE0
-Unrounded FUN_005cebe0(float y, float x)
+Unrounded ArcTangent(float y, float x)
 {
 	if (x > 0.0f)
 		return atan(y / x);
@@ -92,7 +92,7 @@ Unrounded FUN_005cebe0(float y, float x)
 }
 
 // 0x005CEC40
-int FUN_005cec40(float b, float c, float *first, float *second, float tolerance)
+int SolveQuadratic(float b, float c, float *first, float *second, float tolerance)
 {
 	tolerance *= c;
 	float discriminant = b * b * 0.25f - c;
@@ -115,7 +115,7 @@ int FUN_005cec40(float b, float c, float *first, float *second, float tolerance)
 
 
 // 0x005CECD0
-int FUN_005cecd0(float b, float c, float d, float *first, float *second, float *third, float tolerance)
+int SolveCubic(float b, float c, float d, float *first, float *second, float *third, float tolerance)
 {
 	float q = c * (1.0f / 3.0f) - b * b * (1.0f / 9.0f);
 	float r = b * c * (1.0f / 6.0f) - d * 0.5f - b * b * b * 0.037037f;
@@ -125,7 +125,7 @@ int FUN_005cecd0(float b, float c, float d, float *first, float *second, float *
 	if (discriminant > limit) {
 		float root = sqrtf(discriminant);
 		if (first)
-			*first = (float)((float)(FUN_005ceb90(r + root) - b * (1.0f / 3.0f)) + FUN_005ceb90(r - root));
+			*first = (float)((float)(CubeRoot(r + root) - b * (1.0f / 3.0f)) + CubeRoot(r - root));
 		return 1;
 	}
 	float shift = b * (-1.0f / 3.0f);
@@ -135,7 +135,7 @@ int FUN_005cecd0(float b, float c, float d, float *first, float *second, float *
 				*first = shift;
 			return 1;
 		}
-		Unrounded root = FUN_005ceb90(r);
+		Unrounded root = CubeRoot(r);
 		if (first)
 			*first = (float)(root + root) + shift;
 		if (second)
@@ -145,16 +145,16 @@ int FUN_005cecd0(float b, float c, float d, float *first, float *second, float *
 	if (r == 0.0f) {
 		if (first)
 			*first = shift;
-		float root = Mul(FUN_005ceb90(sqrtf(-discriminant)), 1.7320508f);
+		float root = Mul(CubeRoot(sqrtf(-discriminant)), 1.7320508f);
 		if (second)
 			*second = shift - root;
 		if (third)
 			*third = root + shift;
 		return 3;
 	}
-	float angle = Mul(FUN_005cebe0(sqrtf(-discriminant), r), 1.0f / 3.0f);
+	float angle = Mul(ArcTangent(sqrtf(-discriminant), r), 1.0f / 3.0f);
 	Unrounded sine = sin(angle);
-	Unrounded size = FUN_005ceb90(sqrtf(r * r - discriminant));
+	Unrounded size = CubeRoot(sqrtf(r * r - discriminant));
 	float real = Mul(cos(angle), size);
 	float imaginary = Mul(size, sine) * 1.7320508f;
 	if (first)
@@ -167,7 +167,7 @@ int FUN_005cecd0(float b, float c, float d, float *first, float *second, float *
 }
 
 // 0x005CEF20
-void FUN_005cef20(const float *values, int *order, int count)
+void SortIndices(const float *values, int *order, int count)
 {
 	for (int i = 0; i < count; i++)
 		order[i] = -1;
@@ -192,7 +192,7 @@ void FUN_005cef20(const float *values, int *order, int count)
 }
 
 // 0x005CEF90
-bool FUN_005cef90(float a1, float b1, float c1, float a2, float b2, float c2, float *x, float *y)
+bool SolveTwoEquations(float a1, float b1, float c1, float a2, float b2, float c2, float *x, float *y)
 {
 	float determinant = a1 * b2 - b1 * a2;
 	float epsilon = Max(1e-12f, Max(Max(a1, b1, c1), Max(a2, b2, c2)) * 1e-6f);
@@ -230,10 +230,10 @@ bool FUN_005cef90(float a1, float b1, float c1, float a2, float b2, float c2, fl
 }
 
 // 0x005CF1A0
-bool FUN_005cf1a0(const float *values, float sum, int count, float *factors, const Vector3 *vectors, Vector3 *total)
+bool FindBalancedFactors(const float *values, float sum, int count, float *factors, const Vector3 *vectors, Vector3 *total)
 {
 	int order[64];
-	FUN_005cef20(values, order, count);
+	SortIndices(values, order, count);
 	bool isEven = count % 2 == 0;
 	int skipLow = 0;
 	int skipHigh = 0;
@@ -388,7 +388,7 @@ bool FUN_005cf1a0(const float *values, float sum, int count, float *factors, con
 
 
 // 0x005CF8C0
-bool FUN_005cf8c0(const float *xs, float totalX, const float *ys, float totalY, int count, float *forces, float tolerance,
+bool DistributeForces(const float *xs, float totalX, const float *ys, float totalY, int count, float *forces, float tolerance,
 	const float *limits)
 {
 	if (count == 3) {

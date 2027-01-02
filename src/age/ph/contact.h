@@ -52,7 +52,7 @@ public:
 	static int GetNumSamples() { return NumSamples; }
 
 	static float LastSeconds;            // the time of the last step
-	static int Unknown6C9028;            // the simulator counts with it
+	static int NumStepSamples;           // the simulator counts with it
 	void Flip();
 	Vector3 GetForce(const Vector3 *extra) const;
 
@@ -71,15 +71,15 @@ public:
 	int PartB;                           // +0x48
 	int State;                           // +0x4C, STARTED and so on
 	int LastState;                       // +0x50, State in the last frame
-	bool Unknown54;                      // +0x54
-	float Unknown58;                     // +0x58, how far the objects are in each other along Normal
-	Vector3 Unknown5C;                   // +0x5C, and how far they slid
-	float Unknown68;                     // +0x68
-	float Unknown6C;                     // +0x6C
-	float Unknown70;                     // +0x70
-	Vector3 Unknown74;                   // +0x74, one for each object
-	Vector3 Unknown80;                   // +0x80
-	float Unknown8C;                     // +0x8C
+	bool IsFromHeld;                     // +0x54
+	float Penetration;                   // +0x58, how far the objects are in each other along Normal
+	Vector3 SlideOffset;                 // +0x5C, and how far they slid
+	float LastShare;                     // +0x68
+	float LastSlideShare;                // +0x6C
+	float LastStiffness;                 // +0x70
+	Vector3 LastVelocityA;               // +0x74, one for each object
+	Vector3 LastVelocityB;               // +0x80
+	float LastSameChange;                // +0x8C
 	float Spring;                        // +0x90
 	float Damping;                       // +0x94
 	int Previous;                        // +0x98, in the list of phContactMgr

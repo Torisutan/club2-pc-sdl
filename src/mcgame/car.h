@@ -45,7 +45,7 @@ public:
 	mcCarDamage *GetDamage() const { return (mcCarDamage *)Damage; }
 
 	virtual void GetLocalVelocity(const Vector3 &position, Vector3 &velocity) const;	// 0x004D1D40
-	virtual bool Virtual18(phImpact *impact, phInst *other);	// 0x004D1C70
+	virtual bool OnImpact(phImpact *impact, phInst *other);	// 0x004D1C70
 
 	virtual void Reset();                                // 0x004D1600
 	virtual void Update();                               // 0x004D1740

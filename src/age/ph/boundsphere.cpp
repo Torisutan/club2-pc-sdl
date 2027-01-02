@@ -66,11 +66,11 @@ void phBoundSphere::CalculateExtents()
 {
 	Max.Set(Radius);
 	Min.Set(-Radius);
-	Unknown3C = Radius;
+	Overhang = Radius;
 	if (IsOffset) {
 		Max.Add(Offset);
 		Min.Add(Offset);
-		Unknown3C += Offset.Length();
+		Overhang += Offset.Length();
 	}
 	UpdateTolerance();
 }

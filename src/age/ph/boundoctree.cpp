@@ -364,7 +364,7 @@ bool phBoundOctree::TestHotdog(const Vector3 &start, const Vector3 &axis, float 
 	Matrix34 box;
 	Vector3 center;
 	float boxLength;
-	FUN_005ce950(start, end, box, center, &boxLength);
+	MatrixFromSegment(start, end, box, center, &boxLength);
 	center.Set(box.d);
 	box.d.Set(radius, boundRadius, radius);
 	if (!isSweep)
@@ -405,7 +405,7 @@ bool phBoundOctree::TestBoundTerrainPoly(phImpact *impact, phEdgeIntersection *i
 	const Matrix34 &matrixB = *impact->MatrixB;
 	const Matrix34 &matrixA = *impact->MatrixA;
 	const phBoundPolygonal *boundB = (const phBoundPolygonal *)impact->BoundB;
-	bool unknown08 = impact->Unknown08;
+	bool useLast = impact->UseLastMatrices;
 	const Matrix34 &lastMatrixB = impact->LastMatrixB;
 	Vector3 worldOffset;
 	boundB->GetWorldOffset(matrixB, worldOffset);
@@ -422,7 +422,7 @@ bool phBoundOctree::TestBoundTerrainPoly(phImpact *impact, phEdgeIntersection *i
 		localB.DotTranspose(matrixA);
 		Matrix34 lastLocalB(lastMatrixB);
 		lastLocalB.DotTranspose(matrixA);
-		TestSmallBound(boundB, localB, lastLocalB, impact->Tolerance, unknown08, intersectionsB, countB);
+		TestSmallBound(boundB, localB, lastLocalB, impact->Tolerance, useLast, intersectionsB, countB);
 	} else {
 		Warningf("phBoundOctree::TestBoundTerrainPoly - colliding bound is > 30 polygons");
 	}

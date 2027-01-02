@@ -54,21 +54,21 @@ public:
 	const phPolygon *Polygon;            // +0x5C
 	const phBound *EdgeBound;            // +0x60
 	const phBound *PolygonBound;         // +0x64
-	float Unknown68;
-	int Unknown6C;
-	float Unknown70;
-	Vector3 Unknown74;
-	Vector3 Unknown80;
-	float Unknown8C;
+	float Time;
+	int OtherIndex;
+	float OtherDistance;
+	Vector3 OtherPosition;
+	Vector3 OtherNormal;
+	float OtherDepth;
 	bool IsVertex : 1;                   // +0x90
 	bool IsInterior : 1;                 // an edge between two polygons that were hit
-	bool Unknown90_2 : 1;
-	bool Unknown90_3 : 1;
+	bool IsOtherOutside : 1;
+	bool IsEndTested : 1;
 	bool NeedsH : 1;                     // the name of the methods that clear it
-	bool Unknown90_5 : 1;
-	bool Unknown90_6 : 1;
-	bool Unknown90_7 : 1;
-	bool Unknown91_0 : 1;
+	bool IsPaired : 1;
+	bool IsSoon : 1;
+	bool IsCovered : 1;
+	bool HasContact : 1;
 };
 
 // Shared by the tests of polygonal bounds. Our names.

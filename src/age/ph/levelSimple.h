@@ -178,8 +178,8 @@ public:
 	void SortRooms();                    // puts all lists in the order of the indices
 	void UpdateRoomOverhang(float overhang);
 	int GetRoom(int levelIndex) const;
-	bool FUN_005880f0(const Vector3 &center, float radius, const phInst *inst, const Matrix34 &matrix, int includeFlags) const;
-	bool FUN_00588180(const Vector3 &center, float radius, const phInst *inst, const Matrix34 &matrix, int includeFlags) const;	// without the height
+	bool IsInSphere(const Vector3 &center, float radius, const phInst *inst, const Matrix34 &matrix, int includeFlags) const;
+	bool IsInCircle(const Vector3 &center, float radius, const phInst *inst, const Matrix34 &matrix, int includeFlags) const;	// without the height
 
 private:
 	// Find the rooms that something can touch. In the exe their messages name them.
@@ -191,8 +191,8 @@ private:
 	void AllocRooms();
 	void FreeRooms();
 	bool ComputeOverhang(int room, const phInst *inst, float *overhang) const;	// how far it reaches out of the room; true if that is too far
-	void FUN_00589eb0(int levelIndex);
-	phInst *FUN_00589f80();              // culls the current room
+	void RemoveFromCull(int levelIndex);
+	phInst *GetNextInCullRoom();         // culls the current room
 
 	bool HasMoved(int index) const
 	{

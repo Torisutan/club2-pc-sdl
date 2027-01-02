@@ -54,7 +54,7 @@ void vehBound::SetMaterial(const phMaterial &material)
 	Material->Copy(material);
 	for (int i = 0; i < NumMaterials; i++)
 		Materials[i] = Material;
-	Unknown84 = 0;
+	EdgeMaterial = 0;
 }
 
 // 0x0056CA90
@@ -122,7 +122,7 @@ bool vehBound::LoadFile(const char *name)
 	if (loaded) {
 		for (int i = 0; i < NumMaterials; i++)
 			Materials[i] = Material;
-		Unknown84 = 0;
+		EdgeMaterial = 0;
 	}
 	return loaded;
 }

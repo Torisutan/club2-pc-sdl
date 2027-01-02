@@ -50,7 +50,7 @@ public:
 	phLinkState *LinkStates;             // +0x1B0
 	Transform Inverse;                   // +0x1B4
 	Transform LastInverse;               // +0x1D0
-	bool Unknown1EC;                     // +0x1EC, whether the links move
+	bool HasLinks;                       // +0x1EC, whether the links move
 	bool Unknown1ED;
 	bool Unknown1EE;
 	int MaxLinks;                        // +0x1F0

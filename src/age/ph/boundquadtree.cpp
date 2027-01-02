@@ -410,7 +410,7 @@ bool phBoundQuadtree::TestHotdog(const Vector3 &start, const Vector3 &axis, floa
 	Matrix34 box;
 	Vector3 center;
 	float boxLength;
-	FUN_005ce950(start, end, box, center, &boxLength);
+	MatrixFromSegment(start, end, box, center, &boxLength);
 	center.Set(box.d);
 	box.d.Set(radius, boundRadius, radius);
 	if (!isSweep)
@@ -450,7 +450,7 @@ bool phBoundQuadtree::TestBoundQuadtreePoly(phImpact *impact, phEdgeIntersection
 	const Matrix34 &matrixB = *impact->MatrixB;
 	const Matrix34 &matrixA = *impact->MatrixA;
 	const phBoundPolygonal *boundB = (const phBoundPolygonal *)impact->BoundB;
-	bool unknown08 = impact->Unknown08;
+	bool useLast = impact->UseLastMatrices;
 	const Matrix34 &lastMatrixB = impact->LastMatrixB;
 	Vector3 worldOffset;
 	boundB->GetWorldOffset(matrixB, worldOffset);
@@ -467,7 +467,7 @@ bool phBoundQuadtree::TestBoundQuadtreePoly(phImpact *impact, phEdgeIntersection
 		localB.DotTranspose(matrixA);
 		Matrix34 lastLocalB(lastMatrixB);
 		lastLocalB.DotTranspose(matrixA);
-		TestSmallBound(boundB, localB, lastLocalB, impact->Tolerance, intersectionsB, countB, unknown08);
+		TestSmallBound(boundB, localB, lastLocalB, impact->Tolerance, intersectionsB, countB, useLast);
 	} else {
 		Warningf("phBoundQuadtree::TestBoundQuadtreePoly - colliding bound is > 30 polygons");
 	}

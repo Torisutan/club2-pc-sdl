@@ -97,7 +97,7 @@ phLinkedICS::phLinkedICS()
 	Body = 0;
 	LinkStates = 0;
 	MaxLinks = 0;
-	Unknown1EC = true;
+	HasLinks = true;
 }
 
 // 0x0059A550
@@ -121,7 +121,7 @@ void phLinkedICS::Init(int maxLinks)
 void phLinkedICS::SetBody(phLinkedBody *body)
 {
 	Body = body;
-	Unknown1EC = true;
+	HasLinks = true;
 	for (int i = body->NumLinks - 1; i >= 0; i--) {
 		phLink *link = Body->Links[i];
 		phLinkState &state = LinkStates[i];
@@ -191,7 +191,7 @@ void phLinkedICS::GetInvMassMatrix(const phImpactContact &contact, Matrix34 &mat
 		phInertialCS::GetInvMassMatrix(contact.PositionA, matrix, isA);
 	else
 		phInertialCS::GetInvMassMatrix(contact.PositionB, matrix, isA);
-	if (Unknown1EC) {
+	if (HasLinks) {
 		Vector3 normal;
 		int part = contact.GetPart(isA, normal);
 		int link = Body->BoundLinks[part];
@@ -208,7 +208,7 @@ void phLinkedICS::GetInvMassMatrix(const phImpactContact &contact, Matrix34 &mat
 void phLinkedICS::GetLocalVelocity(const Vector3 &position, Vector3 &velocity, int part)
 {
 	phInertialCS::GetLocalVelocity(position, velocity, 0);
-	if (Unknown1EC) {
+	if (HasLinks) {
 		int link = Body->BoundLinks[part];
 		if (link >= 0)
 			Body->Links[link]->GetLocalVelocity(LinkStates, position, AngVelocity, velocity);
@@ -224,7 +224,7 @@ void phLinkedICS::ApplyImpulse(const Vector3 &impulse, const Vector3 &position, 
 	turn.Subtract(Matrix.d);
 	turn.Cross(impulse);
 	AngImpulse.Add(turn);
-	if (Unknown1EC) {
+	if (HasLinks) {
 		int link = Body->BoundLinks[part];
 		if (link >= 0) {
 			Vector3 angVelocity;
@@ -245,7 +245,7 @@ void phLinkedICS::ApplyImpulse(const Vector3 &impulse, const Vector3 &position, 
 // 0x0059A210
 void phLinkedICS::Push(const Vector3 &push, const Vector3 &position, int part)
 {
-	if (Unknown1EC) {
+	if (HasLinks) {
 		int link = Body->BoundLinks[part];
 		if (link >= 0) {
 			Vector3 rest = push;

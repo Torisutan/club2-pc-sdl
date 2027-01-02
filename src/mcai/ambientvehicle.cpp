@@ -1170,7 +1170,7 @@ void aiAmbientVehicle::UpdateTrailer()
 }
 
 // 0x004EF6C0
-bool aiAmbientVehicle::Virtual18(phImpact *impact, phInst *other)
+bool aiAmbientVehicle::OnImpact(phImpact *impact, phInst *other)
 {
 	if (Collider) {
 		if (Trailer && Trailer->Collider && Trailer->Collider->Inst == other) {
@@ -1181,7 +1181,7 @@ bool aiAmbientVehicle::Virtual18(phImpact *impact, phInst *other)
 		if (impulse > 10000.0f) {
 			AMBIENTAUDIO->Hit(this, impulse);
 			Vector3 position;
-			impact->FUN_0059ff70(position);
+			impact->GetAveragePosition(position);
 			if (impulse > 50000.0f)
 				SetDamage(DAMAGE_WRECK, position);
 			else if (impulse > 30000.0f)
@@ -1901,22 +1901,22 @@ bool aiAmbientVehicle::Collide(aiObstacle *obstacle)
 		if (VehicleImpact.FindContacts()) {
 			if (other->Collider) {
 				VehicleImpact.ReplaceInst(other->Collider, other);
-				PHSIM->FUN_00586c00(&VehicleImpact);
+				PHSIM->HandleStaticImpact(&VehicleImpact);
 				return true;
 			}
 			// the one that breaks more easily moves
 			phInstBreakable *inst = this;
 			phInstBreakable *otherInst = other;
-			float impulse2 = inst->Virtual20();
-			if (otherInst->Virtual20() > impulse2) {
+			float impulse2 = inst->GetBreakImpulse2();
+			if (otherInst->GetBreakImpulse2() > impulse2) {
 				if (AcquireCollider()) {
 					VehicleImpact.ReplaceInst(Collider, this);
-					PHSIM->FUN_00586c00(&VehicleImpact);
+					PHSIM->HandleStaticImpact(&VehicleImpact);
 					return true;
 				}
 			} else if (other->AcquireCollider()) {
 				VehicleImpact.ReplaceInst(other->Collider, other);
-				PHSIM->FUN_00586c00(&VehicleImpact);
+				PHSIM->HandleStaticImpact(&VehicleImpact);
 				return true;
 			}
 		}

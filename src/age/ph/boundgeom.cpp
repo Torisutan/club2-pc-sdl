@@ -171,8 +171,8 @@ int phBoundGeometry::GetMaterialIndex(int index, int part) const
 // 0x005AF6C0
 phMaterial *phBoundGeometry::GetPartMaterial(int part) const
 {
-	if (Unknown84 != -1)
-		return GetMaterialByIndex(Unknown84);
+	if (EdgeMaterial != -1)
+		return GetMaterialByIndex(EdgeMaterial);
 	if (NumMaterials == 1)
 		return GetMaterialByIndex(0);
 	return phMaterialMgr::Default;
@@ -183,7 +183,7 @@ void phBoundGeometry::SetMaterial(phMaterial *material)
 {
 	for (int i = 0; i < NumMaterials; i++)
 		Materials[i] = material;
-	Unknown84 = 0;
+	EdgeMaterial = 0;
 }
 
 // 0x005AF720
@@ -361,7 +361,7 @@ phBoundGeometry::phBoundGeometry()
 	Materials = 0;
 	EdgeNormals = 0;
 	Type = GEOMETRY;
-	Unknown84 = -1;
+	EdgeMaterial = -1;
 }
 
 // 0x005AFE50
@@ -532,9 +532,9 @@ bool phBoundGeometry::SaveASCII_v110(datBaseTokenizer &tokenizer)
 		material->Save(tokenizer);
 		tokenizer.PutDelimiter("\n");
 	}
-	if (Unknown84 != -1) {
+	if (EdgeMaterial != -1) {
 		tokenizer.PutDelimiter("vertedgematerial: ");
-		tokenizer.Put(Unknown84);
+		tokenizer.Put(EdgeMaterial);
 		tokenizer.PutDelimiter("\n\n");
 	}
 	for (i = 0; i < NumEdges; i++) {
@@ -761,7 +761,7 @@ bool phBoundGeometry::LoadASCII_v110(datBaseTokenizer &tokenizer)
 	for (i = 0; i < numMaterialsStored; i++)
 		Materials[i] = phMaterialMgr::GetInstance()->Load(tokenizer);
 	if (tokenizer.CheckToken("vertedgematerial:"))
-		Unknown84 = tokenizer.GetInt();
+		EdgeMaterial = tokenizer.GetInt();
 	if (NumEdges == 0)
 		Warningf("phBoundGeometry:Load - version 1.1, but no edges listed");
 	if (readEdgeNormals)

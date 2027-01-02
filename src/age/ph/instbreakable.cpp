@@ -5,10 +5,10 @@
 // 0x005913E0
 phInstBreakable::phInstBreakable()
 {
-	Unknown42 = 0;
-	Unknown44 = 0.0f;
-	Unknown48 = 0.0f;
-	Unknown4C = 0;
+	StartHeight = 0;
+	StartX = 0.0f;
+	StartZ = 0.0f;
+	StartAngles = 0;
 	StartLevelIndex = NoLevelIndex;
 }
 

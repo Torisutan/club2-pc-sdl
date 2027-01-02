@@ -10,8 +10,8 @@ class vehCollider : public phCollider {
 public:
 	vehCollider(vehSim *sim) { Sim = sim; }
 
-	virtual void Virtual04();
-	virtual void Virtual08();
+	virtual void Update();
+	virtual void MoveByPush();
 
 	vehSim *Sim;                                         // +0x78
 };

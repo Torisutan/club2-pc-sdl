@@ -58,7 +58,7 @@ public:
 	void RemoveContact(int index);
 	void StartContacts();
 	bool IsFull() const;
-	void SetUnknown08(bool on) { Unknown08 = on; }
+	void SetUseLastMatrices(bool on) { UseLastMatrices = on; }
 	bool ContactAdded();	// returns whether there is no room for another one
 	void SetContact(phImpactContact *contact, const Vector3 &positionA, const Vector3 &positionB, const Vector3 &normal, float depth,
 		int type, int indexA, int indexB, int partA, int partB) const;
@@ -86,7 +86,7 @@ public:
 	void GetInvMassMatrix(int index, Matrix34 &matrix, int pushIndex) const;
 	void GetTurn(Vector3 &turn, const phCollider *collider) const;
 	void GetImpulse(int index, const phInst *inst, Vector3 &impulse) const;
-	void FUN_0059ff70(Vector3 &position) const;	// the average position of the contacts
+	void GetAveragePosition(Vector3 &position) const;	// the average position of the contacts
 	Vector3 GetTotalImpulse(const phInst *inst) const;	// 0x005A0550, our name
 	phCollider *GetCollider(const phInst *inst) const;	// 0x0059FAC0, our name
 	phInst *GetInstA(int index) const;
@@ -96,7 +96,7 @@ public:
 
 	int NumContacts;                     // +0x0000
 	int NumOldContacts;                  // +0x0004
-	bool Unknown08;                      // +0x0008
+	bool UseLastMatrices;                // +0x0008
 	bool HasImpulses;                    // +0x0009, our name
 	bool AreBothActive;                  // +0x000A
 	phImpactContact Contacts[MaxContacts]; // +0x000C

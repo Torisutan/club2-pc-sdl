@@ -31,7 +31,7 @@ public:
 	mcRiderInst();                                       // 0x004D8710
 	virtual ~mcRiderInst();                              // 0x004D8740
 	virtual int GetType() const;                         // 0x004D8730
-	virtual bool Virtual18(phImpact *impact, phInst *other);	// 0x004D8750
+	virtual bool OnImpact(phImpact *impact, phInst *other);	// 0x004D8750
 
 	mcRider *Rider;                                      // +0x40
 };

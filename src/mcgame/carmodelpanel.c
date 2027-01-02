@@ -7,7 +7,7 @@
 
 
 // 0x004E57B0
-bool mcCarPanelInst::Virtual18(phImpact *impact, phInst *other)
+bool mcCarPanelInst::OnImpact(phImpact *impact, phInst *other)
 {
 	FUN_00506da0(*impact, this, Panel->InertialCS.Velocity, Panel->InertialCS.Matrix, -100000.0f, Panel->Collider);
 	return false;

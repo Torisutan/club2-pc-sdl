@@ -26,7 +26,7 @@
 
 
 // Solves x * x + b * x + c = 0. Returns the number of solutions, the smaller one is first. The name is not known.
-int FUN_005cec40(float b, float c, float *first, float *second, float tolerance);
+int SolveQuadratic(float b, float c, float *first, float *second, float tolerance);
 
 #define TOP_SPEED (250.0f * MPH)	// nobody has to drive faster
 
@@ -339,7 +339,7 @@ float aiOpponent::FUN_004b09b0(float radius, float distance)
 	float scale = 1.0f / (deceleration * 0.5f);
 	float constant = -distance;
 	float times[2];                                      // the one in the past is the second
-	FUN_005cec40(speed * scale, constant * scale, &times[1], &times[0], 0.001f);
+	SolveQuadratic(speed * scale, constant * scale, &times[1], &times[0], 0.001f);
 	return times[0] * deceleration + speed;
 }
 

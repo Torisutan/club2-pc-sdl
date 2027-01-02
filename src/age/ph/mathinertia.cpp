@@ -50,7 +50,7 @@ void ComputeAngAcceleration(Vector3 &acceleration, float time, float invSeconds,
 
 
 // 0x005D0240
-Vector3 FUN_005d0240(const Vector3 &diagonal, float value, float xy, float xz, float yz)
+Vector3 PrincipalAxis(const Vector3 &diagonal, float value, float xy, float xz, float yz)
 {
 	float invZ = 1.0f / (value - diagonal.z);
 	float invY = 1.0f / (value - diagonal.y - invZ * yz * yz);
@@ -141,9 +141,9 @@ void ComputeBox(float density, float x, float y, float z, float &mass, Vector3 &
 
 // Turns a triangle so that its first two corners do not have an angle above 90 degrees.
 // 0x005D05B0
-void FUN_005d05b0(Vector3 *vertices, float *values)
+void MakeBaseAcute(Vector3 *vertices, float *values)
 {
-	while (!FUN_005ceae0(vertices)) {
+	while (!IsBaseAcute(vertices)) {
 		Vector3 vertex(vertices[0]);
 		vertices[0].Set(vertices[1]);
 		vertices[1].Set(vertices[2]);
@@ -159,9 +159,9 @@ void FUN_005d05b0(Vector3 *vertices, float *values)
 
 
 // 0x005D0640
-void FUN_005d0640(Vector3 *vertices, float *x, float *y, float *z, float *xy, float *xz, float *yz)
+void TriangleAngInertia(Vector3 *vertices, float *x, float *y, float *z, float *xy, float *xz, float *yz)
 {
-	FUN_005d05b0(vertices, 0);
+	MakeBaseAcute(vertices, 0);
 	Vector3 edge, side, foot;
 	edge.Subtract(vertices[1], vertices[0]);
 	float length2 = edge.Mag2();
@@ -198,10 +198,10 @@ void FUN_005d0640(Vector3 *vertices, float *x, float *y, float *z, float *xy, fl
 #define AXIS_LIMIT 0.57735026919f
 
 // 0x005D0920
-void FUN_005d0920(float x, float y, float z, float xy, float xz, float yz, Vector3 &angInertia, Matrix34 &matrix, Matrix34 *turn)
+void FindPrincipalAxes(float x, float y, float z, float xy, float xz, float yz, Vector3 &angInertia, Matrix34 &matrix, Matrix34 *turn)
 {
 	// The solutions take the place of the arguments: y, z and x are the first, the second and the third.
-	switch (FUN_005cecd0(-x - y - z, (y + z) * x + y * z - xy * xy - xz * xz - yz * yz,
+	switch (SolveCubic(-x - y - z, (y + z) * x + y * z - xy * xy - xz * xz - yz * yz,
 		z * xy * xy + y * xz * xz + x * yz * yz - 2.0f * xy * xz * yz - x * y * z, &y, &z, &x, 0.001f)) {
 	case 0:
 	case 1:
@@ -210,7 +210,7 @@ void FUN_005d0920(float x, float y, float z, float xy, float xz, float yz, Vecto
 		return;
 
 	case 2: {
-		turn->a.Set(FUN_005d0240(angInertia, y, xy, xz, yz));
+		turn->a.Set(PrincipalAxis(angInertia, y, xy, xz, yz));
 		if (turn->a.x >= AXIS_LIMIT) {
 			angInertia.Set(y, z, z);
 			turn->b.Set(-turn->a.y, turn->a.x, 0.0f);
@@ -239,8 +239,8 @@ void FUN_005d0920(float x, float y, float z, float xy, float xz, float yz, Vecto
 	}
 
 	case 3: {
-		turn->a.Set(FUN_005d0240(angInertia, y, xy, xz, yz));
-		turn->b.Set(FUN_005d0240(angInertia, z, xy, xz, yz));
+		turn->a.Set(PrincipalAxis(angInertia, y, xy, xz, yz));
+		turn->b.Set(PrincipalAxis(angInertia, z, xy, xz, yz));
 		float dot = turn->b.Dot(turn->a);
 		if (dot != 0.0f) {
 			turn->b.SubtractScaled(turn->a, dot);
@@ -366,7 +366,7 @@ void AddInertia(float mass, const Vector3 &angInertia, const Matrix34 &matrix, M
 			inverse->d.Negate(shift);
 		}
 	} else if (inverse) {
-		FUN_005d0920(angInertia.x, angInertia.y, angInertia.z, xy, xz, yz, totalAngInertia, totalMatrix, inverse);
+		FindPrincipalAxes(angInertia.x, angInertia.y, angInertia.z, xy, xz, yz, totalAngInertia, totalMatrix, inverse);
 	}
 }
 
@@ -393,7 +393,7 @@ void ComputePolyhedron(float density, const Vector3 *vertices, const phPolygon *
 		corners[2].Subtract(vertices[polygon.Vertices[2]], center);
 		float height = corners[0].Dot(normal);
 		volume += polygon.Area * height;
-		FUN_005d0640(corners, &partX, &partY, &partZ, &partXY, &partXZ, &partYZ);
+		TriangleAngInertia(corners, &partX, &partY, &partZ, &partXY, &partXZ, &partYZ);
 		x += partX * height;
 		y += partY * height;
 		z += partZ * height;
@@ -404,7 +404,7 @@ void ComputePolyhedron(float density, const Vector3 *vertices, const phPolygon *
 			corners[0].Subtract(vertices[polygon.Vertices[0]], center);
 			corners[1].Subtract(vertices[polygon.Vertices[2]], center);
 			corners[2].Subtract(vertices[polygon.Vertices[3]], center);
-			FUN_005d0640(corners, &partX, &partY, &partZ, &partXY, &partXZ, &partYZ);
+			TriangleAngInertia(corners, &partX, &partY, &partZ, &partXY, &partXZ, &partYZ);
 			x += partX * height;
 			y += partY * height;
 			z += partZ * height;
@@ -426,7 +426,7 @@ void ComputePolyhedron(float density, const Vector3 *vertices, const phPolygon *
 		float smallest = x < y ? (z < x ? z : x) : (z < y ? z : y);
 		float largest = xy > xz ? (yz > xy ? yz : xy) : (yz > xz ? yz : xz);
 		if (smallest < largest * 0.05f)
-			FUN_005d0920(x, y, z, xy, xz, yz, angInertia, *matrix, turn);
+			FindPrincipalAxes(x, y, z, xy, xz, yz, angInertia, *matrix, turn);
 	}
 }
 

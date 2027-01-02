@@ -67,7 +67,7 @@ public:
 	virtual bool TestImpactUnknown4(phImpact *impact) { return false; }
 	virtual bool Virtual6C(phImpact *impact) { return false; }
 	virtual bool TestImpact(phImpact *impact);
-	virtual float GetExtent(const Vector3 &direction) const { return Unknown3C; }	// 0x005A2270
+	virtual float GetExtent(const Vector3 &direction) const { return Overhang; }	// 0x005A2270
 	virtual void Copy(const phBound *bound);
 	virtual phBound *Clone() const;
 	virtual bool LoadBinary_v110(datBaseTokenizer &tokenizer);	// Load_v110 in messages of the exe, for both
@@ -92,7 +92,7 @@ public:
 	int GetType() const { return Type; }
 	float GetRadius() const { return Radius; }
 	const Vector3 &GetCentroid() const { return Centroid; }
-	float GetOverhang() const { return Unknown3C; }	// our name
+	float GetOverhang() const { return Overhang; }	// our name
 	bool IsCentroidSet() const { return HasCentroid; }	// our name, 0x00591440
 	void GetWorldOffset(const Matrix34 &matrix, Vector3 &offset) const;
 	Vector3 GetWorldOffset(const Matrix34 &matrix) const;
@@ -108,7 +108,7 @@ public:
 	Vector3 Offset;                      // +0x20
 	Vector3 Centroid;                    // +0x2C
 	float Radius;                        // +0x38
-	float Unknown3C;                     // another radius: how far it can reach out of its room
+	float Overhang;                      // another radius: how far it can reach out of its room
 	float Tolerance;                     // +0x40, our name: impacts of the bound begin at this distance
 	float ContactTolerance;              // +0x44, our name
 	unsigned short RefCount;             // +0x48
@@ -263,9 +263,9 @@ public:
 		const Vector3 &axis, unsigned char *states, const Vector4 *points, int &numDispSegments, int &numSegments) const;
 
 protected:
-	static void CheckSaveEdgeEdge(phEdgeIntersection *intersection, int index, bool isFirst, bool isSaved, const Vector3 &unknown74,
-		const Vector3 &position, const Vector3 &point, const Vector3 &unknown80, float unknown8c, float distance2, bool unknown90_2,
-		float unknown68, float maxUnknown68);
+	static void CheckSaveEdgeEdge(phEdgeIntersection *intersection, int index, bool isFirst, bool isSaved, const Vector3 &otherPosition,
+		const Vector3 &position, const Vector3 &point, const Vector3 &otherNormal, float otherDepth, float distance2, bool isOutside,
+		float time, float maxTime);
 	int AddInteriorEdges(phEdgeIntersection *intersections, int count, const phEdgeIntersection *hits, int numHits) const;
 	static void GetNextEdgeIsect(int &index, phEdgeIntersection *&intersection, bool isPair);
 	static void AddVertexContact(const phEdgeIntersection *intersection, phImpactContact *&contact, int &room, bool isA);	// our name
@@ -292,7 +292,7 @@ public:
 	int NumVertices;                     // +0x4C
 	int NumPolygons;                     // +0x50
 	int NumEdges;                        // +0x54
-	unsigned short Unknown58;            // whether only the polygons in a list are used
+	unsigned short UsesLists;            // whether only the polygons in a list are used
 	mutable int NumListPolygons;         // +0x5C, our name, -1 without a list
 	mutable unsigned short *ListPolygons;	// +0x60, our name, as are the next four
 	mutable int NumListEdges;            // +0x64
@@ -350,7 +350,7 @@ protected:
 
 public:
 	phMaterial **Materials;              // +0x80
-	int Unknown84;                       // the number of the material of vertices and edges, -1 if there is none
+	int EdgeMaterial;                    // the number of the material of vertices and edges, -1 if there is none
 	phEdgeNormal *EdgeNormals;           // +0x88
 };
 
@@ -392,7 +392,7 @@ public:
 	phBound *GetBound(int index) const { return Bounds[index]; }
 	void SetBound(int index, phBound *bound);
 	void CalculateOffset();	// the average of the offsets of the parts
-	void FUN_005a5e40();
+	void ComputeExtents();
 	float ComputeRadius(const Matrix34 *matrices) const;
 	void Update();
 

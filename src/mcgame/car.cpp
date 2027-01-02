@@ -211,7 +211,7 @@ void mcCar::UpdateTracks(lvlTrackManager &tracks, const vehWheel &wheel)
 }
 
 // 0x004D1C70
-bool mcCar::Virtual18(phImpact *impact, phInst *other)
+bool mcCar::OnImpact(phImpact *impact, phInst *other)
 {
 	if (other) {
 		if (Flags == other->Flags) {

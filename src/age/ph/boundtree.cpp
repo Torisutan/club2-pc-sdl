@@ -5,7 +5,7 @@
 // 0x005CD1D0
 phBoundTree::phBoundTree()
 {
-	Unknown58 = 1;
+	UsesLists = 1;
 }
 
 // 0x005CD1F0

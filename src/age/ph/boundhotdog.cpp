@@ -64,12 +64,12 @@ void phBoundHotdog::CalculateExtents()
 	Radius = Length * 0.5f + HotdogRadius;
 	Max.Set(HotdogRadius, Radius, HotdogRadius);
 	Min.Negate(Max);
-	Unknown3C = Radius;
+	Overhang = Radius;
 	if (IsOffset) {
 		Max.Add(Offset);
 		Min.Add(Offset);
 		Vector3 end(Offset.x, fabsf(Offset.y) + Length * 0.5f, Offset.z);
-		Unknown3C = end.Mag() + HotdogRadius;
+		Overhang = end.Mag() + HotdogRadius;
 	}
 	UpdateTolerance();
 }

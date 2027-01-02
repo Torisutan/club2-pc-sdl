@@ -87,7 +87,7 @@ public:
 	virtual ~mcBangerFixed();
 
 	virtual int GetType() const { return 4; }
-	virtual bool Virtual18(phImpact *impact, phInst *other);
+	virtual bool OnImpact(phImpact *impact, phInst *other);
 	virtual const Matrix34 &GetObstacleMatrix();
 	virtual const Vector3 &GetVelocity();
 	virtual float GetSize(Vector2 &size);
@@ -151,10 +151,10 @@ public:
 
 	virtual int GetType() const { return BANGER; }
 	virtual const Matrix34 &GetMatrix() const;
-	virtual bool Virtual14(phImpact *impact, phInst *other);
-	virtual bool Virtual18(phImpact *impact, phInst *other) { return true; }
+	virtual bool BeforeImpact(phImpact *impact, phInst *other);
+	virtual bool OnImpact(phImpact *impact, phInst *other) { return true; }
 	virtual void Activated(phLevel *level);
-	virtual float Virtual20() const;
+	virtual float GetBreakImpulse2() const;
 	virtual bool Break(phImpact *impact, phLevel *level, phBreakResult &result);
 
 	void Init(const char *name, mcBangerType *type);
@@ -169,8 +169,8 @@ public:
 	void PlayImpactSound(phImpact *impact, phInst *inst);	// 0x00474660
 	bool UpdatePart(const mcBangerPart *part);
 
-	// phInst::Unknown0C: when it broke, in 1/30 seconds. Unknown0E: how many parts it has. Unknown0F: the flags.
-	// phInstBreakable::Unknown42 to Unknown4C: where it stood, with the height and the angles packed.
+	// phInst::BreakTime: when it broke, in 1/30 seconds. PartCount: how many parts it has. BreakFlags: the flags.
+	// phInstBreakable::StartHeight to StartAngles: where it stood, with the height and the angles packed.
 	mcBangerModel Model;                                 // +0x50
 	mcBangerPart *Parts;                                 // +0x78
 	mcBangerAnimation *Animation;                        // +0x7C

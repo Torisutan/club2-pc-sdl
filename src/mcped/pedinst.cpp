@@ -72,7 +72,7 @@ bool mcPedStaticInst::ActivateRagdoll()
 				matrix.d.Set(type->RootMatrix.d);
 				TransformInOrder<231, 132, 132>(matrix.d, matrix.d, ped->Model.Skeleton.Globals[type->RootBone]);
 				SetMatrix(matrix);
-				Ragdoll->InertialCS->Unknown1EC = false;
+				Ragdoll->InertialCS->HasLinks = false;
 				Ragdoll->Activate(&Ped->Model.Skeleton, this, false);
 				Ragdoll->Archetype->SetIncludeFlags(2, true);
 				return true;
@@ -86,7 +86,7 @@ bool mcPedStaticInst::ActivateRagdoll()
 }
 
 // 0x00542EB0
-bool mcPedStaticInst::Virtual18(phImpact *impact, phInst *other)
+bool mcPedStaticInst::OnImpact(phImpact *impact, phInst *other)
 {
 	if (Ped->Brain.State == mcPedBrain::STATE_LYING) {
 		Ped->Animator.Play(mcPedModelData::ANIM_HIT_GROUND, false, 0, true);

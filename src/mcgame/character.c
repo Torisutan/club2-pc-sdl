@@ -233,7 +233,7 @@ mcRiderInst::~mcRiderInst()
 }
 
 // 0x004D8750
-bool mcRiderInst::Virtual18(phImpact *impact, phInst *other)
+bool mcRiderInst::OnImpact(phImpact *impact, phInst *other)
 {
 	return Rider->Impact(impact, other);
 }
@@ -379,7 +379,7 @@ void mcRider::ActivateRagdoll()
 	if (PHLEVEL->TestSphere(matrix.d, 1.0f, &intersection, Inst, 0x11))
 		matrix.d.AddScaled(intersection.Normal, intersection.Depth);
 	Inst->SetMatrix(matrix);
-	Ragdoll->InertialCS->Unknown1EC = false;
+	Ragdoll->InertialCS->HasLinks = false;
 	Ragdoll->Activate(Skeleton, Inst, true);
 	phInst *inst = Ragdoll->Inst;
 	Matrix34 &instMatrix = inst->Matrix;

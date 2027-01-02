@@ -335,7 +335,7 @@ void aiTrafficLight::Draw(int pass)
 		}
 		Distance = (unsigned char)TRAFFIC->GetDistanceClass(GetMatrix().d);
 	}
-	if (Distance >= 3 || (Banger && Banger->Unknown0F))
+	if (Distance >= 3 || (Banger && Banger->BreakFlags))
 		return;
 
 	aiTrafficLightType *type = (aiTrafficLightType *)Type;

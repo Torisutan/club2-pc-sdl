@@ -8,7 +8,7 @@
 
 
 bool phContact::ContactsEnabledFlag;
-int phContact::Unknown6C9028;
+int phContact::NumStepSamples;
 float phContact::LastSeconds;
 float phContact::SampleRatio = 1.0f;
 float phContact::InvSamples = 1.0f;
@@ -72,17 +72,17 @@ void phContact::Copy(const phContact &contact)
 	B.Set(contact.B);
 	State = contact.State;
 	LastState = contact.LastState;
-	Unknown58 = contact.Unknown58;
-	Unknown5C = contact.Unknown5C;
+	Penetration = contact.Penetration;
+	SlideOffset = contact.SlideOffset;
 	Spring = contact.Spring;
 	Damping = contact.Damping;
-	Unknown54 = contact.Unknown54;
-	Unknown70 = contact.Unknown70;
-	Unknown6C = contact.Unknown6C;
-	Unknown68 = contact.Unknown68;
-	Unknown74 = contact.Unknown74;
-	Unknown80 = contact.Unknown80;
-	Unknown8C = contact.Unknown8C;
+	IsFromHeld = contact.IsFromHeld;
+	LastStiffness = contact.LastStiffness;
+	LastSlideShare = contact.LastSlideShare;
+	LastShare = contact.LastShare;
+	LastVelocityA = contact.LastVelocityA;
+	LastVelocityB = contact.LastVelocityB;
+	LastSameChange = contact.LastSameChange;
 }
 
 // The spring force of the contact. None if it would pull.
@@ -90,12 +90,12 @@ void phContact::Copy(const phContact &contact)
 Vector3 phContact::GetForce(const Vector3 *extra) const
 {
 	Vector3 move;
-	move.Scale(Normal, Unknown58);
-	move.Add(Unknown5C);
+	move.Scale(Normal, Penetration);
+	move.Add(SlideOffset);
 	if (extra)
 		move.Subtract(*extra);
 	move.Scale(Spring);
-	if (-move.Dot(Normal) <= Spring * ((Unknown58 + 1.0f) * 0.0001f))
+	if (-move.Dot(Normal) <= Spring * ((Penetration + 1.0f) * 0.0001f))
 		return move;
 	return ORIGIN;
 }
@@ -177,21 +177,21 @@ void phContact::Init(const phImpact &impact, int index)
 	Normal = contact.Normal;
 	Friction = contact.Friction;
 	Elasticity = contact.Elasticity;
-	Unknown54 = false;
+	IsFromHeld = false;
 	A.Set(impact.ColliderA, impact.GetInstA(-1));
 	B.Set(impact.ColliderB, impact.InstB);
 	InstA = A.GetInst();
 	InstB = B.GetInst();
 	State = NONE;
 	LastState = NONE;
-	Unknown58 = 0.0f;
-	Unknown5C.Zero();
-	Unknown70 = 0.0f;
-	Unknown6C = 0.0f;
-	Unknown68 = 0.0f;
-	Unknown8C = 0.0f;
-	Unknown74.Zero();
-	Unknown80.Zero();
+	Penetration = 0.0f;
+	SlideOffset.Zero();
+	LastStiffness = 0.0f;
+	LastSlideShare = 0.0f;
+	LastShare = 0.0f;
+	LastSameChange = 0.0f;
+	LastVelocityA.Zero();
+	LastVelocityB.Zero();
 	float mass = impact.GetMass();
 	Spring = SpringScale / SpringMove * mass * 0.25f;
 	Damping = DampingScale * mass * 0.5f;
@@ -216,8 +216,8 @@ void phContact::Flip()
 	Swap(InstA, InstB);
 	Normal.Negate();
 	Swap(A, B);
-	Swap(Unknown74, Unknown80);
-	Unknown5C.Negate();
+	Swap(LastVelocityA, LastVelocityB);
+	SlideOffset.Negate();
 }
 
 inline float Square(float x)
@@ -241,13 +241,13 @@ bool phContact::CalcContactForce(const phImpact *impact, int index, const Vector
 		if (State != NONE) {
 			// The same length along the new plane.
 			Vector3 slide;
-			slide.Scale(Normal, -((Normal.y * Unknown5C.y + Normal.z * Unknown5C.z) + Normal.x * Unknown5C.x));
-			slide.Add(Unknown5C);
+			slide.Scale(Normal, -((Normal.y * SlideOffset.y + Normal.z * SlideOffset.z) + Normal.x * SlideOffset.x));
+			slide.Add(SlideOffset);
 			float mag2 = slide.Length2();
 			if (mag2 == 0.0f)
-				Unknown5C.Zero();
+				SlideOffset.Zero();
 			else
-				Unknown5C.Scale(slide, sqrtf(Unknown5C.Length2() / mag2));
+				SlideOffset.Scale(slide, sqrtf(SlideOffset.Length2() / mag2));
 		}
 	}
 
@@ -259,28 +259,28 @@ bool phContact::CalcContactForce(const phImpact *impact, int index, const Vector
 	difference.Subtract(along);
 	if (impact) {
 		float depth = impact->Contacts[index].Depth;
-		Unknown58 = depth;
+		Penetration = depth;
 		if (LastState == NONE)
-			Unknown5C.Zero();
+			SlideOffset.Zero();
 		else if (LastState == STARTED && -move > depth)
 			difference.Scale(-(depth / move));
 	} else {
-		float depth = Unknown58 - move;
-		Unknown58 = depth;
+		float depth = Penetration - move;
+		Penetration = depth;
 		if (depth < 0.0f) {
-			Unknown58 = 0.0f;
-			Unknown5C.Zero();
+			Penetration = 0.0f;
+			SlideOffset.Zero();
 			force.Zero();
 			gradient.Zero();
 			return false;
 		}
 		if (isFirst && datTimeManager::GetSeconds() * move > depth * seconds) {
-			Unknown70 = 0.0f;
-			Unknown6C = 0.0f;
-			Unknown68 = 0.0f;
-			Unknown74 = velocityA;
-			Unknown80 = velocityB;
-			Unknown8C = 0.0f;
+			LastStiffness = 0.0f;
+			LastSlideShare = 0.0f;
+			LastShare = 0.0f;
+			LastVelocityA = velocityA;
+			LastVelocityB = velocityB;
+			LastSameChange = 0.0f;
 			force.Zero();
 			gradient.Zero();
 			return true;
@@ -288,17 +288,17 @@ bool phContact::CalcContactForce(const phImpact *impact, int index, const Vector
 	}
 	Vector3 slide;
 	slide.Scale(difference, damp);
-	Unknown5C.Subtract(slide);
-	float slide2 = Unknown5C.Length2();
-	float limit2 = Square(Unknown58 * Friction);
+	SlideOffset.Subtract(slide);
+	float slide2 = SlideOffset.Length2();
+	float limit2 = Square(Penetration * Friction);
 	bool isSliding;
 	if (limit2 < slide2) {
 		float scale = sqrtf(limit2 / slide2);
 		slide2 = limit2;
-		Unknown5C.Scale(scale);
+		SlideOffset.Scale(scale);
 		difference.Subtract(velocityA, velocityB);
 		float normalSpeed = difference.Dot(Normal);
-		if (difference.Dot(Unknown5C) <= 0.0f) {
+		if (difference.Dot(SlideOffset) <= 0.0f) {
 			along.Scale(Normal, normalSpeed);
 			difference = along;
 		}
@@ -315,8 +315,8 @@ bool phContact::CalcContactForce(const phImpact *impact, int index, const Vector
 	float depthChange = step.Dot(Normal);
 	step.SubtractScaled(Normal, depthChange);
 	float share;
-	if (depthChange > Unknown58)
-		share = Unknown58 / depthChange;
+	if (depthChange > Penetration)
+		share = Penetration / depthChange;
 	else
 		share = 1.0f;
 	float a = step.Mag2();
@@ -327,15 +327,15 @@ bool phContact::CalcContactForce(const phImpact *impact, int index, const Vector
 		part = 1.0f;
 	} else if (limit2 * 0.001f + 1e-10f > slide2) {
 		part = sqrtf(a) + depthChange * Friction;
-		float limit = Unknown58 * Friction;
+		float limit = Penetration * Friction;
 		if (part > limit && part >= 1e-20f)
 			part = limit / part;
 		else
 			part = 1.0f;
 	} else {
 		a -= Square(depthChange * Friction);
-		float limit = Unknown58 * Friction;
-		float b = 2.0f * (limit * Friction * depthChange - step.Dot(Unknown5C));
+		float limit = Penetration * Friction;
+		float b = 2.0f * (limit * Friction * depthChange - step.Dot(SlideOffset));
 		float c = slide2 - Square(limit);
 		float b2 = b * b;
 		float root = b2 - 4.0f * (c * a);
@@ -403,8 +403,8 @@ bool phContact::CalcContactForce(const phImpact *impact, int index, const Vector
 		phInertialCS *inertialCSB = B.GetInertialCS();
 		if (inertialCSA && inertialCSB) {
 			Vector3 changeA, changeB;
-			changeA.Subtract(velocityA, Unknown74);
-			changeB.Subtract(velocityB, Unknown80);
+			changeA.Subtract(velocityA, LastVelocityA);
+			changeB.Subtract(velocityB, LastVelocityB);
 			float changeA2 = changeA.Mag2();
 			float changeB2 = changeB.Mag2();
 			float product;
@@ -414,15 +414,15 @@ bool phContact::CalcContactForce(const phImpact *impact, int index, const Vector
 			} else {
 				same = product / ::Max(changeA2, changeB2);
 				float used;
-				if (same > Unknown8C) {
-					used = Unknown8C;
-					same = Unknown8C * 0.95f + same * 0.05f;
+				if (same > LastSameChange) {
+					used = LastSameChange;
+					same = LastSameChange * 0.95f + same * 0.05f;
 				} else {
 					used = same;
 				}
 				if (used > 0.0f) {
-					float normalScale = (Unknown68 - Unknown6C) * Unknown70;
-					float scale = Unknown70 * Unknown68 - normalScale;
+					float normalScale = (LastShare - LastSlideShare) * LastStiffness;
+					float scale = LastStiffness * LastShare - normalScale;
 					normalScale *= used;
 					scale *= used;
 					Vector3 extra;
@@ -438,12 +438,12 @@ bool phContact::CalcContactForce(const phImpact *impact, int index, const Vector
 			}
 		}
 	}
-	Unknown70 = stiffness;
-	Unknown68 = share;
-	Unknown6C = part;
-	Unknown74 = velocityA;
-	Unknown80 = velocityB;
-	Unknown8C = same;
+	LastStiffness = stiffness;
+	LastShare = share;
+	LastSlideShare = part;
+	LastVelocityA = velocityA;
+	LastVelocityB = velocityB;
+	LastSameChange = same;
 	force.Set(step);
 	*damping = damp;
 	return true;

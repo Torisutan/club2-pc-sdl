@@ -20,8 +20,8 @@ public:
 	bool IsReady() const { return State == READY; }
 	bool IsAwake() const { return State == AWAKE; }
 	bool IsAsleep() const { return State == ASLEEP; }
-	bool GetUnknown10() const { return Unknown10; }
-	void SetUnknown10(bool on) { Unknown10 = on; }
+	bool IsTestedAsleep() const { return TestedAsleep; }
+	void SetTestedAsleep(bool on) { TestedAsleep = on; }
 
 private:
 	bool IsStill();
@@ -32,7 +32,7 @@ private:
 	phInertialCS *InertialCS;            // +0x04
 	int StillSamples;                    // +0x08
 	int FrozenSamples;                   // +0x0C
-	bool Unknown10;                      // +0x10
+	bool TestedAsleep;                   // +0x10
 	Vector3 VelocitySum;                 // +0x14
 	Vector3 AngVelocitySum;              // +0x20
 	Transform Start;                     // +0x2C, where it was MoveSamples ago

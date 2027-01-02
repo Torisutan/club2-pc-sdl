@@ -103,7 +103,7 @@ void phCollider::ResetLast()
 		LastAngVelocity.Zero();
 	}
 	IsSlow = false;
-	Unknown76 = false;
+	IsOversampled = false;
 	MaxPush2 = 0.0f;
 	PushInst = 0;
 	LastPushInst = 0;
@@ -126,7 +126,7 @@ void phCollider::UpdateInst()
 }
 
 // 0x005917C0
-void phCollider::Virtual08()
+void phCollider::MoveByPush()
 {
 	if (InertialCS) {
 		InertialCS->MoveICS();
@@ -150,13 +150,13 @@ void phCollider::SaveLast()
 }
 
 // 0x00591890
-void phCollider::FUN_00591890(float seconds)
+void phCollider::UpdateOversample(float seconds)
 {
-	if (!Unknown76)
+	if (!IsOversampled)
 		SaveLast();
 	if (InertialCS)
 		InertialCS->UpdateOversample(seconds);
-	Unknown76 = true;
+	IsOversampled = true;
 }
 
 // 0x005918C0
@@ -206,7 +206,7 @@ void phCollider::TakeInstVelocity()
 }
 
 // 0x00591B20
-void phCollider::FUN_00591b20(const Vector3 &position, Vector3 &displacement, int part) const
+void phCollider::GetLocalFilteredDisp(const Vector3 &position, Vector3 &displacement, int part) const
 {
 	if (InertialCS && !IsReset)
 		InertialCS->GetLocalFilteredDisp(position, displacement, part);
@@ -273,13 +273,13 @@ void phCollider::Init(phInst *inst, phInertialCS *inertialCS, phSleep *sleep)
 }
 
 // 0x00591CC0
-void phCollider::FUN_00591cc0()
+void phCollider::UpdateICS()
 {
-	if (!Unknown76)
+	if (!IsOversampled)
 		SaveLast();
 	if (InertialCS)
 		InertialCS->Update(datTimeManager::GetSeconds());
-	Unknown76 = false;
+	IsOversampled = false;
 }
 
 // 0x00591CF0
@@ -309,8 +309,8 @@ void phCollider::ApplyContactForce(const Vector3 &force, const Vector3 &position
 }
 
 // 0x00591D90
-void phCollider::Virtual04()
+void phCollider::Update()
 {
-	FUN_00591cc0();
+	UpdateICS();
 	UpdateInst();
 }

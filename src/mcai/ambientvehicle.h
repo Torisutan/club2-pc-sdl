@@ -69,7 +69,7 @@ public:
 
 	aiAmbientCollider();                                 // 0x004EA7A0
 	virtual ~aiAmbientCollider();                        // 0x004EA840
-	virtual void Virtual08();                            // 0x004E99C0
+	virtual void MoveByPush();                           // 0x004E99C0
 
 	static void ClearFree();                             // 0x004E98E0
 	static void Create();                                // 0x004EA890
@@ -309,8 +309,8 @@ public:
 
 	virtual const Matrix34 &GetMatrix() const { return LastMatrix; }	// 0x004EFD40
 	virtual void GetLocalVelocity(const Vector3 &position, Vector3 &velocity) const;	// 0x004EC4A0
-	virtual bool Virtual18(phImpact *impact, phInst *other);	// 0x004EF6C0
-	virtual float Virtual20() const { return Type->BreakImpulse2; }	// 0x004EFD50
+	virtual bool OnImpact(phImpact *impact, phInst *other);	// 0x004EF6C0
+	virtual float GetBreakImpulse2() const { return Type->BreakImpulse2; }	// 0x004EFD50
 	virtual bool Break(phImpact *impact, phLevel *level, phBreakResult &result);	// 0x004F1B40
 	virtual void PutBack(phLevel *level);                // 0x004EC420
 

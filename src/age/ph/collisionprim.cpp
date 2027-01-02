@@ -135,7 +135,7 @@ bool phCollisionPrim::SphereToPolygonal(const Vector3 &center, float radius, con
 	float reach = bound->GetRadius() + radius;
 	if (offset.Mag2() > reach * reach)
 		return false;
-	bool useList = bound->Unknown58 != 0;
+	bool useList = bound->UsesLists != 0;
 	int numPolygons = useList ? bound->NumListPolygons : bound->NumPolygons;
 	depth = 0.0f;
 	for (int i = 0; i < numPolygons; i++) {
@@ -179,7 +179,7 @@ bool phCollisionPrim::SweptSphereToEdge(const Vector3 &center, const Vector3 &ax
 				float b = 2.0f * (dot * edgeDot - (offset.z * axis.z + offset.y * axis.y + offset.x * axis.x) * edge2);
 				float c = (Dot132(offset, offset) - radius * radius) * edge2 - edgeDot * edgeDot;
 				float t;
-				if (FUN_005cec40(b * inv, c * inv, &t, 0, 1e-6f) > 0 && t >= 0.0f && t <= 1.0f) {
+				if (SolveQuadratic(b * inv, c * inv, &t, 0, 1e-6f) > 0 && t >= 0.0f && t <= 1.0f) {
 					float distance = (1.0f - t) * length;
 					if (distance > depth) {
 						direction.Set(center);
@@ -235,7 +235,7 @@ bool phCollisionPrim::HotdogToPolygonal(const Vector3 &center, const Vector3 &ax
 	Vector3 end(center);
 	end.Add(axis);
 	const Vector3 *boundVertices = bound->Vertices;
-	bool useList = bound->Unknown58 != 0;
+	bool useList = bound->UsesLists != 0;
 	int numPolygons = useList ? bound->NumListPolygons : bound->NumPolygons;
 	depth = 0.0f;
 	Vector3 direction(0.0f, 0.0f, 0.0f);

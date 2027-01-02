@@ -62,7 +62,7 @@ struct phLevelCollider {
 		Room = NO_INDEX;
 		Collider = &OwnCollider;
 		StaysAwake = false;
-		Unknown07 = false;
+		IsToDeactivate = false;
 		InactiveInst = 0;
 		Next = NO_INDEX;
 		Previous = NO_INDEX;
@@ -95,7 +95,7 @@ struct phLevelCollider {
 	unsigned short Previous;             // +0x02
 	unsigned short Room;                 // +0x04
 	bool StaysAwake;                     // +0x06
-	bool Unknown07;                      // +0x07
+	bool IsToDeactivate;                 // +0x07
 	phCollider *Collider;                // +0x08
 	phCollider OwnCollider;              // +0x0C, for an instance without a collider
 	phLevelInst *InactiveInst;           // +0x84, kept to put the instance in when it stops

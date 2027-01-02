@@ -22,8 +22,8 @@ public:
 	virtual const Matrix34 &GetMatrix() const { return Matrix; }
 	virtual void GetLocalVelocity(const Vector3 &position, Vector3 &velocity) const;
 	virtual bool IsBreakable() const { return false; }
-	virtual bool Virtual14(phImpact *impact, phInst *other) { return false; }	// before the impulses are computed, a guess
-	virtual bool Virtual18(phImpact *impact, phInst *other) { return false; }	// after that
+	virtual bool BeforeImpact(phImpact *impact, phInst *other) { return false; }	// before the impulses are computed, a guess
+	virtual bool OnImpact(phImpact *impact, phInst *other) { return false; }	// after that
 	virtual void Activated(phLevel *) {}	// called once it is an active object
 
 	phArchetype *GetArchetype() const { return Archetype; }	// our name
@@ -37,9 +37,9 @@ public:
 	phArchetype *Archetype;              // +0x04
 	unsigned short LevelIndex;           // +0x08
 	unsigned short Flags;                // +0x0A
-	unsigned short Unknown0C;            // +0x0C, free for the class of the instance
-	unsigned char Unknown0E;             // +0x0E
-	unsigned char Unknown0F;             // +0x0F
+	unsigned short BreakTime;            // +0x0C, free for the class of the instance
+	unsigned char PartCount;             // +0x0E
+	unsigned char BreakFlags;            // +0x0F
 	Matrix34 Matrix;                     // +0x10
 };
 
@@ -57,15 +57,15 @@ public:
 	phInstBreakable();
 	virtual int GetType() const { return 1; }
 	virtual bool IsBreakable() const { return true; }
-	virtual float Virtual20() const { return 1.0f; }	// the impulse that breaks it, a guess
+	virtual float GetBreakImpulse2() const { return 1.0f; }	// the impulse that breaks it, a guess
 	virtual bool Break(phImpact *impact, phLevel *level, phBreakResult &result);
 	virtual void PutBack(phLevel *level);
 
 	unsigned short StartLevelIndex;      // +0x40
-	unsigned short Unknown42;            // +0x42
-	float Unknown44;                     // +0x44
-	float Unknown48;                     // +0x48
-	unsigned int Unknown4C;              // +0x4C
+	unsigned short StartHeight;          // +0x42
+	float StartX;                        // +0x44
+	float StartZ;                        // +0x48
+	unsigned int StartAngles;            // +0x4C
 };
 
 #endif
