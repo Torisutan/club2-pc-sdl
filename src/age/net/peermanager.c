@@ -18,7 +18,7 @@ bool IsNetworkAvailable();
 #define NetDebugf (void)
 
 int ResendDelay = 1000;                  // 0x0067463C, milliseconds
-unsigned int AcceptedSequences;          // 0x00674640
+unsigned int AcceptedSequences = 10;     // 0x00674640
 int SendWindow = 10;                     // 0x00674644, milliseconds
 float OutgoingLimit = 256.0f;            // 0x00674648
 

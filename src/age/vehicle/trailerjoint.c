@@ -264,9 +264,9 @@ void dgTrailerJoint::Reset()
 		TransformInOrder<231, 123, 123>(PremultipliedOffset, Offset1, ICS1->Matrix);
 }
 
-static float MinRoll = -0.1745f;		// 0x00673E60
+static float MinRoll = -10.0f * 0.01745f;	// 0x00673E60
 
-static float MaxRoll = 0.1745f;		// 0x00673E64
+static float MaxRoll = 10.0f * 0.01745f;	// 0x00673E64
 
 static float MaxDistance = 0.075f;	// 0x00673E84
 
