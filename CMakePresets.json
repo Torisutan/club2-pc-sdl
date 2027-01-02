@@ -76,6 +76,14 @@
    "environment": {
     "PKG_CONFIG_LIBDIR": "/usr/lib/i386-linux-gnu/pkgconfig:/usr/share/pkgconfig"
    }
+  },
+  {
+   "name": "linux-ubsan",
+   "inherits": "linux-clang",
+   "cacheVariables": {
+    "CMAKE_C_FLAGS": "-m32 -fsanitize=undefined",
+    "CMAKE_CXX_FLAGS": "-m32 -fsanitize=undefined"
+   }
   }
  ],
  "buildPresets": [
@@ -102,6 +110,10 @@
   {
    "name": "linux-clang",
    "configurePreset": "linux-clang"
+  },
+  {
+   "name": "linux-ubsan",
+   "configurePreset": "linux-ubsan"
   }
  ]
 }
