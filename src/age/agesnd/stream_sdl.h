@@ -36,6 +36,7 @@ private:
 	void Update();
 	void ReadNext();
 	bool Start();
+	bool CanDecode() const;              // whether enough of the file is there
 	void Mix(float *out, int count);
 
 	datPager Pager;

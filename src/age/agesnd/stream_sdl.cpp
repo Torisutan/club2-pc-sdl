@@ -141,12 +141,21 @@ int sdlStream::HandleCommand(unsigned short command, int *parameters)
 	}
 }
 
+bool sdlStream::CanDecode() const
+{
+	return PagesRead == Pager.PageCount || Decoder.memory.currentReadPos + ReadAhead <= PagesRead << datPager::PageShift;
+}
+
 // False if what was read so far is not enough to start with, such as the start of a long ID3 tag.
 // 0x005DB8A0
 bool sdlStream::Start()
 {
 	if (!drmp3_init_memory(&Decoder, File, Pager.Size, 0))
 		return false;
+	if (!CanDecode()) {	// it may have missed the header, which has the length
+		drmp3_uninit(&Decoder);
+		return false;
+	}
 	SDL_AudioSpec from = { SDL_AUDIO_F32, (int)Decoder.channels, (int)Decoder.sampleRate };
 	SDL_AudioSpec to = { SDL_AUDIO_F32, 2, sndMixer::Rate };
 	Converter = SDL_CreateAudioStream(&from, &to);
@@ -204,7 +213,7 @@ void sdlStream::Mix(float *out, int count)
 		count -= got / 2;
 		if (got > 0)
 			continue;
-		if (PagesRead < Pager.PageCount && Decoder.memory.currentReadPos + ReadAhead > PagesRead << datPager::PageShift)
+		if (!CanDecode())
 			return;	// the disc is too slow
 		drmp3_uint64 frames = drmp3_read_pcm_frames_f32(&Decoder, DRMP3_MAX_PCM_FRAMES_PER_MP3_FRAME, buffer);
 		if (frames)
