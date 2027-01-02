@@ -577,7 +577,7 @@ void gfxPipeline::EndFrame()
 			gfxTexture *texture = FrameTexture;
 			FrameTexture = LastFrameTexture;
 			LastFrameTexture = texture;
-			gfxRestoreTarget();
+			SetRenderTarget(0, 0, 0);                    // gives the viewport the whole window too: with two players the first has all of it
 		}
 		if (gfxCallFrameCallbacks)
 			gfxFrameCallbacks.Call(false, 0);

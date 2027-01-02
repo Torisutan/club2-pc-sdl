@@ -1,0 +1,4 @@
+args: -players=2 -layout=single -nofe -level=losangeles -race=lamauro_arcade_cruise -tod=dusk -weather=clear
+frames: 600
+60 600 UP
+300 340 LEFT
