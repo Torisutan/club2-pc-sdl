@@ -91,7 +91,7 @@ void mcUiIconMenu::SetCursorColor(const Vector4 &color)
 	Colors[COLOR_CURSOR] = color;
 }
 
-// Our name: the exe has no copy that is not inlined.
+// Our name.
 inline int Lerp(float t, int a, int b)
 {
 	return (int)(a + (b - a) * t);

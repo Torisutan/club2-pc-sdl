@@ -37,7 +37,7 @@ public:
 	void Free();                                         // 0x0050B9E0
 	void FindOutline(const Vector3 &position);           // 0x0050BB30, as seen from there
 	void DrawOutline();                                  // 0x0050BA50, with the current color
-	void SetMatrix(const Matrix34 &matrix) { Matrix.Set(matrix); }	// not inlined at 0x00491E60
+	void SetMatrix(const Matrix34 &matrix) { Matrix.Set(matrix); }	// 0x00491E60
 
 	struct Triangle {
 		int Vertices[3];

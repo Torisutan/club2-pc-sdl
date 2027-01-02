@@ -806,7 +806,7 @@ void phSimulator::Virtual04(phImpact *impact)
 
 
 // The damping of the three axes, from the constant part, which is followed by the linear and the square one. Retail stores the first two
-// numbers after each step and keeps the third in a register. Our name; inlined twice.
+// numbers after each step and keeps the third in a register. Our name.
 inline void CalcDamping(const phArchetypeDamp *archetype, int constant, const Vector3 &velocity, float &x, float &y, Wide &z)
 {
 	x = 0.0f;
@@ -842,7 +842,7 @@ inline void CalcDamping(const phArchetypeDamp *archetype, int constant, const Ve
 		z = Wide(velocity.z) * invSeconds;
 }
 
-// Adds a force or torque along the axes of the object. Our name; inlined twice.
+// Adds a force or torque along the axes of the object. Our name.
 inline void AddLocal(Vector3 &sum, float x, float y, Wide z, const Matrix34 &matrix)
 {
 	float worldX = (z * matrix.c.x + Wide(y) * matrix.b.x + Wide(x) * matrix.a.x).Store();

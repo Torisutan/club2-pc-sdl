@@ -38,7 +38,7 @@ public:
 	void SetInstMatrix(const Matrix34 &matrix);
 
 	const Matrix34 &GetMatrix() const { return Collider->Inst->Matrix; }
-	void SetMatrix(const Matrix34 &matrix) { Collider->InertialCS->SetMatrix(matrix); }	// not inlined at 0x004686C0
+	void SetMatrix(const Matrix34 &matrix) { Collider->InertialCS->SetMatrix(matrix); }	// 0x004686C0
 	phInst *GetInst() const { return Collider->Inst; }
 	phInertialCS *GetICS() const { return Collider->InertialCS; }
 	phBound *GetBound() const { return Collider->Bound; }

@@ -26,14 +26,14 @@ public:
 
 	void Negate() { x = -x; y = -y; z = -z; w = -w; }
 	float Dot(const Quaternion &q) const { return w * q.w + z * q.z + y * q.y + x * q.x; }
-	float Angle(const Quaternion &q) const	// not inlined at 0x00468720
+	float Angle(const Quaternion &q) const	// 0x00468720
 	{
 		float cosine = Dot(q);
 		if (cosine <= -1.0f || cosine >= 1.0f)
 			return 0.0f;
 		return 2.0f * (float)Acos(fabsf(cosine));
 	}
-	float GetAngle() const	// our name, not inlined at 0x0059A5D0
+	float GetAngle() const	// our name, 0x0059A5D0
 	{
 		if (w > -1.0f) {
 			if (w < 1.0f)
@@ -51,7 +51,7 @@ public:
 		z = Mul(axis.z, sine);
 		w = (float)cos(angle);
 	}
-	void MakeClosest(const Quaternion &q) { if (Dot(q) < 0.0f) Negate(); }	// our name, not inlined at 0x00596A80
+	void MakeClosest(const Quaternion &q) { if (Dot(q) < 0.0f) Negate(); }	// our name, 0x00596A80
 	void Normalize();
 	void Slerp(float t, const Quaternion &p, const Quaternion &q);
 	void FromRotation(const Vector3 &axis, float angle);

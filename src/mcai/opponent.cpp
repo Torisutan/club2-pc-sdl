@@ -42,10 +42,6 @@ inline float FlatDot(const Vector3 &a, const Vector3 &b)
 	return a.x * b.x + a.z * b.z;
 }
 
-// The exe has copies of functions that were not inlined: Vector3::Scale (0x004AFAD0) and the virtual functions of
-// aiOpponentObstacle (0x004AFB00 to 0x004AFB3F). The other virtual functions of the header are at 0x004AFBA0, 0x004AFF90 and 0x004AFFA0,
-// and 0x004B0050 is a thunk of the compiler that corrects `this`.
-
 // 0x004AFB40
 aiOpponent::~aiOpponent()
 {

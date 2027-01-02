@@ -9,7 +9,7 @@ public:
 	phBoundSphere(float radius);
 	virtual ~phBoundSphere();
 
-	virtual void SetOffset(const Vector3 &offset) { phBound::SetOffset(offset); CalculateExtents(); }	// not inlined at 0x005CAAB0
+	virtual void SetOffset(const Vector3 &offset) { phBound::SetOffset(offset); CalculateExtents(); }	// 0x005CAAB0
 	virtual void ShiftOffset(const Vector3 &offset);
 	virtual phMaterial *GetMaterialByIndex(int index) const;
 	virtual void SetMaterial(phMaterial *material);

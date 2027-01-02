@@ -1582,7 +1582,6 @@ bool mcRaceBase::FUN_00489710()
 	return true;
 }
 
-// The exe has one copy for this and other functions with the same code.
 // 0x004F8CA0
 void mcTeamProgress::Reset()
 {

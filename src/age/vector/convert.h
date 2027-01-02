@@ -5,7 +5,7 @@
 #include "vector/matrix34.h"
 #include "vector/matrix44.h"
 
-// The exe has a copy that is not inlined at 0x005DE260.
+// 0x005DE260.
 inline Matrix44 &Convert(Matrix44 &out, const Matrix34 &m)
 {
 	out.a.x = m.a.x;

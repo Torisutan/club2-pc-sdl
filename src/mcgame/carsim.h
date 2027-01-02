@@ -61,7 +61,7 @@ public:
 	void Activate();                                     // 0x004D1FB0, if there is some left
 	bool CanActivate();                                  // 0x004D1F70, if the player has reached it in the career
 	void FileIO(datParser &parser);
-	// The exe has a copy that is not inlined at 0x0046A380.
+	// 0x0046A380.
 	bool HasCharge() const { return (InfiniteNitro || Charges > 0) && !Active; }
 
 	void Start();                                        // 0x004D1F20

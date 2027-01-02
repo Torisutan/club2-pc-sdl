@@ -33,7 +33,7 @@ extern float vglCurrentT;
 
 extern int vglCount;
 
-// A vertex with the current color and texture coordinates. Names from the Midtown Madness 2 linker map. The exe has a copy that is not inlined at 0x0045CAA0.
+// A vertex with the current color and texture coordinates. Names from the Midtown Madness 2 linker map. 0x0045CAA0.
 inline void vgl_VERTEX_VCT1(float x, float y, float z)
 {
 	vglBufferVertex *vertex = vglCurrentVertex;
@@ -70,6 +70,6 @@ inline void vglColor3f(float red, float green, float blue)
 	vglCurrentColor = ((0xffffff00 | (unsigned char)(int)(red * 255.0f)) << 8 | (unsigned char)(int)(green * 255.0f)) << 8 | (unsigned char)(int)(blue * 255.0f);
 }
 inline void vglColor4f(float red, float green, float blue, float alpha) { vglCurrentColor = PackColor(red, green, blue, alpha); }
-inline void vglColor(const Vector4 &color) { vglCurrentColor = PackColor(color.x, color.y, color.z, color.w); }	// not inlined at 0x0045F900
+inline void vglColor(const Vector4 &color) { vglCurrentColor = PackColor(color.x, color.y, color.z, color.w); }	// 0x0045F900
 
 #endif

@@ -277,7 +277,7 @@ public:
 	void SetNumPlayers(int count);                       // 0x004FBAC0
 	void SetPlayer(int index, const Matrix34 &matrix, float speed);      // 0x004FBB20
 
-	int GetIndex(const aiRoad *road) const	// not inlined at 0x004AAA80
+	int GetIndex(const aiRoad *road) const	// 0x004AAA80
 	{
 		int index = road - Roads;
 		return index >= 0 && index < NumRoads ? index : 0xffff;
@@ -287,7 +287,7 @@ public:
 		int index = node - Nodes;
 		return (unsigned short)(index >= 0 && index < NumNodes ? index : 0xffff);
 	}
-	int GetIndex(const aiRail *rail) const	// not inlined at 0x004E59F0
+	int GetIndex(const aiRail *rail) const	// 0x004E59F0
 	{
 		int index = rail - Rails;
 		return index >= 0 && index < NumRails ? index : 0xffff;

@@ -18,7 +18,7 @@ public:
 	Matrix34 &operator=(const Matrix34 &m) { Set(m); return *this; }
 
 	void Set(const Matrix34 &m) { a.Set(m.a); b.Set(m.b); c.Set(m.c); d.Set(m.d); }
-	void Set3x3(const Matrix34 &m) { a.Set(m.a); b.Set(m.b); c.Set(m.c); }	// not inlined at 0x0040ADC0
+	void Set3x3(const Matrix34 &m) { a.Set(m.a); b.Set(m.b); c.Set(m.c); }	// 0x0040ADC0
 	void Identity3x3()
 	{
 		a.Set(1.0f, 0.0f, 0.0f);
@@ -29,7 +29,7 @@ public:
 	void Zero3x3() { a.Zero(); b.Zero(); c.Zero(); }
 	void Zero() { a.Zero(); b.Zero(); c.Zero(); d.Zero(); }
 
-	void Add(const Matrix34 &m) { a.Add(m.a); b.Add(m.b); c.Add(m.c); d.Add(m.d); }	// not inlined at 0x00594660
+	void Add(const Matrix34 &m) { a.Add(m.a); b.Add(m.b); c.Add(m.c); d.Add(m.d); }	// 0x00594660
 	void Subtract(const Matrix34 &m);
 	void Subtract(const Matrix34 &m, const Matrix34 &n);
 	void FUN_00606470(const Matrix34 &m);
@@ -75,13 +75,13 @@ public:
 	void Normalize();
 	float Determinant3x3() const;
 	void Print(const char *caption) const;
-	// Transform and Transform3x3 are the names of later versions of the engine. They are not inlined at 0x0046E8F0 and 0x00473D60.
+	// Transform and Transform3x3 are the names of later versions of the engine. 0x0046E8F0 and 0x00473D60.
 	void Transform(const Vector3 &in, Vector3 &out) const;
-	void Transform(Vector3 &v) const;	// not inlined at 0x0046E950
+	void Transform(Vector3 &v) const;	// 0x0046E950
 	void Transform3x3(const Vector3 &in, Vector3 &out) const;
-	void Transform3x3(Vector3 &v) const;	// not inlined at 0x00473DC0
-	void UnTransform(const Vector3 &in, Vector3 &out) const;	// also a later name, not inlined at 0x0057EC90
-	void UnTransform(Vector3 &v) const;	// not inlined at 0x005A4220
+	void Transform3x3(Vector3 &v) const;	// 0x00473DC0
+	void UnTransform(const Vector3 &in, Vector3 &out) const;	// also a later name, 0x0057EC90
+	void UnTransform(Vector3 &v) const;	// 0x005A4220
 	void UnTransform3x3(const Vector3 &in, Vector3 &out) const;
 	void Transform4(const Vector3 *in, Vector4 *out, int count) const;
 	void RotateX(float angle);

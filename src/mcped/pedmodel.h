@@ -101,7 +101,7 @@ public:
 	void Reset();
 	void SetType(mcPedModelType *type);
 	void SetVariant(int variant);
-	void SetMatrix(const Matrix34 &matrix) { Matrix.Set(matrix); }	// not inlined at 0x00542C40
+	void SetMatrix(const Matrix34 &matrix) { Matrix.Set(matrix); }	// 0x00542C40
 	void Update();                                       // 0x00542230
 
 	// Of the animation that the person plays.

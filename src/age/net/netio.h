@@ -16,7 +16,7 @@ public:
 	static int Send(const netAddress *to, const void *data, unsigned int size);
 	static unsigned int GetSocket();
 
-	// Not inlined at 0x00419E70.
+	// 0x00419E70.
 	static bool IsOpen() { return State == STATE_OPEN; }
 
 	enum { STATE_CLOSED = 1, STATE_FAILED = 3, STATE_OPEN = 4 };

@@ -67,7 +67,7 @@ public:
 	void AddScaled(const Vector3 &a, const Vector3 &b, float s) { x = a.x + b.x * s; y = a.y + b.y * s; z = a.z + b.z * s; }
 	void SubtractScaled(const Vector3 &v, float s) { x -= v.x * s; y -= v.y * s; z -= v.z * s; }
 	void SubtractScaled(const Vector3 &a, const Vector3 &b, float s) { x = a.x - b.x * s; y = a.y - b.y * s; z = a.z - b.z * s; }
-	void Lerp(float t, const Vector3 &a, const Vector3 &b)	// not inlined at 0x0046E880
+	void Lerp(float t, const Vector3 &a, const Vector3 &b)	// 0x0046E880
 	{
 		x = (b.x - a.x) * t + a.x;
 		y = (b.y - a.y) * t + a.y;
@@ -93,7 +93,7 @@ public:
 	void Dot(const Vector3 &v, const Matrix34 &m);
 	void Dot(const Matrix34 &m);
 	void Dot3x3(const Vector3 &v, const Matrix34 &m);
-	void Dot3x3(const Matrix34 &m); // not inlined at 0x004D7EF0
+	void Dot3x3(const Matrix34 &m); // 0x004D7EF0
 	void Dot3x3Transpose(const Vector3 &v, const Matrix34 &m);
 	void Dot3x3Transpose(const Matrix34 &m);
 	void DotTranspose(const Vector3 &v, const Matrix34 &m);
@@ -105,7 +105,7 @@ public:
 	float Length2() const { return ::DotProduct(x, y, z, x, y, z); }
 	float Length() const { return sqrtf(Length2()); }
 	float Mag() const { return sqrtf(Mag2()); }
-	float Dist2(const Vector3 &v) const	// not inlined at 0x0046E850
+	float Dist2(const Vector3 &v) const	// 0x0046E850
 	{
 		float dx = x - v.x;
 		float dy = y - v.y;
@@ -130,7 +130,7 @@ public:
 	float InvMag() const { float mag2 = Mag2(); return mag2 != 0.0f ? 1.0f / sqrtf(mag2) : 0.0f; }
 	void Normalize() { Scale(InvLength()); }
 	void Normalize(const Vector3 &v) { Scale(v, v.InvLength()); }
-	bool IsZero() const	// not inlined at 0x004D7E70
+	bool IsZero() const	// 0x004D7E70
 	{
 		if (x == 0.0f && y == 0.0f && z == 0.0f)
 			return true;
@@ -142,7 +142,7 @@ public:
 			return true;
 		return false;
 	}
-	// Our name. FLT_MAX stands for infinity. The exe has a copy that is not inlined at 0x0058E700.
+	// Our name. FLT_MAX stands for infinity. 0x0058E700.
 	void Invert(const Vector3 &v)
 	{
 		x = v.x != 0.0f ? 1.0f / v.x : FLT_MAX;
@@ -150,8 +150,8 @@ public:
 		z = v.z != 0.0f ? 1.0f / v.z : FLT_MAX;
 	}
 
-	// Our name, not inlined at 0x00580950.
-	void Clamp(float low, float high)	// not inlined at 0x00580950
+	// Our name.
+	void Clamp(float low, float high)	// 0x00580950
 	{
 		x = ::Clamp(x, low, high);
 		y = ::Clamp(y, low, high);

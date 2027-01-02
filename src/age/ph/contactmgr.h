@@ -34,7 +34,7 @@ public:
 		const Vector3 &position, Vector3 &force, Matrix34 &gradient);
 	bool TestHeldContact(phContactObject a, phContactObject b, int &held);
 	int AddHeldContact(phContactObject a, phContactObject b);
-	void AddHeldContact(const phImpact *impact)	// not inlined at 0x005809E0
+	void AddHeldContact(const phImpact *impact)	// 0x005809E0
 	{
 		phContactObject a, b;
 		b.Set(impact->ColliderB, impact->InstB);

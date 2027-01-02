@@ -30,7 +30,7 @@ public:
 
 	void Ortho(float left, float right, float bottom, float top, float nearClip, float farClip);
 
-	// An orthographic view whose units are the pixels of the window. Our name. The exe has a copy that is not inlined at 0x00419DE0.
+	// An orthographic view whose units are the pixels of the window. Our name. 0x00419DE0.
 	void SetScreenOrtho()
 	{
 		float right = CurrentWindow.X + CurrentWindow.Width;
@@ -41,7 +41,7 @@ public:
 	// fov is in degrees. aspect 0 is that of the window.
 	void Perspective(float fov, float aspect, float nearClip, float farClip);
 
-	// The same view with another distance. Our names. The exe has a copy of SetFarClip that is not inlined at 0x0046C910.
+	// The same view with another distance. Our names. SetFarClip: 0x0046C910.
 	void SetNearClip(float nearClip) { if (!(Kind & FlagOrtho)) Perspective(Fov, Aspect, nearClip, FarClip); }
 	void SetFarClip(float farClip) { if (!(Kind & FlagOrtho)) Perspective(Fov, Aspect, NearClip, farClip); }
 
@@ -56,7 +56,7 @@ public:
 
 	// Prepares the two functions below. view: 0 for the current one. Our name.
 	void ComputeCullPlanes(const Matrix44 *view);
-	// The radius is in w. The exe has copies that are not inlined at 0x004EB340 and 0x00471140. Our names.
+	// The radius is in w. 0x004EB340 and 0x00471140. Our names.
 	gfxCullStatus TestSphere(const Vector4 &sphere, float &distance)
 	{
 		Vector4 center(sphere.x, sphere.y, sphere.z, 1.0f);
@@ -126,7 +126,7 @@ public:
 			return gfxClipped;
 		return gfxInside;
 	}
-	// True if both spheres are outside of the same side, and so everything between them. Our name, not inlined at 0x00491EB0.
+	// True if both spheres are outside of the same side, and so everything between them. Our name, 0x00491EB0.
 	bool IsCapsuleCulled(const Vector4 &start, const Vector4 &end)
 	{
 		float startRadius = start.w;
@@ -153,7 +153,7 @@ public:
 			return true;
 		return false;
 	}
-	// Only the near side and those on the left and on the right. The exe has a copy that is not inlined at 0x00521020. Our name.
+	// Only the near side and those on the left and on the right. 0x00521020. Our name.
 	bool IsSphereOutside(const Vector4 &sphere)
 	{
 		Vector4 center(sphere.x, sphere.y, sphere.z, 1.0f);
@@ -168,7 +168,6 @@ public:
 			return true;
 		return false;
 	}
-	// The same, not inlined.
 	gfxCullStatus IsSphereVisible(const Vector4 &sphere, float &distance);
 	gfxCullStatus IsSphereVisible(const Vector4 &sphere);
 

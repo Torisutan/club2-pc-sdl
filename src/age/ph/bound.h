@@ -39,16 +39,16 @@ public:
 	virtual void SetOffset(const Vector3 &offset);
 	virtual void ShiftOffset(const Vector3 &offset);
 	virtual void SetCentroid(const Vector3 &centroid);
-	virtual int GetNumMaterials() const { return NumMaterials; }	// not inlined at 0x0056C930
+	virtual int GetNumMaterials() const { return NumMaterials; }	// 0x0056C930
 	virtual phMaterial *GetMaterialByIndex(int index) const = 0;	// our name
 	virtual void SetMaterial(phMaterial *material) {}	// our name
 	virtual phMaterial *GetMaterial(int index, int part) const { return 0; }
 	virtual int GetMaterialIndex(int index, int part) const { return 0; }	// our name
-	virtual phMaterial *GetPartMaterial(int part) const { return 0; }	// not inlined at 0x005A3E30
+	virtual phMaterial *GetPartMaterial(int part) const { return 0; }	// 0x005A3E30
 	virtual bool IsPolygonal(int part) const { return false; }	// our name
 	virtual bool IsForceField() const { return false; }	// our name
 	virtual float GetVolume() const { return 1.0f; }
-	virtual Vector3 ComputeAngInertia(float mass) const { return Vector3(1.0f, 1.0f, 1.0f); }	// not inlined at 0x005A2250
+	virtual Vector3 ComputeAngInertia(float mass) const { return Vector3(1.0f, 1.0f, 1.0f); }	// 0x005A2250
 	// The tests of a bound work in its own space. All names from here to GetExtent are ours, except TestSphere and TestHotdog.
 	virtual bool TestPoint(const Vector3 &point, phIntersection *intersection) const { return false; }
 	virtual bool TestSegment(const phSegment *segment, phIntersection *intersection, float maxDistance) const = 0;
@@ -67,7 +67,7 @@ public:
 	virtual bool TestImpactUnknown4(phImpact *impact) { return false; }
 	virtual bool Virtual6C(phImpact *impact) { return false; }
 	virtual bool TestImpact(phImpact *impact);
-	virtual float GetExtent(const Vector3 &direction) const { return Unknown3C; }	// not inlined at 0x005A2270
+	virtual float GetExtent(const Vector3 &direction) const { return Unknown3C; }	// 0x005A2270
 	virtual void Copy(const phBound *bound);
 	virtual phBound *Clone() const;
 	virtual bool LoadBinary_v110(datBaseTokenizer &tokenizer);	// Load_v110 in messages of the exe, for both
@@ -93,11 +93,11 @@ public:
 	float GetRadius() const { return Radius; }
 	const Vector3 &GetCentroid() const { return Centroid; }
 	float GetOverhang() const { return Unknown3C; }	// our name
-	bool IsCentroidSet() const { return HasCentroid ? true : false; }	// our name, not inlined at 0x00591440
+	bool IsCentroidSet() const { return HasCentroid ? true : false; }	// our name, 0x00591440
 	void GetWorldOffset(const Matrix34 &matrix, Vector3 &offset) const;
 	Vector3 GetWorldOffset(const Matrix34 &matrix) const;
 	void GetWorldCentroid(const Matrix34 &matrix, Vector3 &centroid) const;	// our name
-	void GetSize(Vector3 &size) const { size.Subtract(Max, Min); }	// not inlined at 0x00473E70
+	void GetSize(Vector3 &size) const { size.Subtract(Max, Min); }	// 0x00473E70
 
 	unsigned char Type;                  // +0x04
 	unsigned char NumMaterials;          // +0x05
@@ -159,14 +159,14 @@ public:
 // An edge that two polygons share. phPolyPair in OpenMM2, code/midtown2/ph/phpolypair.h (GPL-3.0), is an older version.
 struct phPolyPair {
 	phPolyPair(int vertex1 = 0, int vertex2 = 0) { Vertex1 = (unsigned short)vertex1; Vertex2 = (unsigned short)vertex2; }
-	phPolyPair(const phPolyPair &pair) { Vertex1 = pair.Vertex1; Vertex2 = pair.Vertex2; }	// not inlined at 0x005AEBA0
+	phPolyPair(const phPolyPair &pair) { Vertex1 = pair.Vertex1; Vertex2 = pair.Vertex2; }	// 0x005AEBA0
 	phPolyPair &operator=(const phPolyPair &pair) = default;
 
 	void Set(const phPolyPair &pair) { Vertex1 = pair.Vertex1; Vertex2 = pair.Vertex2; }	// our name, as is the next
 	void Set(int vertex1, int vertex2) { Vertex1 = (unsigned short)vertex1; Vertex2 = (unsigned short)vertex2; }
-	unsigned short GetVertex1() const { return Vertex1; }	// our names, not inlined at 0x005A7FF0 and 0x005A8000
+	unsigned short GetVertex1() const { return Vertex1; }	// our names, 0x005A7FF0 and 0x005A8000
 	unsigned short GetVertex2() const { return Vertex2; }
-	unsigned short &RefVertex1() { return Vertex1; }	// our names, not inlined at 0x004016E0 and 0x005AEBC0
+	unsigned short &RefVertex1() { return Vertex1; }	// our names, 0x004016E0 and 0x005AEBC0
 	unsigned short &RefVertex2() { return Vertex2; }
 
 	unsigned short Vertex1;
@@ -175,7 +175,7 @@ struct phPolyPair {
 
 // Four numbers from -1 to 1 in 16 bits each: the normal of an edge and the cosine of the angle between its polygons. Our names.
 struct phEdgeNormal {
-	void GetNormal(Vector3 &normal) const	// not inlined at 0x0056C9A0
+	void GetNormal(Vector3 &normal) const	// 0x0056C9A0
 	{
 		normal.x = ((unsigned short)Bits - 32768.0f) * (1.0f / 32768.0f);
 		normal.y = ((unsigned short)(Bits >> 16) - 32768.0f) * (1.0f / 32768.0f);
@@ -229,7 +229,7 @@ public:
 		const Matrix34 *otherMatrix, const Matrix34 *lastOtherMatrix, float margin, phEdgeIntersection *intersections, int *count,
 		float minDot, const Vector3 *axis, bool useLast) const;
 
-	Vector3 GetEdgeNormal(int edge) const { Vector3 normal; return GetEdgeNormal(edge, normal); }	// not inlined at 0x005AEC90
+	Vector3 GetEdgeNormal(int edge) const { Vector3 normal; return GetEdgeNormal(edge, normal); }	// 0x005AEC90
 	bool DetectSegment(const phSegment *segment, float maxDistance) const;	// our name
 	// The corner that is farthest in a direction of the world, which is also returned in the space of the bound.
 	float MaxDot(const Vector3 &direction, const Matrix34 &matrix, Vector3 &local) const;
@@ -281,7 +281,7 @@ protected:
 
 public:
 	int GetNumPolygons() const { return NumPolygons; }
-	// Our names, not inlined at 0x0053B350, 0x005AEBD0, 0x0050C8D0, 0x004B5020 and 0x005AEBE0.
+	// Our names, 0x0053B350, 0x005AEBD0, 0x0050C8D0, 0x004B5020 and 0x005AEBE0.
 	int GetNumVertices() const { return NumVertices; }
 	const Vector3 &GetVertex(int index) const { return Vertices[index]; }
 	const phPolygon &GetPolygon(int index) const { return Polygons[index]; }
@@ -338,7 +338,7 @@ public:
 	void ComputeEdgeNormals();	// CalculateEdgeNormals, unless there are some already
 
 protected:
-	static int AlignVertices(int count) { return (count + 3) & ~3; }	// our name, not inlined at 0x005AEB80
+	static int AlignVertices(int count) { return (count + 3) & ~3; }	// our name, 0x005AEB80
 	void AllocateEdgeNormals();	// our name
 	void Init(int numVertices, int numMaterials, int numEdges, int numPolygons);
 	static int EdgeInList(int vertex1, int vertex2, int numEdges, const phPolyPair *edges);
@@ -375,7 +375,7 @@ public:
 	virtual bool TestSphere(const Vector3 &center, float radius, Vector3 &position, Vector3 &normal, float &depth) const;	// 0x005A6930
 	virtual bool TestHotdog(const Vector3 &center, const Vector3 &axis, float radius, float length, Vector3 &position, Vector3 &normal,
 		float &depth, bool isSweep) const;                   // 0x005A6BA0
-	virtual bool TestImpactSphere(phImpact *impact) { return TestImpact(impact); }	// not inlined at 0x005A7440
+	virtual bool TestImpactSphere(phImpact *impact) { return TestImpact(impact); }	// 0x005A7440
 	virtual bool TestImpactHotdog(phImpact *impact) { return TestImpact(impact); }
 	virtual bool TestImpactBox(phImpact *impact) { return TestImpact(impact); }
 	virtual bool TestImpactGeometry(phImpact *impact) { return TestImpact(impact); }

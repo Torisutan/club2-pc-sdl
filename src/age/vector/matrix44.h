@@ -15,7 +15,7 @@ public:
 	Matrix44(float ax, float ay, float az, float aw, float bx, float by, float bz, float bw, float cx, float cy, float cz, float cw,
 		float dx, float dy, float dz, float dw)
 		: a(ax, ay, az, aw), b(bx, by, bz, bw), c(cx, cy, cz, cw), d(dx, dy, dz, dw) {}	// for M44_IDENTITY
-	// The exe has a copy that is not inlined at 0x00457670.
+	// 0x00457670.
 	Matrix44 &operator=(const Matrix44 &m) { a.Set(m.a); b.Set(m.b); c.Set(m.c); d.Set(m.d); return *this; }
 
 	void Identity();
@@ -35,7 +35,7 @@ public:
 		d.Set(x, y, z, 1.0f);
 	}
 	void Set(const Matrix44 &m);
-	// Our name. The exe has a copy that is not inlined at 0x00504DD0.
+	// Our name. 0x00504DD0.
 	void Transform(const Vector4 &in, Vector4 &out) const
 	{
 		out.x = a.x * in.x + b.x * in.y + c.x * in.z + d.x * in.w;

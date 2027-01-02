@@ -59,7 +59,7 @@
 // The widgets of the race editor.
 class mcRaceEditorMenu : public datRefCount {
 public:
-	mcRaceEditorMenu();                                  // the destructor at 0x00415730 is the one that the compiler makes
+	mcRaceEditorMenu();
 
 	datRef<mcUiMouse> Mouse;                             // +0x08
 	datRef<mcUiAsyncIo> AsyncIo;                         // +0x0C

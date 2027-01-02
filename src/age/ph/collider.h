@@ -116,7 +116,7 @@ public:
 	void AddTorque(const Vector3 &torque) { if (InertialCS) InertialCS->AddTorque(torque); }
 	void AddImpulse(const Vector3 &impulse) { if (InertialCS) InertialCS->AddImpulse(impulse); }
 	void AddAngImpulse(const Vector3 &impulse) { if (InertialCS) InertialCS->AddAngImpulse(impulse); }
-	void AddRollAcceleration(float acceleration) { if (InertialCS) InertialCS->AddRollAcceleration(acceleration); }	// not inlined at 0x004DBFF0
+	void AddRollAcceleration(float acceleration) { if (InertialCS) InertialCS->AddRollAcceleration(acceleration); }	// 0x004DBFF0
 	void Init(phInst *inst, phInertialCS *inertialCS, phSleep *sleep);
 	void SetInst(phInst *inst);
 	void InitInertia();

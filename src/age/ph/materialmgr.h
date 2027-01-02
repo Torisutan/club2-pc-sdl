@@ -17,14 +17,14 @@ public:
 	void AddToTable(phMaterial *material);
 
 	static phMaterialMgr *CreateInstance(phMaterial *defaultMaterial, int maxMaterials);
-	static phMaterialMgr *GetInstance()	// not inlined at 0x005A0EA0
+	static phMaterialMgr *GetInstance()	// 0x005A0EA0
 	{
 		phMaterialMgr *instance = Instance;
 		if (!instance)
 			instance = CreateInstance(0, 100);
 		return instance;
 	}
-	static phMaterial *GetDefault() { return Default; }	// our name, not inlined at 0x005A0E90
+	static phMaterial *GetDefault() { return Default; }	// our name, 0x005A0E90
 
 	static phMaterial *Default;          // our name
 	static phMaterialMgr *Instance;

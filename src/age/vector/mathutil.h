@@ -52,7 +52,7 @@ inline int Clamp(int a, int low, int high)
 	return a < low ? low : a > high ? high : a;
 }
 
-// The exe has a copy that is not inlined at 0x004214F0.
+// 0x004214F0.
 inline float Abs(float a)
 {
 	return a < 0.0f ? -a : a;
@@ -113,7 +113,7 @@ inline float Mag(float x, float y)
 	return sqrtf(x * x + y * y);
 }
 
-// Brings value back between low and high, like an angle. The exe has a copy that is not inlined at 0x004263E0.
+// Brings value back between low and high, like an angle. 0x004263E0.
 inline float Wrap(float value, float low, float high)
 {
 	if (high < low)
@@ -127,7 +127,7 @@ inline float Wrap(float value, float low, float high)
 	return value;
 }
 
-// Moves value towards goal. Returns whether it got there. The exe has a copy that is not inlined at 0x0046A310.
+// Moves value towards goal. Returns whether it got there. 0x0046A310.
 inline bool Approach(float &value, float goal, float rate, float seconds)
 {
 	if (value < goal) {
@@ -142,8 +142,8 @@ inline bool Approach(float &value, float goal, float rate, float seconds)
 	return value == goal;
 }
 
-// From 0 to 1 while t goes from 0 to 1. The exe has copies that are not inlined: EaseInOut at 0x00438310,
-// EaseOut at 0x004484B0 and EaseIn at 0x00460650.
+// From 0 to 1 while t goes from 0 to 1. EaseInOut: 0x00438310, EaseOut: 0x004484B0,
+// EaseIn: 0x00460650.
 inline float EaseInOut(float t)
 {
 	return t > 0.0f ? t < 1.0f ? OneMinusCos(t * PI) * 0.5f : 1.0f : 0.0f;
@@ -159,13 +159,13 @@ inline float EaseIn(float t)
 	return t > 0.0f ? t < 1.0f ? OneMinusCos(t * (PI / 2)) : 1.0f : 0.0f;
 }
 
-// From 0 to 1 and back while t goes from 0 to 1. Not inlined at 0x00445590.
+// From 0 to 1 and back while t goes from 0 to 1. 0x00445590.
 inline float EaseInOutAndBack(float t)
 {
 	return t > 0.0f && t < 1.0f ? (1.0f - (float)cos(t * (2 * PI))) * 0.5f : 0.0f;
 }
 
-// Where a is between low and high, from 0 to 1. The exe has a copy that is not inlined at 0x0046E810.
+// Where a is between low and high, from 0 to 1. 0x0046E810.
 inline float Ramp(float a, float low, float high)
 {
 	return a <= low ? 0.0f : a >= high ? 1.0f : (a - low) / (high - low);

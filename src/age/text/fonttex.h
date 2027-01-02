@@ -42,7 +42,7 @@ public:
 	{
 		Draw((float)x, (float)y, text, scaleX, scaleY, format, measureOnly, buffer);
 	}
-	// The exe has copies that are not inlined, 0x0044F910 and 0x0044F940.
+	// 0x0044F910 and 0x0044F940.
 	void Draw(float x, float y, const wchar_t *text, txtFormat *format, bool measureOnly, txtDrawBuffer *buffer)
 	{
 		Draw(x, y, text, 1.0f, 1.0f, format, measureOnly, buffer);

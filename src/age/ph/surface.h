@@ -15,7 +15,7 @@ public:
 	lvlMaterial *Find(const char *name) const;
 
 	static phMaterialMgr *CreateInstance(int maxMaterials);
-	static phMaterialMgr *GetInstance()	// not inlined at 0x005A0EC0
+	static phMaterialMgr *GetInstance()	// 0x005A0EC0
 	{
 		if (!Instance)
 			Instance = NEW lvlMaterialMgr(100);

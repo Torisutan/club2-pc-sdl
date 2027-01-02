@@ -718,7 +718,7 @@ void mcUiCentralMenu::Exit(int direction)
 	AnimStart = datTimeManager::GetElapsedTime();
 }
 
-// Our name: the exe has no copy that is not inlined.
+// Our name.
 inline int Lerp(float t, int a, int b)
 {
 	return (int)(a + (b - a) * t);

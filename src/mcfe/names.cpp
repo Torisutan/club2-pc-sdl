@@ -1,5 +1,4 @@
-// The names of the widgets and variables of the front end. A file of its own: the strings stand together in the exe, in reverse
-// order as the compiler leaves them, between those of movieplayer.cpp and networkwaitforplayersscreen.c. The file name is ours.
+// The names of the widgets and variables of the front end. The file name is ours.
 #include "names.h"
 
 

@@ -22,8 +22,8 @@ public:
 	void Init(int player, mcCar *car, const char *name); // 0x004CEBA0, merged by LINK with carNitro::Init
 	void Reset();                                        // 0x004CEF20
 	void Update();                                       // 0x004CEF70
-	bool CanLoseFlag() const { return FlagRace && FlagDelay <= 0.0f; }	// not inlined at 0x004687A0
-	bool IsFlagDelayOver() const { return FlagDelay <= 0.0f; }	// not inlined at 0x00468780
+	bool CanLoseFlag() const { return FlagRace && FlagDelay <= 0.0f; }	// 0x004687A0
+	bool IsFlagDelayOver() const { return FlagDelay <= 0.0f; }	// 0x00468780
 	void TakeFlag();                                     // 0x004CEE00, with the delay
 	void ReturnFlag();                                   // 0x004CEE10
 	void LoseFlag();                                     // 0x004CEE20

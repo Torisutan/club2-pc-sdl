@@ -35,13 +35,13 @@ public:
 	void Draw(const gfxCPVChannel *cpv, gfxShader **shaders, int pass);
 	void Draw(const Matrix44 *bones, gfxShader **shaders, int pass);
 	void Draw(const Matrix34 *bones, gfxShader **shaders, int pass);
-	void Draw(const Matrix34 &world)                     // not inlined at 0x004AD7E0
+	void Draw(const Matrix34 &world)                     // 0x004AD7E0
 	{
 		gfxRenderState::SetWorld(world);
 		Draw(Shaders, 0);
 	}
 
-	void Draw(const gfxCPVChannel *cpv) { Draw(cpv, Shaders, 0); }	// not inlined at 0x00521FC0
+	void Draw(const gfxCPVChannel *cpv) { Draw(cpv, Shaders, 0); }	// 0x00521FC0
 
 	int GetVertexCount() const;
 	Vector3 &GetVertex(Vector3 &position, int vertex) const;

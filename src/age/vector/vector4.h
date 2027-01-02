@@ -34,7 +34,7 @@ public:
 	}
 	float Dot(const Vector4 &v) const { return w * v.w + z * v.z + y * v.y + x * v.x; }
 	void SubtractScaled(const Vector4 &v, float s) { x -= v.x * s; y -= v.y * s; z -= v.z * s; w -= v.w * s; }
-	// These three use only x, y and z, and set w to 1. Our names. The exe has a copy of Normalize3 that is not inlined at 0x00457330.
+	// These three use only x, y and z, and set w to 1. Our names. Normalize3: 0x00457330.
 	float InvMag3() const { float mag2 = Mag2(x, y, z); return mag2 != 0.0f ? 1.0f / sqrtf(mag2) : 0.0f; }
 	void Scale3(float s) { x *= s; y *= s; z *= s; w = 1.0f; }
 	void Normalize3() { Scale3(InvMag3()); }

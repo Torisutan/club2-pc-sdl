@@ -299,7 +299,6 @@ void mcPreRaceCam::Skip()
 	FUN_004974a0();
 }
 
-// Setting the time to 0. The exe has one copy for this and other functions with the same code.
 // 0x00573CA0
 void mcPreRaceCamAnim::Start()
 {

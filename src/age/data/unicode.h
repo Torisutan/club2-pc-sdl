@@ -17,7 +17,7 @@ int WStringCompare(const wchar_t *a, const wchar_t *b);
 const wchar_t *WStringFind(const wchar_t *string, wchar_t character);    // 0 if it is not there
 void WStringFormat(wchar_t *dest, const wchar_t *format, ...);           // knows %s, a wide string, %d and %%
 
-// Widens size characters. Our name. The exe has a copy that is not inlined at 0x004056F0.
+// Widens size characters. Our name. 0x004056F0.
 inline wchar_t *AsciiToUnicode(wchar_t *dest, const char *src, int size)
 {
 	for (int i = 0; i < size; i++)
@@ -25,7 +25,7 @@ inline wchar_t *AsciiToUnicode(wchar_t *dest, const char *src, int size)
 	return dest;
 }
 
-// The other direction. Our name; not inlined at 0x00405730.
+// The other direction. Our name, 0x00405730.
 inline char *UnicodeToAscii(char *dest, const wchar_t *src, int size)
 {
 	for (int i = 0; i < size; i++)
@@ -34,8 +34,6 @@ inline char *UnicodeToAscii(char *dest, const wchar_t *src, int size)
 }
 
 // Temporary copies of strings in the other width, which live as long as the function or block that says USES_UNICODE. Our names.
-// The exe puts them on the stack with _alloca, like A2W of ATL. That fails where one is made among the arguments of a call that also
-// passes an object by value: the compiler may have begun to build the arguments there.
 class datStringCopies {
 public:
 	datStringCopies() { Last = 0; }

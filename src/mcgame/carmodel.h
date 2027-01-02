@@ -44,7 +44,7 @@ public:
 	void FireMissile(bool back);                         // 0x004C4A30
 	void FireGuns(bool back);                            // 0x004C9A30
 
-	void SetUnknownA090(const Vector4 &value) { UnknownA090 = value; }	// not inlined at 0x004C4120, the light on the car
+	void SetUnknownA090(const Vector4 &value) { UnknownA090 = value; }	// 0x004C4120, the light on the car
 	void SetLights(int lights, bool on);                 // 0x004C4BC0, a bit for each
 	bool IsLightOn(int light) const { return LightFlags >> light & 1; }
 	mcSpotlightBeam *GetHeadlight(int index) const { return Headlights[index]; }

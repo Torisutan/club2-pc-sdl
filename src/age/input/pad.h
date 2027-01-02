@@ -41,11 +41,11 @@ public:
 	unsigned int GetButtons() const { return Buttons; }
 	unsigned int GetButtonsIfConnected() const { return Type == 4 ? Buttons : 0; }
 	float GetPressure(int button) const { return 0.0f; }
-	// The left stick, from -1 to 1. The exe has copies that are not inlined at 0x0046A270 and 0x0046A2C0.
+	// The left stick, from -1 to 1. 0x0046A270 and 0x0046A2C0.
 	float GetLeftX() const { return Clamp((LeftX - 127.5f) * (1.0f / 127.5f), -1.0f, 1.0f); }
 	float GetLeftY() const { return Clamp((LeftY - 127.5f) * (1.0f / 127.5f), -1.0f, 1.0f); }
-	float GetRightX() const { return Clamp((RightX - 127.5f) * (1.0f / 127.5f), -1.0f, 1.0f); }	// not inlined at 0x00426460
-	// 0x0046A220 is the copy that is not inlined.
+	float GetRightX() const { return Clamp((RightX - 127.5f) * (1.0f / 127.5f), -1.0f, 1.0f); }	// 0x00426460
+	// 0x0046A220
 	float GetRightY() const { return Clamp((RightY - 127.5f) * (1.0f / 127.5f), -1.0f, 1.0f); }
 	unsigned int GetPressed() const { return (LastButtons ^ Buttons) & Buttons; }	// the buttons that were not down in the frame before
 	unsigned int GetChanged() const { return LastButtons ^ Buttons; }

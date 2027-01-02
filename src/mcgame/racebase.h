@@ -69,7 +69,7 @@ struct mcRaceProgress {
 	mcCheckpointSet PassedCheckpoints;                   // +0x38
 	mcCheckpointSet SentCheckpoints;                     // +0x40, reported to the host, which has not answered yet
 
-	bool IsPassed(int checkpoint) const { return PassedCheckpoints.IsSet(checkpoint); }	// not inlined at 0x0048C440
+	bool IsPassed(int checkpoint) const { return PassedCheckpoints.IsSet(checkpoint); }	// 0x0048C440
 	bool IsSent(int checkpoint) const { return SentCheckpoints.IsSet(checkpoint); }
 	void SetPassed(int checkpoint)
 	{
@@ -78,7 +78,7 @@ struct mcRaceProgress {
 			PassedCheckpoints.Set(checkpoint);
 		}
 	}
-	void SetSent(int checkpoint)                         // not inlined at 0x0048C470
+	void SetSent(int checkpoint)                         // 0x0048C470
 	{
 		if (!SentCheckpoints.IsSet(checkpoint)) {
 			NumSentCheckpoints++;
@@ -192,7 +192,7 @@ struct mcAutoCopNode {
 
 // One of the points that a race goes through.
 struct mcCheckpoint {
-	mcCheckpoint()                                       // not inlined at 0x00482CD0
+	mcCheckpoint()                                       // 0x00482CD0
 	{
 		SetPosition(ORIGIN);
 		SetRadius(0.0f);
@@ -204,7 +204,7 @@ struct mcCheckpoint {
 		DifferentHeight = false;
 	}
 
-	void SetPosition(const Vector3 &position) { Position.Set(position); Marker.SetPosition(position); }	// not inlined at 0x0040BCE0
+	void SetPosition(const Vector3 &position) { Position.Set(position); Marker.SetPosition(position); }	// 0x0040BCE0
 	void SetRadius(float radius) { Radius = radius; Marker.Radius = radius; }
 	void SetUnknown100(float value) { Unknown100 = value; Marker.Unknown38 = value; }
 	void SetHeight(float height) { Height = height; Marker.Height = height; }

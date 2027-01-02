@@ -38,7 +38,7 @@ public:
 		float mag2 = Mag2();
 		return mag2 != 0.0f ? 1.0f / sqrtf(mag2) : 0.0f;
 	}
-	void Normalize() { Scale(InvMag()); }                // the exe has a copy that is not inlined at 0x0040BC00
+	void Normalize() { Scale(InvMag()); }                // 0x0040BC00
 	void Lerp(float t, const Vector2 &a, const Vector2 &b)
 	{
 		x = (b.x - a.x) * t + a.x;

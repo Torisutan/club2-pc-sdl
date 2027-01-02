@@ -17,7 +17,7 @@ class datBaseTokenizer {
 public:
 	void Init(const char *name, Stream *stream);
 	Stream *GetStream() const { return File; }	// our name, as is the next
-	const char *GetName() const { return Name; }	// not inlined at 0x005D3E30
+	const char *GetName() const { return Name; }	// 0x005D3E30
 
 	virtual bool IsBinary() = 0;
 	virtual int GetToken(char *buffer, int size);

@@ -31,7 +31,7 @@ const float aiRaceLine::MaxCurvature = 1.0f / 150.0f;
 const float aiRaceLine::SlightTurnCos = 0.866f;
 const float aiRaceLine::MinTurnRadius = 16.0f;
 
-// A copy that is not inlined is at 0x004B4EE0.
+// 0x004B4EE0
 inline float Min(float a, float b, float c, float d)
 {
 	return Min(Min(c, Min(a, b)), d);

@@ -20,7 +20,7 @@ public:
 	virtual phMaterial *GetPartMaterial(int part) const;
 	virtual bool IsPolygonal(int part) const;
 	virtual bool TestSegment(const phSegment *segment, phIntersection *intersection, float maxDistance) const;
-	virtual int FindIntersections(const phSegment *segment, phIntersection *in, phIntersection *out) const { return 0; }	// not inlined at 0x004CE3F0
+	virtual int FindIntersections(const phSegment *segment, phIntersection *in, phIntersection *out) const { return 0; }	// 0x004CE3F0
 	virtual bool TestSphere(const Vector3 &center, float radius, Vector3 &position, Vector3 &normal, float &depth) const;
 	virtual bool TestHotdog(const Vector3 &center, const Vector3 &axis, float radius, float length, Vector3 &position, Vector3 &normal,
 		float &depth, bool isSweep) const;                   // 0x005A5360

@@ -10,7 +10,7 @@ public:
 	static void EnableRefCounting();
 	static bool IsRefCountingEnabled() { return RefCountingEnabled; }
 	static bool IsDebugOn(int bit) { return (DebugFlags >> bit) & 1; }	// our name
-	static bool IsDebugFlagOn(int flag) { return (DebugFlags & flag) != 0; }	// our name, not inlined at 0x0057FDB0
+	static bool IsDebugFlagOn(int flag) { return (DebugFlags & flag) != 0; }	// our name, 0x0057FDB0
 	static void SetDebug(int bit, bool on)	// our name
 	{
 		if (on)

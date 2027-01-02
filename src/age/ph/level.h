@@ -24,7 +24,7 @@ struct phLevelInst {
 		Previous = NO_INDEX;
 	}
 
-	phLevelInst *GetNext(phLevelInst *array) const { return Next != NO_INDEX ? &array[Next] : 0; }	// not inlined at 0x00479240
+	phLevelInst *GetNext(phLevelInst *array) const { return Next != NO_INDEX ? &array[Next] : 0; }	// 0x00479240
 	phLevelInst *GetPrevious(phLevelInst *array) const { return Previous != NO_INDEX ? &array[Previous] : 0; }	// 0x005889C0
 	void Unlink(phLevelInst *array)
 	{
