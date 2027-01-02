@@ -129,7 +129,7 @@ Carried over from the Rayman ports:
 - [x] map of the protocol (`docs/NETWORK.md`)
 - [x] two instances: host, join, race to the end, leave, host quits (scenarios `lan_*`)
 - [x] port against retail; packets recorded as test data
-- [ ] proof: an unattended LAN scenario that later phases run as a gate
+- [x] proof: an unattended LAN scenario that later phases run as a gate
 
 ### Phase 5: Linux, robustness, names
 - [ ] Linux build with clang and gcc
@@ -164,7 +164,8 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** the proof of Phase 4: `lan_battle` against retail with the three compilers, the LAN scenarios under AddressSanitizer.
+- **Next:** the Linux build (Phase 5). The gate for the network is the four scenarios `lan_*` of `tools/regress.py`: equal to retail with the three compilers, the three
+  short ones under AddressSanitizer without findings.
 - **Modern builds against retail** (MSVC, clang and gcc alike, every field of every frame): all scenarios and the sweep equal. Below 1.2e-38 a float has fewer bits, but the
   registers of the x87 have a wider exponent, so retail rounds such numbers only when it stores them. `Wide` (`src/age/vector/wide.h`) does the same, in
   `phInertialCS::UpdateSample` and `phSimulator::ApplyDamping`: bodies that come to rest. Nowhere else did it show; a new difference in such numbers needs it there too.
