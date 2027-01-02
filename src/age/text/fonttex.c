@@ -9,6 +9,7 @@
 #include "data/hash.h"
 #include "data/stream.h"
 #include "data/string.h"
+#include "data/unicode.h"
 #include "gfx/image.h"
 #include "gfx/pipeline.h"
 #include "gfx/texture.h"
@@ -89,7 +90,7 @@ void txtFontTex::Draw(float x, float y, const wchar_t *text, float scaleX, float
 	position.w = 1.0f;
 	unsigned int color = format ? format->Color : 0xffffffff;
 	short first = 0;
-	short count = wcslen(text);
+	short count = WStringLength(text);
 	bool fixedWidth = false;
 	short fixedSize = MaxWidth;
 	if (format) {

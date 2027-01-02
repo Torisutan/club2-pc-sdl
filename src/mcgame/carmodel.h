@@ -2,7 +2,6 @@
 #ifndef MCGAME_CARMODEL_H
 #define MCGAME_CARMODEL_H
 
-#include <wchar.h>
 #include "mceffects/mcrain.h"
 #include "mceffects/swptx.h"
 #include "mcgame/carmodeltype.h"

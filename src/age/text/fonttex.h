@@ -2,7 +2,6 @@
 #ifndef TEXT_FONTTEX_H
 #define TEXT_FONTTEX_H
 
-#include <wchar.h>
 
 class gfxImage;
 class gfxTexture;

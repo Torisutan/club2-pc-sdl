@@ -62,8 +62,8 @@ void mcOptions::SetPlayerName(const char *name)
 // 0x0053E070
 void mcOptions::SetUserName(const wchar_t *name)
 {
-	if (wcscmp(name, UserName)) {
-		wcscpy(UserName, name);
+	if (WStringCompare(name, UserName)) {
+		WStringCopy(UserName, name);
 		SetChanged(true);
 	}
 }

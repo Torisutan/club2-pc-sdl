@@ -373,7 +373,7 @@ void mcFeRaceOptions::AddVehicle(int car, const char *name, const char *icon, bo
 	USES_UNICODE;
 	wchar_t text[80];
 	datRef<mcUiFlowControl::SelectionOption> option;
-	swprintf(text, UNICODE_COPY("%s%s"), STRINGTABLE.Get(prefix)->GetText(), STRINGTABLE.Get(name)->GetText());
+	WStringFormat(text, UNICODE_COPY("%s%s"), STRINGTABLE.Get(prefix)->GetText(), STRINGTABLE.Get(name)->GetText());
 	option = NEW mcUiFlowControl::SelectionOption(0);
 	option->SetValue(car);
 	option->SetText(text, true);

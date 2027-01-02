@@ -5,7 +5,6 @@
 #include "ui/visual.h"
 #include "vector/vector4.h"
 
-#include <wchar.h>
 
 class txtFontTex;
 

@@ -192,7 +192,7 @@ void mcFEHub::HostLanGame()
 {
 	USES_UNICODE;
 	const wchar_t *name = Options.UserName;
-	if (!wcslen(name)) {
+	if (!WStringLength(name)) {
 		if (strlen(Options.PlayerName))
 			name = UNICODE_COPY(Options.PlayerName);
 		else
@@ -573,10 +573,10 @@ void mcFEHub::HostInternetGame()
 	USES_UNICODE;
 	int maxPlayers = Widgets->NetworkNumberOfPlayers->GetInteger();
 	const wchar_t *name = Options.UserName;
-	if (!wcslen(name))
+	if (!WStringLength(name))
 		name = UNICODE_COPY("Internet Host");
 	wchar_t hostName[200];
-	wcscpy(hostName, name);
+	WStringCopy(hostName, name);
 	NETMGR->SetPublicIP(mcFeInternet::GetPublicIP());
 	NETMGR->SetRanked(true);
 	NETMGR->Host(name, maxPlayers, 0, 0, 0);

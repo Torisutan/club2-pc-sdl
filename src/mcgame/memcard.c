@@ -475,7 +475,7 @@ bool mcMemCard::ListSaves(int, int)
 	int number = 1;
 	bool used;
 	do {
-		swprintf(name, UNICODE_COPY("%s %d"), STRINGTABLE.Get("default_save_name")->Text, number);
+		WStringFormat(name, UNICODE_COPY("%s %d"), STRINGTABLE.Get("default_save_name")->Text, number);
 		used = false;
 		for (int i = 0; i < NumEntries; i++) {
 			if (!strcmp(ASCII_COPY(name), Entries[i].PlayerName)) {
@@ -484,7 +484,7 @@ bool mcMemCard::ListSaves(int, int)
 			}
 		}
 	} while (used);
-	swprintf(NewPlayerName, name);
+	WStringCopy(NewPlayerName, name);
 
 	Finished = true;
 	Result = ERROR_NONE;

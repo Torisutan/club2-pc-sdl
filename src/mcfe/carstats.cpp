@@ -18,8 +18,8 @@
 #include "vector/mathutil.h"
 
 #include <string.h>
-#include <wchar.h>
 #include "data/timemgr.h"
+#include "data/unicode.h"
 #include "mcfe/hub.h"
 #include "mcgame/progressmanager.h"
 
@@ -343,7 +343,7 @@ void mcFeCarStats::Draw()
 		+ (LineJustification == JUSTIFY_RIGHT ? width - nitrosWidth : 0) + X;
 	int nitrosY = handlingY + LineSpacing + nitrosHeight;
 	wchar_t nitros[4];
-	swprintf(nitros, L"%d", ShownNitros);
+	WStringFormat(nitros, L"%d", ShownNitros);
 
 	int barX = X + ColumnSpacing + width;
 	int speedBarY = speedY + BarOffset - (MaxBarHeight - speedHeight) / 2;

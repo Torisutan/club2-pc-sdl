@@ -8,7 +8,6 @@
 #include "ui/variable.h"
 #include "ui/visual.h"
 
-#include <wchar.h>
 
 class gfxTexture;
 class mcFePerimeter;

@@ -109,15 +109,15 @@ void mcRaceHookmen::ShowMessage(int player, aiOpponent *opponent, int message)
 	hudSplashMgr *splash = GetPlayer(player)->GetHud()->GetSplash();
 	wchar_t text[80];
 	if (message == MESSAGE_KEEP_UP || message == MESSAGE_CATCH_UP)
-		wcscpy(text, Messages[message]->GetText());
+		WStringCopy(text, Messages[message]->GetText());
 	else if (message == MESSAGE_COUNTDOWN)
-		swprintf(text, UNICODE_COPY("%d"), Countdown);
+		WStringFormat(text, UNICODE_COPY("%d"), Countdown);
 	else if (message == MESSAGE_FLASH_LIGHTS)
-		swprintf(text, UNICODE_COPY("%s %s"), GetPlayer(0)->GetCar()->GetInput()->GetHeadlightsInputText(), Messages[MESSAGE_FLASH_LIGHTS]->GetText());
+		WStringFormat(text, UNICODE_COPY("%s %s"), GetPlayer(0)->GetCar()->GetInput()->GetHeadlightsInputText(), Messages[MESSAGE_FLASH_LIGHTS]->GetText());
 	else {
 		if (!opponent)
 			return;
-		swprintf(text, UNICODE_COPY("%s %s"), Messages[message]->GetText(),
+		WStringFormat(text, UNICODE_COPY("%s %s"), Messages[message]->GetText(),
 			UNICODE_COPY(CityData[CurrentRace.City].HookmanNames[opponent->Brain->Hookman]));
 	}
 	int index;

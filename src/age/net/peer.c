@@ -1,6 +1,7 @@
 // The file name is in the exe (the allocation of the buffers, in line 42). For the names see peer.h.
 #include "net/peer.h"
 #include "core/output.h"
+#include "data/unicode.h"
 
 
 int netSendBuffer::MaxBuffers;           // 0x008582E8
@@ -65,7 +66,7 @@ void netPeer::UpdateTraffic(float seconds, const float *weights)
 // 0x005E7590
 void netPeer::SetName(const wchar_t *name)
 {
-	wcsncpy(Name, name, MaxNameLength);
+	WStringCopy(Name, name, MaxNameLength);
 	Name[MaxNameLength - 1] = 0;
 }
 

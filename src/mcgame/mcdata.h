@@ -4,7 +4,6 @@
 #ifndef MCGAME_MCDATA_H
 #define MCGAME_MCDATA_H
 
-#include <wchar.h>
 #include "data/base.h"
 
 class datBaseTokenizer;

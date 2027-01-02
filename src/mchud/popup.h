@@ -7,7 +7,6 @@
 #include "vector/vector2.h"
 #include "vector/vector4.h"
 
-#include <wchar.h>
 
 class datParser;
 class gfxModel;

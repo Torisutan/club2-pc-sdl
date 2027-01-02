@@ -5,7 +5,6 @@
 #include "text/format.h"
 #include "text/string.h"
 #include "ui/visual.h"
-#include <wchar.h>
 
 class txtFontTex;
 

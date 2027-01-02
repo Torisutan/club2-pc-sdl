@@ -3,7 +3,6 @@
 #ifndef MCFE_INTERNET_H
 #define MCFE_INTERNET_H
 
-#include <wchar.h>
 
 class mcLobby;
 class netAddress;

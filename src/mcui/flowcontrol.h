@@ -8,7 +8,6 @@
 #include "ui/variable.h"
 
 #include <vector>
-#include <wchar.h>
 
 class gfxTexture;
 

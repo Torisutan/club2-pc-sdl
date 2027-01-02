@@ -423,7 +423,7 @@ void mcRaceCTF::ShowMessage(int racer, int message)
 		int index;
 		if (i == racer) {
 			index = MessageSplashes[0][message];
-			wcscpy(text, Messages[0][message]->Text);
+			WStringCopy(text, Messages[0][message]->Text);
 		} else {
 			index = MessageSplashes[1][message];
 			const wchar_t *name = 0;
@@ -435,9 +435,9 @@ void mcRaceCTF::ShowMessage(int racer, int message)
 				name = STRINGTABLE.Get(identifier)->Text;
 			}
 			if (name)
-				swprintf(text, UNICODE_COPY("%s %s"), name, Messages[1][message]->Text);
+				WStringFormat(text, UNICODE_COPY("%s %s"), name, Messages[1][message]->Text);
 			else
-				swprintf(text, UNICODE_COPY("Player %d %s"), racer + 1, Messages[1][message]->Text);
+				WStringFormat(text, UNICODE_COPY("Player %d %s"), racer + 1, Messages[1][message]->Text);
 		}
 		for (int j = hudSplashMgr::FLAG_DELIVERED; j <= hudSplashMgr::FLAG_LOST; j++) {
 			if (j != index)

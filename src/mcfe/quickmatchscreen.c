@@ -167,7 +167,7 @@ void mcFeQuickMatchListMenu::AddMatch(const wchar_t *name, int city, int type, i
 		if (mcConfig::FindHookman(cityIndex, race, hookman)) {
 			formatf(text, sizeof(text), "HM_%s", data.HookmanNames[hookman]);
 			const wchar_t *hookmanText = STRINGTABLE.Get(text)->GetText();
-			const wchar_t *hookmanName = wcschr(hookmanText, L':');
+			const wchar_t *hookmanName = WStringFind(hookmanText, L':');
 			if (!hookmanName)
 				hookmanName = hookmanText;
 			else
@@ -175,7 +175,7 @@ void mcFeQuickMatchListMenu::AddMatch(const wchar_t *name, int city, int type, i
 			AddLine(4, STRINGTABLE.Get("QM_RaceHookman")->GetText(), hookmanName);
 			formatf(text, sizeof(text), "CM_%s", data.RaceNames[race]);
 			const wchar_t *raceText = STRINGTABLE.Get(text)->GetText();
-			const wchar_t *raceName = wcschr(raceText, L':');
+			const wchar_t *raceName = WStringFind(raceText, L':');
 			if (!raceName)
 				raceName = raceText;
 			else
@@ -283,7 +283,7 @@ void mcFeQuickMatchListMenu::AddMatch(const wchar_t *name, int city, int type, i
 	}
 	// The text of the table is "...: name".
 	const wchar_t *carsText = STRINGTABLE.Get(text)->GetText();
-	const wchar_t *carsName = wcschr(carsText, L':');
+	const wchar_t *carsName = WStringFind(carsText, L':');
 	if (!carsName)
 		carsName = carsText;
 	else

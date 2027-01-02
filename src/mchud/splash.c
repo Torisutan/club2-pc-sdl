@@ -468,7 +468,7 @@ void hudSplashDynamicText::SetText(const char *text)
 // 0x0049CBD0
 void hudSplashDynamicText::SetText(const wchar_t *text)
 {
-	wcscpy(Text, text);
+	WStringCopy(Text, text);
 }
 
 // 0x00573CA0

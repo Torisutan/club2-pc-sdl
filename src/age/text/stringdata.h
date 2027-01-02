@@ -2,7 +2,6 @@
 #ifndef TEXT_STRINGDATA_H
 #define TEXT_STRINGDATA_H
 
-#include <wchar.h>
 
 class Stream;
 class txtFontTex;

@@ -132,7 +132,10 @@ Carried over from the Rayman ports:
 - [x] proof: an unattended LAN scenario that later phases run as a gate
 
 ### Phase 5: Linux, robustness, names
-- [ ] Linux build with clang and gcc
+- [x] wide characters with 16 bits on every system, with string functions of our own (`src/age/data/unicode.h`)
+- [ ] `windows.h` only where Windows itself is meant: heap, message box, crash report, images, sound format, start of the program, sockets
+- [ ] 32-bit Linux build with clang and gcc, without warnings about types
+- [ ] the scenarios on Linux equal retail
 - [ ] extremely strict warnings as errors, module by module until all of `src` has them: MSVC `/W4 /permissive-` and more, clang `-Weverything` and gcc
       `-Wall -Wextra -Wpedantic -Wconversion -Wshadow` and more; each warning left off is listed with its reason
 - [ ] scenarios, sweep and LAN under AddressSanitizer and UBSan without findings; from then on a gate
@@ -164,7 +167,7 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** the Linux build (Phase 5). The gate for the network is the four scenarios `lan_*` of `tools/regress.py`: equal to retail with the three compilers, the three
+- **Next:** the Linux build (Phase 5): the files that include `windows.h`. The gate for the network is the four scenarios `lan_*` of `tools/regress.py`: equal to retail with the three compilers, the three
   short ones under AddressSanitizer without findings.
 - **Modern builds against retail** (MSVC, clang and gcc alike, every field of every frame): all scenarios and the sweep equal. Below 1.2e-38 a float has fewer bits, but the
   registers of the x87 have a wider exponent, so retail rounds such numbers only when it stores them. `Wide` (`src/age/vector/wide.h`) does the same, in

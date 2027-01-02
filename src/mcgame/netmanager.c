@@ -236,22 +236,22 @@ void mcNetManagerDerived::PeerLeft(int peer, int reason, const wchar_t *name, bo
 			bool disconnected = false;
 			switch (reason) {
 			case QUIT_HOST_LEFT:
-				swprintf(text, STRINGTABLE.Get("host_left")->GetText(), name);
+				WStringFormat(text, STRINGTABLE.Get("host_left")->GetText(), name);
 				disconnected = true;
 				break;
 			case QUIT_EJECTED:
-				swprintf(text, STRINGTABLE.Get("host_ejected_me")->GetText());
+				WStringFormat(text, STRINGTABLE.Get("host_ejected_me")->GetText());
 				disconnected = true;
 				break;
 			case QUIT_LEFT:
-				swprintf(text, STRINGTABLE.Get("host_me_left")->GetText());
+				WStringFormat(text, STRINGTABLE.Get("host_me_left")->GetText());
 				break;
 			case QUIT_NOT_RESPONDING:
-				swprintf(text, STRINGTABLE.Get("host_connection_lost")->GetText());
+				WStringFormat(text, STRINGTABLE.Get("host_connection_lost")->GetText());
 				disconnected = true;
 				break;
 			default:
-				swprintf(text, STRINGTABLE.Get("host_disconnected")->GetText());
+				WStringFormat(text, STRINGTABLE.Get("host_disconnected")->GetText());
 				disconnected = true;
 				break;
 			}
@@ -267,13 +267,13 @@ void mcNetManagerDerived::PeerLeft(int peer, int reason, const wchar_t *name, bo
 			// The original passes 0 for the reason.
 			Displayf("Peer with index %d just quit or got ejected.  Reason='%s'.", peer, 0);
 			if (reason == QUIT_LEFT)
-				swprintf(text, STRINGTABLE.Get("peer_left")->GetText(), name);
+				WStringFormat(text, STRINGTABLE.Get("peer_left")->GetText(), name);
 			else if (reason == QUIT_EJECTED)
-				swprintf(text, STRINGTABLE.Get("peer_got_ejected")->GetText(), name);
+				WStringFormat(text, STRINGTABLE.Get("peer_got_ejected")->GetText(), name);
 			else if (reason == QUIT_NOT_RESPONDING)
-				swprintf(text, STRINGTABLE.Get("peer_connection_lost")->GetText(), name);
+				WStringFormat(text, STRINGTABLE.Get("peer_connection_lost")->GetText(), name);
 			else
-				swprintf(text, STRINGTABLE.Get("peer_left")->GetText(), name);
+				WStringFormat(text, STRINGTABLE.Get("peer_left")->GetText(), name);
 			DisplayMessage(ASCII_COPY(text), peer, 0);
 		}
 		RACEMGR->Race->KillPlayer(peer);
@@ -299,9 +299,9 @@ void mcNetManagerDerived::PhaseStarted(int phase)
 		else
 			otherRace = strcmp(CurrentRace.RaceName, NextRace.RaceName) != 0;
 		if (otherRace)
-			swprintf(text, STRINGTABLE.Get("host_selected_next_race")->GetText(), GetPeerName(0));
+			WStringFormat(text, STRINGTABLE.Get("host_selected_next_race")->GetText(), GetPeerName(0));
 		else
-			swprintf(text, STRINGTABLE.Get("host_selected_restart")->GetText(), GetPeerName(0));
+			WStringFormat(text, STRINGTABLE.Get("host_selected_restart")->GetText(), GetPeerName(0));
 		PAUSEMENU->CloseAllBut(0);
 		hudHud *hud = PLAYERMGR->GetPlayer(CurrentRace.GetPlayer())->GetHud();
 		if (hud && hud->IsChatActive())

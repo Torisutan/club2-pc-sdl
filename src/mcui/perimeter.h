@@ -7,7 +7,6 @@
 #include "ui/text.h"
 #include "vector/vector4.h"
 
-#include <wchar.h>
 
 // The frame around the screen, with the help texts of the buttons.
 class mcUiPerimeter : public uiGroup {

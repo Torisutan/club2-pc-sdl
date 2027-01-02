@@ -46,7 +46,7 @@ bool netPacket::CheckDigest()
 void netRequestJoinPacket::SetName(const wchar_t *name)
 {
 	if (name) {
-		wcsncpy(Name, name, MaxNameLength);
+		WStringCopy(Name, name, MaxNameLength);
 		Name[MaxNameLength - 1] = 0;
 	} else {
 		memset(Name, 0, sizeof(Name));

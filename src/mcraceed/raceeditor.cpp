@@ -1695,7 +1695,7 @@ void mcRaceEditor::DrawInfo()
 		const wchar_t *seconds = UNICODE_COPY(buffer);
 		const wchar_t *timeFormat = UNICODE_COPY("%s %s");
 		wchar_t time[40];
-		swprintf(time, timeFormat, STRINGTABLE.Get("RE_TimeColon")->GetText(), seconds);
+		WStringFormat(time, timeFormat, STRINGTABLE.Get("RE_TimeColon")->GetText(), seconds);
 		font->Draw(0.0f, (float)y, time, 1.0f, 1.0f, &format, false, 0);
 	} else {
 		formatf(buffer, sizeof(buffer), "--");
@@ -1833,19 +1833,19 @@ void mcRaceEditor::DrawPoints()
 		if (point.Checkpoint == 0) {
 			if (NumLaps > 1) {
 				color = PackColor(226, 221, 40, alpha);
-				swprintf(text, UNICODE_COPY("%s"), UNICODE_COPY("L"));
+				WStringFormat(text, UNICODE_COPY("%s"), UNICODE_COPY("L"));
 			} else {
 				color = PackColor(50, 250, 3, alpha);
-				swprintf(text, UNICODE_COPY("%s"), UNICODE_COPY("S"));
+				WStringFormat(text, UNICODE_COPY("%s"), UNICODE_COPY("S"));
 			}
 		} else if (NumLaps == 1 && point.Checkpoint == mcRacePoint::GetCount() - 1 && mcRacePoint::GetCount() > 0) {
 			color = PackColor(220, 0, 133, alpha);
-			swprintf(text, UNICODE_COPY("%s"), UNICODE_COPY("F"));
+			WStringFormat(text, UNICODE_COPY("%s"), UNICODE_COPY("F"));
 		} else {
 			color = PackColor((int)(CheckpointColor.x * 255.0f), (int)(CheckpointColor.y * 255.0f), (int)(CheckpointColor.z * 255.0f), alpha);
 			char number[25];
 			formatf(number, sizeof(number), "%d", point.Checkpoint);
-			swprintf(text, UNICODE_COPY("%s"), UNICODE_COPY(number));
+			WStringFormat(text, UNICODE_COPY("%s"), UNICODE_COPY(number));
 		}
 		if (point.Selected) {
 			color = PackColor(0, 0, 0, alpha);
@@ -3589,10 +3589,10 @@ void mcRaceEditor::CreateMenu()
 			formatf(name, sizeof(name), "CM_%s", carName);
 			if (i == 0) {
 				const wchar_t *format = UNICODE_COPY("%s %s");
-				swprintf(text, format, STRINGTABLE.Get("RE_Vehicle_Select_A")->GetText(), STRINGTABLE.Get(name)->GetText());
+				WStringFormat(text, format, STRINGTABLE.Get("RE_Vehicle_Select_A")->GetText(), STRINGTABLE.Get(name)->GetText());
 			} else {
 				const wchar_t *format = UNICODE_COPY("%s %s");
-				swprintf(text, format, STRINGTABLE.Get("RE_Vehicle_Select_B")->GetText(), STRINGTABLE.Get(name)->GetText());
+				WStringFormat(text, format, STRINGTABLE.Get("RE_Vehicle_Select_B")->GetText(), STRINGTABLE.Get(name)->GetText());
 			}
 			option = menu->OpponentCars[i]->AddOption(text, 0, -1, 0, -1, 0).Option;
 			option->SetValue(j);

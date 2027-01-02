@@ -316,7 +316,7 @@ void mcRaceCheckpoint::PlayerFinished(int player)
 			Unknown98(true);
 		else if (CurrentRace.Unknown159 && !Players[player].OutOfTime) {
 			wchar_t text[64];
-			swprintf(text, UNICODE_COPY("%s %s"), Players[player].Name, STRINGTABLE.Get("PL_Finished")->GetText());
+			WStringFormat(text, UNICODE_COPY("%s %s"), Players[player].Name, STRINGTABLE.Get("PL_Finished")->GetText());
 			splash->SetText(hudSplashMgr::FINISHED, text);
 			splash->Start(hudSplashMgr::FINISHED);
 			if (resumed)
@@ -376,14 +376,14 @@ void mcRaceCheckpoint::OpponentFinished(int opponent)
 			char name[80];
 			if (opponent > 0) {
 				GetOpponentIdentifier(name, CurrentRace.NumPlayers + opponent);
-				swprintf(text, UNICODE_COPY("%s %s"), STRINGTABLE.Get(name)->GetText(), STRINGTABLE.Get("PL_Finished")->GetText());
+				WStringFormat(text, UNICODE_COPY("%s %s"), STRINGTABLE.Get(name)->GetText(), STRINGTABLE.Get("PL_Finished")->GetText());
 			} else {
 				const char *hookman = FUN_004857f0(0);
 				if (hookman)
-					swprintf(text, UNICODE_COPY("%s %s"), UNICODE_COPY(hookman), STRINGTABLE.Get("PL_Finished")->GetText());
+					WStringFormat(text, UNICODE_COPY("%s %s"), UNICODE_COPY(hookman), STRINGTABLE.Get("PL_Finished")->GetText());
 				else {
 					GetOpponentIdentifier(name, CurrentRace.NumPlayers + opponent);
-					swprintf(text, UNICODE_COPY("%s %s"), STRINGTABLE.Get(name)->GetText(), STRINGTABLE.Get("PL_Finished")->GetText());
+					WStringFormat(text, UNICODE_COPY("%s %s"), STRINGTABLE.Get(name)->GetText(), STRINGTABLE.Get("PL_Finished")->GetText());
 				}
 			}
 			splash->SetText(hudSplashMgr::FINISHED, text);

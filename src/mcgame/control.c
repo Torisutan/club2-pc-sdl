@@ -440,13 +440,13 @@ int GetSelectedDevice()
 // 0x00467CA0
 void FindInputDevices()
 {
-	wcscpy(InputDevices[0].Name, STRINGTABLE.Get("CC_Keyboard")->Text);
+	WStringCopy(InputDevices[0].Name, STRINGTABLE.Get("CC_Keyboard")->Text);
 	InputDevices[0].Icon = "ui_icon_pckeyboard";
 	InputDevices[0].Image = "ui_pc_img_keyboard";
 	InputDevices[0].Type = mcInputDevice::KEYBOARD;
 	InputDevices[0].Valid = true;
 
-	wcscpy(InputDevices[1].Name, STRINGTABLE.Get("CC_Mouse")->Text);
+	WStringCopy(InputDevices[1].Name, STRINGTABLE.Get("CC_Mouse")->Text);
 	InputDevices[1].Icon = "ui_icon_mouse";
 	InputDevices[1].Image = "ui_pc_img_mouse 4";
 	InputDevices[1].Type = mcInputDevice::MOUSE;
@@ -456,7 +456,7 @@ void FindInputDevices()
 		int stick = i - 2;
 		if (ioPad::GetPad(stick).IsConnected() && ioJoystick::GetStick(stick).HasDevice()) {
 			USES_UNICODE;
-			wcsncpy(InputDevices[i].Name, UNICODE_COPY(ioJoystick::GetStick(stick).GetName()), 259);
+			WStringCopy(InputDevices[i].Name, UNICODE_COPY(ioJoystick::GetStick(stick).GetName()), 259);
 			InputDevices[i].Name[259] = 0;
 
 			if (ioJoystick::GetStick(stick).IsWheel()) {
@@ -569,9 +569,9 @@ bool GetActionInputText(int set, int action, wchar_t *text, int size)
 		return false;
 	if (*name) {
 		if (strlen(name) == 1) {
-			wcscpy(text, UNICODE_COPY(name));
+			WStringCopy(text, UNICODE_COPY(name));
 		} else {
-			wcsncpy(text, STRINGTABLE.Get(name)->GetText(), size);
+			WStringCopy(text, STRINGTABLE.Get(name)->GetText(), size);
 			text[size - 1] = 0;
 		}
 	}

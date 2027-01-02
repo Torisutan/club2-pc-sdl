@@ -109,7 +109,7 @@ void hudDropCounter::Draw()
 	} else {
 		wchar_t infinity[2] = { 0x221E, 0 };
 		formatf(text, sizeof(text), "%d/", drops);
-		swprintf(wide, UNICODE_COPY("%s%s"), UNICODE_COPY(text), infinity);
+		WStringFormat(wide, UNICODE_COPY("%s%s"), UNICODE_COPY(text), infinity);
 		number = wide;
 	}
 	Format.SetPosition(0, 0);

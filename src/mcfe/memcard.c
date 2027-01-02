@@ -193,7 +193,7 @@ void mcFeMemCard::ShowSaves()
 					list->AddSavegame(i, Entries[i].PlayerName, Entries[i].Unknown34, Entries[i].Unknown38, 0);
 				} else {
 					wchar_t text[100];
-					swprintf(text, L"%s (%s)", STRINGTABLE.Get("SS_CorruptedSavegame")->GetText(), UNICODE_COPY(entries[i].PlayerName));
+					WStringFormat(text, L"%s (%s)", STRINGTABLE.Get("SS_CorruptedSavegame")->GetText(), UNICODE_COPY(entries[i].PlayerName));
 					list->AddText(-7, text, 0);
 				}
 			} else if (i < free + count) {

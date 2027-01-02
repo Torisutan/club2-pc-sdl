@@ -2,7 +2,6 @@
 #ifndef MCGAME_OPTIONS_H
 #define MCGAME_OPTIONS_H
 
-#include <wchar.h>
 
 class mcOptionsData {
 public:

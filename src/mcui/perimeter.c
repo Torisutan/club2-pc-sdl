@@ -237,8 +237,8 @@ void mcUiPerimeter::FileIO(datParser &parser)
 // 0x0045B3A0
 void mcUiPerimeter::Button::SetText(const wchar_t *text, bool fade, uiRef<uiWidget> receiver, unsigned int event, uiEventMethod method)
 {
-	if (wcscmp(text, NewText)) {
-		wcscpy(NewText, text);
+	if (WStringCompare(text, NewText)) {
+		WStringCopy(NewText, text);
 		if (fade)
 			FadeOut();
 	}
@@ -269,7 +269,7 @@ void mcUiPerimeter::Button::SetTranslatedText(const char *identifier, bool fade,
 // 0x0045B530
 void mcUiPerimeter::Button::UseNewText()
 {
-	wcscpy(Text, NewText);
+	WStringCopy(Text, NewText);
 	if (!NewText[0]) {
 		Widget->SetVisible(false);
 	} else {
@@ -284,7 +284,7 @@ void mcUiPerimeter::Button::Update()
 	float time = datTimeManager::GetElapsedTime();
 	Vector4 color = Look->Color;
 	if (FadeOutLater && State == Still) {
-		if (wcscmp(Text, NewText))
+		if (WStringCompare(Text, NewText))
 			FadeOut();
 		else
 			FadeOutLater = false;

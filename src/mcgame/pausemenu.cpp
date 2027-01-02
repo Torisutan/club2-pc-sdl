@@ -929,7 +929,7 @@ void mcPauseMenu::OpenOptions(int item)
 	OptionsPopup->SetHeading(heading);
 
 	wchar_t text[300];
-	swprintf(text, UNICODE_COPY("Device: %s"), InputDevices[Device].Name);
+	WStringFormat(text, UNICODE_COPY("Device: %s"), InputDevices[Device].Name);
 	OptionsPopup->SetItem(text, 0, 0, MENU_CALLBACK1(ChangeDevice, 0), NullCallback, true, mcPopup::ITEM_VALUE);
 
 	char name[128];

@@ -40,7 +40,6 @@
 
 #include <malloc.h>
 #include <stdio.h>
-#include <wchar.h>
 
 
 
@@ -859,7 +858,7 @@ void mcFeMainMenu::UpdateEditorRaces()
 			option = items->EditorRaces[city]->GetItem(i).Option;
 			const wchar_t *name = UNICODE_COPY(EditorRaces.Races[city * mcEditorRaces::RacesPerCity + i].Name);
 			txtStringData *prefix = STRINGTABLE.Get("CM_Race_Prefix");
-			swprintf(text, L"%s%s", prefix->Text, name);
+			WStringFormat(text, L"%s%s", prefix->Text, name);
 			option->SetText(text, true);
 		}
 	}
@@ -879,7 +878,7 @@ void mcFeMainMenu::AddVehicle(int car, const char *name, const char *icon, bool 
 		helpText = help;
 	const wchar_t *vehicle = STRINGTABLE.Get(name)->GetText();
 	const wchar_t *prefix = STRINGTABLE.Get("CM_VehiclePrefix")->GetText();
-	swprintf(text, L"%s%s", prefix, vehicle);
+	WStringFormat(text, L"%s%s", prefix, vehicle);
 	option = items->Cars->AddOption(text, icon, -1, 0, -1, 0).Option;
 	option->SetValue(car);
 	option->Disabled = disabled;
@@ -896,7 +895,7 @@ void mcFeMainMenu::AddVehicle(int car, const char *name, const char *icon, bool 
 		const wchar_t *format = UNICODE_COPY("%s%s");
 		const wchar_t *vehicle = STRINGTABLE.Get(name)->GetText();
 		const wchar_t *prefix = STRINGTABLE.Get("CM_VehiclePrefix_player_1")->GetText();
-		swprintf(text, format, prefix, vehicle);
+		WStringFormat(text, format, prefix, vehicle);
 		option = NEW mcUiFlowControl::SelectionOption(0);
 		option->SetValue(car);
 		option->SetText(text, true);
@@ -910,7 +909,7 @@ void mcFeMainMenu::AddVehicle(int car, const char *name, const char *icon, bool 
 		const wchar_t *format = UNICODE_COPY("%s%s");
 		const wchar_t *vehicle = STRINGTABLE.Get(name)->GetText();
 		const wchar_t *prefix = STRINGTABLE.Get("CM_VehiclePrefix_player_2")->GetText();
-		swprintf(text, format, prefix, vehicle);
+		WStringFormat(text, format, prefix, vehicle);
 		option = NEW mcUiFlowControl::SelectionOption(0);
 		option->SetValue(car);
 		option->SetText(text, true);
@@ -1198,7 +1197,7 @@ void mcFeMainMenu::CreateRaceEditorGroups(int level)
 			formatf(icon, sizeof(icon), "ui_icon_race%d", i + 1);
 			const wchar_t *name = UNICODE_COPY(EditorRaces.Races[city * mcEditorRaces::RacesPerCity + i].Name);
 			const wchar_t *prefix = STRINGTABLE.Get("CM_Race_Prefix")->Text;
-			swprintf(text, L"%s%s", prefix, name);
+			WStringFormat(text, L"%s%s", prefix, name);
 			option = NEW mcUiFlowControl::SelectionOption(0);
 			option->SetIcon(icon);
 			option->SetValue(i);
@@ -1912,7 +1911,7 @@ void mcFeMainMenu::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 		int width, height;
 		gfxGetModeSize(mode, width, height);
 		const wchar_t *format = STRINGTABLE.Get("CM_ResolutionSelection")->Text;
-		swprintf(resolution, format, width, height, 32);
+		WStringFormat(resolution, format, width, height, 32);
 		items->Resolution->AddOption(resolution, "ui_pc_icon_resolution", mode, 0, -1, 0);
 	}
 	items->BigIcons->AddPicture(PicturesResolution, "ui_pc_img_resolution", 0, -1);

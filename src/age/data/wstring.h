@@ -3,7 +3,6 @@
 #define DATA_WSTRING_H
 
 #include <string.h>
-#include <wchar.h>
 
 // A string of wide characters that grows.
 class atWString {

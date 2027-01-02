@@ -212,7 +212,7 @@ void hudLapCounter::Draw()
 				wide = UNICODE_COPY(text);
 				const wchar_t *format = UNICODE_COPY("%s %s");
 				const txtStringData *bestLap = STRINGTABLE.Get("Best Lap:");
-				swprintf(message, format, bestLap->Text, wide);
+				WStringFormat(message, format, bestLap->Text, wide);
 				splash->SetText(12, message);
 				if (!splash->IsActive(12))
 					splash->Start(12);

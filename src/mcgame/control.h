@@ -3,7 +3,6 @@
 #ifndef MCGAME_CONTROL_H
 #define MCGAME_CONTROL_H
 
-#include <wchar.h>
 #include "input/mapper.h"
 
 class datParser;

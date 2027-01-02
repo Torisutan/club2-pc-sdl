@@ -3,10 +3,19 @@
 
 #include <stdlib.h>
 #include <string.h>
-#include <wchar.h>
 
-// Name: age/string/unicode.h in mc2hook (MIT).
+// A wide character has 16 bits on every system (-fshort-wchar where the compiler would take 32), as in the files and packets of the game.
+// The C library of other systems than Windows cannot read such strings, so these take the place of its functions. Name of the first:
+// age/string/unicode.h in mc2hook (MIT); the others are ours.
+static_assert(sizeof(wchar_t) == 2, "compile with -fshort-wchar");
 wchar_t *WStringDuplicate(const wchar_t *string);
+int WStringLength(const wchar_t *string);
+void WStringCopy(wchar_t *dest, const wchar_t *src);
+void WStringCopy(wchar_t *dest, const wchar_t *src, int size);           // as strncpy: fills with 0, and a string too long has no end
+void WStringAppend(wchar_t *dest, const wchar_t *src);
+int WStringCompare(const wchar_t *a, const wchar_t *b);
+const wchar_t *WStringFind(const wchar_t *string, wchar_t character);    // 0 if it is not there
+void WStringFormat(wchar_t *dest, const wchar_t *format, ...);           // knows %s, a wide string, %d and %%
 
 // Widens size characters. Our name. The exe has a copy that is not inlined at 0x004056F0.
 inline wchar_t *AsciiToUnicode(wchar_t *dest, const char *src, int size)
@@ -46,7 +55,7 @@ public:
 	}
 	char *Narrow(const wchar_t *string)
 	{
-		int size = string ? (int)wcslen(string) + 1 : 0;
+		int size = string ? (int)WStringLength(string) + 1 : 0;
 		return string ? UnicodeToAscii((char *)Add(size), string, size) : 0;
 	}
 

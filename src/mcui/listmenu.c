@@ -5,6 +5,7 @@
 #include "core/output.h"
 #include "data/parser.h"
 #include "data/timemgr.h"
+#include "data/unicode.h"
 #include "gfx/color.h"
 #include "gfx/draw.h"
 #include "gfx/pipeline.h"
@@ -21,7 +22,6 @@
 #include "ui/string.h"
 #include "vector/mathutil.h"
 
-#include <wchar.h>
 
 
 
@@ -230,7 +230,7 @@ mcUiListMenu::Item *mcUiListMenu::AddItem(long long key, int flags)
 // 0x00460BA0
 void mcUiListMenu::SetText(Item *item, int column, const wchar_t *text)
 {
-	wcsncpy(item->Cells[column].Text, text, Columns[column].TextLength);
+	WStringCopy(item->Cells[column].Text, text, Columns[column].TextLength);
 	item->Cells[column].Text[Columns[column].TextLength] = 0;
 }
 
@@ -562,7 +562,7 @@ void mcUiListMenu::DrawLists(int list, int lastList, int cursorRow, int cursorRo
 				Vector4 color;
 				GetItemColor(color, row, cursorRow, lastCursorRow, progress, pulse);
 				GetItemColor(lastColor, row + lastFirst - first, cursorRowInLast, lastCursorRowInLast, progress, pulse);
-				int same = cell && lastCell && !wcscmp(cell->Text, lastCell->Text);
+				int same = cell && lastCell && !WStringCompare(cell->Text, lastCell->Text);
 				bool fades = !same;
 				if (fades) {
 					color.w *= fade;

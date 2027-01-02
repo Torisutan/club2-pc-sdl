@@ -95,14 +95,14 @@ wchar_t *mcFeInternet::GetName(unsigned int index, wchar_t *buffer, int size)
 {
 	if (index > 1 || !Options.UserName[0])
 		return 0;
-	wcscpy(buffer, Options.UserName);
+	WStringCopy(buffer, Options.UserName);
 	return buffer;
 }
 
 // 0x00418100
 wchar_t *mcFeInternet::GetLastName(wchar_t *buffer, int size)
 {
-	wcscpy(buffer, Options.UserName);
+	WStringCopy(buffer, Options.UserName);
 	return buffer;
 }
 

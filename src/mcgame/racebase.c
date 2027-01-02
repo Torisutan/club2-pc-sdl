@@ -104,9 +104,9 @@ void mcPlayerProgress::SetName(int player)
 {
 	USES_UNICODE;
 	if (NETMGR->IsActive())
-		swprintf(Name, UNICODE_COPY("%s"), NETMGR->GetPeerName(player));
+		WStringFormat(Name, UNICODE_COPY("%s"), NETMGR->GetPeerName(player));
 	else
-		swprintf(Name, UNICODE_COPY("%s"), Options.UserName);
+		WStringFormat(Name, UNICODE_COPY("%s"), Options.UserName);
 }
 
 // 0x00482E70
@@ -1280,7 +1280,7 @@ void mcRaceBase::UnknownA4(bool accept)
 			else if (CurrentRace.Unknown159) {
 				USES_UNICODE;
 		static wchar_t heading[64];
-				swprintf(heading, UNICODE_COPY("%s Won"), Players[i].Name);
+				WStringFormat(heading, UNICODE_COPY("%s Won"), Players[i].Name);
 				Popup->Heading = heading;
 			} else {
 				char heading[32];
@@ -1939,9 +1939,9 @@ void mcRaceBase::ShowName(int racer, int item)
 	if (racer < CurrentRace.NumPlayers) {
 		if (NETMGR->IsActive()) {
 			if (NETMGR->IsValid(racer))
-				swprintf(text, UNICODE_COPY("%s:"), NETMGR->GetPeerName(racer));
+				WStringFormat(text, UNICODE_COPY("%s:"), NETMGR->GetPeerName(racer));
 			else
-				swprintf(text, UNICODE_COPY("%s"), Players[racer].Name);
+				WStringFormat(text, UNICODE_COPY("%s"), Players[racer].Name);
 			Popup->SetItem(text, item, 0, NullCallback, NullCallback, true, 0);
 			if (CurrentRace.Unknown15C == racer) {
 				color.Set(ICONGLOBAL->m_iconColor[0]);
@@ -1952,7 +1952,7 @@ void mcRaceBase::ShowName(int racer, int item)
 				Popup->ItemTeams[item] = PackColor255(color);
 			}
 		} else if (CurrentRace.Unknown159) {
-			swprintf(text, UNICODE_COPY("%s"), Players[racer].Name);
+			WStringFormat(text, UNICODE_COPY("%s"), Players[racer].Name);
 			Popup->SetItem(text, item, 0, NullCallback, NullCallback, true, 0);
 			if (CurrentRace.Unknown15C == racer) {
 				color.Set(ICONGLOBAL->m_iconColor[0]);

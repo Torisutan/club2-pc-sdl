@@ -2,7 +2,6 @@
 #ifndef MCGAME_INPUT_H
 #define MCGAME_INPUT_H
 
-#include <wchar.h>
 #include "vehicle/playerinput.h"
 
 class mcCar;

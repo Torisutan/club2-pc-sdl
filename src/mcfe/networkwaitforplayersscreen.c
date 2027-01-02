@@ -93,7 +93,7 @@ void mcFeNetworkWaitForPlayersScreen::HandleHostInfo(netPacket *packet, const ne
 		return;
 	}
 	const wchar_t *name = Options.UserName;
-	if (!wcslen(name)) {
+	if (!WStringLength(name)) {
 		if (strlen(Options.PlayerName))
 			name = UNICODE_COPY(Options.PlayerName);
 		else
@@ -468,16 +468,16 @@ void mcFeChatListMenu::AddItem(int player, const wchar_t *name, const char *text
 {
 	USES_UNICODE;
 	wchar_t message[200];
-	wcscpy(message, name);
-	wcscat(message, UNICODE_COPY(": "));
-	wcscat(message, UNICODE_COPY(text));
+	WStringCopy(message, name);
+	WStringAppend(message, UNICODE_COPY(": "));
+	WStringAppend(message, UNICODE_COPY(text));
 
-	int length = wcslen(message);
+	int length = WStringLength(message);
 	const wchar_t *line = message;
 	float zoom = TextZoom;
 	int maxWidth = Columns[0].Width - 1;
 	short *glyphs = (short *)_alloca(length * sizeof(short));
-	int nameLength = wcslen(name) + 1;
+	int nameLength = WStringLength(name) + 1;
 	int i;
 	for (i = 0; i < length; i++) {
 		wchar_t c = message[i];
@@ -558,13 +558,13 @@ void mcFeChatListMenu::AddItem(int player, const wchar_t *name, const char *text
 		int removed = numLines + LineCount - MaxLines;
 		for (i = 0; i < MaxLines - removed; i++) {
 			LinePlayers[i] = LinePlayers[i + removed];
-			wcscpy(Lines[i], Lines[i + removed]);
-			Displayf("length mLines[%d] = %d", i, wcslen(Lines[i]));
+			WStringCopy(Lines[i], Lines[i + removed]);
+			Displayf("length mLines[%d] = %d", i, WStringLength(Lines[i]));
 		}
 		LineCount -= removed;
 	}
 	for (i = 0; i < numLines; i++) {
-		wcsncpy(Lines[LineCount], line, lineLengths[i]);
+		WStringCopy(Lines[LineCount], line, lineLengths[i]);
 		Lines[LineCount][lineLengths[i]] = 0;
 		LinePlayers[LineCount] = player & 7;
 		LineCount++;
@@ -1120,7 +1120,7 @@ void mcFeNetworkWaitForPlayersScreen::UpdateRaceInfo()
 		items->Descriptions[line++]->SetText(STRINGTABLE.Get(typeText)->GetText());
 		if (NextRace.Unknown039) {
 			wchar_t text[80];
-			swprintf(text, L"%s%s", STRINGTABLE.Get("CM_Race_Prefix")->GetText(), UNICODE_COPY(NextRace.RaceName));
+			WStringFormat(text, L"%s%s", STRINGTABLE.Get("CM_Race_Prefix")->GetText(), UNICODE_COPY(NextRace.RaceName));
 			items->Descriptions[line++]->SetText(text);
 		} else if (type != mcRaceConfig::TYPE_ROAM) {
 			formatf(identifier, sizeof(identifier), "CM_%s", NextRace.RaceName);
@@ -1431,7 +1431,7 @@ void mcFeNetworkWaitForPlayersScreen::Update()
 		}
 		const wchar_t *label = STRINGTABLE.Get("JOIN_Starting_Game_Num_Players")->GetText();
 		wchar_t text[80];
-		swprintf(text, L"%s %d", label, NETMGR->GetPeerCount());
+		WStringFormat(text, L"%s %d", label, NETMGR->GetPeerCount());
 		Items->RaceStartingNumPlayersText->SetText(text);
 	}
 	items->Players->Clear(true);
@@ -1443,13 +1443,13 @@ void mcFeNetworkWaitForPlayersScreen::Update()
 				if (NETMGR->IsValid(i)) {
 					wchar_t name[30];
 					if (NETMGR->GetPeerName(i)[0]) {
-						wcscpy(name, NETMGR->GetPeerName(i));
+						WStringCopy(name, NETMGR->GetPeerName(i));
 					} else if (i == 0) {
-						wcscpy(name, STRINGTABLE.Get("JOIN_Host")->GetText());
+						WStringCopy(name, STRINGTABLE.Get("JOIN_Host")->GetText());
 					} else {
 						char identifier[20];
 						formatf(identifier, sizeof(identifier), "CM_%d_Players", i + 1);
-						wcscpy(name, STRINGTABLE.Get(identifier)->GetText());
+						WStringCopy(name, STRINGTABLE.Get(identifier)->GetText());
 					}
 					switch (NETMGR->GetConnection(i)) {
 						case mcNetManager::CONNECTION_NONE:

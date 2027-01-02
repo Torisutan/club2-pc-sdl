@@ -502,10 +502,10 @@ void mcPopup::SetItem(const char *identifier, int item, int column, datCallback 
 static inline int CountLines(const wchar_t *text)
 {
 	int count = 1;
-	const wchar_t *newLine = wcschr(text, L'\n');
+	const wchar_t *newLine = WStringFind(text, L'\n');
 	while (newLine) {
 		count++;
-		newLine = wcschr(newLine + 1, L'\n');
+		newLine = WStringFind(newLine + 1, L'\n');
 	}
 	return count;
 }

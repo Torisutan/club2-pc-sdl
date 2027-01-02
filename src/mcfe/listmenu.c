@@ -14,7 +14,6 @@
 #include "text/stringtable.h"
 #include "ui/base.h"
 #include "ui/master.h"
-#include <wchar.h>
 
 
 
@@ -233,7 +232,7 @@ void mcFeSavegameSelectListMenu::AddSavegame(long long key, const char *name, in
 	char percentText[20];
 	formatf(percentText, sizeof(percentText), "%3.1f%%", percent);
 	wchar_t text[100];
-	swprintf(text, UNICODE_COPY("%s - %s - %s"), UNICODE_COPY(name), UNICODE_COPY(percentText), STRINGTABLE.Get(cityText)->GetText());
+	WStringFormat(text, UNICODE_COPY("%s - %s - %s"), UNICODE_COPY(name), UNICODE_COPY(percentText), STRINGTABLE.Get(cityText)->GetText());
 	SetText(item, 0, text);
 }
 

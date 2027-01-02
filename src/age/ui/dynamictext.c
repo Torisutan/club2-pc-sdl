@@ -54,7 +54,7 @@ void uiDynamicText::SetMaxLength(int length)
 	wchar_t *text = NEW wchar_t[length + 1];
 	if (MaxLength > length)
 		Text[length] = 0;
-	wcscpy(text, Text);
+	WStringCopy(text, Text);
 	delete[] Text;
 	MaxLength = length;
 	Text = text;
@@ -110,8 +110,8 @@ void uiDynamicText::SetText(const wchar_t *text)
 // 0x00563C20
 void uiDynamicText::SetText(const datRef<uiEventData> &data)
 {
-	if (wcscmp(Text, static_cast<uiDynamicTextEventData &>(*data).Text)) {
-		wcscpy(Text, static_cast<uiDynamicTextEventData &>(*data).Text);
+	if (WStringCompare(Text, static_cast<uiDynamicTextEventData &>(*data).Text)) {
+		WStringCopy(Text, static_cast<uiDynamicTextEventData &>(*data).Text);
 		SendEvent(uiDynamicTextChanged, data);
 	}
 }

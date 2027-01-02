@@ -5,7 +5,6 @@
 #include "mcfe/hub.h"
 #include "mcui/group.h"
 
-#include <wchar.h>
 
 class mcFeHelpPopupWidgets;
 

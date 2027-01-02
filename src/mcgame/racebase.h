@@ -16,7 +16,6 @@
 #include "vector/vector4.h"
 
 #include <string.h>
-#include <wchar.h>
 
 class aiCopHelicopter;
 class aiPathGraph;

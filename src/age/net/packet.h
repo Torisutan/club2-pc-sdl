@@ -3,8 +3,8 @@
 #define NET_PACKET_H
 
 #include "net/netio.h"
+#include "data/unicode.h"
 #include <string.h>
-#include <wchar.h>
 
 enum {
 	PEER_ACK = 1,
@@ -30,7 +30,7 @@ inline unsigned char IsReliable(unsigned int sequence) { return (sequence >> 31)
 
 inline void CopyName(wchar_t *dest, const wchar_t *name)
 {
-	wcsncpy(dest, name, MaxNameLength);
+	WStringCopy(dest, name, MaxNameLength);
 	dest[MaxNameLength - 1] = 0;
 }
 

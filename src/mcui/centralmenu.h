@@ -6,7 +6,6 @@
 #include "ui/group.h"
 #include "vector/vector4.h"
 
-#include <wchar.h>
 
 class gfxTexture;
 class sndControl;
