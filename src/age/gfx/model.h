@@ -53,13 +53,13 @@ public:
 	gfxGeometry **Geometries;                            // +0x08, one for each shader
 	GLuint VertexBuffer;
 	GLuint IndexBuffer;
-	gfxVertexLayout Layout;
+	Vector3 *Positions;                                  // of the vertices in the buffer, for GetVertex
+	gfxVertexArray Vertices;
 	gfxVertexProgram Program;
 	Vector4 Sphere;                                      // +0x20, around the vertices: the centre, and in w the radius
 
 private:
 	void Bind() const;
-	void ReadVertex(void *buffer, int size, int vertex, unsigned int part) const;
 	bool Read(datBaseTokenizer &t, unsigned int flags, unsigned int fvf, bool binary, int version, gfxShaderLoader *loader);	// 0x005F2C80
 };
 

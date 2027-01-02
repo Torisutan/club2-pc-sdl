@@ -59,8 +59,8 @@ public:
 		int matrixCount, const unsigned char *matrices, bool strip, bool sphere, int weightCount, const gfxBoneWeight *weights);
 	void End();
 
-	// Makes the buffers for all that was added since the last call. Returns what the vertices have, see fvf.h.
-	static unsigned int CreateBuffers(unsigned int &vertexBuffer, unsigned int &indexBuffer);
+	// Makes the buffers for all that was added since the last call, and a copy of the positions. Returns what the vertices have, see fvf.h.
+	static unsigned int CreateBuffers(unsigned int &vertexBuffer, unsigned int &indexBuffer, Vector3 *&positions);
 
 	void Draw() const;
 	const gfxCPVChannel *Draw(const gfxCPVChannel *cpv) const;
@@ -69,8 +69,7 @@ public:
 
 	const gfxPacket *GetFirstPacket() const;             // 0x005D82A0, merged by LINK with others
 
-	// Copies a part of a vertex, see gfxGetVertexOffset.
-	void ReadVertex(void *buffer, int size, int vertex, unsigned int part, unsigned int vertexBuffer) const;
+	int FindVertex(int vertex) const;                    // where it is among all of the model
 
 	unsigned short PacketCount;                          // +0x00
 	unsigned short VertexCount;                          // +0x02

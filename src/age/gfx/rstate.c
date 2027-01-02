@@ -158,7 +158,8 @@ void gfxRenderState::FUN_005edcc0(int value)
 // 0x005EDCD0
 void gfxRenderState::SetTexture(int stage, gfxTexture *texture)
 {
-	gfxBindTexture(stage, GL_TEXTURE_2D, texture ? texture->MipChain->Texture : 0);
+	if (texture || stage == 0)                           // the programs do not read the other stages when they are off
+		gfxBindTexture(stage, GL_TEXTURE_2D, texture ? texture->MipChain->Texture : 0);
 	if (State.TexEnabled[stage] != (texture != 0)) {
 		State.TexEnabled[stage] = texture != 0;
 		StateTouched = true;
@@ -589,7 +590,7 @@ void gfxRenderState::Flush()
 		MatricesTouched = false;
 		StateTouched = true;
 	}
-	int lighting = !Lighting ? gfxProgramState::NotLit : gfxVerticesHaveColors ? gfxProgramState::LitWithColors : gfxProgramState::Lit;
+	int lighting = !Lighting ? gfxProgramState::NotLit : gfxCurrentVertices.HasColors ? gfxProgramState::LitWithColors : gfxProgramState::Lit;
 	if (lighting != State.Lighting) {
 		State.Lighting = lighting;
 		StateTouched = true;
@@ -598,5 +599,5 @@ void gfxRenderState::Flush()
 		gfxUploadState(State);
 		StateTouched = false;
 	}
-	gfxUseProgram(VertexProgram == gfxVertexModel && gfxVerticesOnScreen ? gfxVertexScreen : VertexProgram, PixelProgram);
+	gfxUseProgram(VertexProgram == gfxVertexModel && gfxCurrentVertices.OnScreen ? gfxVertexScreen : VertexProgram, PixelProgram);
 }

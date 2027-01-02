@@ -318,6 +318,7 @@ static GLuint Programs[gfxVertexProgramCount][gfxPixelProgramCount];	// linked w
 static GLuint CurrentProgram;
 static gfxStreamBuffer StateBuffer, BoneBuffer;
 static GLint UniformAlignment;
+static gfxProgramState LastState;                        // what is in StateBuffer, all zero for nothing
 
 static GLuint Compile(GLenum type, const char *common, const char *source)
 {
@@ -346,6 +347,7 @@ bool gfxCreatePrograms()
 		if (!(PixelShaders[i] = Compile(GL_FRAGMENT_SHADER, PixelCommon, PixelSources[i])))
 			return false;
 	glGetIntegerv(GL_UNIFORM_BUFFER_OFFSET_ALIGNMENT, &UniformAlignment);
+	memset(&LastState, 0, sizeof(LastState));
 	StateBuffer.Create(GL_UNIFORM_BUFFER);
 	BoneBuffer.Create(GL_UNIFORM_BUFFER);
 	return true;
@@ -406,6 +408,9 @@ void gfxUseProgram(gfxVertexProgram vertex, gfxPixelProgram pixel)
 
 void gfxUploadState(const gfxProgramState &state)
 {
+	if (memcmp(&LastState, &state, sizeof(state)) == 0)
+		return;
+	LastState = state;
 	int start = StateBuffer.Write(&state, sizeof(state), UniformAlignment);
 	glBindBufferRange(GL_UNIFORM_BUFFER, 0, StateBuffer.Buffer, start, sizeof(state));
 }

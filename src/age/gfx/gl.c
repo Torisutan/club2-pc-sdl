@@ -39,11 +39,7 @@ int gfxStreamBuffer::Write(const void *data, int size, int alignment)
 		glBufferData(Target, Size, 0, GL_STREAM_DRAW);	// a new one, the card may still read the old one
 		start = 0;
 	}
-	void *dest = glMapBufferRange(Target, start, size, GL_MAP_WRITE_BIT | GL_MAP_INVALIDATE_RANGE_BIT | GL_MAP_UNSYNCHRONIZED_BIT);
-	if (dest) {
-		memcpy(dest, data, size);
-		glUnmapBuffer(Target);
-	}
+	glBufferSubData(Target, start, size, data);          // mapping the buffer would make the driver wait for its own thread
 	Used = start + size;
 	return start;
 }

@@ -111,6 +111,7 @@ No file has DXT3, 16 bits, or a size that is not a power of two. Six files are e
   `gfxPipeline::BeginGfx` sets it now.
 
 What cost time or pictures on the way: drivers take long over a changed sampler (16 ms a frame against 7 with one sampler for each combination, which are
-only bound); each side of the cube map needs its own depth, because the objects are drawn in a second pass without clearing.
+only bound). Mapping a buffer for each piece keeps the driver of NVIDIA from working in its own thread, `glBufferSubData` does not.
+That thread is also why the context has to be destroyed before the program ends: without it the end takes 5 seconds. Each side of the cube map needs its own depth, because the objects are drawn in a second pass without clearing.
 
 Beyond OpenGL 3.1 or OpenGL ES 3.0 nothing of this is needed, except DXT textures, which are an extension everywhere.

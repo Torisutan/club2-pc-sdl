@@ -45,7 +45,6 @@ static DisplayMode *Modes;
 static int ModeCount;
 
 static SDL_GLContext Context;
-static GLuint VertexArray;
 static GLuint Framebuffer;
 
 // With frame blending these two change places at the end of each frame.
@@ -64,28 +63,25 @@ extern datCallbackArray ResetCallbacks;
 
 static const gfxVertexLayout ScreenLayout = { true, false, sizeof(ScreenVertex), { 0, 16, 20, -1, -1, -1 } };
 
-bool gfxVerticesOnScreen;
-bool gfxVerticesHaveColors;
-
-// Where the parts of the next vertices are, so that OpenGL is told only changes.
-struct Part {
-	GLuint Buffer;                                       // 0 if the vertices do not have it
-	int Offset;
-	int Stride;
-	int Size;
-};
-static Part Parts[gfxPartCount];
-static GLuint IndexBuffer;
+gfxVertexArray gfxCurrentVertices;
 static GLuint ColorBuffer;                               // for vertices with OwnColors
 static int ColorOffset;
 
-static gfxStreamBuffer StreamBuffer;                     // the vertices that are drawn once
+// The vertices that are drawn once, and an array for each of their layouts.
+struct StreamArray {
+	const gfxVertexLayout *Layout;
+	gfxVertexArray Vertices;
+};
+enum { MaxStreamArrays = 8 };
+static StreamArray StreamArrays[MaxStreamArrays];
+static gfxStreamBuffer StreamBuffer;
 
 struct Binding {
 	GLenum Target;
 	GLuint Texture;
 };
 static Binding Bindings[gfxStageCount];
+static int ActiveStage;
 
 gfxVertexLayout gfxMakeLayout(unsigned int fvf)
 {
@@ -103,44 +99,37 @@ gfxVertexLayout gfxMakeLayout(unsigned int fvf)
 	return layout;
 }
 
-static void SetPart(int part, GLuint buffer, int offset, int stride, int size)
+static void SetPart(int part, int size, int stride, int offset)
 {
-	Part &current = Parts[part];
-	if (current.Buffer == buffer && current.Offset == offset && current.Stride == stride && current.Size == size)
-		return;
-	if (buffer) {
-		glBindBuffer(GL_ARRAY_BUFFER, buffer);
-		if (part == gfxPartColor)
-			glVertexAttribPointer(part, GL_BGRA, GL_UNSIGNED_BYTE, GL_TRUE, stride, (const void *)offset);
-		else
-			glVertexAttribPointer(part, size, GL_FLOAT, GL_FALSE, stride, (const void *)offset);
-		if (!current.Buffer)
-			glEnableVertexAttribArray(part);
-	}
-	else {
-		glDisableVertexAttribArray(part);
-		float value = part == gfxPartColor ? 1.0f : 0.0f;
-		glVertexAttrib4f(part, value, value, value, 1.0f);
-	}
-	current.Buffer = buffer;
-	current.Offset = offset;
-	current.Stride = stride;
-	current.Size = size;
+	if (part == gfxPartColor)
+		glVertexAttribPointer(part, GL_BGRA, GL_UNSIGNED_BYTE, GL_TRUE, stride, (const void *)offset);
+	else
+		glVertexAttribPointer(part, size, GL_FLOAT, GL_FALSE, stride, (const void *)offset);
+	glEnableVertexAttribArray(part);
 }
 
-void gfxSetVertices(GLuint buffer, const gfxVertexLayout &layout)
+void gfxCreateVertexArray(gfxVertexArray &array, GLuint vertices, GLuint indices, const gfxVertexLayout &layout)
 {
 	static const int Sizes[gfxPartCount] = { 3, 4, 2, 2, 3, 2 };
-	for (int i = 0; i < gfxPartCount; i++) {
-		if (i == gfxPartColor && layout.OwnColors)
-			SetPart(i, ColorBuffer, ColorOffset, sizeof(unsigned int), 4);
-		else if (layout.Offsets[i] < 0)
-			SetPart(i, 0, 0, 0, 0);
-		else
-			SetPart(i, buffer, layout.Offsets[i], layout.Stride, i == gfxPartPosition && layout.OnScreen ? 4 : Sizes[i]);
-	}
-	gfxVerticesOnScreen = layout.OnScreen;
-	gfxVerticesHaveColors = layout.OwnColors || layout.Offsets[gfxPartColor] >= 0;
+	glGenVertexArrays(1, &array.Array);
+	glBindVertexArray(array.Array);
+	glBindBuffer(GL_ARRAY_BUFFER, vertices);
+	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, indices);
+	for (int i = 0; i < gfxPartCount; i++)
+		if (layout.Offsets[i] >= 0)
+			SetPart(i, i == gfxPartPosition && layout.OnScreen ? 4 : Sizes[i], layout.Stride, layout.Offsets[i]);
+	array.OnScreen = layout.OnScreen;
+	array.OwnColors = layout.OwnColors;
+	array.HasColors = layout.OwnColors || layout.Offsets[gfxPartColor] >= 0;
+	gfxCurrentVertices = array;
+}
+
+void gfxDeleteVertexArray(gfxVertexArray &array)
+{
+	if (gfxCurrentVertices.Array == array.Array)
+		gfxCurrentVertices.Array = 0;
+	glDeleteVertexArrays(1, &array.Array);
+	array.Array = 0;
 }
 
 void gfxSetColors(GLuint buffer, int offset)
@@ -149,11 +138,15 @@ void gfxSetColors(GLuint buffer, int offset)
 	ColorOffset = offset;
 }
 
-void gfxSetIndices(GLuint buffer)
+void gfxSetVertexArray(const gfxVertexArray &array)
 {
-	if (buffer != IndexBuffer) {
-		glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, buffer);
-		IndexBuffer = buffer;
+	if (gfxCurrentVertices.Array != array.Array) {
+		glBindVertexArray(array.Array);
+		gfxCurrentVertices = array;
+	}
+	if (array.OwnColors && ColorBuffer) {
+		glBindBuffer(GL_ARRAY_BUFFER, ColorBuffer);
+		SetPart(gfxPartColor, 4, sizeof(unsigned int), ColorOffset);
 	}
 }
 
@@ -168,7 +161,16 @@ void gfxDrawIndexed(gfxDrawMode mode, int firstIndex, int indexCount)
 void gfxDrawVertices(gfxDrawMode mode, const void *vertices, int count, const gfxVertexLayout &layout)
 {
 	int first = StreamBuffer.Write(vertices, count * layout.Stride, layout.Stride) / layout.Stride;
-	gfxSetVertices(StreamBuffer.Buffer, layout);
+	int i = 0;
+	while (StreamArrays[i].Layout != &layout) {
+		if (!StreamArrays[i].Layout) {
+			StreamArrays[i].Layout = &layout;
+			gfxCreateVertexArray(StreamArrays[i].Vertices, StreamBuffer.Buffer, 0, layout);
+			break;
+		}
+		i++;
+	}
+	gfxSetVertexArray(StreamArrays[i].Vertices);
 	gfxRenderState::Flush();
 	glDrawArrays(DrawModes[mode], first, count);
 }
@@ -186,13 +188,8 @@ void gfxDeleteBuffer(GLuint buffer)
 {
 	if (!buffer)
 		return;
-	for (int i = 0; i < gfxPartCount; i++)
-		if (Parts[i].Buffer == buffer)
-			SetPart(i, 0, 0, 0, 0);
 	if (ColorBuffer == buffer)
 		ColorBuffer = 0;
-	if (IndexBuffer == buffer)
-		gfxSetIndices(0);
 	glDeleteBuffers(1, &buffer);
 }
 
@@ -201,7 +198,10 @@ void gfxBindTexture(int stage, GLenum target, GLuint texture)
 	Binding &current = Bindings[stage];
 	if (current.Target == target && current.Texture == texture)
 		return;
-	glActiveTexture(GL_TEXTURE0 + stage);
+	if (ActiveStage != stage) {
+		ActiveStage = stage;
+		glActiveTexture(GL_TEXTURE0 + stage);
+	}
 	glBindTexture(target, texture);
 	current.Target = target;
 	current.Texture = texture;
@@ -657,11 +657,10 @@ bool gfxPipeline::BeginGfx()
 	SDL_GL_SetSwapInterval(datRegress::IsActive() ? 0 : FrameInterval);
 	ListModes();
 
-	glGenVertexArrays(1, &VertexArray);
-	glBindVertexArray(VertexArray);
+	// What the programs get for the parts that vertices do not have.
 	for (int i = 0; i < gfxPartCount; i++) {
-		Parts[i].Buffer = 1;
-		SetPart(i, 0, 0, 0, 0);
+		float value = i == gfxPartColor ? 1.0f : 0.0f;
+		glVertexAttrib4f(i, value, value, value, 1.0f);
 	}
 	StreamBuffer.Create(GL_ARRAY_BUFFER);
 	glGenFramebuffers(1, &Framebuffer);

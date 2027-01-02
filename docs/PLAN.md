@@ -153,11 +153,11 @@ Carried over from the Rayman ports:
   they are equal to the end. The registers of the x87 have a wider exponent, so retail rounds such numbers later. SSE2 cannot do that without extra code.
 - **Pictures** (`--shots`): two runs of one program can differ by a few steps of 255 in some pixels (seen in motorcycle and in Los Angeles at dawn), so a difference is
   judged by repeating both.
-- **OpenGL:** on a GeForce MX130 menu, cruise, battle and checkpoint equal retail with the three compilers, the sweep with clang; 56 pictures differ from those of
-  Direct3D on the same card by less than 0.1 of 255 on average. Open: (1) with the first version the driver of an Intel UHD 620 hung four times in two rounds of
+- **OpenGL:** on a GeForce MX130 menu, cruise, battle and checkpoint equal retail with the three compilers, the sweep with clang; 58 pictures differ from those of
+  Direct3D on the same card by less than 0.07 of 255 on average. Open: (1) with the first version the driver of an Intel UHD 620 hung four times in two rounds of
   runs and was restarted by Windows, one run crashed in it and one picture was black. The samplers were changed for each texture then; not run there since, so
-  not known to be repaired. (2) One run of about 150 ended with an access violation within a second of its start, not seen again in 40 starts. (3) The
-  Ferris wheel in Paris (motorcycle, frame 1500) is a little darker in one part. (4) Frame time measured against Direct3D.
+  not known to be repaired. (2) One run of about 150 ended with an access violation within a second of its start, not seen again in 40 starts. (3) Frame
+  time, median of three rounds: battle 7.2 ms (Direct3D 7.1), cruise 5.3 ms (4.7); rounds of one program differ by 1 ms, so cruise needs a longer measurement.
 - **Graphics card of the runs:** "environment" in `local.json` keeps test runs away from the card that draws the desktop.
 - **Arithmetic:** the retail code runs the x87 in single precision, so each operation rounds as in SSE2. What differs: the order in which the original
   compiler adds and multiplies (the steps of a loop it unrolled can each have their own), quotients by a constant, which it turns into products with the rounded

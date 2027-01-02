@@ -32,6 +32,8 @@ gfxModel::gfxModel()
 	Shaders = 0;
 	VertexBuffer = 0;
 	IndexBuffer = 0;
+	Positions = 0;
+	Vertices.Array = 0;
 	RefCount = 1;
 }
 
@@ -42,8 +44,7 @@ void gfxModel::Bind() const
 		gfxModelBindHook();
 	else
 		gfxRenderState::SetVertexProgram(Program);
-	gfxSetVertices(VertexBuffer, Layout);
-	gfxSetIndices(IndexBuffer);
+	gfxSetVertexArray(Vertices);
 }
 
 // 0x005F25F0
@@ -141,22 +142,16 @@ int gfxModel::GetVertexCount() const
 	return count;
 }
 
-// 0x005F29C0
-void gfxModel::ReadVertex(void *buffer, int size, int vertex, unsigned int part) const
+// 0x005F2A20, with 0x005F29C0
+Vector3 &gfxModel::GetVertex(Vector3 &position, int vertex) const
 {
 	for (int i = 0; i < ShaderCount; i++) {
 		if (vertex < Geometries[i]->VertexCount) {
-			Geometries[i]->ReadVertex(buffer, size, vertex, part, VertexBuffer);
-			return;
+			position = Positions[Geometries[i]->FindVertex(vertex)];
+			break;
 		}
 		vertex -= Geometries[i]->VertexCount;
 	}
-}
-
-// 0x005F2A20
-Vector3 &gfxModel::GetVertex(Vector3 &position, int vertex) const
-{
-	ReadVertex(&position, sizeof(position), vertex, gfxFvfPosition);
 	return position;
 }
 
@@ -229,8 +224,12 @@ gfxModel::~gfxModel()
 	}
 	delete[] Geometries;
 	delete[] Shaders;
+	gfxDeleteVertexArray(Vertices);
 	gfxDeleteBuffer(VertexBuffer);
 	gfxDeleteBuffer(IndexBuffer);
+	EnterStringHeap();
+	delete[] Positions;
+	LeaveStringHeap();
 }
 
 
@@ -501,7 +500,7 @@ bool gfxModel::Read(datBaseTokenizer &t, unsigned int flags, unsigned int fvf, b
 	delete[] drawOrders;
 	LeaveStringHeap();
 
-	unsigned int actual = gfxGeometry::CreateBuffers(VertexBuffer, IndexBuffer);
+	unsigned int actual = gfxGeometry::CreateBuffers(VertexBuffer, IndexBuffer, Positions);
 	if (fvf != actual) {
 		Warningf("Requested FVF and actual FVF from model do not match - correcting!!!!");
 		fvf = actual;
@@ -510,16 +509,18 @@ bool gfxModel::Read(datBaseTokenizer &t, unsigned int flags, unsigned int fvf, b
 	static const gfxVertexLayout InstanceLayout2 = { false, true, 0, { 0, -1, 12, 20, -1, -1 } };
 	static const gfxVertexLayout SkinnedLayout = { false, false, 0, { 0, 12, 28, -1, 16, -1 } };
 	static const gfxVertexLayout Skinned3Layout = { false, false, 0, { 0, 12, 36, -1, 24, 16 } };
+	gfxVertexLayout layout;
 	Program = gfxVertexModel;
 	if (flags & Instanced)
-		Layout = fvf & gfxFvfTex2 ? InstanceLayout2 : InstanceLayout;
+		layout = fvf & gfxFvfTex2 ? InstanceLayout2 : InstanceLayout;
 	else if (BoneCount) {
-		Layout = flags & Unlit ? SkinnedLayout : Skinned3Layout;
+		layout = flags & Unlit ? SkinnedLayout : Skinned3Layout;
 		Program = flags & Unlit ? gfxVertexSkinned : gfxVertexSkinned3;
 	}
 	else
-		Layout = gfxMakeLayout(fvf);
-	Layout.Stride = gfxGetVertexSize(fvf);
+		layout = gfxMakeLayout(fvf);
+	layout.Stride = gfxGetVertexSize(fvf);
+	gfxCreateVertexArray(Vertices, VertexBuffer, IndexBuffer, layout);
 	CurrentHeap = heap;
 	return true;
 }

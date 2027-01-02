@@ -574,12 +574,13 @@ void gfxGeometry::Begin(int packetCount, const Vector4 *sphere)
 }
 
 // 0x005F8DF0
-unsigned int gfxGeometry::CreateBuffers(unsigned int &vertexBuffer, unsigned int &indexBuffer)
+unsigned int gfxGeometry::CreateBuffers(unsigned int &vertexBuffer, unsigned int &indexBuffer, Vector3 *&positions)
 {
 	int stride = gfxGetVertexSize(CurrentFvf);
 	EnterStringHeap();
 	unsigned short *indices = NEW unsigned short[TotalIndices];
 	char *vertices = NEW char[TotalVertices * stride];
+	positions = NEW Vector3[TotalVertices];
 	LeaveStringHeap();
 	int indexCount = TotalIndices;
 	int vertexCount = TotalVertices;
@@ -595,6 +596,8 @@ unsigned int gfxGeometry::CreateBuffers(unsigned int &vertexBuffer, unsigned int
 		delete FirstData;
 		FirstData = next;
 	}
+	for (int i = 0; i < vertexCount; i++)
+		positions[i] = *(const Vector3 *)(vertices + i * stride);
 	vertexBuffer = gfxCreateBuffer(vertexCount * stride, vertices);
 	indexBuffer = gfxCreateBuffer(indexCount * sizeof(unsigned short), indices);
 	EnterStringHeap();
@@ -821,15 +824,14 @@ gfxGeometry *gfxGeometry::Create(datBaseTokenizer &t, int version, bool noColors
 }
 
 // 0x005F9A30
-void gfxGeometry::ReadVertex(void *buffer, int size, int vertex, unsigned int part, unsigned int vertexBuffer) const
+int gfxGeometry::FindVertex(int vertex) const
 {
 	const gfxPacket *packet = GetFirstPacket();
 	while (vertex >= packet->VertexCount) {
 		vertex -= packet->VertexCount;
 		packet++;
 	}
-	glBindBuffer(GL_ARRAY_BUFFER, vertexBuffer);
-	glGetBufferSubData(GL_ARRAY_BUFFER, (packet->FirstVertex + vertex) * packet->Stride + gfxGetVertexOffset(packet->Fvf, part), size, buffer);
+	return packet->FirstVertex + vertex;
 }
 
 // 0x005F9A90

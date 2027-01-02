@@ -20,15 +20,23 @@ struct gfxVertexLayout {
 
 gfxVertexLayout gfxMakeLayout(unsigned int fvf);
 
+// Vertices in a buffer, with their indices if there are any.
+struct gfxVertexArray {
+	GLuint Array;
+	bool OnScreen;
+	bool OwnColors;
+	bool HasColors;
+};
+void gfxCreateVertexArray(gfxVertexArray &array, GLuint vertices, GLuint indices, const gfxVertexLayout &layout);
+void gfxDeleteVertexArray(gfxVertexArray &array);
+
 // What is drawn next.
-void gfxSetVertices(GLuint buffer, const gfxVertexLayout &layout);
-void gfxSetColors(GLuint buffer, int offset);           // for the next gfxSetVertices with OwnColors
-void gfxSetIndices(GLuint buffer);
+void gfxSetColors(GLuint buffer, int offset);           // for the next gfxSetVertexArray with OwnColors
+void gfxSetVertexArray(const gfxVertexArray &array);
 void gfxDrawIndexed(gfxDrawMode mode, int firstIndex, int indexCount);
-// Draws vertices that are used only once.
+// Draws vertices that are used only once. The layout has to be a static one.
 void gfxDrawVertices(gfxDrawMode mode, const void *vertices, int count, const gfxVertexLayout &layout);
-extern bool gfxVerticesOnScreen;
-extern bool gfxVerticesHaveColors;
+extern gfxVertexArray gfxCurrentVertices;
 
 GLuint gfxCreateBuffer(int size, const void *data);
 void gfxDeleteBuffer(GLuint buffer);
