@@ -78,6 +78,12 @@ inline float GetDistance(const Vector4 &plane, const Vector3 &point)
 }
 
 // Turns an index that is a little outside the table around.
+// The original reads behind the last key at the very end of a life.
+inline int GetKey(float age)
+{
+	return Min(fxRoundToShort(age * swPtxBirthRule::KeyCount), swPtxBirthRule::KeyCount - 1);
+}
+
 inline int WrapKey(int key)
 {
 	if (key >= swPtxBirthRule::KeyCount)
@@ -138,7 +144,7 @@ void swPtxPool::Draw(int)
 					fxBeginBillboards(count);
 					inBatch = 0;
 				}
-				int key = fxRoundToShort(particle->Age * swPtxBirthRule::KeyCount);
+				int key = GetKey(particle->Age);
 				float turn = particle->RotateSpeed * particle->Age * swPtxBirthRule::KeyCount;
 				turn *= -1.0f;
 				int angle = WrapKey(fxRoundToShort(turn));
@@ -524,7 +530,7 @@ void swPtxSystem::Update()
 		next = particle->GetNext(Group->Particles);
 		particle->Age += seconds * particle->AgeRate;
 		if (particle->Age <= 1.0f) {
-			int key = fxRoundToShort(particle->Age * swPtxBirthRule::KeyCount);
+			int key = GetKey(particle->Age);
 			particle->Velocity.x += seconds * Rule->Keys[key].Acceleration.x;
 			particle->Velocity.y += seconds * Rule->Keys[key].Acceleration.y;
 			particle->Velocity.z += seconds * Rule->Keys[key].Acceleration.z;
@@ -565,7 +571,7 @@ void swPtxSystem::DrawParticles()
 		int count = Count - drawn < BatchSize ? Count - drawn : BatchSize;
 		fxBeginBillboards(count);
 		for (int i = count - 1; i >= 0; i--) {
-			int key = fxRoundToShort(particle->Age * swPtxBirthRule::KeyCount);
+			int key = GetKey(particle->Age);
 			float turn = particle->RotateSpeed * particle->Age * swPtxBirthRule::KeyCount;
 			int angle = WrapKey((int)(turn * -1.0f));
 			swPtxBirthRule *rule = Rule;
