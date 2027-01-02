@@ -59,18 +59,18 @@ void uiInput::InitClass()
 	DefaultStickThreshold = 0.7f;
 	DefaultKeyStrength = 0.7f;
 
-	DefaultScanCodes[Accept] = DIK_RETURN;
-	DefaultScanCodes[Cancel] = DIK_BACK;
-	DefaultScanCodes[Up] = DIK_UP;
-	DefaultScanCodes[Down] = DIK_DOWN;
-	DefaultScanCodes[Left] = DIK_LEFT;
-	DefaultScanCodes[Right] = DIK_RIGHT;
-	DefaultScanCodes[Start] = DIK_SPACE;
-	DefaultScanCodes[Select] = DIK_TAB;
-	DefaultScanCodes[Extra1] = DIK_F1;
-	DefaultScanCodes[Extra2] = DIK_F2;
-	DefaultScanCodes[Extra3] = DIK_F3;
-	DefaultScanCodes[Extra4] = DIK_F4;
+	DefaultScanCodes[Accept] = KEY_RETURN;
+	DefaultScanCodes[Cancel] = KEY_BACKSPACE;
+	DefaultScanCodes[Up] = KEY_UP;
+	DefaultScanCodes[Down] = KEY_DOWN;
+	DefaultScanCodes[Left] = KEY_LEFT;
+	DefaultScanCodes[Right] = KEY_RIGHT;
+	DefaultScanCodes[Start] = KEY_SPACE;
+	DefaultScanCodes[Select] = KEY_TAB;
+	DefaultScanCodes[Extra1] = KEY_F1;
+	DefaultScanCodes[Extra2] = KEY_F2;
+	DefaultScanCodes[Extra3] = KEY_F3;
+	DefaultScanCodes[Extra4] = KEY_F4;
 
 	DefaultButtons[Accept] = ioPad::CROSS;
 	DefaultButtons[Cancel] = ioPad::TRIANGLE;

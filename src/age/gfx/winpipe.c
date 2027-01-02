@@ -108,6 +108,13 @@ void gfxPipeline::Manage()
 			if (!datRegress::IsActive())
 				Flags |= FLAG_INACTIVE;
 			break;
+		case SDL_EVENT_KEY_DOWN:
+			if (!event.key.repeat)
+				ioKeyboard::Press(event.key.scancode);
+			break;
+		case SDL_EVENT_MOUSE_WHEEL:
+			ioMouse::TurnWheel(event.wheel.integer_y);
+			break;
 		case SDL_EVENT_QUIT:
 			Flags = Flags & ~FLAG_INACTIVE | FLAG_QUIT;
 			break;

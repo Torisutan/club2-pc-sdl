@@ -17,9 +17,6 @@ void ioInput::Begin()
 {
 	if (datRegress::IsActive())
 		bUseJoystick = false;
-	ioMouse::Begin();
-	if (bUseKeyboard)
-		ioKeyboard::Begin();
 	if (bUseJoystick)
 		ioJoystick::BeginAll();
 	ioPad::BeginAll();
@@ -31,9 +28,6 @@ void ioInput::End()
 	ioPad::EndAll();
 	if (bUseJoystick)
 		ioJoystick::EndAll();
-	if (bUseKeyboard)
-		ioKeyboard::End();
-	ioMouse::End();
 }
 
 // 0x00604890

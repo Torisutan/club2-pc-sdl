@@ -8,7 +8,6 @@
 extern IDirectInput8W *lpDI;
 extern struct SDL_Window *gfxWindow;
 extern HWND hwndMain;                                    // the same for DirectInput
-extern IDirectInputDevice8W *g_keybDev;
 
 void diInit();
 

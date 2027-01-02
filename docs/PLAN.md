@@ -109,7 +109,10 @@ Carried over from the Rayman ports:
 - [x] screenshots of our own renderer in the README, as soon as its picture is right
 
 ### Phase 3: the rest of the platform
-- [ ] keyboard, mouse, gamepads, force feedback; timers; files, settings and saves in a per-user folder
+- [x] keyboard and mouse through SDL3; files with controls keep the key numbers of DirectInput
+- [ ] gamepads and wheels, with their force feedback; DirectInput gone
+- [ ] timers
+- [ ] files, settings and saves in a per-user folder
 - [ ] sound: samples, 3D sound and MP3 streams in place of Miles
 - [ ] ambience: the DirectMusic segments and DLS banks
 - [ ] videos: Bink through FFmpeg (LGPL parts only)
@@ -147,7 +150,7 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** Phase 2, on the branch `opengl`. The renderer draws everything, without Direct3D; see **OpenGL** for what is open before the item can be ticked. What is left of Phase 1 waits for the user's word on the numbers below 1.2e-38.
+- **Next:** gamepads and wheels (Phase 3), on the branch `opengl`. Phase 2 waits for a run on the Intel card, which needs the user's word; see **OpenGL**. What is left of Phase 1 waits for the user's word on the numbers below 1.2e-38.
 - **Modern builds against retail** (MSVC, clang and gcc alike, every field of every frame): menu, cruise, battle, checkpoint and the sweep equal. Motorcycle differs in 11
   frames from 921 on and police in 38 from 1536 on, each in one body that comes to rest, only in numbers below 1.2e-38 or in the sign of a zero; after that
   they are equal to the end. The registers of the x87 have a wider exponent, so retail rounds such numbers later. SSE2 cannot do that without extra code.

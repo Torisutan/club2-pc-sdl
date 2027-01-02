@@ -4,7 +4,6 @@
 #include "keyboard.h"
 #include "mouse.h"
 #include "pad.h"
-#include "dinput8.h"
 #include "core/output.h"
 #include "data/asset.h"
 #include "data/stream.h"
@@ -59,7 +58,7 @@ void ioMapper::Update()
 		case KEY:
 			value = ioKeyboard::KeyDown(parameter) ? 255 : 0;
 			// Alt and tab leave the game
-			if (value && parameter == DIK_TAB && (ioKeyboard::KeyPressed(DIK_LMENU) || ioKeyboard::KeyPressed(DIK_RMENU)))
+			if (value && parameter == KEY_TAB && (ioKeyboard::KeyPressed(KEY_LALT) || ioKeyboard::KeyPressed(KEY_RALT)))
 				value = 0;
 			break;
 		case MOUSE_POSITION:
@@ -78,12 +77,10 @@ void ioMapper::Update()
 			value = (ioMouse::m_Buttons & parameter) == parameter ? 255 : 0;
 			break;
 		case MOUSE_WHEEL:
-			if (ioMouse::m_HasWheel) {
-				if (parameter == 0)
-					value = ioMouse::m_dZ > 0 ? 255 : 0;
-				else if (parameter == 1)
-					value = ioMouse::m_dZ < 0 ? 255 : 0;
-			}
+			if (parameter == 0)
+				value = ioMouse::m_dZ > 0 ? 255 : 0;
+			else if (parameter == 1)
+				value = ioMouse::m_dZ < 0 ? 255 : 0;
 			break;
 		case MOUSE_ANY_BUTTON:
 			value = (ioMouse::m_Buttons & parameter) ? 255 : 0;

@@ -655,7 +655,7 @@ int mcUiListMenu::GetMouseLines(bool &fromWheel)
 					lines -= step;
 			}
 		}
-	} else if (ioMouse::HasWheel() && ioMouse::GetWheel()) {
+	} else if (ioMouse::GetWheel()) {
 		lines = ioMouse::GetWheel() > 0 ? -1 : 1;
 		fromWheel = true;
 	}

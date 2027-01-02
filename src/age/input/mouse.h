@@ -5,9 +5,8 @@
 
 class ioMouse {
 public:
-	static void Begin();
-	static void End();
 	static void Update();
+	static void TurnWheel(int steps) { Wheel += steps; }	// our name: the window reports it, up is positive
 
 	// The size of the screen, which the position is scaled to. Our name; 0x005ED7E0 does this.
 	static void SetScreenSize(int width, int height)
@@ -28,7 +27,6 @@ public:
 	static int GetDeltaX() { return m_dX; }
 	static int GetDeltaY() { return m_dY; }
 	static int GetWheel() { return m_dZ; }
-	static bool HasWheel() { return m_HasWheel; }
 
 private:
 	friend class ioMapper;
@@ -42,7 +40,7 @@ private:
 	static int m_dZ;
 	static unsigned int m_LastButtons;
 	static int m_dY;
-	static bool m_HasWheel;
+	static int Wheel;                                    // since the last Update, our name
 	static float m_InvWidth;
 	static float m_InvHeight;
 };

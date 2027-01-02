@@ -293,17 +293,15 @@ bool mcFeControllerConfig::FindInput(int *source, int *parameter)
 				*parameter = ioMouse::GetPressedButtons();
 				return true;
 			}
-			if (ioMouse::HasWheel()) {
-				if (ioMouse::GetWheel() > 0) {
-					*source = ioMapper::MOUSE_WHEEL;
-					*parameter = 0;
-					return true;
-				}
-				if (ioMouse::GetWheel() < 0) {
-					*source = ioMapper::MOUSE_WHEEL;
-					*parameter = 1;
-					return true;
-				}
+			if (ioMouse::GetWheel() > 0) {
+				*source = ioMapper::MOUSE_WHEEL;
+				*parameter = 0;
+				return true;
+			}
+			if (ioMouse::GetWheel() < 0) {
+				*source = ioMapper::MOUSE_WHEEL;
+				*parameter = 1;
+				return true;
 			}
 		}
 	}

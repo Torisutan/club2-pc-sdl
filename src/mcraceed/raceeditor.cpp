@@ -3457,9 +3457,9 @@ void mcRaceEditor::Update()
 	} else {
 		if (pressed & ioPad::R3 || ioKeyboard::KeyPressed(KEY_I))
 			ShowIntersections = !ShowIntersections;
-		if (pressed & ioPad::R1 || ioKeyboard::KeyPressed(KEY_P) || ioMouse::HasWheel() && ioMouse::GetWheel() > 0)
+		if (pressed & ioPad::R1 || ioKeyboard::KeyPressed(KEY_P) || ioMouse::GetWheel() > 0)
 			MoveCheckpoint(1);
-		else if (pressed & ioPad::L1 || ioKeyboard::KeyPressed(KEY_O) || ioMouse::HasWheel() && ioMouse::GetWheel() < 0)
+		else if (pressed & ioPad::L1 || ioKeyboard::KeyPressed(KEY_O) || ioMouse::GetWheel() < 0)
 			MoveCheckpoint(-1);
 		if (menu->MapInput->IsKeyPressed(uiInput::Extra4) || ioKeyboard::KeyPressed(KEY_M))
 			AddTime(1);

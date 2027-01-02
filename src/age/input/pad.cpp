@@ -2,7 +2,6 @@
 #include "pad.h"
 #include "joystick.h"
 #include "keyboard.h"
-#include "dinput8.h"
 
 
 enum { KeyCount = 18 };
@@ -14,24 +13,24 @@ struct ioPadKey {
 
 // The keys that stand for the buttons of a pad when sm_UseKeymap is set. Our name.
 static ioPadKey KeyMap[KeyCount] = {
-	{ DIK_I, ioPad::TRIANGLE },
-	{ DIK_K, ioPad::CROSS },
-	{ DIK_J, ioPad::SQUARE },
-	{ DIK_L, ioPad::CIRCLE },
-	{ DIK_9, ioPad::R1 },
-	{ DIK_O, ioPad::R2 },
-	{ DIK_W, ioPad::UP },
-	{ DIK_A, ioPad::LEFT },
-	{ DIK_S, ioPad::DOWN },
-	{ DIK_D, ioPad::RIGHT },
-	{ DIK_2, ioPad::L1 },
-	{ DIK_Q, ioPad::L2 },
-	{ DIK_T, ioPad::SELECT },
-	{ DIK_Y, ioPad::START },
-	{ DIK_LEFT, ioPad::LEFT },
-	{ DIK_DOWN, ioPad::DOWN },
-	{ DIK_RIGHT, ioPad::RIGHT },
-	{ DIK_UP, ioPad::UP },
+	{ KEY_I, ioPad::TRIANGLE },
+	{ KEY_K, ioPad::CROSS },
+	{ KEY_J, ioPad::SQUARE },
+	{ KEY_L, ioPad::CIRCLE },
+	{ KEY_9, ioPad::R1 },
+	{ KEY_O, ioPad::R2 },
+	{ KEY_W, ioPad::UP },
+	{ KEY_A, ioPad::LEFT },
+	{ KEY_S, ioPad::DOWN },
+	{ KEY_D, ioPad::RIGHT },
+	{ KEY_2, ioPad::L1 },
+	{ KEY_Q, ioPad::L2 },
+	{ KEY_T, ioPad::SELECT },
+	{ KEY_Y, ioPad::START },
+	{ KEY_LEFT, ioPad::LEFT },
+	{ KEY_DOWN, ioPad::DOWN },
+	{ KEY_RIGHT, ioPad::RIGHT },
+	{ KEY_UP, ioPad::UP },
 };
 
 // The button of the pad for each button of a joystick, by the type of the joystick. Our name.

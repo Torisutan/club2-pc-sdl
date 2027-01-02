@@ -239,7 +239,7 @@ void mcUiCentralMenu::DrawTrail(int count, const BlurFrame *frames, int line, co
 int mcUiCentralMenu::GetWheel(int &direction)
 {
 	int steps = 0;
-	if (ioMouse::HasWheel() && ioMouse::GetWheel()) {
+	if (ioMouse::GetWheel()) {
 		steps = 1;
 		direction = ioMouse::GetWheel() > 0 ? 0 : 1;
 	}
