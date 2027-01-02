@@ -453,7 +453,7 @@ void mcCarDamage::Virtual28(phImpact *impact, phInst *inst)
 		forceDelay -= datTimeManager::GetSeconds();
 		float strength = force * (1.0f / 30000.0f);
 		if (device->IsConnected(SelectedStick))
-			device->PlayFrontalCollision(0, (int)(strength * 10000.0f));
+			device->PlayFrontalCollision(SelectedStick, (int)(strength * 10000.0f));
 	}
 
 	if (force > JoltThreshold && racer != -1 && !(racer & 0x80)) {
