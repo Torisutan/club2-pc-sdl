@@ -36,6 +36,9 @@ Carried over from the Rayman ports:
     program's own, else one from Midtown Madness 2 for the same function, else one inferred. `docs/NAMES.md` lists old name, new name and
     source. A commit that only renames proves that the compiled code is the same.
 12. **LAN first, online last.** Playing with the retail program over LAN is kept while it costs nothing.
+13. **Online: a small server of our own** (user, 2027-01-02), as in the port of Rayman M: a list of games and a relay, no copy of GameSpy's service. Everything goes through
+    the relay, no way is sought through routers: both sides only connect outwards. The network code of the game stays as it is and sees the others as if on a LAN.
+    No server is set by default until the user names one.
 
 ## Rules
 
@@ -150,7 +153,11 @@ Carried over from the Rayman ports:
 - [ ] first release, when the user says so
 
 ### Phase 8: online
-- [ ] decision with the user: a server that replaces GameSpy's, or a small one of our own
+- [x] decision with the user: a small server of our own (decision 13)
+- [ ] the original bugs that a stranger's packet can use (`docs/NETWORK.md`, "What breaks it") repaired before any game is open to the internet
+- [ ] bytes per second of a race measured with the most players, which sizes the server
+- [ ] the server: one program, UDP only like the game; it answers only who repeats its token, and limits games, players and bytes
+- [ ] the game's side: hosts announce themselves, games of the server stand in the list of LAN games, packets go through the relay
 - [ ] proof: a race between two networks
 
 ## State
