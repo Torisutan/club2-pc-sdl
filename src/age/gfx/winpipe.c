@@ -12,14 +12,12 @@
 #include "input/keyboard.h"
 #include "input/mouse.h"
 #include <SDL3/SDL.h>
-#include <windows.h>
 
 
 gfxViewport *gfxPipeline::VP;                            // 0x00858378
 gfxViewport *gfxPipeline::OrthoVP;                       // 0x00858394
 gfxViewport *gfxPipeline::m_Viewport;                    // 0x008583A0
 SDL_Window *gfxWindow;
-HWND hwndMain;
 bool inWindow;
 unsigned int gfxPipeline::Flags;
 float gfxPipeline::m_fHeight;
@@ -48,7 +46,6 @@ void gfxPipeline::gfxWindowCreate(const char *title)
 	gfxWindow = SDL_CreateWindow(windowTitle ? windowTitle : title, m_iWidth, m_iHeight, flags);
 	if (!gfxWindow)
 		Quitf("No window: %s", SDL_GetError());
-	hwndMain = (HWND)SDL_GetPointerProperty(SDL_GetWindowProperties(gfxWindow), SDL_PROP_WINDOW_WIN32_HWND_POINTER, 0);
 	if (!inWindow)
 		SDL_HideCursor();
 }
@@ -59,7 +56,6 @@ void gfxPipeline::gfxWindowDestroy()
 		return;
 	SDL_DestroyWindow(gfxWindow);
 	gfxWindow = 0;
-	hwndMain = 0;
 	SDL_QuitSubSystem(SDL_INIT_VIDEO);
 }
 

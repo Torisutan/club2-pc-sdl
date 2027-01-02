@@ -1,5 +1,6 @@
 #include "agesnd/mixer.h"
 #include "agesnd/sfx_sdl.h"
+#include "agesnd/song_sdl.h"
 #include "agesnd/stream_sdl.h"
 #include "core/output.h"
 #include "vector/mathutil.h"
@@ -19,6 +20,7 @@ static void SDLCALL MixSounds(void *, SDL_AudioStream *stream, int needed, int)
 		memset(buffer, 0, sizeof(buffer));
 		sdlSfx::MixAll(buffer, 512);
 		sdlStream::MixAll(buffer, 512);
+		sdlSong::MixAll(buffer, 512);
 		for (int i = 0; i < 512 * 2; i++)
 			buffer[i] = Clamp(buffer[i], -1.0f, 1.0f);
 		SDL_PutAudioStreamData(stream, buffer, sizeof(buffer));

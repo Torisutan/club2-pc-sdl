@@ -1,7 +1,7 @@
 #include "agesnd/system_sdl.h"
 #include "agesnd/sfx_sdl.h"
 #include "agesnd/stream_sdl.h"
-#include "agesnd/song_dx.h"
+#include "agesnd/song_sdl.h"
 #include "agesnd/system.h"
 #include "core/new.h"
 #include "core/output.h"
@@ -67,11 +67,11 @@ void sdlSystem::Quit()
 {
 	int i;
 
+	sdlSong::Quit();	// these two before SDL ends its sound, which would free the converters
 	sndMixer::Lock();
-	sdlStream::Quit();	// before SDL ends its sound, which would free the converters
+	sdlStream::Quit();
 	sndMixer::Unlock();
 	sndMixer::Quit();
-	dxSong::Quit();
 	sdlSfx::Quit();
 	for (i = 0; i < MAX_BANKS; i++)
 		UnLoadBank(i);
@@ -96,7 +96,7 @@ void sdlSystem::SetMasterVolume(int left, int right)
 // 0x005D8DD0
 void sdlSystem::StopAll()
 {
-	dxSong::StopAll();
+	sdlSong::StopAll();
 }
 
 // 0x005D8E30
@@ -252,7 +252,7 @@ void sdlSystem::Init()
 		Banks[i].Status = SYSTEM_BANK_FREE;
 	}
 	sdlStream::Init();
-	dxSong::Init();
+	sdlSong::Init();
 	sdlSfx::Init();
 	Started = true;
 }
@@ -330,7 +330,7 @@ int sdlSystem::HandleCommands()
 			HandleCommand(command->Command, command->Parameters);
 			break;
 		case SONG_COMMAND:
-			dxSong::HandleCommand(command->Command, command->Parameters);
+			sdlSong::HandleCommand(command->Command, command->Parameters);
 			break;
 		case SFX_COMMAND:
 			sndMixer::Lock();
@@ -352,10 +352,8 @@ int sdlSystem::HandleCommands()
 		Status->SystemError = 1;
 		for (i = 0; i < MAX_BANKS; i++)
 			Status->BankStatus[i] = Banks[i].Status;
-		for (i = 0; i < MAX_SONGS; i++) {
-			dxSong::Get(i)->Update();
-			Status->SongStatus[i] = dxSong::Get(i)->GetStatus();
-		}
+		for (i = 0; i < MAX_SONGS; i++)
+			Status->SongStatus[i] = sdlSong::Get(i)->GetStatus();
 		for (i = 0; i < MAX_STREAMS; i++)
 			Status->StreamStatus[i] = sdlStream::Get(i)->GetStatus();
 		sndMixer::Lock();

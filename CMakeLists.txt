@@ -25,7 +25,7 @@ file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.c src/*.cpp)
 set(ENGINE ${SOURCES})
 list(FILTER ENGINE EXCLUDE REGEX "/src/zlib/")
 set_source_files_properties(${ENGINE} PROPERTIES LANGUAGE CXX)  # the .c files of the game are C++ too
-set_source_files_properties(src/age/agesnd/song_dx.cpp src/mcaudio/musicscript.c PROPERTIES INCLUDE_DIRECTORIES ${CMAKE_BINARY_DIR}/dmusic)
+set_source_files_properties(src/mcaudio/musicscript.c PROPERTIES INCLUDE_DIRECTORIES ${CMAKE_BINARY_DIR}/dmusic)
 
 # SDL3, linked into the program, without the parts that the game does not use.
 include(FetchContent)
