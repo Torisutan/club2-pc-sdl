@@ -1,3 +1,4 @@
+#include <SDL3/SDL_video.h>
 #include "data/regress.h"
 #include <stdarg.h>
 #include <stdio.h>
@@ -223,6 +224,7 @@ void datRegress::EndFrame()
 	if (Frame >= NumFrames) {
 		fclose(Out);
 		fflush(stdout);
+		SDL_GL_DestroyContext(SDL_GL_GetCurrentContext());	// else the driver waits seconds for its thread
 		_exit(0);
 	}
 }
