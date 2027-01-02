@@ -11,6 +11,7 @@ What the engine does differently on purpose. Repaired bugs of the original stand
 | `datPager` (0x006164C0, 0x006169B0) | could read pages straight from a disc drive, which only the menus with resource files switched on | reads from archives and files | none |
 | `-debugsnd`, `-brainspheres`, `-nooverframe`, `-autoprogress`, `-numviews`, `-languageselect` | set values that nothing reads | not known | none |
 | `age/gfx`, all that draws | Direct3D 9 | OpenGL 3.3, every frame drawn into a texture and copied to the window | rounding of colours and edges: a few pixels by a few steps |
+| `gfxModel::GetVertex` (0x005F2A20) | reads from the copy that Direct3D keeps of each vertex buffer | from positions that the model keeps | 2 to 3.5 MB more in the heap of the game, 27 MB stay free in the cities |
 | `gfxPipeline`, fading and gamma ramp | can darken the whole screen through the gamma ramp | removed, the game never does | none |
 | `DefaultPrinter` (0x006184D0) | saves and restores the control word of the x87 unit | does not | none, nothing in between changes it |
 | `ExceptMain` (0x00618220), `datStack::DoTraceback` (0x00617810) | catch a crash with `__try`, which only the compilers of Microsoft and clang know; afterwards the program leaves as usual | a filter for what nobody handles, and the traceback reads no frame outside the stack | the same report in the log; the program ends at once, with the number of the exception |

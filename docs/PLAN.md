@@ -103,10 +103,10 @@ Carried over from the Rayman ports:
 - [x] window through SDL3, with the window messages it replaces; Direct3D and DirectInput use it until they leave
 - [x] what only old graphics cards needed removed: palettes in hardware, vertices worked out by the processor, other ways to draw without programs
 - [ ] the renderer, on a branch until complete, with the OpenGL context of the window; the nine programs rewritten in GLSL
-- [ ] compared by screenshot with the Phase 1 exe (kept as a binary, never as a switch)
+- [x] compared by screenshot with the Phase 1 exe (kept as a binary, never as a switch)
 - [ ] Direct3D 9 deleted in the same merge
 - [ ] proof: scenarios unchanged, screenshots reviewed, frame time no worse than before
-- [ ] screenshots of our own renderer in the README, as soon as its picture is right
+- [x] screenshots of our own renderer in the README, as soon as its picture is right
 
 ### Phase 3: the rest of the platform
 - [ ] keyboard, mouse, gamepads, force feedback; timers; files, settings and saves in a per-user folder
@@ -156,8 +156,9 @@ Carried over from the Rayman ports:
 - **OpenGL:** on a GeForce MX130 menu, cruise, battle and checkpoint equal retail with the three compilers, the sweep with clang; 58 pictures differ from those of
   Direct3D on the same card by less than 0.07 of 255 on average. Open: (1) with the first version the driver of an Intel UHD 620 hung four times in two rounds of
   runs and was restarted by Windows, one run crashed in it and one picture was black. The samplers were changed for each texture then; not run there since, so
-  not known to be repaired. (2) One run of about 150 ended with an access violation within a second of its start, not seen again in 40 starts. (3) Frame
-  time, median of three rounds: battle 7.2 ms (Direct3D 7.1), cruise 5.3 ms (4.7); rounds of one program differ by 1 ms, so cruise needs a longer measurement.
+  not known to be repaired. (2) One run of about 150 ended with an access violation within a second of its start, not seen again in 40 starts.
+  Frame time is that of Direct3D: cruise 4.95 ms (4.90, median of seven rounds), battle 7.2 ms (7.1, three rounds).
+  A video and a larger window (1280 × 960) look right as well. Not tried: changing the mode while it runs, full screen, two players.
 - **Graphics card of the runs:** "environment" in `local.json` keeps test runs away from the card that draws the desktop.
 - **Arithmetic:** the retail code runs the x87 in single precision, so each operation rounds as in SSE2. What differs: the order in which the original
   compiler adds and multiplies (the steps of a loop it unrolled can each have their own), quotients by a constant, which it turns into products with the rounded
