@@ -55,9 +55,9 @@ void ShutdownArchives()
 void ShutdownHeap()
 {
 	memMemoryAllocator::SetCurrent(SavedAllocator);
-	delete Allocator;
-	Allocator = 0;
 	delete SafeHeap;
 	SafeHeap = 0;
+	delete Allocator;
+	Allocator = 0;
 	gfxPipeline::EndGfx();
 }
