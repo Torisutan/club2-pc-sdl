@@ -25,3 +25,4 @@ Where the imported source does something else than the retail program. Found her
 | `mcPlayer::UpdateRemote` (0x00469590) | the distance of a remote car from `Length` where retail adds the squares in the order of `Mag` | LAN scenario against retail, then the instructions compared | fixed |
 | `Quaternion::Dot`, in `Quaternion::Angle` (0x00468720) | added z, y, x, w; retail w, z, y, x | the same | fixed |
 | `Quaternion::Slerp` (0x0060CD40) | rounded the sines before they were used; retail rounds only the products | the same | fixed |
+| `mcCarAudio`, backfire (0x004D7550) | drew two numbers from `Random`, which the car physics uses, where retail draws from `LocalRandom`: after a backfire the cars drove differently | LAN scenario against retail, then the generator each function uses compared for the whole program | fixed |

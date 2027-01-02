@@ -1354,9 +1354,9 @@ void mcCarAudio::Update()
 			BackfireTime += datTimeManager::GetSeconds();
 		} else if (BackfireHeat > 25.0f && speed > 10.0f) {
 			if (BackfireDelay < 0.0f) {
-				BackfireDelay = Random.frand(0.0f, 0.2f) + BackfireHeat * 0.002f;
+				BackfireDelay = LocalRandom.frand(0.0f, 0.2f) + BackfireHeat * 0.002f;
 				BackfireHeat -= BackfireDelay * 40.0f;
-				BackfireSound->SetFrequency(Random.frand(0.85f, 1.0f) - BackfireHeat * 0.001f);
+				BackfireSound->SetFrequency(LocalRandom.frand(0.85f, 1.0f) - BackfireHeat * 0.001f);
 				float backfireVolume = (ratio + 1.0f) * 0.5f;
 				BackfireSound->SetVolume(backfireVolume * Volume);
 				BackfireSound->PlayAt(position, Group);
