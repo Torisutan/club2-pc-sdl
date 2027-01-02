@@ -1,20 +1,20 @@
-// The sounds of the driver for the PC. The class name is in the exe; the file name and the other names are ours, except PlayMidi.
-#ifndef AGESND_SFX_MILES_H
-#define AGESND_SFX_MILES_H
+// The sounds of the driver for the PC, milesSfx in retail. The names are ours, except PlayMidi.
+#ifndef AGESND_SFX_SDL_H
+#define AGESND_SFX_SDL_H
 
 #include "agesnd/agesnd.h"
 #include "agesnd/mixer.h"
 #include "vector/vector3.h"
 
-struct milesProgram;
-struct milesSplit;
-struct milesSample;
+struct sdlProgram;
+struct sdlSplit;
+struct sdlSample;
 
-class milesSfx {
+class sdlSfx {
 public:
 	static void Init();
 	static void Quit();
-	static milesSfx *Get(int index);
+	static sdlSfx *Get(int index);
 	static void MixAll(float *out, int count);	// called by the mixer
 	static void StopBank(int bank);
 	static int HandleCommand(unsigned short command, int *parameters);
@@ -29,9 +29,9 @@ private:
 	// One of the samples that play together.
 	struct Voice {
 		sndMixerSample Sample;
-		milesProgram *Program;
-		milesSplit *Split;
-		milesSample *Data;
+		sdlProgram *Program;
+		sdlSplit *Split;
+		sdlSample *Data;
 		float Volume;
 	};
 
@@ -59,7 +59,7 @@ private:
 	Vector3 Position;                    // as the listener sees it: x is right, -z ahead
 	float OuterRadius;                   // where a sound with a position ends
 
-	static milesSfx Sfx[MAX_VOICES];
+	static sdlSfx Sfx[MAX_VOICES];
 };
 
 #endif

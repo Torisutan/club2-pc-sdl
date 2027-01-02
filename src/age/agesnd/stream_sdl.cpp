@@ -1,31 +1,31 @@
 #define DR_MP3_IMPLEMENTATION
 #define DR_MP3_NO_STDIO
-#include "agesnd/stream_miles.h"
+#include "agesnd/stream_sdl.h"
 #include "agesnd/mixer.h"
-#include "agesnd/system_miles.h"
+#include "agesnd/system_sdl.h"
 #include "core/output.h"
 
 #include <SDL3/SDL.h>
 #include <string.h>
 
 
-datPagerCallback milesStream::ReadCallback = { milesStream::OnRead };
-milesStream milesStream::Streams[MAX_STREAMS];
+datPagerCallback sdlStream::ReadCallback = { sdlStream::OnRead };
+sdlStream sdlStream::Streams[MAX_STREAMS];
 
 // 0x005DA840
-milesStream *milesStream::Get(int number)
+sdlStream *sdlStream::Get(int number)
 {
 	return &Streams[number];
 }
 
 // 0x005DAE40
-void milesStream::SetVolume(int volume)
+void sdlStream::SetVolume(int volume)
 {
 	Level = sndMixerLevel((volume + 5000) * 0.0002f) * sndMixerCenter;
 }
 
 // 0x005DAF80
-void milesStream::Stop()
+void sdlStream::Stop()
 {
 	if (File) {
 		datPager::Cancel(Pager);
@@ -43,21 +43,21 @@ void milesStream::Stop()
 }
 
 // 0x005DAFF0
-void milesStream::Pause()
+void sdlStream::Pause()
 {
 	if (Status == STREAM_PLAYING || Status == STREAM_PLAYING_LOOPED)
 		Status = Status == STREAM_PLAYING ? STREAM_PAUSED : STREAM_PAUSED_LOOPED;
 }
 
 // 0x005DB050
-void milesStream::Resume()
+void sdlStream::Resume()
 {
 	if (Status == STREAM_PAUSED || Status == STREAM_PAUSED_LOOPED)
 		Status = Status == STREAM_PAUSED ? STREAM_PLAYING : STREAM_PLAYING_LOOPED;
 }
 
 // 0x005DB0F0
-void milesStream::ReadNext()
+void sdlStream::ReadNext()
 {
 	int count = SDL_min(Pager.PageCount - PagesRead, (unsigned int)ReadPages);
 
@@ -65,23 +65,23 @@ void milesStream::ReadNext()
 }
 
 // 0x005DB2F0
-void milesStream::Init()
+void sdlStream::Init()
 {
 	for (int i = 0; i < MAX_STREAMS; i++)
 		Streams[i].Status = STREAM_STOPPED;
 }
 
 // 0x005DB340
-void milesStream::Quit()
+void sdlStream::Quit()
 {
 	for (int i = 0; i < MAX_STREAMS; i++)
 		Streams[i].Stop();
 }
 
 // 0x005DB360
-void milesStream::OnRead(void *data, int stream)
+void sdlStream::OnRead(void *data, int stream)
 {
-	milesStream *file = Get(stream);
+	sdlStream *file = Get(stream);
 
 	sndMixer::Lock();
 	file->PagesRead = SDL_min(file->PagesRead + ReadPages, file->Pager.PageCount);
@@ -91,14 +91,14 @@ void milesStream::OnRead(void *data, int stream)
 
 // A looped stream plays once, as in retail.
 // 0x005DB3B0
-void milesStream::Play(int status, const char *name)
+void sdlStream::Play(int status, const char *name)
 {
 	if (Status != STREAM_STOPPED) {
 		Errorf("Stream already playing!");
 		return;
 	}
 	const char *extension = strrchr(name, '.');
-	if (!extension || stricmp(extension, ".mp3") != 0 || !milesSystem::FindFile(name, Pager))
+	if (!extension || stricmp(extension, ".mp3") != 0 || !sdlSystem::FindFile(name, Pager))
 		return;
 	File = (char *)SDL_calloc(Pager.PageCount, 1 << datPager::PageShift);	// not in the heap of the game: up to 12 MB
 	if (!File) {
@@ -114,7 +114,7 @@ void milesStream::Play(int status, const char *name)
 }
 
 // 0x005DB750
-int milesStream::HandleCommand(unsigned short command, int *parameters)
+int sdlStream::HandleCommand(unsigned short command, int *parameters)
 {
 	switch (command) {
 	case STREAM_PLAY:
@@ -133,7 +133,7 @@ int milesStream::HandleCommand(unsigned short command, int *parameters)
 		Get(parameters[0])->SetVolume(parameters[1]);
 		return 1;
 	case STREAM_SET_ZIPFILE:
-		milesSystem::SetZipFile((char *)&parameters[2]);
+		sdlSystem::SetZipFile((char *)&parameters[2]);
 		return 1;
 	default:
 		Warningf("AgeSnd: Stream: Not a stream command StreamNum = %d, command = %d\n", parameters[0], command);
@@ -143,7 +143,7 @@ int milesStream::HandleCommand(unsigned short command, int *parameters)
 
 // False if what was read so far is not enough to start with, such as the start of a long ID3 tag.
 // 0x005DB8A0
-bool milesStream::Start()
+bool sdlStream::Start()
 {
 	if (!drmp3_init_memory(&Decoder, File, Pager.Size, 0))
 		return false;
@@ -156,7 +156,7 @@ bool milesStream::Start()
 }
 
 // 0x005DBB70
-void milesStream::Update()
+void sdlStream::Update()
 {
 	if (!File)
 		return;
@@ -165,7 +165,7 @@ void milesStream::Update()
 		return;
 	}
 	if (PagesRead && !Converter && !Start() && PagesRead == Pager.PageCount) {
-		Errorf("milesStream::Update() - not an .mp3 file");
+		Errorf("sdlStream::Update() - not an .mp3 file");
 		Stop();
 		return;
 	}
@@ -174,7 +174,7 @@ void milesStream::Update()
 }
 
 // 0x005DBDF0
-void milesStream::UpdateAll()
+void sdlStream::UpdateAll()
 {
 	datPager::Update();
 	sndMixer::Lock();
@@ -183,14 +183,14 @@ void milesStream::UpdateAll()
 	sndMixer::Unlock();
 }
 
-void milesStream::MixAll(float *out, int count)
+void sdlStream::MixAll(float *out, int count)
 {
 	for (int i = 0; i < MAX_STREAMS; i++)
 		Streams[i].Mix(out, count);
 }
 
 // Adds to pairs of left and right.
-void milesStream::Mix(float *out, int count)
+void sdlStream::Mix(float *out, int count)
 {
 	float buffer[DRMP3_MAX_SAMPLES_PER_FRAME];
 

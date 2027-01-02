@@ -42,7 +42,7 @@ private:
 	bool Playing;
 };
 
-// What Miles makes of a volume from 0 to 1.
+// What Miles made of a volume from 0 to 1.
 float sndMixerLevel(float volume);
 
 // How loud each side is when the sound is in the middle: 0.5 to the power of 0.3.

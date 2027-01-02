@@ -15,7 +15,7 @@ foreach(name dmusici dmusicc dmusbuff dmplugin dmerror dls1 dls2)  # without the
 	configure_file(${DX9SDK}/Include/${name}.h dmusic/${name}.h COPYONLY)
 endforeach()
 
-# tools/gamedata.py makes these from the files of the game: the imports of Miles and Bink, and the font.
+# tools/gamedata.py makes these from the files of the game: the imports of Bink, and the font.
 set(RETAIL ${PROJECT_SOURCE_DIR}/build/gamedata)
 if(NOT EXISTS ${RETAIL}/retail_data.cpp)
 	message(FATAL_ERROR "run python -I tools/gamedata.py first")

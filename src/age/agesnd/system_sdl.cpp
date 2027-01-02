@@ -1,6 +1,6 @@
-#include "agesnd/system_miles.h"
-#include "agesnd/sfx_miles.h"
-#include "agesnd/stream_miles.h"
+#include "agesnd/system_sdl.h"
+#include "agesnd/sfx_sdl.h"
+#include "agesnd/stream_sdl.h"
 #include "agesnd/song_dx.h"
 #include "agesnd/system.h"
 #include "core/new.h"
@@ -12,41 +12,38 @@
 #include <string.h>
 
 
-float milesSystem::MasterVolume = 1.0f;
-HDIGDRIVER milesSystem::Driver;
-sAgeSndStatus *milesSystem::Status;
-bool milesSystem::Started;
-milesBank milesSystem::Banks[MAX_BANKS];
-int milesSystem::ReverbVolume;
-int *milesSystem::Commands;
-coreFileMethods *milesSystem::ZipMethods;
-zipFile *milesSystem::ZipFiles[MaxZipFiles];
-int milesSystem::ZipFileCount;
+float sdlSystem::MasterVolume = 1.0f;
+sAgeSndStatus *sdlSystem::Status;
+bool sdlSystem::Started;
+sdlBank sdlSystem::Banks[MAX_BANKS];
+int *sdlSystem::Commands;
+coreFileMethods *sdlSystem::ZipMethods;
+zipFile *sdlSystem::ZipFiles[MaxZipFiles];
+int sdlSystem::ZipFileCount;
 
 // 0x005D8B70
-void milesSystem::GetCaps(int memory, sndCaps *caps)
+void sdlSystem::GetCaps(int memory, sndCaps *caps)
 {
 	caps->Positional = true;
 	caps->Doppler = false;
 	caps->ListenerCount = 0;
-	Driver = 0;
 }
 
 // 0x005D8BE0
-void milesSystem::UnLoadBank(int bank)
+void sdlSystem::UnLoadBank(int bank)
 {
 	if (Banks[bank].Status != SYSTEM_BANK_LOADED) {
-		Warningf("milesSystem::UnLoadBank(): Cannot unload bank %d.  Was never loaded!", bank);
+		Warningf("sdlSystem::UnLoadBank(): Cannot unload bank %d.  Was never loaded!", bank);
 		return;
 	}
-	milesSfx::StopBank(bank);
+	sdlSfx::StopBank(bank);
 	Banks[bank].Status = SYSTEM_BANK_FREE;
 	int programCount = Banks[bank].Header->ProgramCount;
 	for (int i = 0; i < programCount; i++) {
-		milesProgram *program = Banks[bank].Header->Programs[i];
+		sdlProgram *program = Banks[bank].Header->Programs[i];
 		int splitCount = program->SplitCount;
 		for (int j = 0; j < splitCount; j++) {
-			milesSplit *split = program->Splits[j];
+			sdlSplit *split = program->Splits[j];
 			int sampleCount = split->SampleCount;
 			for (int k = 0; k < sampleCount; k++)
 				delete split->Samples[k];
@@ -66,16 +63,16 @@ void milesSystem::UnLoadBank(int bank)
 }
 
 // 0x005D8D20
-void milesSystem::Quit()
+void sdlSystem::Quit()
 {
 	int i;
 
 	sndMixer::Lock();
-	milesStream::Quit();	// before SDL ends its sound, which would free the converters
+	sdlStream::Quit();	// before SDL ends its sound, which would free the converters
 	sndMixer::Unlock();
 	sndMixer::Quit();
 	dxSong::Quit();
-	milesSfx::Quit();
+	sdlSfx::Quit();
 	for (i = 0; i < MAX_BANKS; i++)
 		UnLoadBank(i);
 	for (i = MaxZipFiles - 1; i >= 0; i--) {
@@ -91,34 +88,34 @@ void milesSystem::Quit()
 }
 
 // 0x005D8DA0
-void milesSystem::SetMasterVolume(int left, int right)
+void sdlSystem::SetMasterVolume(int left, int right)
 {
 	MasterVolume = ((left + right) / 2 + 5000) * 0.0002f;
 }
 
 // 0x005D8DD0
-void milesSystem::StopAll()
+void sdlSystem::StopAll()
 {
 	dxSong::StopAll();
 }
 
 // 0x005D8E30
-int milesSystem::LoadBank(int bank, int type, const char *name)
+int sdlSystem::LoadBank(int bank, int type, const char *name)
 {
 	int result = 1;
 	char bodyName[256];
 
 	if (Banks[bank].Status == SYSTEM_BANK_LOADED) {
-		Warningf("milesSystem::LoadBank(): Bank %d already loaded...unloading first...", bank);
+		Warningf("sdlSystem::LoadBank(): Bank %d already loaded...unloading first...", bank);
 		UnLoadBank(bank);
 	}
 	if (Banks[bank].Status != SYSTEM_BANK_FREE) {
-		Errorf("milesSystem::LoadBank(): Bank %d already loaded!", bank);
+		Errorf("sdlSystem::LoadBank(): Bank %d already loaded!", bank);
 		return -1;
 	}
 	Stream *stream = Stream::Open(name, true);
 	if (!stream) {
-		Errorf("milesSystem::LoadBank(): Cannot open %s!\n", name);
+		Errorf("sdlSystem::LoadBank(): Cannot open %s!\n", name);
 		return -1;
 	}
 	strcpy(bodyName, name);
@@ -126,13 +123,13 @@ int milesSystem::LoadBank(int bank, int type, const char *name)
 	strcat(bodyName, ".xbd");
 	Stream *body = Stream::Open(bodyName, true);
 	if (!body) {
-		Errorf("milesSystem::LoadBank(): Cannot open body data file %s!\n", bodyName);
+		Errorf("sdlSystem::LoadBank(): Cannot open body data file %s!\n", bodyName);
 		result = -1;
 	}
 	else if (!Banks[bank].Data && !Banks[bank].Header) {
 		int size = body->Size();
 		Banks[bank].Data = NEW char[size];
-		Banks[bank].Header = NEW milesBankHeader;
+		Banks[bank].Header = NEW sdlBankHeader;
 		if (Banks[bank].Data && Banks[bank].Header) {
 			body->Read(Banks[bank].Data, size);
 			stream->Seek(0);
@@ -140,22 +137,22 @@ int milesSystem::LoadBank(int bank, int type, const char *name)
 			stream->Read(&Banks[bank].Header->Version, 1);
 			stream->Read(&Banks[bank].Header->ProgramCount, 1);
 			if (Banks[bank].Header->Magic != 'DHXA') {
-				Errorf("milesSystem::LoadBank(): %s does not appear to be a valid .xhd file!\n", name);
+				Errorf("sdlSystem::LoadBank(): %s does not appear to be a valid .xhd file!\n", name);
 				result = -1;
 			}
 			else if (Banks[bank].Header->Version < 0x82) {
-				Errorf("milesSystem::LoadBank(): Invalid .xhd version number: 0x%02X!\n", Banks[bank].Header->Version);
+				Errorf("sdlSystem::LoadBank(): Invalid .xhd version number: 0x%02X!\n", Banks[bank].Header->Version);
 				result = -1;
 			}
 			else {
 				int programCount = Banks[bank].Header->ProgramCount;
 				unsigned short *programOffsets = NEW unsigned short[programCount];
 				stream->Read(programOffsets, programCount * sizeof(unsigned short));
-				Banks[bank].Header->Programs = NEW milesProgram *[programCount];
+				Banks[bank].Header->Programs = NEW sdlProgram *[programCount];
 				for (int i = 0; i < programCount; i++) {
-					Banks[bank].Header->Programs[i] = NEW milesProgram;
+					Banks[bank].Header->Programs[i] = NEW sdlProgram;
 					stream->Seek(programOffsets[i]);
-					milesProgram *program = Banks[bank].Header->Programs[i];
+					sdlProgram *program = Banks[bank].Header->Programs[i];
 					stream->Read(&program->SplitCount, 1);
 					stream->Read(&program->Volume, 1);
 					stream->Read(&program->Pan, 1);
@@ -164,11 +161,11 @@ int milesSystem::LoadBank(int bank, int type, const char *name)
 					int splitCount = program->SplitCount;
 					unsigned short *splitOffsets = NEW unsigned short[splitCount];
 					stream->Read(splitOffsets, splitCount * sizeof(unsigned short));
-					program->Splits = NEW milesSplit *[splitCount];
+					program->Splits = NEW sdlSplit *[splitCount];
 					for (int j = 0; j < splitCount; j++) {
-						program->Splits[j] = NEW milesSplit;
+						program->Splits[j] = NEW sdlSplit;
 						stream->Seek(splitOffsets[j]);
-						milesSplit *split = program->Splits[j];
+						sdlSplit *split = program->Splits[j];
 						stream->Read(&split->SampleCount, 1);
 						stream->Read(&split->Volume, 1);
 						stream->Read(&split->Pan, 1);
@@ -179,11 +176,11 @@ int milesSystem::LoadBank(int bank, int type, const char *name)
 						int sampleCount = split->SampleCount;
 						unsigned short *sampleOffsets = NEW unsigned short[sampleCount];
 						stream->Read(sampleOffsets, sampleCount * sizeof(unsigned short));
-						split->Samples = NEW milesSample *[sampleCount];
+						split->Samples = NEW sdlSample *[sampleCount];
 						for (int k = 0; k < sampleCount; k++) {
-							split->Samples[k] = NEW milesSample;
+							split->Samples[k] = NEW sdlSample;
 							stream->Seek(sampleOffsets[k]);
-							milesSample *sample = split->Samples[k];
+							sdlSample *sample = split->Samples[k];
 							stream->Read(&sample->Offset, 4);
 							stream->Read(&sample->Volume, 1);
 							stream->Read(&sample->Unknown05, 1);
@@ -212,12 +209,12 @@ int milesSystem::LoadBank(int bank, int type, const char *name)
 			}
 		}
 		else {
-			Errorf("milesSystem::LoadBank(): Cannot load bank %d, out of memory!\n", bank);
+			Errorf("sdlSystem::LoadBank(): Cannot load bank %d, out of memory!\n", bank);
 			result = -1;
 		}
 	}
 	else {
-		Errorf("milesSystem::LoadBank(): Bank %d has not been properly unloaded!\n", bank);
+		Errorf("sdlSystem::LoadBank(): Bank %d has not been properly unloaded!\n", bank);
 		result = -1;
 	}
 	body->Close();
@@ -237,46 +234,31 @@ int milesSystem::LoadBank(int bank, int type, const char *name)
 	return result;
 }
 
-// 0x005D9470
-void milesSystem::SetReverbVolume(int left, int right)
-{
-	ReverbVolume = milesDecibels((left + right) / 2 * 0.0002f + 1.0f);
-}
-
 // 0x005D94D0
-bool milesSystem::FindFile(const char *name, datPager &pager)
+bool sdlSystem::FindFile(const char *name, datPager &pager)
 {
 	return (ZipFileCount > 0 && datPager::FindFile(name, pager, ZipMethods)) || datPager::FindFile(name, pager, &coreFileStandard);
 }
 
 // 0x005D95A0
-void milesSystem::Init()
+void sdlSystem::Init()
 {
-	HMDIDRIVER midi;
-	HDLSDEVICE dls;
-
 	if (!sndMixer::Init())
 		return;
 	CoInitialize(0);
-	AIL_set_redist_directory("audio\\drivers");
-	if (AIL_quick_startup(1, 0, 44100, 16, 2))	// only for the sound of the videos
-		AIL_quick_handles(&Driver, &midi, &dls);
-	else
-		Errorf("milesSystem::Init() Cannot startup miles sound system, error = \"%s\"", AIL_last_error());
 	for (int i = 0; i < MAX_BANKS; i++) {
 		Banks[i].Data = 0;
 		Banks[i].Header = 0;
 		Banks[i].Status = SYSTEM_BANK_FREE;
 	}
-	milesStream::Init();
+	sdlStream::Init();
 	dxSong::Init();
-	milesSfx::Init();
+	sdlSfx::Init();
 	Started = true;
-	ReverbVolume = -10000;
 }
 
 // 0x005D9670
-int milesSystem::SetZipFile(const char *name)
+int sdlSystem::SetZipFile(const char *name)
 {
 	if (ZipFileCount + 1 > MaxZipFiles)
 		return -1;
@@ -288,7 +270,7 @@ int milesSystem::SetZipFile(const char *name)
 		ZipFileCount++;
 	}
 	else {
-		Errorf("milesSystem::SetZipFile - Cannot mount '%s' as zipfile", name);
+		Errorf("sdlSystem::SetZipFile - Cannot mount '%s' as zipfile", name);
 		if (ZipFiles[ZipFileCount]) {
 			delete ZipFiles[ZipFileCount];
 			ZipFiles[ZipFileCount] = 0;
@@ -299,7 +281,7 @@ int milesSystem::SetZipFile(const char *name)
 }
 
 // 0x005D9740
-int milesSystem::HandleCommand(unsigned short command, int *parameters)
+int sdlSystem::HandleCommand(unsigned short command, int *parameters)
 {
 	switch (command) {
 	case SYSTEM_INIT:
@@ -317,9 +299,6 @@ int milesSystem::HandleCommand(unsigned short command, int *parameters)
 	case SYSTEM_UNLOAD_BANK:
 		UnLoadBank((unsigned short)parameters[0]);
 		return 1;
-	case SYSTEM_SET_REVERB_VOLUME:
-		SetReverbVolume(parameters[1], parameters[2]);
-		return 1;
 	case SYSTEM_SET_ZIPFILE:
 		return SetZipFile((char *)&parameters[2]);
 	case SYSTEM_STOP_ALL:
@@ -328,19 +307,20 @@ int milesSystem::HandleCommand(unsigned short command, int *parameters)
 	case SYSTEM_RESET:
 	case SYSTEM_LOAD_SFX:
 	case SYSTEM_SET_REVERB_TYPE:
+	case SYSTEM_SET_REVERB_VOLUME:
 	case SYSTEM_SET_OUTPUTMODE:
 	case SYSTEM_SET_LISTENER:
 		break;
 	default:
 		if (parameters[0])
-			Warningf("AgeSnd: milesSystem: Not a milesSystem command: command = 0x%04X, data = %d", command, parameters[0]);
+			Warningf("AgeSnd: sdlSystem: Not a sdlSystem command: command = 0x%04X, data = %d", command, parameters[0]);
 		return -1;
 	}
 	return 1;
 }
 
 // 0x005D9890
-int milesSystem::HandleCommands()
+int sdlSystem::HandleCommands()
 {
 	int i;
 
@@ -354,12 +334,12 @@ int milesSystem::HandleCommands()
 			break;
 		case SFX_COMMAND:
 			sndMixer::Lock();
-			milesSfx::HandleCommand(command->Command, command->Parameters);
+			sdlSfx::HandleCommand(command->Command, command->Parameters);
 			sndMixer::Unlock();
 			break;
 		case STREAM_COMMAND:
 			sndMixer::Lock();
-			milesStream::HandleCommand(command->Command, command->Parameters);
+			sdlStream::HandleCommand(command->Command, command->Parameters);
 			sndMixer::Unlock();
 			break;
 		default:
@@ -377,16 +357,16 @@ int milesSystem::HandleCommands()
 			Status->SongStatus[i] = dxSong::Get(i)->GetStatus();
 		}
 		for (i = 0; i < MAX_STREAMS; i++)
-			Status->StreamStatus[i] = milesStream::Get(i)->GetStatus();
+			Status->StreamStatus[i] = sdlStream::Get(i)->GetStatus();
 		sndMixer::Lock();
 		for (i = 0; i < MAX_VOICES; i++) {
-			milesSfx::Get(i)->Update();
-			if (milesSfx::Get(i)->GetStatus() == SFX_PLAYING || milesSfx::Get(i)->GetStatus() == SFX_PLAYING_LOOPED)
+			sdlSfx::Get(i)->Update();
+			if (sdlSfx::Get(i)->GetStatus() == SFX_PLAYING || sdlSfx::Get(i)->GetStatus() == SFX_PLAYING_LOOPED)
 				Status->HwStatus[i] = HW_VOICE_BUSY;
 			else
 				Status->HwStatus[i] = HW_VOICE_FREE;
-			Status->VirtualVoice[i] = milesSfx::Get(i)->GetNumber();
-			Status->SfxStatus[i] = milesSfx::Get(i)->GetStatus();
+			Status->VirtualVoice[i] = sdlSfx::Get(i)->GetNumber();
+			Status->SfxStatus[i] = sdlSfx::Get(i)->GetStatus();
 		}
 		sndMixer::Unlock();
 		return 1;
@@ -397,10 +377,10 @@ int milesSystem::HandleCommands()
 }
 
 // 0x005D9A90
-void milesSystem::Execute(int *commands, int count, sAgeSndStatus *status, bool wait)
+void sdlSystem::Execute(int *commands, int count, sAgeSndStatus *status, bool wait)
 {
 	Status = status;
 	Commands = commands;
 	HandleCommands();
-	milesStream::UpdateAll();
+	sdlStream::UpdateAll();
 }

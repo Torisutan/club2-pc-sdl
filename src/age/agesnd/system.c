@@ -2,7 +2,7 @@
 #include "agesnd/sfx.h"
 #include "agesnd/song.h"
 #include "agesnd/stream.h"
-#include "agesnd/system_miles.h"
+#include "agesnd/system_sdl.h"
 #include "core/output.h"
 #include "data/args.h"
 #include "vector/matrix34.h"
@@ -24,7 +24,7 @@ int sndSystem::DriverStarted;
 void sndSystem::SendCommands(bool wait)
 {
 	Commands[CommandCount++] = NULL_COMMAND;
-	milesSystem::Execute(Commands, CommandCount, &StatusBuffers[CurrentBuffer], wait);
+	sdlSystem::Execute(Commands, CommandCount, &StatusBuffers[CurrentBuffer], wait);
 	if (!wait)
 		CurrentBuffer ^= 1;
 	Status = &StatusBuffers[CurrentBuffer];
@@ -185,7 +185,7 @@ void sndSystem::Init(int sfxCount, int songCount, int streamCount, int memory)
 	memset(&Caps, 0, sizeof(Caps));
 
 	if (!DriverStarted) {
-		milesSystem::GetCaps(memory, &Caps);
+		sdlSystem::GetCaps(memory, &Caps);
 		DriverStarted = 1;
 	}
 

@@ -1,4 +1,4 @@
-"""Take from the game what the build needs: build/gamedata/dlls.obj, which imports Miles and Bink, and build/gamedata/retail_data.cpp.
+"""Take from the game what the build needs: build/gamedata/dlls.obj, which imports Bink, and build/gamedata/retail_data.cpp.
 
     python -I tools/gamedata.py
 
@@ -73,5 +73,5 @@ def retail_data():
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "dlls.obj").write_bytes(import_object(["mss32.dll", "binkw32.dll"]))
+    (OUT / "dlls.obj").write_bytes(import_object(["binkw32.dll"]))
     (OUT / "retail_data.cpp").write_text(retail_data())

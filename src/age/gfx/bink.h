@@ -33,8 +33,6 @@ BINKDEC int __stdcall BinkCopyToBuffer(HBINK bink, void *dest, int destPitch, un
 	unsigned int flags);
 BINKDEC void __stdcall BinkSetVolume(HBINK bink, unsigned int track, int volume);
 BINKDEC int __stdcall BinkSetSoundSystem(BINKSNDSYSOPEN open, unsigned int param);
-BINKDEC BINKSNDOPEN __stdcall BinkOpenMiles(unsigned int param);
-
-#define BinkSoundUseMiles(driver) BinkSetSoundSystem(BinkOpenMiles, (unsigned int)driver)
+BINKDEC BINKSNDOPEN __stdcall BinkOpenDirectSound(unsigned int param);
 
 #endif

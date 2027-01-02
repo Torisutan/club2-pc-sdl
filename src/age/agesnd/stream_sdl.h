@@ -1,7 +1,7 @@
-// The streams of the driver for the PC: .mp3 files. Retail plays them with Miles. The class name and that of Update are in the exe;
-// the file name and the other names are ours.
-#ifndef AGESND_STREAM_MILES_H
-#define AGESND_STREAM_MILES_H
+// The streams of the driver for the PC: .mp3 files. Retail plays them with Miles, in milesStream. The name of Update is in the exe; the
+// other names are ours.
+#ifndef AGESND_STREAM_SDL_H
+#define AGESND_STREAM_SDL_H
 
 #include "agesnd/agesnd.h"
 #include "data/pager.h"
@@ -9,11 +9,11 @@
 
 struct SDL_AudioStream;
 
-class milesStream {
+class sdlStream {
 public:
 	static void Init();
 	static void Quit();
-	static milesStream *Get(int number);
+	static sdlStream *Get(int number);
 	static int HandleCommand(unsigned short command, int *parameters);
 	static void UpdateAll();
 	static void MixAll(float *out, int count);	// called by the mixer
@@ -49,7 +49,7 @@ private:
 	float Level;
 
 	static datPagerCallback ReadCallback;
-	static milesStream Streams[MAX_STREAMS];
+	static sdlStream Streams[MAX_STREAMS];
 };
 
 #endif

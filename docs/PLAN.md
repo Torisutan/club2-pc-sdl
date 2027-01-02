@@ -117,7 +117,7 @@ Carried over from the Rayman ports:
 - [x] settings, controls, saves and races of the editor in a per-user folder, taken over from the folder of the game
 - [x] sound: samples and 3D sound through a mixer of our own on SDL3, which follows what Miles was measured to do; not heard in the game yet
 - [x] sound: MP3 streams through the same mixer, decoded by dr_mp3; the streams of our own format, which nothing could play any more, are gone
-- [ ] sound: Miles gone, its name too; until the videos are done Bink opens its sound without it
+- [x] sound: Miles gone, its name too; until the videos are done Bink opens DirectSound for itself
 - [ ] ambience: the DirectMusic segments and DLS banks
 - [ ] videos: Bink through FFmpeg (LGPL parts only)
 - [ ] proof: scenarios unchanged; sound level per second compared with a recording from before
@@ -154,7 +154,7 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** sound: Miles gone (Phase 3), on the branch `opengl`. Phase 2 waits for a run on the Intel card, which needs the user's word; see **OpenGL**. What is left of Phase 1 waits for the user's word on the numbers below 1.2e-38.
+- **Next:** ambience (Phase 3), on the branch `opengl`. Phase 2 waits for a run on the Intel card, which needs the user's word; see **OpenGL**. What is left of Phase 1 waits for the user's word on the numbers below 1.2e-38.
 - **Modern builds against retail** (MSVC, clang and gcc alike, every field of every frame): menu, cruise, battle, checkpoint and the sweep equal. Motorcycle differs in 11
   frames from 921 on and police in 38 from 1536 on, each in one body that comes to rest, only in numbers below 1.2e-38 or in the sign of a zero; after that
   they are equal to the end. The registers of the x87 have a wider exponent, so retail rounds such numbers later. SSE2 cannot do that without extra code.
@@ -184,7 +184,7 @@ Carried over from the Rayman ports:
   new memory (`max_malloc_fill_size=0`): something reads memory that was never set. Not found yet.
 - **Fixed addresses:** the modern builds link without ASLR, as retail. With it a third of the police runs differed, without it none of 24.
 - **Modern builds:** `cmake --preset msvc`, `clang` or `gcc`, then `cmake --build --preset` the same; the first two with the x86 tools of Visual Studio, gcc with a
-  32-bit MinGW on the UCRT (16.2 of WinLibs) in the path. `tools/gamedata.py` has to run first: it makes the imports of Miles and Bink and
+  32-bit MinGW on the UCRT (16.2 of WinLibs) in the path. `tools/gamedata.py` has to run first: it makes the imports of Bink and
   the data taken from retail.
 - **gcc:** takes a read outside an array as proof that it never happens, which turns loops into endless ones. `-Waggressive-loop-optimizations` and
   `-Warray-bounds` find them. Its C++ headers bring float versions of `sin` and the like, which retail does not use: `CMakeLists.txt` keeps them out, except

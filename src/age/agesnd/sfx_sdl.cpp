@@ -1,20 +1,20 @@
-#include "agesnd/sfx_miles.h"
-#include "agesnd/system_miles.h"
+#include "agesnd/sfx_sdl.h"
+#include "agesnd/system_sdl.h"
 #include "core/output.h"
 
 #include <math.h>
 
 
-milesSfx milesSfx::Sfx[MAX_VOICES];
+sdlSfx sdlSfx::Sfx[MAX_VOICES];
 
 // 0x005D9AB0
-milesSfx *milesSfx::Get(int index)
+sdlSfx *sdlSfx::Get(int index)
 {
 	return &Sfx[index];
 }
 
 // 0x005D9AC0
-void milesSfx::Init()
+void sdlSfx::Init()
 {
 	for (int i = 0; i < MAX_VOICES; i++) {
 		Sfx[i].VoiceCount = 0;
@@ -23,7 +23,7 @@ void milesSfx::Init()
 	}
 }
 
-void milesSfx::MixAll(float *out, int count)
+void sdlSfx::MixAll(float *out, int count)
 {
 	for (int i = 0; i < MAX_VOICES; i++) {
 		for (int j = 0; j < Sfx[i].VoiceCount; j++)
@@ -32,7 +32,7 @@ void milesSfx::MixAll(float *out, int count)
 }
 
 // 0x005D9C50
-void milesSfx::Stop(bool release)
+void sdlSfx::Stop(bool release)
 {
 	Status = SFX_STOPPED;
 	for (int i = 0; i < VoiceCount; i++)
@@ -45,7 +45,7 @@ void milesSfx::Stop(bool release)
 }
 
 // 0x005D9D00
-void milesSfx::StopBank(int bank)
+void sdlSfx::StopBank(int bank)
 {
 	sndMixer::Lock();
 	for (int i = 0; i < MAX_VOICES; i++) {
@@ -58,7 +58,7 @@ void milesSfx::StopBank(int bank)
 }
 
 // 0x005D9D50
-void milesSfx::Pause()
+void sdlSfx::Pause()
 {
 	if (Status == SFX_PLAYING || Status == SFX_PLAYING_LOOPED) {
 		Status = Status == SFX_PLAYING ? SFX_PAUSED : SFX_PAUSED_LOOPED;
@@ -68,7 +68,7 @@ void milesSfx::Pause()
 }
 
 // 0x005D9DB0
-void milesSfx::Resume()
+void sdlSfx::Resume()
 {
 	if (Status == SFX_PAUSED || Status == SFX_PAUSED_LOOPED) {
 		Status = Status == SFX_PAUSED ? SFX_PLAYING : SFX_PLAYING_LOOPED;
@@ -78,10 +78,10 @@ void milesSfx::Resume()
 }
 
 // 0x005D9E10
-void milesSfx::SetVolume(int volume)
+void sdlSfx::SetVolume(int volume)
 {
 	for (int i = 0; i < VoiceCount; i++) {
-		float level = milesSystem::MasterVolume
+		float level = sdlSystem::MasterVolume
 			* (Voices[i].Data->Volume * Voices[i].Program->Volume * Voices[i].Split->Volume * (1.0f / (127 * 127 * 127)));
 		level = level * (volume + 5000) * 0.0002f;
 		if (Positional)
@@ -93,7 +93,7 @@ void milesSfx::SetVolume(int volume)
 
 // A sound with a position is as loud at any distance up to the outer radius; snd3DControl makes it quieter. The angle to the
 // side is heard, and that it is behind.
-void milesSfx::SetLevels()
+void sdlSfx::SetLevels()
 {
 	float left;
 	float right;
@@ -124,7 +124,7 @@ void milesSfx::SetLevels()
 }
 
 // 0x005D9EF0
-void milesSfx::SetPitch(int pitch)
+void sdlSfx::SetPitch(int pitch)
 {
 	for (int i = 0; i < VoiceCount; i++) {
 		int cents = (Voices[i].Split->Transpose - Voices[i].Data->Note + Voices[i].Program->Transpose + Note) * 100
@@ -139,38 +139,38 @@ void milesSfx::SetPitch(int pitch)
 }
 
 // 0x005D9FE0
-void milesSfx::SetPosition(float x, float y, float z, int relative)
+void sdlSfx::SetPosition(float x, float y, float z, int relative)
 {
 	Position.Set(x, y, z);
 	SetLevels();
 }
 
 // 0x005DA030
-void milesSfx::SetRadius(float inner, float outer)
+void sdlSfx::SetRadius(float inner, float outer)
 {
 	OuterRadius = outer;
 	SetLevels();
 }
 
 // 0x004069C0
-void milesSfx::SetReverbVolume(int volume)
+void sdlSfx::SetReverbVolume(int volume)
 {
 }
 
 // 0x005DA080
-int milesSfx::GetStatus()
+int sdlSfx::GetStatus()
 {
 	return Status;
 }
 
 // 0x005DA090
-short milesSfx::GetNumber()
+short sdlSfx::GetNumber()
 {
 	return Number;
 }
 
 // 0x005DA0A0
-bool milesSfx::Update()
+bool sdlSfx::Update()
 {
 	bool playing = false;
 
@@ -187,7 +187,7 @@ bool milesSfx::Update()
 }
 
 // 0x005DA170
-int milesSfx::Find(int number)
+int sdlSfx::Find(int number)
 {
 	for (int i = 0; i < MAX_VOICES; i++) {
 		if (Sfx[i].Number == number)
@@ -197,7 +197,7 @@ int milesSfx::Find(int number)
 }
 
 // 0x005DA1A0
-int milesSfx::AllocateVoice(int number)
+int sdlSfx::AllocateVoice(int number)
 {
 	int i;
 
@@ -218,31 +218,31 @@ int milesSfx::AllocateVoice(int number)
 }
 
 // 0x005DA220
-void milesSfx::Quit()
+void sdlSfx::Quit()
 {
 	for (int i = 0; i < MAX_VOICES; i++)
 		Sfx[i].Stop(false);
 }
 
 // 0x005DA240
-void milesSfx::PlayMidi(int bank, unsigned int program, unsigned int note, unsigned int volume, int pan, int positional, int pitch)
+void sdlSfx::PlayMidi(int bank, unsigned int program, unsigned int note, unsigned int volume, int pan, int positional, int pitch)
 {
 
 	VoiceCount = 0;
-	if (milesSystem::Banks[bank].Status != SYSTEM_BANK_LOADED) {
-		Errorf("milesSfx::PlayMidi(): Bank %d not loaded!", bank);
+	if (sdlSystem::Banks[bank].Status != SYSTEM_BANK_LOADED) {
+		Errorf("sdlSfx::PlayMidi(): Bank %d not loaded!", bank);
 		Number = -1;
 		return;
 	}
-	if (program >= milesSystem::Banks[bank].Header->ProgramCount) {
-		Errorf("milesSfx::PlayMidi(): Invalid program number %d!", program);
+	if (program >= sdlSystem::Banks[bank].Header->ProgramCount) {
+		Errorf("sdlSfx::PlayMidi(): Invalid program number %d!", program);
 		Number = -1;
 	}
 	else {
-		milesProgram *data = milesSystem::Banks[bank].Header->Programs[program];
+		sdlProgram *data = sdlSystem::Banks[bank].Header->Programs[program];
 		int splitCount = data->SplitCount;
 		for (int i = 0; i < splitCount; i++) {
-			milesSplit *split = data->Splits[i];
+			sdlSplit *split = data->Splits[i];
 			if (note >= split->LowNote && note <= split->HighNote) {
 				int count = split->SampleCount;
 				int j;
@@ -253,7 +253,7 @@ void milesSfx::PlayMidi(int bank, unsigned int program, unsigned int note, unsig
 				if (count > MaxVoices)
 					count = MaxVoices;
 				for (j = 0; j < count; j++) {
-					milesSample *sample = split->Samples[j];
+					sdlSample *sample = split->Samples[j];
 					int loopStart = -1;
 					Voices[j].Program = data;
 					Voices[j].Split = split;
@@ -277,7 +277,7 @@ void milesSfx::PlayMidi(int bank, unsigned int program, unsigned int note, unsig
 }
 
 // 0x005DA560
-int milesSfx::HandleCommand(unsigned short command, int *parameters)
+int sdlSfx::HandleCommand(unsigned short command, int *parameters)
 {
 	int number = parameters[0];
 	int index = Find(number);

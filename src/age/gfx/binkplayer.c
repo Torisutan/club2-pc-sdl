@@ -6,7 +6,7 @@
 #include "gfx/mipchain.h"
 #include "gfx/rstate.h"
 #include "gfx/texture.h"
-#include "agesnd/system_miles.h"
+#include "agesnd/system_sdl.h"
 #include "core/new.h"
 #include "core/output.h"
 #include "data/asset.h"
@@ -80,8 +80,8 @@ bool binkPlayer::Play(const char *name, bool loop)
 			*p = '\\';
 	}
 
-	if (milesSystem::Driver)
-		BinkSoundUseMiles(milesSystem::Driver);
+	if (sdlSystem::Started)
+		BinkSetSoundSystem(BinkOpenDirectSound, 0);	// with a device of its own
 	HBINK bink = BinkOpen(path, 0);
 	if (!bink) {
 		Errorf("Couldn't load '%s'", path);
