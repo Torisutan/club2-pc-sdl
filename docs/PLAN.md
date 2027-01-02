@@ -36,9 +36,9 @@ Carried over from the Rayman ports:
     program's own, else one from Midtown Madness 2 for the same function, else one inferred. `docs/NAMES.md` lists old name, new name and
     source. A commit that only renames proves that the compiled code is the same.
 12. **LAN first, online last.** Playing with the retail program over LAN is kept while it costs nothing.
-13. **Online: a small server of our own** (user, 2027-01-02), as in the port of Rayman M: a list of games and a relay, no copy of GameSpy's service. Everything goes through
-    the relay, no way is sought through routers: both sides only connect outwards. The network code of the game stays as it is and sees the others as if on a LAN.
-    No server is set by default until the user names one.
+13. **Online: a small server of our own** (user, 2027-01-02), after that of the [port of LEGO Racers 2](https://github.com/Torisutan/racers2-pc-sdl/blob/main/docs/SERVER.md): one program
+    for Linux and Windows, one UDP port, IPv4 and IPv6, a list of games and a relay, no copy of GameSpy's service. A host stays the host: unlike there the races do not run on the server.
+    The network code of the game stays as it is and sees the others as if on a LAN. No server is set by default until the user names one.
 
 ## Rules
 
@@ -155,9 +155,11 @@ Carried over from the Rayman ports:
 ### Phase 8: online
 - [x] decision with the user: a small server of our own (decision 13)
 - [ ] the original bugs that a stranger's packet can use (`docs/NETWORK.md`, "What breaks it") repaired before any game is open to the internet
-- [ ] bytes per second of a race measured with the most players, which sizes the server
-- [ ] the server: one program, UDP only like the game; it answers only who repeats its token, and limits games, players and bytes
-- [ ] the game's side: hosts announce themselves, games of the server stand in the list of LAN games, packets go through the relay
+- [ ] bytes per second of a race measured with two and with the most players. Here each player sends to each other one, so a relay carries more than in LEGO Racers 2: the numbers decide
+      whether the relay is enough or the server also has to introduce the players to each other, for which the game has messages of its own (NAT_START, NAT_STOP, NAT_RESULT)
+- [ ] the server: nothing is kept or told before the sender has returned a cookie, no answer is larger than the question, limits for games, players and bytes, for each address and in all;
+      installed as a service without rights
+- [ ] the game's side: hosts announce themselves, games of the server stand in the list of LAN games, packets go through the relay, over IPv6 too (the game itself knows only IPv4)
 - [ ] proof: a race between two networks
 
 ## State
