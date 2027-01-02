@@ -23,8 +23,7 @@ public:
 		ToNetworkLogin, FromNetworkLogin,
 		ToGameCredits, FromGameCredits,
 		ToLanguageSelect, FromLanguageSelect,
-		ToCheatCodes, FromCheatCodes,
-		ToSavegameSelect
+		ToCheatCodes, FromCheatCodes
 	};
 
 	mcFePerimeter(const char *name, int priority);       // 0x004388B0

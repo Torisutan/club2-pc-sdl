@@ -93,6 +93,8 @@ mcFePerimeter::mcFePerimeter(const char *name, int priority) : mcUiPerimeter(nam
 	CurrentTransition(ToWaitForPlayers), PositionXEnd(0.0f), PositionYEnd(0.0f), TopBarAlphaEnd(0.0f), BottomBarAlphaEnd(0.0f),
 	ButtonPosSwitchTime(0.0f), ButtonsCleared(false), StopSound(0), StopSoundPlayed(true), Silent(true)
 {
+	// The memory manager fills new memory, so what nobody sets was true in the original.
+	ButtonsSwitched = true;
 	FileHasPositions = false;
 	FileHasColors = false;
 	int i;

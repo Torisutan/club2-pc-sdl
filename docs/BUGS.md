@@ -61,4 +61,5 @@ What the retail program does wrong by itself. Repaired only where the code or th
 | `mcUiBigIcons::Draw`, `mcUiVehicle3D::Draw` | take the kind of display of icon -1 | the address is not used then | repaired |
 | `mcUiCentralMenu::MakeShadow` (0x00450720) | leaves the arrows of the shadow unset but for their opacity | invisible, but with colors and places from the stack | repaired |
 | `mcAudioMgr`, `mcRaceSpeech`, `mcMovieDirector`, constructors | `InReplay`, `FadeMusic`, `Speaking`, `HasFinish` are read before they are set; the filled memory makes them true | before the first race only | repaired: false |
-| `mcLight`, `aiBrain`, `netPeerManager`, constructors | `On`, `ReactsToPlayers`, `ReactsToOpponents`, `Unknown68` are read before they are set | true from the filled memory, and the game relies on it | written out: true |
+| `mcLight`, `aiBrain`, `netPeerManager`, `mcFePerimeter`, constructors | `On`, `ReactsToPlayers`, `ReactsToOpponents`, `Unknown68`, `ButtonsSwitched` are read before they are set | true from the filled memory, and the game relies on it | written out: true |
+| `mcFEHub`, screen for the saved games | takes animation 20 of 20 when the screen before was neither the title nor the main menu | places on the screen, in pixels, are read as its times in seconds | repaired: the animation from the main menu |

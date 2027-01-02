@@ -1218,7 +1218,7 @@ void mcFEHub::ShowScreen(int screen, int last, bool opening)
 			break;
 		case ScreenSavegameSelect:
 			if (!stayed) {
-				int transition = mcFePerimeter::ToSavegameSelect;
+				int transition = mcFePerimeter::FromMainMenu;
 				widgets->SavegameSelect->Show(last == ScreenTitle);
 				switch (last) {
 					case ScreenMainMenu:
