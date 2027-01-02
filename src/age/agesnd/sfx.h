@@ -29,8 +29,6 @@ public:
 	void SetVoice(int voice);
 	void SetStatus(int status);
 
-	static void SetProvider(int type, int provider);
-
 private:
 	int Number;                          // +0x00
 	int Voice;                           // +0x04, of the hardware, or -1

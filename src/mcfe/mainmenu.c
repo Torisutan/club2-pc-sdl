@@ -81,7 +81,6 @@ enum {
 	PicturesSfxVolume = 53,
 	PicturesPlayerVehicleVolume = 54,
 	PicturesVoiceVolume = 55,
-	PicturesAudioDriver = 56,
 	PicturesVibration = 57,
 	PicturesCinematicCamera = 59,
 	PicturesMirror = 60,
@@ -335,15 +334,6 @@ void mcFeMainMenu::GameplayOptionSelected(const datRef<Group> &group, int select
 	Options.SetMapRotation(0, items->MapRotation[0]->GetSelectedItem().Option->Value);
 	Options.SetIconTransparency(0, items->IconTransparency[0]->GetSelectedItem().Option->Value);
 	Options.SetSpeedometer(0, items->Speedometer[0]->GetSelectedItem().Option->Value);
-}
-
-// 0x00427780
-void mcFeMainMenu::AudioDriverSelected(const datRef<Group> &group, int selected, int lastSelected)
-{
-	int driver = group->GetSelectedItem().Option->Value;
-	PCOptions.SetAudioDriver(AUDIOMGR->GetDeviceName(0, driver));
-	StartsSiren = true;
-	SirenTime = 0.0f;
 }
 
 // 0x004277C0
@@ -1122,8 +1112,6 @@ void mcFeMainMenu::SelectFromVariables()
 	items->SfxVolume->SetSelectedItemAccordingToVariable();
 	items->PlayerVehicleVolume->SetSelectedItemAccordingToVariable();
 	items->VoiceVolume->SetSelectedItemAccordingToVariable();
-	if (items->AudioDriver)
-		items->AudioDriver->SetSelectedItemAccordingToVariable();
 	items->NetworkType->SetSelectedItemAccordingToVariable();
 	items->LANRole->SetSelectedItemAccordingToVariable();
 	items->InternetRole->SetSelectedItemAccordingToVariable();
@@ -1789,7 +1777,6 @@ void mcFeMainMenu::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	USES_UNICODE;
 	mcFeMainMenuWidgets *items = Items;
 	datRef<mcUiFlowControl::SelectionOption> option;
-	char driverIcon[32];
 	wchar_t resolution[64];
 	char volumeText[100], volumeIcon[100];
 	char profileText[20], profileIcon[20];
@@ -1870,30 +1857,8 @@ void mcFeMainMenu::CreateGroups(const datRef<mcUiFlowControl> &flowControl)
 	else
 		Errorf("netIO::IsAvailable() failed!");
 
-	items->AudioDriver.Release();
-	int driver = 0;
-	const char *driverName = AUDIOMGR->GetDeviceName(0, driver);
-	while (driverName) {
-		if (driver == 0) {
-			items->AudioDriver = NEW Group(300, PicturesAudioDriver);
-			items->AudioDriver->SetVariable(mcFeNames::StereoMonoVar, false);
-			items->AudioDriver->SetSelectedMethod((Group::SelectMethod)&mcFeMainMenu::AudioDriverSelected, this);
-			items->AudioDriver->SetEnterMethod((Group::EnterMethod)&mcFeMainMenu::VolumeEntered, this);
-			items->BigIcons->AddPicture(PicturesAudioDriver, "ui_img_audio", 0, -1);
-		}
-		if (!stricmp(driverName, PCOptions.GetAudioDriver()))
-			items->AudioDriver->SelectValue(driver);
-		driver++;
-		formatf(driverIcon, sizeof(driverIcon), "ui_icon_race%d", driver);
-		items->AudioDriver->AddOption(UNICODE_COPY(driverName), driverIcon, driver - 1, 0, -1, 0);
-		items->AudioDriver->SetHelpText("MM_miles_options");
-		driverName = AUDIOMGR->GetDeviceName(0, driver);
-	}
-
 	items->VoiceVolume = NEW Group(300, PicturesVoiceVolume);
 	items->VoiceVolume->SetVariable(mcFeNames::VoiceVolumeVar, false);
-	if (items->AudioDriver)
-		items->VoiceVolume->SetNext(items->AudioDriver);
 	items->VoiceVolume->SetHelpText("CM_Voice_Volume_Grp_Help");
 	items->VoiceVolume->SetSelectedMethod((Group::SelectMethod)&mcFeMainMenu::VoiceVolumeSelected, this);
 	items->VoiceVolume->SetEnterMethod((Group::EnterMethod)&mcFeMainMenu::VolumeEntered, this);

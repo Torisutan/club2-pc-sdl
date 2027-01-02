@@ -439,7 +439,6 @@ void mcFEHub::CreateVariables()
 	widgets->MusicVolume = NEW uiVariable(mcFeNames::MusicVolumeVar, 1, 0);
 	widgets->SfxVolume = NEW uiVariable(mcFeNames::SfxVolumeVar, 1, 0);
 	widgets->PlayerVehicleVolume = NEW uiVariable(mcFeNames::PlayerVehicleVolumeVar, 1, 0);
-	widgets->StereoMono = NEW uiVariable(mcFeNames::StereoMonoVar, 1, 0);
 	widgets->EntryType = NEW uiVariable(mcFeNames::EntryTypeVar, 1, 0);
 	widgets->TimeOfDay = NEW uiVariable(mcFeNames::TimeOfDayVar, 1, 0);
 	widgets->Weather = NEW uiVariable(mcFeNames::WeatherVar, 1, 0);
@@ -601,8 +600,6 @@ void mcFEHub::WriteSettings()
 	widgets->SfxVolume->SetInteger((int)(mcFeNames::VolumeSteps * Options.VolumeSettings[mcVolumeGroup::Effects] + 0.3f));
 	widgets->PlayerVehicleVolume->SetInteger((int)(mcFeNames::VolumeSteps * Options.VolumeSettings[mcVolumeGroup::Engine] + 0.3f));
 	widgets->MusicVolume->SetInteger((int)(mcFeNames::VolumeSteps * Options.VolumeSettings[mcVolumeGroup::Music] + 0.3f));
-	const char *driver = PCOptions.GetAudioDriver();
-	widgets->StereoMono->SetInteger(AUDIOMGR->FindDevice(0, driver));
 	widgets->TimeOfDay->SetInteger(NextRace.TimeOfDay);
 	widgets->Weather->SetInteger(NextRace.Weather);
 	widgets->Traffic->SetInteger(NextRace.AmbientDensity);

@@ -100,7 +100,6 @@ namespace mcFeNames {
 	const char *MusicVolumeVar = "MusicVolumeVar";                            // 0x006624E0
 	const char *SfxVolumeVar = "SfxVolumeVar";                                // 0x006624E4
 	const char *PlayerVehicleVolumeVar = "PlayerVehicleVolumeVar";            // 0x006624E8
-	const char *StereoMonoVar = "StereoMonoVar";                              // 0x006624EC
 	const char *DevPedsVar = "DevPedsVar";                                    // 0x006624F0
 	const char *DevPropsVar = "DevPropsVar";                                  // 0x006624F4
 	const char *DevTrafficVar = "DevTrafficVar";                              // 0x006624F8

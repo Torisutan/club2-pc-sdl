@@ -104,7 +104,6 @@ public:
 	uiRef<uiVariable> SfxVolume;                        // +0xEC
 	uiRef<uiVariable> MusicVolume;                      // +0xF0
 	uiRef<uiVariable> PlayerVehicleVolume;              // +0xF4
-	uiRef<uiVariable> StereoMono;                       // +0xF8
 	uiRef<uiVariable> EntryType;                        // +0xFC
 	uiRef<uiVariable> TimeOfDay;                        // +0x100
 	uiRef<uiVariable> Weather;                          // +0x104

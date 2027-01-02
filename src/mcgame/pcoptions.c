@@ -13,12 +13,6 @@
 mcPCOptions PCOptions;                                   // 0x006C3250
 
 // LINK merged several of the short functions with those of other files.
-// 0x0053B340
-const char *mcPCOptions::GetAudioDriver() const
-{
-	return AudioDriver;
-}
-
 // 0x004DBAC0
 int mcPCOptions::GetScreenWidth() const
 {
@@ -90,7 +84,6 @@ bool mcPCOptions::Save()
 		return false;
 
 	datTokenizer tokenizer("options", file);
-	tokenizer.PutStr("AudioDriver: %s\n", GetAudioDriver());
 	tokenizer.PutStr("ScreenWidth: %d\n", GetScreenWidth());
 	tokenizer.PutStr("ScreenHeight: %d\n", GetScreenHeight());
 	tokenizer.PutStr("ScreenDepth: %d\n", GetScreenDepth());
@@ -113,15 +106,6 @@ void mcPCOptions::SaveChanges()
 {
 	if (Changed)
 		Save();
-}
-
-// 0x0053B550
-void mcPCOptions::SetAudioDriver(const char *name)
-{
-	strncpy(AudioDriver, name, sizeof(AudioDriver));
-	AudioDriver[sizeof(AudioDriver) - 1] = 0;
-	AudioDriverChanged = true;
-	SetChanged(true);
 }
 
 // 0x0053B580
@@ -228,10 +212,8 @@ bool mcPCOptions::Load()
 
 	datTokenizer tokenizer("options", file);
 	char line[256];
-	if (tokenizer.CheckToken("AudioDriver:") && tokenizer.GetLine(line, sizeof(line) - 1) > 0) {
-		line[sizeof(line) - 1] = 0;
-		SetAudioDriver(line);
-	}
+	if (tokenizer.CheckToken("AudioDriver:"))	// only in files of retail
+		tokenizer.GetLine(line, sizeof(line) - 1);
 	if (tokenizer.CheckToken("ScreenWidth:"))
 		SetScreenWidth(tokenizer.GetInt());
 	if (tokenizer.CheckToken("ScreenHeight:"))
@@ -268,7 +250,6 @@ bool mcPCOptions::Load()
 void mcPCOptions::SetDefaults()
 {
 	Unknown00 = 0;
-	SetAudioDriver("Miles Fast 2D Positional Audio");
 	SetScreenWidth(640);
 	SetScreenHeight(480);
 	SetScreenDepth(32);
@@ -284,7 +265,6 @@ void mcPCOptions::SetDefaults()
 mcPCOptions::mcPCOptions()
 {
 	Changed = false;
-	AudioDriverChanged = false;
 	SetDefaults();
 }
 

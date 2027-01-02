@@ -193,15 +193,6 @@ void sndSfx::SetStatus(int status)
 	Status = status;
 }
 
-// 0x005D8870
-void sndSfx::SetProvider(int type, int provider)
-{
-	sndSystem::Parameters.Int[0] = 0;
-	sndSystem::Parameters.Int[1] = type;
-	sndSystem::Parameters.Int[2] = provider;
-	sndSystem::AddCommand(SFX_COMMAND, SFX_SET_PROVIDER, sndSystem::Parameters.Int, 3);
-}
-
 // 0x005D88B0
 void sndSfx::StopAll()
 {

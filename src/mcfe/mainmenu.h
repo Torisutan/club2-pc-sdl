@@ -98,7 +98,6 @@ public:
 	datRef<Group> PlayerVehicleVolume;                   // +0x57C
 	datRef<Group> VoiceVolume;                           // +0x580
 	datRef<Group> MusicVolume;                           // +0x584
-	datRef<Group> AudioDriver;                           // +0x588, 0 if there is no choice
 };
 
 class mcFeMainMenu : public mcUiGroup {
@@ -180,7 +179,6 @@ public:
 	void CitySelecting(const datRef<Group> &group, int selected, int lastSelected);
 	void GraphicsOptionSelected(const datRef<Group> &group, int selected, int lastSelected);
 	void GameplayOptionSelected(const datRef<Group> &group, int selected, int lastSelected);
-	void AudioDriverSelected(const datRef<Group> &group, int selected, int lastSelected);
 	void VoiceVolumeSelected(const datRef<Group> &group, int selected, int lastSelected);
 	void SfxVolumeSelected(const datRef<Group> &group, int selected, int lastSelected);
 	void PlayerVehicleVolumeSelected(const datRef<Group> &group, int selected, int lastSelected);

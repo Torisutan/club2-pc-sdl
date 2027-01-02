@@ -4,8 +4,6 @@
 #define SND_CONTROL_MANAGER_H
 
 #include "data/base.h"
-#include "atl/array.h"
-#include "atl/string.h"
 
 // The sound library as a whole. The game derives its own manager from it.
 class sndManager : public datBase {
@@ -19,10 +17,6 @@ public:
 	virtual void Update();
 
 	void SetOutputMode(int mode);
-	int FindDevice(int type, const char *name);	// type is always 0. Returns -1 if there is none
-	const char *GetDeviceName(int type, int index);
-	bool SetDevice(int type, int index);
-	bool SetDevice(int type, const char *name);
 
 	static void UpdateInstance();
 
@@ -33,8 +27,6 @@ public:
 private:
 	bool Enabled;                        // +0x04, there is a working driver
 	bool Archive;                        // +0x05, the streams are in one file
-	atArray<atString> Devices;           // +0x08
-	atArray<int> DeviceIds;              // +0x10, what the driver knows them by
 };
 
 #endif

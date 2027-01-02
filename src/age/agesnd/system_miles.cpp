@@ -83,6 +83,7 @@ void milesSystem::Quit()
 {
 	int i;
 
+	sndMixer::Quit();
 	dxSong::Quit();
 	milesStream::Quit();
 	milesSfx::Quit();
@@ -300,6 +301,8 @@ void milesSystem::Init()
 	HMDIDRIVER midi;
 	HDLSDEVICE dls;
 
+	if (!sndMixer::Init())
+		return;
 	CoInitialize(0);
 	AIL_set_redist_directory("audio\\drivers");
 	if (!AIL_quick_startup(1, 0, 44100, 16, 2)) {
@@ -315,7 +318,7 @@ void milesSystem::Init()
 	}
 	milesStream::Init(Driver);
 	dxSong::Init();
-	milesSfx::Init(Driver);
+	milesSfx::Init();
 	Started = true;
 	ReverbVolume = -10000;
 }
@@ -401,7 +404,9 @@ int milesSystem::HandleCommands()
 			dxSong::HandleCommand(command->Command, command->Parameters);
 			break;
 		case SFX_COMMAND:
+			sndMixer::Lock();
 			milesSfx::HandleCommand(command->Command, command->Parameters);
+			sndMixer::Unlock();
 			break;
 		case STREAM_COMMAND:
 			milesStream::HandleCommand(command->Command, command->Parameters);
@@ -422,6 +427,7 @@ int milesSystem::HandleCommands()
 		}
 		for (i = 0; i < MAX_STREAMS; i++)
 			Status->StreamStatus[i] = milesStream::Get(i)->GetStatus();
+		sndMixer::Lock();
 		for (i = 0; i < MAX_VOICES; i++) {
 			milesSfx::Get(i)->Update();
 			if (milesSfx::Get(i)->GetStatus() == SFX_PLAYING || milesSfx::Get(i)->GetStatus() == SFX_PLAYING_LOOPED)
@@ -431,6 +437,7 @@ int milesSystem::HandleCommands()
 			Status->VirtualVoice[i] = milesSfx::Get(i)->GetNumber();
 			Status->SfxStatus[i] = milesSfx::Get(i)->GetStatus();
 		}
+		sndMixer::Unlock();
 		return 1;
 	}
 	Status->SystemStatus = -1;
@@ -445,10 +452,4 @@ void milesSystem::Execute(int *commands, int count, sAgeSndStatus *status, bool 
 	Commands = commands;
 	HandleCommands();
 	milesStream::UpdateAll();
-}
-
-// Not in sfx_miles.cpp: the compiler would know there which registers it keeps.
-// 0x004069C0
-void milesSfx::SetReverbVolume(int volume)
-{
 }

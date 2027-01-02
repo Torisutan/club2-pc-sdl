@@ -684,10 +684,6 @@ void mcAudioMgr::Update()
 
 	mcVolumeGroup::UpdateOptions();
 	sndManager::Update();
-	if (PCOptions.AudioDriverChanged) {
-		SetDevice(0, PCOptions.GetAudioDriver());
-		PCOptions.AudioDriverChanged = false;
-	}
 
 	if (Options.Speakers != Speakers) {
 		Speakers = Options.Speakers;

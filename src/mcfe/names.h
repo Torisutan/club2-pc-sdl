@@ -96,7 +96,6 @@ namespace mcFeNames {
 	extern const char *MusicVolumeVar;   // 0x006624E0
 	extern const char *SfxVolumeVar;     // 0x006624E4
 	extern const char *PlayerVehicleVolumeVar; // 0x006624E8
-	extern const char *StereoMonoVar;    // 0x006624EC
 	extern const char *DevPedsVar;       // 0x006624F0
 	extern const char *DevPropsVar;      // 0x006624F4
 	extern const char *DevTrafficVar;    // 0x006624F8

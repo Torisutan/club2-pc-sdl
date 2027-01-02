@@ -3,12 +3,8 @@
 #include "core/output.h"
 
 #include <math.h>
-#include <string.h>
 
 
-HPROVIDER milesSfx::DefaultProvider;
-HDIGDRIVER milesSfx::Driver;
-HPROVIDER milesSfx::Provider;
 milesSfx milesSfx::Sfx[MAX_VOICES];
 
 // 0x005D9AB0
@@ -18,93 +14,47 @@ milesSfx *milesSfx::Get(int index)
 }
 
 // 0x005D9AC0
-void milesSfx::Init(HDIGDRIVER driver)
+void milesSfx::Init()
 {
-	HPROVIDER provider;
-	char *name;
-
-	Driver = driver;
-	Provider = 0;
-	DefaultProvider = 0;
-	HPROENUM next = HPROENUM_FIRST;
-	while (AIL_enumerate_3D_providers(&next, &provider, &name)) {
-		if (strcmp(name, "Miles Fast 2D Positional Audio") == 0) {
-			if (AIL_open_3D_provider(provider) == M3D_NOERR) {
-				DefaultProvider = provider;
-				AIL_set_3D_rolloff_factor(provider, 0.0f);
-			}
-			else
-				DefaultProvider = 0;
-		}
-	}
 	for (int i = 0; i < MAX_VOICES; i++) {
-		memset(Sfx[i].Voices, 0, sizeof(Sfx[i].Voices));
+		Sfx[i].VoiceCount = 0;
 		Sfx[i].Number = -1;
 		Sfx[i].Bank = -1;
 	}
 }
 
-// 0x005D9B90
-void milesSfx::SetProvider(HPROVIDER provider)
+void milesSfx::MixAll(float *out, int count)
 {
-	HPROENUM next = HPROENUM_FIRST;
-	HPROVIDER found;
-	char *name;
-
-	while (AIL_enumerate_3D_providers(&next, &found, &name)) {
-		if (provider == found) {
-			if (Provider && Provider != DefaultProvider)
-				AIL_close_3D_provider(Provider);
-			if (DefaultProvider == found)
-				Provider = found;
-			else if (AIL_open_3D_provider(found) == M3D_NOERR) {
-				Provider = found;
-				AIL_set_3D_rolloff_factor(found, 0.0f);
-			}
-			else
-				Provider = 0;
-		}
+	for (int i = 0; i < MAX_VOICES; i++) {
+		for (int j = 0; j < Sfx[i].VoiceCount; j++)
+			Sfx[i].Voices[j].Sample.Mix(out, count);
 	}
 }
 
 // 0x005D9C50
 void milesSfx::Stop(bool release)
 {
-	int i;
-
 	Status = SFX_STOPPED;
-	for (i = 0; i < MaxVoices; i++) {
-		if (Voices[i].Sample)
-			AIL_stop_sample(Voices[i].Sample);
-		else if (Voices[i].Sample3D)
-			AIL_stop_3D_sample(Voices[i].Sample3D);
-	}
-	if (release) {
-		for (i = 0; i < MaxVoices; i++) {
-			if (Voices[i].Sample) {
-				AIL_release_sample_handle(Voices[i].Sample);
-				Voices[i].Sample = 0;
-			}
-			else if (Voices[i].Sample3D) {
-				AIL_release_3D_sample_handle(Voices[i].Sample3D);
-				Voices[i].Sample3D = 0;
-			}
-		}
-	}
+	for (int i = 0; i < VoiceCount; i++)
+		Voices[i].Sample.Stop();
 	Number = -1;
-	if (release)
+	if (release) {
+		VoiceCount = 0;
 		Bank = -1;
+	}
 }
 
 // 0x005D9D00
 void milesSfx::StopBank(int bank)
 {
+	sndMixer::Lock();
 	for (int i = 0; i < MAX_VOICES; i++) {
 		if (Sfx[i].Bank == bank) {
 			Warningf("Calling for hard stop of sound effect in bank %d", bank);
 			Get(i)->Stop(true);
 		}
 	}
+	sndMixer::Unlock();
 }
 
 // 0x005D9D50
@@ -112,12 +62,8 @@ void milesSfx::Pause()
 {
 	if (Status == SFX_PLAYING || Status == SFX_PLAYING_LOOPED) {
 		Status = Status == SFX_PLAYING ? SFX_PAUSED : SFX_PAUSED_LOOPED;
-		for (int i = 0; i < MaxVoices; i++) {
-			if (Voices[i].Sample)
-				AIL_stop_sample(Voices[i].Sample);
-			else if (Voices[i].Sample3D)
-				AIL_stop_3D_sample(Voices[i].Sample3D);
-		}
+		for (int i = 0; i < VoiceCount; i++)
+			Voices[i].Sample.Stop();
 	}
 }
 
@@ -126,73 +72,89 @@ void milesSfx::Resume()
 {
 	if (Status == SFX_PAUSED || Status == SFX_PAUSED_LOOPED) {
 		Status = Status == SFX_PAUSED ? SFX_PLAYING : SFX_PLAYING_LOOPED;
-		for (int i = 0; i < MaxVoices; i++) {
-			if (Voices[i].Sample)
-				AIL_resume_sample(Voices[i].Sample);
-			else if (Voices[i].Sample3D)
-				AIL_resume_3D_sample(Voices[i].Sample3D);
-		}
+		for (int i = 0; i < VoiceCount; i++)
+			Voices[i].Sample.Resume();
 	}
 }
 
 // 0x005D9E10
 void milesSfx::SetVolume(int volume)
 {
-	for (int i = 0; i < MaxVoices; i++) {
-		if (Voices[i].Sample || Voices[i].Sample3D) {
-			float level = milesSystem::MasterVolume
-				* (Voices[i].Data->Volume * Voices[i].Program->Volume * Voices[i].Split->Volume * (1.0f / (127 * 127 * 127)));
-			level = level * (volume + 5000) * 0.0002f;
-			if (Voices[i].Sample)
-				AIL_set_sample_volume_pan(Voices[i].Sample, level, 0.5f);
-			else {
-				level = sqrtf(level);
-				if (level < 0.0f)
-					level = 0.0f;
-				else if (level > 1.0f)
-					level = 1.0f;
-				AIL_set_3D_sample_volume(Voices[i].Sample3D, level);
+	for (int i = 0; i < VoiceCount; i++) {
+		float level = milesSystem::MasterVolume
+			* (Voices[i].Data->Volume * Voices[i].Program->Volume * Voices[i].Split->Volume * (1.0f / (127 * 127 * 127)));
+		level = level * (volume + 5000) * 0.0002f;
+		if (Positional)
+			level = sqrtf(level);
+		Voices[i].Volume = Clamp(level, 0.0f, 1.0f);
+	}
+	SetLevels();
+}
+
+// A sound with a position is as loud at any distance up to the outer radius; snd3DControl makes it quieter. The angle to the
+// side is heard, and that it is behind.
+void milesSfx::SetLevels()
+{
+	float left;
+	float right;
+
+	if (!Positional) {
+		left = powf(0.5f, 0.3f);
+		right = left;
+	}
+	else {
+		float distance = Position.Mag();
+		if (distance > OuterRadius) {
+			left = 0.0f;
+			right = 0.0f;
+		}
+		else {
+			right = distance > 0.0f ? 0.5f + asinf(Clamp(Position.x / distance, -1.0f, 1.0f)) / PI : 0.5f;
+			left = 1.0f - right;
+			if (Position.z > 0.0f) {
+				left *= 0.75f;
+				right *= 0.75f;
 			}
 		}
+	}
+	for (int i = 0; i < VoiceCount; i++) {
+		float level = sndMixerLevel(Voices[i].Volume);
+		Voices[i].Sample.SetLevels(level * left, level * right);
 	}
 }
 
 // 0x005D9EF0
 void milesSfx::SetPitch(int pitch)
 {
-	for (int i = 0; i < MaxVoices; i++) {
-		if (Voices[i].Sample || Voices[i].Sample3D) {
-			int cents = (Voices[i].Split->Transpose - Voices[i].Data->Note + Voices[i].Program->Transpose + Note) * 100
-				+ Voices[i].Data->FineTune + Voices[i].Split->FineTune + pitch + Voices[i].Program->FineTune;
-			unsigned int rate = (unsigned int)Mul(pow(2.0, cents * (1.0f / 1200.0f)), Voices[i].Data->Format.Format.nSamplesPerSec);
-			if (rate < 100)
-				rate = 100;
-			else if (rate > 200000)
-				rate = 200000;
-			if (Voices[i].Sample)
-				AIL_set_sample_playback_rate(Voices[i].Sample, rate);
-			if (Voices[i].Sample3D)
-				AIL_set_3D_sample_playback_rate(Voices[i].Sample3D, rate);
-		}
+	for (int i = 0; i < VoiceCount; i++) {
+		int cents = (Voices[i].Split->Transpose - Voices[i].Data->Note + Voices[i].Program->Transpose + Note) * 100
+			+ Voices[i].Data->FineTune + Voices[i].Split->FineTune + pitch + Voices[i].Program->FineTune;
+		unsigned int rate = (unsigned int)Mul(pow(2.0, cents * (1.0f / 1200.0f)), Voices[i].Data->Format.Format.nSamplesPerSec);
+		if (rate < 100)
+			rate = 100;
+		else if (rate > 200000)
+			rate = 200000;
+		Voices[i].Sample.SetRate(rate);
 	}
 }
 
 // 0x005D9FE0
 void milesSfx::SetPosition(float x, float y, float z, int relative)
 {
-	for (int i = 0; i < MaxVoices; i++) {
-		if (Voices[i].Sample3D)
-			AIL_set_3D_position(Voices[i].Sample3D, x, y, -z);
-	}
+	Position.Set(x, y, z);
+	SetLevels();
 }
 
 // 0x005DA030
 void milesSfx::SetRadius(float inner, float outer)
 {
-	for (int i = 0; i < MaxVoices; i++) {
-		if (Voices[i].Sample3D)
-			AIL_set_3D_sample_distances(Voices[i].Sample3D, outer, inner);
-	}
+	OuterRadius = outer;
+	SetLevels();
+}
+
+// 0x004069C0
+void milesSfx::SetReverbVolume(int volume)
+{
 }
 
 // 0x005DA080
@@ -212,25 +174,9 @@ bool milesSfx::Update()
 {
 	bool playing = false;
 
-	for (int i = 0; i < MaxVoices; i++) {
-		if (Voices[i].Sample) {
-			int status = AIL_sample_status(Voices[i].Sample);
-			if (status == SMP_PLAYING || status == SMP_PLAYINGBUTRELEASED)
-				playing = true;
-			else if (Status != SFX_PAUSED && Status != SFX_PAUSED_LOOPED) {
-				AIL_release_sample_handle(Voices[i].Sample);
-				Voices[i].Sample = 0;
-			}
-		}
-		else if (Voices[i].Sample3D) {
-			int status = AIL_3D_sample_status(Voices[i].Sample3D);
-			if (status == SMP_PLAYING || status == SMP_PLAYINGBUTRELEASED)
-				playing = true;
-			else if (Status != SFX_PAUSED && Status != SFX_PAUSED_LOOPED) {
-				AIL_release_3D_sample_handle(Voices[i].Sample3D);
-				Voices[i].Sample3D = 0;
-			}
-		}
+	for (int i = 0; i < VoiceCount; i++) {
+		if (Voices[i].Sample.IsPlaying())
+			playing = true;
 	}
 	if (!playing && Status != SFX_PAUSED && Status != SFX_PAUSED_LOOPED) {
 		Status = SFX_STOPPED;
@@ -281,18 +227,8 @@ void milesSfx::Quit()
 // 0x005DA240
 void milesSfx::PlayMidi(int bank, unsigned int program, unsigned int note, unsigned int volume, int pan, int positional, int pitch)
 {
-	int i;
 
-	for (i = 0; i < MaxVoices; i++) {
-		if (Voices[i].Sample) {
-			AIL_release_sample_handle(Voices[i].Sample);
-			Voices[i].Sample = 0;
-		}
-		else if (Voices[i].Sample3D) {
-			AIL_release_3D_sample_handle(Voices[i].Sample3D);
-			Voices[i].Sample3D = 0;
-		}
-	}
+	VoiceCount = 0;
 	if (milesSystem::Banks[bank].Status != SYSTEM_BANK_LOADED) {
 		Errorf("milesSfx::PlayMidi(): Bank %d not loaded!", bank);
 		Number = -1;
@@ -305,7 +241,7 @@ void milesSfx::PlayMidi(int bank, unsigned int program, unsigned int note, unsig
 	else {
 		milesProgram *data = milesSystem::Banks[bank].Header->Programs[program];
 		int splitCount = data->SplitCount;
-		for (i = 0; i < splitCount; i++) {
+		for (int i = 0; i < splitCount; i++) {
 			milesSplit *split = data->Splits[i];
 			if (note >= split->LowNote && note <= split->HighNote) {
 				int count = split->SampleCount;
@@ -318,62 +254,22 @@ void milesSfx::PlayMidi(int bank, unsigned int program, unsigned int note, unsig
 					count = MaxVoices;
 				for (j = 0; j < count; j++) {
 					milesSample *sample = split->Samples[j];
+					int loopStart = -1;
 					Voices[j].Program = data;
 					Voices[j].Split = split;
 					Voices[j].Data = sample;
-					if (positional) {
-						H3DSAMPLE handle = 0;
-						if (Provider) {
-							handle = AIL_allocate_3D_sample_handle(Provider);
-							if (!handle && DefaultProvider)
-								handle = AIL_allocate_3D_sample_handle(DefaultProvider);
-						}
-						if (!handle) {
-							Errorf("milesSfx::PlayMidi(): Failed to get 3d sample handle! %s", AIL_last_error());
-							continue;
-						}
-						Voices[j].Sample3D = handle;
-
-						AILSOUNDINFO info;
-						info.format = WAVE_FORMAT_PCM;
-						info.data_ptr = sample->Data;
-						info.data_len = sample->Size;
-						info.rate = 44100;
-						info.bits = 16;
-						info.channels = 1;
-						AIL_set_3D_sample_info(handle, &info);
-						if (sample->Looped) {
-							AIL_set_3D_sample_loop_block(handle, (int)(sample->LoopStart * (sample->Format.Format.wBitsPerSample * 0.125f)), -1);
-							AIL_set_3D_sample_loop_count(handle, 0);
-							Status = SFX_PLAYING_LOOPED;
-						}
-						AIL_set_3D_sample_distances(handle, 100000.0f, 1.0f);
+					if (sample->Looped) {
+						loopStart = positional ? sample->LoopStart : 0;
+						Status = SFX_PLAYING_LOOPED;
 					}
-					else {
-						HSAMPLE handle = AIL_allocate_sample_handle(Driver);
-						if (!handle) {
-							Errorf("milesSfx::PlayMidi(): Failed to get sample handle! %s", AIL_last_error());
-							continue;
-						}
-						Voices[j].Sample = handle;
-						AIL_init_sample(handle);
-						AIL_set_sample_address(handle, sample->Data, sample->Size);
-						AIL_set_sample_type(handle, DIG_F_MONO_16, 0);
-						if (sample->Looped) {
-							Status = SFX_PLAYING_LOOPED;
-							AIL_set_sample_loop_block(handle, 0, -1);
-							AIL_set_sample_loop_count(handle, 0);
-						}
-					}
+					Voices[j].Sample.Start((short *)sample->Data, sample->Size / sizeof(short), loopStart);
 				}
+				VoiceCount = count;
+				Positional = positional != 0;
+				Position.Zero();
+				OuterRadius = 100000.0f;
 				SetPitch(pitch);
 				SetVolume(volume * 5000 / 127 - 5000);
-				for (j = 0; j < count; j++) {
-					if (Voices[j].Sample)
-						AIL_start_sample(Voices[j].Sample);
-					else if (Voices[j].Sample3D)
-						AIL_start_3D_sample(Voices[j].Sample3D);
-				}
 				return;
 			}
 		}
@@ -452,10 +348,6 @@ int milesSfx::HandleCommand(unsigned short command, int *parameters)
 			break;
 		Get(index)->SetReverbVolume(parameters[1]);
 		return 1;
-	case SFX_SET_PROVIDER:
-		if (parameters[1] == 0)
-			SetProvider(parameters[2]);
-		break;
 	case SFX_ATTACH_BANK:
 	case SFX_SET_PAN:
 		break;

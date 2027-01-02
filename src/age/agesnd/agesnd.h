@@ -74,8 +74,7 @@ enum SfxCommands {
 	SFX_SET_PITCH,
 	SFX_SET_POSITION,
 	SFX_SET_RADIUS,
-	SFX_SET_REVERB_VOLUME = 0x4011,
-	SFX_SET_PROVIDER	// our name
+	SFX_SET_REVERB_VOLUME = 0x4011
 };
 
 enum AudioStatus {

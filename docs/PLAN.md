@@ -115,7 +115,9 @@ Carried over from the Rayman ports:
 - [x] timers through SDL3
 - [x] files through SDL3, names in UTF-8
 - [x] settings, controls, saves and races of the editor in a per-user folder, taken over from the folder of the game
-- [ ] sound: samples, 3D sound and MP3 streams in place of Miles
+- [x] sound: samples and 3D sound through a mixer of our own on SDL3, which follows what Miles was measured to do; not heard in the game yet
+- [ ] sound: MP3 streams through the same mixer; what nothing creates any more in `stream_miles.cpp` (the DirectSound buffer, its decoder and ring buffer) goes
+- [ ] sound: Miles gone, its name too; until the videos are done Bink opens its sound without it
 - [ ] ambience: the DirectMusic segments and DLS banks
 - [ ] videos: Bink through FFmpeg (LGPL parts only)
 - [ ] proof: scenarios unchanged; sound level per second compared with a recording from before
@@ -152,7 +154,7 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** sound: samples, 3D sound and MP3 streams in place of Miles (Phase 3), on the branch `opengl`. Phase 2 waits for a run on the Intel card, which needs the user's word; see **OpenGL**. What is left of Phase 1 waits for the user's word on the numbers below 1.2e-38.
+- **Next:** sound: MP3 streams (Phase 3), on the branch `opengl`. Phase 2 waits for a run on the Intel card, which needs the user's word; see **OpenGL**. What is left of Phase 1 waits for the user's word on the numbers below 1.2e-38.
 - **Modern builds against retail** (MSVC, clang and gcc alike, every field of every frame): menu, cruise, battle, checkpoint and the sweep equal. Motorcycle differs in 11
   frames from 921 on and police in 38 from 1536 on, each in one body that comes to rest, only in numbers below 1.2e-38 or in the sign of a zero; after that
   they are equal to the end. The registers of the x87 have a wider exponent, so retail rounds such numbers later. SSE2 cannot do that without extra code.
@@ -178,7 +180,8 @@ Carried over from the Rayman ports:
   numbers of both. Those tools are private scripts in `build/`, as are the lists of orders read from the code of both compilers.
 - **AddressSanitizer:** preset `asan`. Beside `mc2.exe` it needs `clang_rt.asan_dynamic-i386.dll` and a copy of `binkw32.dll` with another base (retail's lies in
   its shadow memory). `ASAN_OPTIONS=continue_on_error=1` and `COE_LOG_FILE=asan.txt` put the findings into the folder of the run. What is left is open in
-  `docs/BUGS.md`. Its heap places objects elsewhere, so its drives need not equal the other builds.
+  `docs/BUGS.md`. Its heap places objects elsewhere, so its drives need not equal the other builds. Battle does not, and changes with the pattern that fills
+  new memory (`max_malloc_fill_size=0`): something reads memory that was never set. Not found yet.
 - **Fixed addresses:** the modern builds link without ASLR, as retail. With it a third of the police runs differed, without it none of 24.
 - **Modern builds:** `cmake --preset msvc`, `clang` or `gcc`, then `cmake --build --preset` the same; the first two with the x86 tools of Visual Studio, gcc with a
   32-bit MinGW on the UCRT (16.2 of WinLibs) in the path. `tools/gamedata.py` has to run first: it makes the imports of Miles and Bink and

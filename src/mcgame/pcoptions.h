@@ -12,7 +12,6 @@ public:
 	bool Save();
 	void SaveChanges();
 
-	const char *GetAudioDriver() const;
 	int GetScreenWidth() const;
 	int GetScreenHeight() const;
 	int GetScreenDepth() const;
@@ -24,7 +23,6 @@ public:
 	int GetInputDevice() const;
 	int GetInputDevice2() const;
 
-	void SetAudioDriver(const char *name);
 	void SetScreenWidth(int width);
 	void SetScreenHeight(int height);
 	void SetScreenDepth(int depth);
@@ -39,7 +37,6 @@ public:
 
 private:
 	int Unknown00;                                       // +0x00
-	char AudioDriver[0x40];                              // +0x04
 	int ScreenWidth;                                     // +0x44
 	int ScreenHeight;                                    // +0x48
 	int ScreenDepth;                                     // +0x4C
@@ -52,9 +49,6 @@ private:
 	int InputDevice2;                                    // +0x68
 	int Language;                                        // +0x6C
 	bool Changed;                                        // +0x70
-
-public:
-	bool AudioDriverChanged;                             // +0x71
 };
 
 extern mcPCOptions PCOptions;

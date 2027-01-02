@@ -3,7 +3,8 @@
 #define AGESND_SFX_MILES_H
 
 #include "agesnd/agesnd.h"
-#include "agesnd/miles.h"
+#include "agesnd/mixer.h"
+#include "vector/vector3.h"
 
 struct milesProgram;
 struct milesSplit;
@@ -11,10 +12,10 @@ struct milesSample;
 
 class milesSfx {
 public:
-	static void Init(HDIGDRIVER driver);
+	static void Init();
 	static void Quit();
 	static milesSfx *Get(int index);
-	static void SetProvider(HPROVIDER provider);
+	static void MixAll(float *out, int count);	// called by the mixer
 	static void StopBank(int bank);
 	static int HandleCommand(unsigned short command, int *parameters);
 
@@ -25,13 +26,13 @@ public:
 private:
 	enum { MaxVoices = 8 };
 
-	// One of the samples that play together. It has a 2D sample or a 3D sample.
+	// One of the samples that play together.
 	struct Voice {
-		HSAMPLE Sample;                  // +0x00
-		H3DSAMPLE Sample3D;              // +0x04
-		milesProgram *Program;           // +0x08
-		milesSplit *Split;               // +0x0C
-		milesSample *Data;               // +0x10
+		sndMixerSample Sample;
+		milesProgram *Program;
+		milesSplit *Split;
+		milesSample *Data;
+		float Volume;
 	};
 
 	static int Find(int number);
@@ -46,18 +47,18 @@ private:
 	void SetPosition(float x, float y, float z, int relative);
 	void SetRadius(float inner, float outer);
 	void SetReverbVolume(int volume);
+	void SetLevels();
 
-	int Note;                            // +0x00
-	int Bank;                            // +0x04, or -1
-	short Number;                        // +0x08, of the sndSfx, or -1
-	short Status;                        // +0x0A, an AudioStatus
-	int Unknown0C;                       // +0x0C
-	Voice Voices[MaxVoices];             // +0x10
-	int UnknownB0;                       // +0xB0
+	int Note;
+	int Bank;                            // or -1
+	short Number;                        // of the sndSfx, or -1
+	short Status;                        // an AudioStatus
+	Voice Voices[MaxVoices];
+	int VoiceCount;                      // that are in use
+	bool Positional;
+	Vector3 Position;                    // as the listener sees it: x is right, -z ahead
+	float OuterRadius;                   // where a sound with a position ends
 
-	static HPROVIDER DefaultProvider;
-	static HDIGDRIVER Driver;
-	static HPROVIDER Provider;
 	static milesSfx Sfx[MAX_VOICES];
 };
 

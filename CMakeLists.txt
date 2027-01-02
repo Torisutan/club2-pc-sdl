@@ -32,7 +32,7 @@ include(FetchContent)
 set(SDL_SHARED OFF)
 set(SDL_STATIC ON)
 set(SDL_TEST_LIBRARY OFF)
-foreach(part AUDIO SENSOR GPU RENDER CAMERA DIALOG)
+foreach(part SENSOR GPU RENDER CAMERA DIALOG)
 	set(SDL_${part} OFF)
 endforeach()
 FetchContent_Declare(SDL3 URL https://github.com/libsdl-org/SDL/releases/download/release-3.4.22/SDL3-3.4.22.tar.gz
