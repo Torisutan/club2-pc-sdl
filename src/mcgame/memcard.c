@@ -236,9 +236,7 @@ mcMemCard *mcMemCard::Create()
 bool mcMemCard::WriteFile(const char *name, int what)
 {
 	Timer timer;
-	char path[datAssetManager::MaxPath];
-	GetUserdataFolder(path, sizeof(path));
-	ASSETP->PushFolder(path);
+	ASSETP->PushFolder(GetUserdataFolder());
 	Stream *stream = ASSETP->Create("", name, "sav", false);
 	ASSETP->PopFolder();
 	if (!stream)
@@ -257,9 +255,7 @@ bool mcMemCard::ReadFile(const char *name, int what)
 	Timer timer;
 	coreFileMethods *methods = CurrentFileMethods;
 	CurrentFileMethods = &coreFileStandard;
-	char path[datAssetManager::MaxPath];
-	GetUserdataFolder(path, sizeof(path));
-	ASSETP->PushFolder(path);
+	ASSETP->PushFolder(GetUserdataFolder());
 	Stream *stream = ASSETP->Open("", name, "sav", false, true);
 	if (what == FILE_ALL)
 		ok = ReadAll(stream);
@@ -453,8 +449,7 @@ void mcMemCard::FileFound(const char *name, bool isFolder, void *data)
 // 0x004066F0
 void mcMemCard::FindFiles()
 {
-	char path[datAssetManager::MaxPath];
-	ASSETP->EnumFiles(GetUserdataFolder(path, sizeof(path)), FileFound, this, true);
+	ASSETP->EnumFiles(GetUserdataFolder(), FileFound, this, true);
 }
 
 // 0x00406730
@@ -468,9 +463,7 @@ bool mcMemCard::ListSaves(int, int)
 
 	coreFileMethods *methods = CurrentFileMethods;
 	CurrentFileMethods = &coreFileStandard;
-	char path[datAssetManager::MaxPath];
-	GetUserdataFolder(path, sizeof(path));
-	ASSETP->PushFolder(path);
+	ASSETP->PushFolder(GetUserdataFolder());
 	FindFiles();
 	CurrentFileMethods = methods;
 	ASSETP->PopFolder();

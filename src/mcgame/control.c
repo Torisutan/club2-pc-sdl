@@ -611,19 +611,11 @@ void SaveBindings()
 
 	char name[256];
 	GetDeviceName(name, 255);
-	Displayf("Saving: userdata/%s.map", name);
+	Displayf("Saving: %s/%s.map", GetUserdataFolder(), name);
 
-	char path[256];
-	const char *root;
-	if (datArgParser::Get("path", 0, &root))
-		formatf(path, sizeof(path), "%s/userdata", root);
-	else if (datAssetManager::GetPath()[0])
-		formatf(path, sizeof(path), "%s/userdata", datAssetManager::GetPath());
-	else
-		formatf(path, sizeof(path), "userdata");
 	coreFileMethods *methods = CurrentFileMethods;
 	CurrentFileMethods = &coreFileStandard;
-	parser.Save(path, name, "map", false);
+	parser.Save(GetUserdataFolder(), name, "map", false);
 	CurrentFileMethods = methods;
 }
 
@@ -651,19 +643,11 @@ void LoadBindings()
 
 	char name[256];
 	GetDeviceName(name, 255);
-	Displayf("Loading: userdata/%s.map", name);
+	Displayf("Loading: %s/%s.map", GetUserdataFolder(), name);
 
-	char path[256];
-	const char *root;
-	if (datArgParser::Get("path", 0, &root))
-		formatf(path, sizeof(path), "%s/userdata", root);
-	else if (datAssetManager::GetPath()[0])
-		formatf(path, sizeof(path), "%s/userdata", datAssetManager::GetPath());
-	else
-		formatf(path, sizeof(path), "userdata");
 	coreFileMethods *methods = CurrentFileMethods;
 	CurrentFileMethods = &coreFileStandard;
-	parser.Load(path, name, "map");
+	parser.Load(GetUserdataFolder(), name, "map");
 	CurrentFileMethods = methods;
 }
 

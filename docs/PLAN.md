@@ -114,8 +114,7 @@ Carried over from the Rayman ports:
 - [x] force feedback through SDL3, tested without a wheel only; DirectInput gone
 - [x] timers through SDL3
 - [x] files through SDL3, names in UTF-8
-- [ ] settings, controls, saves and races of the editor in a per-user folder (`GetUserdataFolder`), taken over from the folder of the game; the music of the user
-      (`userdata/mp3`) is only read and stays
+- [x] settings, controls, saves and races of the editor in a per-user folder, taken over from the folder of the game
 - [ ] sound: samples, 3D sound and MP3 streams in place of Miles
 - [ ] ambience: the DirectMusic segments and DLS banks
 - [ ] videos: Bink through FFmpeg (LGPL parts only)
@@ -153,7 +152,7 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** the per-user folder (Phase 3), on the branch `opengl`. Phase 2 waits for a run on the Intel card, which needs the user's word; see **OpenGL**. What is left of Phase 1 waits for the user's word on the numbers below 1.2e-38.
+- **Next:** sound: samples, 3D sound and MP3 streams in place of Miles (Phase 3), on the branch `opengl`. Phase 2 waits for a run on the Intel card, which needs the user's word; see **OpenGL**. What is left of Phase 1 waits for the user's word on the numbers below 1.2e-38.
 - **Modern builds against retail** (MSVC, clang and gcc alike, every field of every frame): menu, cruise, battle, checkpoint and the sweep equal. Motorcycle differs in 11
   frames from 921 on and police in 38 from 1536 on, each in one body that comes to rest, only in numbers below 1.2e-38 or in the sign of a zero; after that
   they are equal to the end. The registers of the x87 have a wider exponent, so retail rounds such numbers later. SSE2 cannot do that without extra code.

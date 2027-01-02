@@ -939,8 +939,7 @@ void LoadEditorRaces()
 {
 	coreFileMethods *methods = CurrentFileMethods;
 	CurrentFileMethods = &coreFileStandard;
-	char path[128];
-	GetUserdataFolder(path, sizeof(path));
+	const char *path = GetUserdataFolder();
 	for (int i = 0; i < mcEditorRaces::NumCities; i++) {
 		for (int j = 0; j < mcEditorRaces::RacesPerCity; j++) {
 			int index = i * mcEditorRaces::RacesPerCity + j;
@@ -2041,8 +2040,7 @@ int mcRaceEditor::FindWay(int way, int numTargets, const int *targets, int from,
 // 0x00411EC0
 void mcRaceEditor::SaveRace(const mcEditorRace &race)
 {
-	char path[128];
-	GetUserdataFolder(path, sizeof(path));
+	const char *path = GetUserdataFolder();
 	char name[256];
 	switch (EditorCity) {
 	case mcRaceConfig::CITY_LA:

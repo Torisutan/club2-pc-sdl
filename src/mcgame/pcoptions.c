@@ -4,6 +4,7 @@
 #include "data/stream.h"
 #include "data/tokenizer.h"
 #include "mcgame/mcdata.h"
+#include "mcgame/userdata.h"
 #include "text/language.h"
 
 #include <string.h>
@@ -83,7 +84,7 @@ bool mcPCOptions::Save()
 {
 	coreFileMethods *methods = CurrentFileMethods;
 	CurrentFileMethods = &coreFileStandard;
-	Stream *file = ASSETP->Create("userdata\\options.cfg", "", false);
+	Stream *file = ASSETP->Create(GetUserdataFolder(), "options", "cfg", false);
 	CurrentFileMethods = methods;
 	if (!file)
 		return false;
@@ -218,7 +219,7 @@ bool mcPCOptions::Load()
 {
 	coreFileMethods *methods = CurrentFileMethods;
 	CurrentFileMethods = &coreFileStandard;
-	Stream *file = ASSETP->Open("userdata\\options.cfg", "", false, true);
+	Stream *file = ASSETP->Open(GetUserdataFolder(), "options", "cfg", false, true);
 	if (!file)
 		file = ASSETP->Open("userdata\\default.cfg", "", false, true);
 	CurrentFileMethods = methods;
