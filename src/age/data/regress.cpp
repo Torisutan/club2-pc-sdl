@@ -22,6 +22,7 @@ int datRegress::NumShots;
 
 static FILE *Out;
 static FILE *Clock;
+static bool Turns;
 static char Parts[4096];                                 // of the line, after the hash
 static int PartsLength;
 
@@ -79,6 +80,17 @@ void datRegress::LoadScript(const char *name)
 	fclose(file);
 }
 
+void datRegress::WaitForTurn()
+{
+	if (!Turns)
+		return;
+	printf("regress: turn %llu\n", Time);
+	fflush(stdout);
+	char text[8];
+	if (!fgets(text, sizeof(text), stdin))
+		Fail("no turn", "stdin has ended");
+}
+
 // The first call comes from a static object: the timers start before Main.
 void datRegress::Init()
 {
@@ -104,6 +116,8 @@ void datRegress::Init()
 		if (shots)
 			shots++;
 	}
+	Turns = getenv("MC2_REGRESS_TURNS") != 0;
+	WaitForTurn();
 }
 
 bool datRegress::IsActive()
@@ -126,6 +140,7 @@ unsigned int datRegress::GetMilliseconds()
 void datRegress::Sleep(int milliseconds)
 {
 	Time += (unsigned long long)milliseconds * TicksPerMillisecond;
+	WaitForTurn();
 }
 
 void datRegress::GetKeys(unsigned char *keys)
@@ -241,4 +256,5 @@ void datRegress::EndFrame()
 		SDL_GL_DestroyContext(SDL_GL_GetCurrentContext());	// else the driver waits seconds for its thread
 		_exit(0);
 	}
+	WaitForTurn();
 }

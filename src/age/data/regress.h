@@ -7,8 +7,10 @@
 //   MC2_REGRESS_FRAMES=N     the run ends after N frames (3600)
 //   MC2_REGRESS_INPUT=FILE   the script, lines "FIRST LAST KEY[,KEY..]" with the keys that are down from frame FIRST to LAST; # starts a comment
 //   MC2_REGRESS_ARGS=ARGS    arguments behind those that Main sets
-//   MC2_REGRESS_SHOTS=N,N..  frames whose picture is saved as FRAME.bmp in the current folder
+//   MC2_REGRESS_SHOTS=N,N..  frames whose picture is saved as FRAME.bmp in the current folder. Without any, no pixel is drawn in the whole run
 //   MC2_REGRESS_CLOCK=FILE   no more than 60 frames a second, as the sound plays in real time. Lines "FRAME MILLISECONDS" say when each ended
+//   MC2_REGRESS_TURNS=1      for several instances in one network game: each waits for a line on stdin before it goes on after a frame or a Sleep,
+//                            and says "regress: turn TIME" on stdout. If the one that is behind in time always goes next, the game repeats exactly
 //
 // Time is virtual: it stands still within a frame and moves on by 1/60 second from one to the next. The window stays behind the
 // others and never takes the focus; mouse and joysticks are not read.
@@ -25,6 +27,7 @@ public:
 	static void GetKeys(unsigned char *keys);            // 256, 0x80 for those that are down
 	static int GetPresses(char *codes, int size);           // the keys that go down in this frame, for the first who asks
 	static const char *GetArgs();
+	static bool HasShots() { return NumShots != 0; }
 	static bool IsShotFrame();                           // the picture of this frame is wanted
 	static void SaveShot(int width, int height, const void *pixels, int pitch);	// 32 bits each: blue, green, red
 
@@ -45,6 +48,7 @@ private:
 
 	static void Init();
 	static void LoadScript(const char *name);
+	static void WaitForTurn();
 
 	static int State;                                    // 0 until the environment is read, then 1 or -1
 	static unsigned int Frame;

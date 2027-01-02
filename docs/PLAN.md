@@ -124,7 +124,7 @@ Carried over from the Rayman ports:
 
 ### Phase 4: LAN
 - [x] map of the protocol (`docs/NETWORK.md`)
-- [ ] two instances: host, join, race to the end, leave, host quits
+- [x] two instances: host, join, race to the end, leave, host quits (scenarios `lan_*`)
 - [ ] port against retail; packets recorded as test data
 - [ ] proof: an unattended LAN scenario that later phases run as a gate
 
@@ -155,7 +155,7 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** two instances on one computer (Phase 4), on the branch `opengl`. Phase 2 waits for a run on the Intel card, which needs the user's word; see **OpenGL**. What is left of Phase 1 waits for the user's word on the numbers below 1.2e-38.
+- **Next:** the port against retail (Phase 4), on the branch `opengl`. Phase 2 waits for a run on the Intel card, which needs the user's word; see **OpenGL**. What is left of Phase 1 waits for the user's word on the numbers below 1.2e-38.
 - **Modern builds against retail** (MSVC, clang and gcc alike, every field of every frame): menu, cruise, battle, checkpoint and the sweep equal. Motorcycle differs in 11
   frames from 921 on and police in 38 from 1536 on, each in one body that comes to rest, only in numbers below 1.2e-38 or in the sign of a zero; after that
   they are equal to the end. The registers of the x87 have a wider exponent, so retail rounds such numbers later. SSE2 cannot do that without extra code.
@@ -175,6 +175,11 @@ Carried over from the Rayman ports:
   Nobody has listened to it yet, and no real sound device was opened.
 - **Two players** (scenario `twoplayers`, as a network game would have it) equals retail with the three compilers. The first player has the whole window
   although the layout is split: that is retail's own behavior, see `docs/BUGS.md`.
+- **Network games** (scenarios `lan_*`: two instances on this computer go through the menus into one race and take turns, so each run repeats): MSVC, clang and gcc
+  give the same lines on both sides, in `lan_battle` over a whole Capture The Flag of five minutes up to the table of results. The client leaves, the host
+  leaves, the host is gone without a word: the other side says so and goes on. `lan_battle` takes 14 minutes with three compilers at once, so it runs at the end of a phase, the others always.
+  Not compared with retail yet, as retail's lines need a program that takes turns.
+- **Test runs without `--shots` draw no pixels** (the card was what limited them). What is drawn is only tested with pictures, and times are only true with them.
 - **Graphics card of the runs:** "environment" in `local.json` keeps test runs away from the card that draws the desktop.
 - **Arithmetic:** the retail code runs the x87 in single precision, so each operation rounds as in SSE2. What differs: the order in which the original
   compiler adds and multiplies (the steps of a loop it unrolled can each have their own), quotients by a constant, which it turns into products with the rounded

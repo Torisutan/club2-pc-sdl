@@ -559,7 +559,10 @@ static void CopyFrameToScreen()
 	glColorMask(true, true, true, true);
 	glBlitFramebuffer(0, 0, gfxPipeline::m_iWidth, gfxPipeline::m_iHeight, 0, height, width, 0, GL_COLOR_BUFFER_BIT,
 		width == gfxPipeline::m_iWidth && height == gfxPipeline::m_iHeight ? GL_NEAREST : GL_LINEAR);
-	SDL_GL_SwapWindow(gfxWindow);
+	if (!datRegress::IsActive() || datRegress::HasShots())
+		SDL_GL_SwapWindow(gfxWindow);
+	else
+		glFlush();
 	glBindFramebuffer(GL_DRAW_FRAMEBUFFER, Framebuffer);
 	gfxRenderState::RestoreWriteMasks();
 }
@@ -655,6 +658,8 @@ bool gfxPipeline::BeginGfx()
 	}
 	Displayf("OpenGL %s on %s", (const char *)glGetString(GL_VERSION), (const char *)glGetString(GL_RENDERER));
 	SDL_GL_SetSwapInterval(datRegress::IsActive() ? 0 : FrameInterval);
+	if (datRegress::IsActive() && !datRegress::HasShots())
+		glEnable(GL_RASTERIZER_DISCARD);                  // the lines need no pictures, and the card is what limits the speed
 	ListModes();
 
 	// What the programs get for the parts that vertices do not have.

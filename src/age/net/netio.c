@@ -60,6 +60,9 @@ bool netIO::Open(int)
 		}
 	}
 
+	if (datRegress::IsActive())
+		LocalAddress.Set(INADDR_LOOPBACK, 0);
+
 	// Meant to try ten ports, but the limit moves along with the port.
 	sockaddr_in address;
 	memset(&address, 0, sizeof(address));
@@ -98,7 +101,7 @@ bool netIO::Open(int)
 		State = STATE_FAILED;
 		return false;
 	}
-	BroadcastAddress.Set(INADDR_BROADCAST, BroadcastPort);
+	BroadcastAddress.Set(datRegress::IsActive() ? INADDR_LOOPBACK : INADDR_BROADCAST, BroadcastPort);
 	State = STATE_OPEN;
 	return true;
 }
@@ -134,7 +137,7 @@ int netIO::Send(const netAddress *to, const void *data, unsigned int size)
 		Errorf("netIO::Send - Max packet size is 512 bytes, not %d", size);
 		return -1;
 	}
-	if (to->GetIP() == LocalAddress.GetIP())
+	if (*to == LocalAddress)
 		Warningf("Why am I sending a message to myself???");
 	int result = sendto(Socket, (const char *)data, size, 0, (const sockaddr *)to, sizeof(*to));
 	if (result < 0)
