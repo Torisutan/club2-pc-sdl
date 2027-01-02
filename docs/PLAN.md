@@ -96,7 +96,6 @@ Carried over from the Rayman ports:
 - [x] gcc (x86, MinGW) builds the game and gives the same lines as MSVC and clang
 - [x] the import libraries and the data that the build takes from the game are made without the old compiler, whose tools leave
 - [x] a sweep that loads and runs all three cities at every time of day and weather, once under AddressSanitizer too
-- [ ] the random numbers of the effects (`LocalRandom`) in the lines: a spark too many shows only later, when the camera shakes
 - [ ] proof: scenarios and sweep equal retail in every field, with the three compilers
 
 ### Phase 2: the OpenGL renderer
@@ -147,7 +146,7 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** Phase 1, the random numbers of the effects in the lines.
+- **Next:** Phase 2, the inventory for the renderer. What is left of Phase 1 waits for the user's word on the numbers below 1.2e-38.
 - **Modern builds against retail** (MSVC, clang and gcc alike, every field of every frame): menu, cruise, battle, checkpoint and the sweep equal. Motorcycle differs in 11
   frames from 921 on and police in 38 from 1536 on, each in one body that comes to rest, only in numbers below 1.2e-38 or in the sign of a zero; after that
   they are equal to the end. The registers of the x87 have a wider exponent, so retail rounds such numbers later. SSE2 cannot do that without extra code.
