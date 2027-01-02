@@ -119,7 +119,7 @@ static void CreateFont()
 	FontTexture->SetTexEnv(FontTexture->TexEnv & ~gfxTexEnvSmooth);
 	SYSFONT.CellHeight = FontHeight;
 	SYSFONT.Width = SYSFONT.CellWidth = FontWidth;
-	ResetCallbacks.Add(datCallback(ReleaseFont));
+	ResetCallbacks.Add(datCallback(gfxReleaseFont));		// once for each time it was made
 }
 
 // 0x005F9E50

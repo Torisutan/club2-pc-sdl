@@ -1,5 +1,5 @@
 // The window of the game. The file name is in the exe, the names are from fireboyd78 and the Midtown Madness 2 linker map (winpipe.obj),
-// but for window.
+// but for gfxWindow, which was the name of its class.
 #include "gfx/pipeline.h"
 #include "gfx/d3d9.h"
 #include "gfx/palmode.h"
