@@ -7,7 +7,7 @@ class ioInput {
 public:
 	enum { MaxCallbacks = 4 };
 
-	static void Begin(bool useWindow);
+	static void Begin();
 	static void End();
 	static void Poll();
 	static void Update();

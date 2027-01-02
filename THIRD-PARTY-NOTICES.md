@@ -11,6 +11,7 @@ What is imported into this repository, and under which terms. No game data.
 | zlib 1.1.3, Jean-loup Gailly and Mark Adler | `src/zlib` | zlib licence, in `src/zlib/zlib.h` |
 | RSA Data Security, Inc. MD5 Message-Digest Algorithm (derived from it) | `src/age/net/md5c.c` | notice in the file |
 | RSAREF 2.0, DES, RSA Laboratories | `src/age/net/desc.c` | notice in the file |
+| [SDL](https://github.com/libsdl-org/SDL) 3, Sam Lantinga | not in the repository: the build downloads it and links it into the program | zlib licence |
 | Names of the public GameSpy SDK; none of its code | `src/gamespy` | declarations written for the decompilation |
 
 ## mc2hook

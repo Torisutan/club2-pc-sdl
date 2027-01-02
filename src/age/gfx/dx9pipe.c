@@ -759,12 +759,7 @@ void gfxPipeline::EndGfx()
 	SAFE_RELEASE(gfxBackBuffer);
 	SAFE_RELEASE(lpD3DDevice);
 	SAFE_RELEASE(lpD3D9);
-	if (hwndMain) {
-		DestroyWindow(hwndMain);
-		if (!inWindow)
-			ShowCursor(TRUE);
-		hwndMain = 0;
-	}
+	gfxWindowDestroy();
 }
 
 // 0x005F0BF0
@@ -1049,8 +1044,6 @@ bool gfxPipeline::BeginGfx()
 		Resources[i].Object = 0;
 	CurrentAdapter = 0;
 	gfxWindowCreate("D3D9 Pipeline");
-	if (!inWindow)
-		ShowCursor(FALSE);
 	if (inWindow) {
 		D3DDISPLAYMODE mode;
 		if (SUCCEEDED(lpD3D9->GetAdapterDisplayMode(0, &mode)))
@@ -1083,8 +1076,7 @@ bool gfxPipeline::BeginGfx()
 		failed = CreateDeviceFails(D3DCREATE_SOFTWARE_VERTEXPROCESSING);
 	if (failed) {
 		SAFE_RELEASE(lpD3D9);
-		DestroyWindow(hwndMain);
-		hwndMain = 0;
+		gfxWindowDestroy();
 		return false;
 	}
 	lpD3DDevice->GetBackBuffer(0, 0, D3DBACKBUFFER_TYPE_MONO, &gfxBackBuffer);
@@ -1097,6 +1089,6 @@ bool gfxPipeline::BeginGfx()
 	gfxCreateShaders();
 	g_Allow8BitImages = SUCCEEDED(lpD3D9->CheckDeviceFormat(gfxAdapters[CurrentAdapter].Caps.AdapterOrdinal, D3DDEVTYPE_HAL,
 		D3DFMT_X8R8G8B8, 0, D3DRTYPE_TEXTURE, D3DFMT_P8));
-	ioInput::Begin(true);
+	ioInput::Begin();
 	return true;
 }

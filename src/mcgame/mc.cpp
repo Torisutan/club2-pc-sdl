@@ -104,7 +104,6 @@ static void LogOtherFiles()
 int Main()
 {
 	mcConfig::SetArgs("mc.exe -path=. -archive=assets_p.dat");
-	iconId = 101;
 	gfxPipeline::SetTitle("Midnight Club II");
 	gfxInstallBinkLoader();
 	FillAllocations = true;

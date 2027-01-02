@@ -200,7 +200,7 @@ int ioKeyboard::GetBufferedText(char *buffer, int size)
 }
 
 // 0x00603890
-void ioKeyboard::Begin(bool useWindow)
+void ioKeyboard::Begin()
 {
 	diInit();
 	s_keybDI = lpDI;

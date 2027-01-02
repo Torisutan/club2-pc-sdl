@@ -1,13 +1,11 @@
-// Names: ioMouse in mc2hook, mc2hook/age/input/mouse.h (MIT), and the Midtown Madness 2 linker map. m_Width, m_Height and
-// m_WindowWheel have our names.
+// Names: ioMouse in mc2hook, mc2hook/age/input/mouse.h (MIT), and the Midtown Madness 2 linker map. m_Width and m_Height
+// have our names.
 #ifndef INPUT_MOUSE_H
 #define INPUT_MOUSE_H
 
-struct HWND__;
-
 class ioMouse {
 public:
-	static void Begin(bool useWindow);
+	static void Begin();
 	static void End();
 	static void Update();
 
@@ -34,14 +32,10 @@ public:
 
 private:
 	friend class ioMapper;
-	friend long __stdcall InputWindowProc(HWND__ *window, unsigned int message, unsigned int wParam, long lParam);
 
-	static bool m_UseWindow;              // take the buttons from the messages of the window
 	static int m_X;
 	static int m_dX;
 	static int m_Height;
-	static int m_WindowWheel;
-	static unsigned int m_WindowButtons;
 	static int m_Y;
 	static int m_Width;
 	static unsigned int m_Buttons;

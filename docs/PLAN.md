@@ -100,8 +100,8 @@ Carried over from the Rayman ports:
 
 ### Phase 2: the OpenGL renderer
 - [x] inventory of states, vertex formats, texture formats, blend modes and programs actually used (`docs/RENDERER.md`)
-- [ ] window and OpenGL context through SDL3, with the window messages it replaces
-- [ ] the renderer, on a branch until complete; the ten programs rewritten in GLSL
+- [x] window through SDL3, with the window messages it replaces; Direct3D and DirectInput use it until they leave
+- [ ] the renderer, on a branch until complete, with the OpenGL context of the window; the ten programs rewritten in GLSL
 - [ ] compared by screenshot with the Phase 1 exe (kept as a binary, never as a switch)
 - [ ] Direct3D 9 deleted in the same merge
 - [ ] proof: scenarios unchanged, screenshots reviewed, frame time no worse than before
@@ -146,7 +146,7 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** Phase 2, window and OpenGL context through SDL3. What is left of Phase 1 waits for the user's word on the numbers below 1.2e-38.
+- **Next:** Phase 2, the OpenGL renderer on its branch: context, buffers, textures, then the programs. What is left of Phase 1 waits for the user's word on the numbers below 1.2e-38.
 - **Modern builds against retail** (MSVC, clang and gcc alike, every field of every frame): menu, cruise, battle, checkpoint and the sweep equal. Motorcycle differs in 11
   frames from 921 on and police in 38 from 1536 on, each in one body that comes to rest, only in numbers below 1.2e-38 or in the sign of a zero; after that
   they are equal to the end. The registers of the x87 have a wider exponent, so retail rounds such numbers later. SSE2 cannot do that without extra code.

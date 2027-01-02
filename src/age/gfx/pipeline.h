@@ -70,10 +70,9 @@ public:
 
 private:
 	static void gfxWindowCreate(const char *title);
+	static void gfxWindowDestroy();				// our name
 	static void ForceSetViewport(gfxViewport *viewport);
 
-	static int m_X;                                      // where the window is, -1 for the middle
-	static int m_Y;
 	static float m_fWidth;
 	static float m_fHeight;
 	static const gfxTexture *m_RenderTarget;
@@ -89,9 +88,6 @@ extern bool useSoftware;
 
 // True if the game is not full screen. Name from fireboyd78.
 extern bool inWindow;
-
-// The number of the icon of the window. Name from fireboyd78.
-extern int iconId;
 
 // How wide a pixel is, compared with its height. 0x0067502C, our name.
 extern float gfxPixelAspect;

@@ -54,11 +54,9 @@ enum {
 	KEY_DELETE = 0xD3
 };
 
-struct HWND__;
-
 class ioKeyboard {
 public:
-	static void Begin(bool useWindow);
+	static void Begin();
 	static void End();
 	static void Update();
 
@@ -72,8 +70,6 @@ public:
 	static int KeyPressed(int key) { return m_Keys[m_Active][key] & (m_Keys[0][key] ^ m_Keys[1][key]); }
 
 private:
-	friend long __stdcall InputWindowProc(HWND__ *window, unsigned int message, unsigned int wParam, long lParam);
-
 	static int m_Active;
 	static unsigned char m_Keys[2][256];
 };

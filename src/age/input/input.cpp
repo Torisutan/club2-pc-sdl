@@ -13,13 +13,13 @@ bool ioInput::bUseKeyboard = true;
 void (*ioInput::UpdateCallbacks[MaxCallbacks])();
 
 // 0x00604820
-void ioInput::Begin(bool useWindow)
+void ioInput::Begin()
 {
 	if (datRegress::IsActive())
 		bUseJoystick = false;
-	ioMouse::Begin(useWindow);
+	ioMouse::Begin();
 	if (bUseKeyboard)
-		ioKeyboard::Begin(useWindow);
+		ioKeyboard::Begin();
 	if (bUseJoystick)
 		ioJoystick::BeginAll();
 	ioPad::BeginAll();
