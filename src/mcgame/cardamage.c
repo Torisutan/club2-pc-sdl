@@ -434,7 +434,7 @@ void mcCarDamage::Virtual28(phImpact *impact, phInst *inst)
 		collider->InertialCS->GetLocalVelocity(position, velocity, part);
 	if (other && other->InertialCS)
 		other->InertialCS->GetLocalVelocity(position, otherVelocity, otherPart);
-	float speed = velocity.Mag();
+	float speed = sqrtf(Dot132(velocity, velocity));
 	float groundY = -100000.0f;
 	for (int i = 0; i < Car->Sim->WheelCount; i++) {
 		if (Car->Sim->Wheels[i].OnGround) {
@@ -515,13 +515,13 @@ void mcCarDamage::Virtual28(phImpact *impact, phInst *inst)
 			relative = Sim->GetICS()->Velocity;
 		float relativeSpeed = relative.Mag();
 		if (relativeSpeed > 5.0f) {
-			float slide = relative.Dot(normal) / relativeSpeed;
+			float slide = Dot132(relative, normal) / relativeSpeed;
 			float limit = normal.y > 0.5f ? 0.7f : 0.6f;
 			mcCarAudio *audio = Car->GetAudio();
 			if (slide < limit && slide > -limit) {
 				if (audio)
 					audio->Hit(force, true, true, false, -1);
-				float energy = fabs(Dot132(velocity, velocity) - Dot132(otherVelocity, otherVelocity)) * SparkEmitMod;
+				float energy = fabs(Dot132(velocity, velocity) - otherVelocity.Mag2()) * SparkEmitMod;
 				velocity.Scale(0.8f);
 				int sparks = (int)(energy * 0.01f);
 				if (sparks > 50)
@@ -543,7 +543,8 @@ void mcCarDamage::Virtual28(phImpact *impact, phInst *inst)
 				bool onRoof = false;
 				if (matrix.b.y < 0.7f)
 					onRoof = true;
-				float ownSpeed = Sim->GetICS()->Velocity.Mag();
+				const Vector3 &own = Sim->GetICS()->Velocity;
+				float ownSpeed = sqrtf(Dot123(own, own));
 				if (ownSpeed - 0.000001f <= relativeSpeed && relativeSpeed <= ownSpeed + 0.000001f)
 					audio->Hit(force, false, true, onRoof, otherRacer);
 				else
