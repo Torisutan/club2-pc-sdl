@@ -20,7 +20,7 @@ class phInst;
 // A length in steps of 0.1. Our name.
 struct aiShortLength {
 	float Get() const { return Value * 0.1f; }
-	void Set(float length) { Value = length * 10.0f; }
+	void Set(float length) { Value = (short)(length * 10.0f); }
 	float Add(float length) { Value += (short)(length * 10.0f); return Get(); }
 
 	short Value;
@@ -285,7 +285,7 @@ public:
 	unsigned short GetIndex(const aiRailNode *node) const
 	{
 		int index = node - Nodes;
-		return index >= 0 && index < NumNodes ? index : 0xffff;
+		return (unsigned short)(index >= 0 && index < NumNodes ? index : 0xffff);
 	}
 	int GetIndex(const aiRail *rail) const	// not inlined at 0x004E59F0
 	{

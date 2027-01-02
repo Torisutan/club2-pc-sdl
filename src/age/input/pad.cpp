@@ -79,12 +79,12 @@ void ioPad::Update()
 		ioJoystick &stick = ioJoystick::STICKS[Index];
 
 		if (HasSticks) {
-			LeftX = stick.Axes[0] >> 8;
-			LeftY = stick.Axes[1] >> 8;
+			LeftX = (unsigned char)(stick.Axes[0] >> 8);
+			LeftY = (unsigned char)(stick.Axes[1] >> 8);
 
 			if (stick.AxisCount >= 4) {
-				RightX = stick.Axes[2] >> 8;
-				RightY = stick.Axes[stick.IsGamepad() ? 5 : 3] >> 8;
+				RightX = (unsigned char)(stick.Axes[2] >> 8);
+				RightY = (unsigned char)(stick.Axes[stick.IsGamepad() ? 5 : 3] >> 8);
 			} else if (stick.PovCount) {
 				short pov = stick.Povs[0];
 				RightX = RightY = 0x80;

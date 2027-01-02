@@ -135,8 +135,8 @@ void hudNitro::Draw()
 	if (count > 5)
 		count = 5;
 	if (UsedHeight < 0 || count == max || LastCount == -1) {
-		UsedHeight = height;
-		LastCount = count;
+		UsedHeight = (signed char)height;
+		LastCount = (signed char)count;
 	}
 	if (count < LastCount)
 		UsedHeight--;

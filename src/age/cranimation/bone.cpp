@@ -47,7 +47,7 @@ void crBoneData::AddChild(crBoneData *child)
 // 0x005DEF90
 bool crBoneData::Load_v100(datBaseTokenizer &tokenizer, crBoneData *&next, int &index)
 {
-	Index = index;
+	Index = (unsigned short)index;
 	tokenizer.GetToken(Name, sizeof(Name));
 	RotateCount = ScaleCount = TranslateCount = 0;
 	if (!stricmp(Name, "root")) {
@@ -111,7 +111,7 @@ int ReadLockedDof(datBaseTokenizer &tokenizer, int &dofs, int dof)
 // 0x005DF1A0
 bool crBoneData::Load_v101(datBaseTokenizer &tokenizer, crBoneData *&next, int &index)
 {
-	Index = index;
+	Index = (unsigned short)index;
 	tokenizer.GetToken(Name, sizeof(Name));
 	tokenizer.MatchToken("{");
 	Offset.Zero();

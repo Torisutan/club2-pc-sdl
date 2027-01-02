@@ -288,7 +288,7 @@ void swPtxPool::Birth(const Vector3 &position, int count, swPtxBirthRule *rule)
 		particle.Position.Set(offsetX + position.x, offsetY + position.y, offsetZ + position.z);
 		particle.Velocity.Set(velocityX + rule->Velocity.x, velocityY + rule->Velocity.y, velocityZ + rule->Velocity.z);
 		particle.RotateSpeed = LocalRandom.frand(-rule->RotateVar, rule->RotateVar);
-		particle.Tile = RandomInt(rule->StartTextureTile, rule->EndTextureTile);
+		particle.Tile = (unsigned char)RandomInt(rule->StartTextureTile, rule->EndTextureTile);
 
 		if (++Next >= Count)
 			Next = 0;
@@ -349,7 +349,7 @@ void swPtxSystem::InitParticle(swPtxParticle *particle)
 	particle->Velocity.Set(velocityX + Rule->Velocity.x, velocityY + Rule->Velocity.y, velocityZ + Rule->Velocity.z);
 	particle->Velocity.Add(Velocity);
 	particle->RotateSpeed = LocalRandom.frand(-Rule->RotateVar, Rule->RotateVar);
-	particle->Tile = RandomInt(Rule->StartTextureTile, Rule->EndTextureTile);
+	particle->Tile = (unsigned char)RandomInt(Rule->StartTextureTile, Rule->EndTextureTile);
 }
 
 // 0x0055AA10
@@ -405,10 +405,10 @@ void swPtxSystem::SetCount(int count)
 void swPtxParticle::Insert(swPtxParticle *particle, swPtxParticle *particles)
 {
 	particle->Next = Next;
-	particle->Previous = this - particles;
+	particle->Previous = (unsigned short)(this - particles);
 	if (Next != None)
-		particles[Next].Previous = particle - particles;
-	Next = particle - particles;
+		particles[Next].Previous = (unsigned short)(particle - particles);
+	Next = (unsigned short)(particle - particles);
 }
 
 // 0x0055AD60
@@ -492,10 +492,10 @@ void swPtxSystem::Reset()
 		swPtxParticle *list = Group->Free;
 		swPtxParticle *particles = Group->Particles;
 		particle->Next = list->Next;
-		particle->Previous = list - particles;
+		particle->Previous = (unsigned short)(list - particles);
 		if (list->Next != swPtxParticle::None)
-			particles[list->Next].Previous = particle - particles;
-		list->Next = particle - particles;
+			particles[list->Next].Previous = (unsigned short)(particle - particles);
+		list->Next = (unsigned short)(particle - particles);
 		particle->Position.y += 1000.0f;
 	}
 	Count = 0;

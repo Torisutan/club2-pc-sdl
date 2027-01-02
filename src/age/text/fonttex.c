@@ -90,18 +90,18 @@ void txtFontTex::Draw(float x, float y, const wchar_t *text, float scaleX, float
 	position.w = 1.0f;
 	unsigned int color = format ? format->Color : 0xffffffff;
 	short first = 0;
-	short count = WStringLength(text);
+	short count = (short)WStringLength(text);
 	bool fixedWidth = false;
-	short fixedSize = MaxWidth;
+	short fixedSize = (short)MaxWidth;
 	if (format) {
 		first = (unsigned short)format->First;
-		short last = Min(format->Last, count - 1);
+		short last = (short)Min(format->Last, count - 1);
 		if (last < first)
 			return;
 		fixedWidth = (format->Flags & txtFormat::FIXED_WIDTH) != 0;
 		count = last - first + 1;
 		if (format->FixedWidth)
-			fixedSize = format->FixedWidth;
+			fixedSize = (short)format->FixedWidth;
 	}
 
 	// The glyph and the texture of each character.
@@ -126,7 +126,7 @@ void txtFontTex::Draw(float x, float y, const wchar_t *text, float scaleX, float
 			}
 		} else {
 			unsigned short low = LastAscii;
-			unsigned short high = NumGlyphs - 1;
+			unsigned short high = (unsigned short)(NumGlyphs - 1);
 			if (Glyphs[low].Code <= c && Glyphs[high].Code >= c) {
 				while (low <= high) {
 					unsigned short middle = ((high - low) >> 1) + low;
@@ -169,7 +169,7 @@ void txtFontTex::Draw(float x, float y, const wchar_t *text, float scaleX, float
 				break;
 			}
 			if (MissingMode == 2 || MissingMode == 3) {
-				wchar_t other = DefaultChar;
+				wchar_t other = (wchar_t)DefaultChar;
 				if (LastAscii > 0) {
 					unsigned short index = AsciiGlyphs[other];
 					if (Glyphs[index].Code == other) {
@@ -324,9 +324,9 @@ void txtFontTex::Draw(float x, float y, const wchar_t *text, float scaleX, float
 						}
 					short offset = 0;
 					if (format->Flags & txtFormat::RIGHT)
-						offset = (format->Right - right) << 4;
+						offset = (short)((format->Right - right) << 4);
 					else if (format->Flags & txtFormat::CENTER)
-						offset = (format->Right - right) << 3;
+						offset = (short)((format->Right - right) << 3);
 					for (j = start; j <= end; j++)
 						places[j].X += offset;
 				}
@@ -555,8 +555,8 @@ bool txtFontTex::Load(const char *name, bool verbose)
 
 	LastAscii = 0;
 	for (i = 0; i < NumGlyphs && Glyphs[i].Code <= 255; i++) {
-		LastAscii = i;
-		AsciiGlyphs[Glyphs[i].Code] = i;
+		LastAscii = (unsigned short)i;
+		AsciiGlyphs[Glyphs[i].Code] = (unsigned char)i;
 	}
 	return true;
 }

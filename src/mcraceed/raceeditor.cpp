@@ -1187,7 +1187,7 @@ void mcRaceEditor::LoadPlacedPoints()
 bool mcRaceEditor::CreatePoints()
 {
 	int i;
-	EditorCity = NextRace.City;
+	EditorCity = (unsigned char)NextRace.City;
 	if (!RAILNETWORK) {
 		NEW aiRailNetwork;
 		OwnsRailNetwork = true;
@@ -1408,7 +1408,7 @@ datRef<mcUiFlowControl::SelectionGroup> mcRaceEditor::GetLapsGroup(const datRef<
 void mcRaceEditor::SelectRace()
 {
 	int first = EditorCity * mcEditorRaces::RacesPerCity;
-	SelectEditorRace(first + Menu->Races->GetSelectedItem().Option->Value);
+	SelectEditorRace((unsigned char)(first + Menu->Races->GetSelectedItem().Option->Value));
 }
 
 // 0x0040F600
@@ -2367,7 +2367,7 @@ void mcRaceEditor::ToggleCheckpoint()
 			Message = STRINGTABLE.Get("RE_MAX_CHECKPOINTS_ERROR")->Text;
 			return;
 		}
-		point.Checkpoint = mcRacePoint::GetCount();
+		point.Checkpoint = (short)mcRacePoint::GetCount();
 		Checkpoints[mcRacePoint::GetCount()] = CurrentPoint;
 		mcRacePoint::AddCount(1);
 		point.AddTime(15);
@@ -2438,14 +2438,14 @@ aiPathGraph *mcRaceEditor::FUN_00412b70(int &count)
 			point.Unknown02 = true;
 		else
 			point.Unknown02 = false;
-		point.Road = roads[k];
+		point.Road = (unsigned short)roads[k];
 		point.Speed = -1.0f;
 		point.Unknown08 = -1.0f;
 		if (k != count - 1) {
 			point.NumEdges = 1;
 			point.Edges[0].Probability = 1.0f;
 			int shortcut = shortcuts[k];
-			point.Edges[0].Shortcut = shortcut;
+			point.Edges[0].Shortcut = (unsigned short)shortcut;
 			if (shortcut <= -1)
 				point.Edges[0].Shortcut = 0xffff;
 			point.Edges[0].Point = k + 1;
@@ -2453,7 +2453,7 @@ aiPathGraph *mcRaceEditor::FUN_00412b70(int &count)
 			point.NumEdges = 1;
 			point.Edges[0].Probability = 1.0f;
 			int shortcut = shortcuts[k];
-			point.Edges[0].Shortcut = shortcut;
+			point.Edges[0].Shortcut = (unsigned short)shortcut;
 			if (shortcut <= -1)
 				point.Edges[0].Shortcut = 0xffff;
 			point.Edges[0].Point = 0;
@@ -2694,7 +2694,7 @@ void mcRaceEditor::SetRace(const mcEditorRace &race)
 			mcRacePoint &point = Points[index];
 			Checkpoints[i] = index;
 			point.AddTime(race.Times[i]);
-			point.Checkpoint = i;
+			point.Checkpoint = (short)i;
 			if (point.Selected)
 				point.Selected = false;
 			if (i == 0) {
@@ -2734,25 +2734,25 @@ bool mcRaceEditor::StoreRace()
 	EditorRaces.RaceSize = sizeof(mcEditorRace);
 	EditorRaces.Initialized = true;
 	race.City = EditorCity;
-	race.TimeOfDay = TimeOfDay;
-	race.Weather = Weather;
-	race.RaceType = RaceType;
-	race.NumOpponents = NumOpponents;
-	race.NumLaps = NumLaps;
+	race.TimeOfDay = (unsigned char)TimeOfDay;
+	race.Weather = (unsigned char)Weather;
+	race.RaceType = (unsigned char)RaceType;
+	race.NumOpponents = (unsigned char)NumOpponents;
+	race.NumLaps = (unsigned char)NumLaps;
 	for (int j = 0; j < MaxOpponents; j++) {
 		if (j < NumOpponents)
-			race.OpponentCars[j] = OpponentCars[j];
+			race.OpponentCars[j] = (unsigned char)OpponentCars[j];
 		else
 			race.OpponentCars[j] = 0xff;
 	}
-	race.AmbientDensity = AmbientDensity;
-	race.PedestrianDensity = PedestrianDensity;
-	race.NumCheckpoints = mcRacePoint::GetCount();
+	race.AmbientDensity = (unsigned char)AmbientDensity;
+	race.PedestrianDensity = (unsigned char)PedestrianDensity;
+	race.NumCheckpoints = (unsigned char)mcRacePoint::GetCount();
 	int k;
 	for (k = 0; k < mcRacePoint::GetCount(); k++) {
 		mcRacePoint &point = Points[Checkpoints[k]];
-		race.Checkpoints[k] = point.Intersection;
-		race.Times[k] = point.Time;
+		race.Checkpoints[k] = (short)point.Intersection;
+		race.Times[k] = (unsigned char)point.Time;
 	}
 	for (; k < MaxCheckpoints; k++) {
 		race.Checkpoints[k] = 0;
@@ -2847,7 +2847,7 @@ void mcRaceEditor::SetRandomRace()
 			CurrentPoint = index;
 			Cursor.Set(point->ScreenPosition);
 		}
-		point->Checkpoint = mcRacePoint::GetCount();
+		point->Checkpoint = (short)mcRacePoint::GetCount();
 		Checkpoints[mcRacePoint::GetCount()] = index;
 		mcRacePoint::AddCount(1);
 	}
@@ -2901,7 +2901,7 @@ void mcRaceEditor::UpdateMenu()
 	int y = menu->Mouse->GetY();
 	int item = FindClickedMenuItem(x, y);
 	if (item >= 0) {
-		MenuItem = item;
+		MenuItem = (short)item;
 		return;
 	}
 	unsigned int pressed = ioPad::GetPad(0).GetPressed();

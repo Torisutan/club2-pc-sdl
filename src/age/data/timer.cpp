@@ -41,7 +41,7 @@ Timer::Timer()
 		} else {
 			frequency = SDL_GetPerformanceFrequency();
 		}
-		TicksToMilliseconds = 1000.0 / (double)frequency;
+		TicksToMilliseconds = (float)(1000.0 / (double)frequency);
 		TicksToSeconds = TicksToMilliseconds * 0.001f;
 	}
 	StartTime = Ticks();

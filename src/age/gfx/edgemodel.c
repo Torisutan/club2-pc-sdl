@@ -251,19 +251,19 @@ void gfxEdgeModel::Read(datBaseTokenizer &t)
 	atArray<gfxEdgePacket::Triangle> triangles;
 	for (i = 0; i < triangleCount; i++) {
 		triangles.Append();
-		triangles[i].Vertex0 = t.MatchInt("tri");
-		triangles[i].Vertex1 = t.GetInt();
-		triangles[i].Vertex2 = t.GetInt();
+		triangles[i].Vertex0 = (short)t.MatchInt("tri");
+		triangles[i].Vertex1 = (short)t.GetInt();
+		triangles[i].Vertex2 = (short)t.GetInt();
 		triangles[i].Unique = 1;
 	}
 	atArray<gfxEdgePacket::Edge> edges;
 	for (i = 0; i < edgeCount; i++) {
 		edges.Append();
 		t.GetDelimiter("e");
-		edges[i].Vertex0 = t.GetInt();
-		edges[i].Vertex1 = t.GetInt();
-		edges[i].Triangle0 = t.GetInt();
-		edges[i].Triangle1 = t.GetInt();
+		edges[i].Vertex0 = (short)t.GetInt();
+		edges[i].Vertex1 = (short)t.GetInt();
+		edges[i].Triangle0 = (short)t.GetInt();
+		edges[i].Triangle1 = (short)t.GetInt();
 	}
 
 	// Each packet gets as many edges as fit, with the triangles at both sides and their vertices.
@@ -334,35 +334,35 @@ void gfxEdgeModel::Read(datBaseTokenizer &t)
 
 		packetEdges.Append() = i;
 		if (newTriangle0) {
-			triangleMap[edges[i].Triangle0] = packetTriangles.GetCount();
+			triangleMap[edges[i].Triangle0] = (short)packetTriangles.GetCount();
 			packetTriangles.Append() = edges[i].Triangle0;
 		}
 		if (newTriangle1) {
-			triangleMap[edges[i].Triangle1] = packetTriangles.GetCount();
+			triangleMap[edges[i].Triangle1] = (short)packetTriangles.GetCount();
 			packetTriangles.Append() = edges[i].Triangle1;
 		}
 		if (newVertex00) {
-			vertexMap[triangles[edges[i].Triangle0].Vertex0] = packetVertices.GetCount();
+			vertexMap[triangles[edges[i].Triangle0].Vertex0] = (short)packetVertices.GetCount();
 			packetVertices.Append() = triangles[edges[i].Triangle0].Vertex0;
 		}
 		if (newVertex01) {
-			vertexMap[triangles[edges[i].Triangle0].Vertex1] = packetVertices.GetCount();
+			vertexMap[triangles[edges[i].Triangle0].Vertex1] = (short)packetVertices.GetCount();
 			packetVertices.Append() = triangles[edges[i].Triangle0].Vertex1;
 		}
 		if (newVertex02) {
-			vertexMap[triangles[edges[i].Triangle0].Vertex2] = packetVertices.GetCount();
+			vertexMap[triangles[edges[i].Triangle0].Vertex2] = (short)packetVertices.GetCount();
 			packetVertices.Append() = triangles[edges[i].Triangle0].Vertex2;
 		}
 		if (newVertex10) {
-			vertexMap[triangles[edges[i].Triangle1].Vertex0] = packetVertices.GetCount();
+			vertexMap[triangles[edges[i].Triangle1].Vertex0] = (short)packetVertices.GetCount();
 			packetVertices.Append() = triangles[edges[i].Triangle1].Vertex0;
 		}
 		if (newVertex11) {
-			vertexMap[triangles[edges[i].Triangle1].Vertex1] = packetVertices.GetCount();
+			vertexMap[triangles[edges[i].Triangle1].Vertex1] = (short)packetVertices.GetCount();
 			packetVertices.Append() = triangles[edges[i].Triangle1].Vertex1;
 		}
 		if (newVertex12) {
-			vertexMap[triangles[edges[i].Triangle1].Vertex2] = packetVertices.GetCount();
+			vertexMap[triangles[edges[i].Triangle1].Vertex2] = (short)packetVertices.GetCount();
 			packetVertices.Append() = triangles[edges[i].Triangle1].Vertex2;
 		}
 	}

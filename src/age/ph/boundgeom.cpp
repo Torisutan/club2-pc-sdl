@@ -227,7 +227,7 @@ void phBoundGeometry::ComputeEdgeNums()
 	for (int i = 0; i < NumPolygons; i++) {
 		int numVertices = Polygons[i].GetNumVertices();
 		int last = Polygons[i].GetVertexIndex(numVertices - 1);
-		unsigned short side = numVertices - 1;
+		unsigned short side = (unsigned short)(numVertices - 1);
 		for (int j = 0; j < numVertices; j++) {
 			int vertex = Polygons[i].GetVertexIndex(j);
 			int edge = EdgeInList(last, vertex, NumEdges, Edges);
@@ -235,8 +235,8 @@ void phBoundGeometry::ComputeEdgeNums()
 				Warningf("BoundGeom : ComputeEdgeNums: ERROR: edge missing!\n");
 				edge = 0;
 			}
-			polygons[i].SetEdge(side, edge);
-			side = j;
+			polygons[i].SetEdge(side, (unsigned short)edge);
+			side = (unsigned short)j;
 			last = vertex;
 		}
 	}
@@ -275,7 +275,7 @@ void phBoundGeometry::CalculateEdgeNormals()
 				EdgeNormals[edge].SetNormal(normal);
 				EdgeNormals[edge].SetCosine(1.0f);
 				numPolygons[edge] = 1;
-				firstPolygons[edge] = i;
+				firstPolygons[edge] = (unsigned short)i;
 			} else if (numPolygons[edge] == 1) {
 				numPolygons[edge] = 2;
 				firstPolygons[edge] = 0xffff;
@@ -371,7 +371,7 @@ void phBoundGeometry::Init(int numVertices, int numMaterials, int numEdges, int 
 	NumVertices = numVertices;
 	NumEdges = numEdges;
 	NumPolygons = numPolygons;
-	NumMaterials = numMaterials;
+	NumMaterials = (unsigned char)numMaterials;
 	Vertices = NEW Vector3[AlignVertices(numVertices)];
 	Edges = NEW phPolyPair[NumEdges];
 	Polygons = NEW phPolygon[NumPolygons];
@@ -423,8 +423,8 @@ bool phBoundGeometry::LoadBinary_v110(datBaseTokenizer &tokenizer)
 	if (readEdgeNormals)
 		AllocateEdgeNormals();
 	for (i = 0; i < NumEdges; i++) {
-		edgeList[i].RefVertex1() = tokenizer.GetInt();
-		edgeList[i].RefVertex2() = tokenizer.GetInt();
+		edgeList[i].RefVertex1() = (unsigned short)tokenizer.GetInt();
+		edgeList[i].RefVertex2() = (unsigned short)tokenizer.GetInt();
 		if (readEdgeNormals) {
 			Vector3 normal;
 			tokenizer.GetVector(normal);
@@ -456,26 +456,26 @@ bool phBoundGeometry::LoadBinary_v110(datBaseTokenizer &tokenizer)
 			edgeNums[3] = tokenizer.GetInt();
 			// A last corner of 0 means a triangle, so a quad must not end with vertex 0.
 			if (v[3] != 0) {
-				polys[i].InitQuad(v[0], v[1], v[2], v[3], Vertices);
-				polys[i].SetEdge(0, edgeNums[0]);
-				polys[i].SetEdge(1, edgeNums[1]);
-				polys[i].SetEdge(2, edgeNums[2]);
-				polys[i].SetEdge(3, edgeNums[3]);
+				polys[i].InitQuad((unsigned short)v[0], (unsigned short)v[1], (unsigned short)v[2], (unsigned short)v[3], Vertices);
+				polys[i].SetEdge(0, (unsigned short)edgeNums[0]);
+				polys[i].SetEdge(1, (unsigned short)edgeNums[1]);
+				polys[i].SetEdge(2, (unsigned short)edgeNums[2]);
+				polys[i].SetEdge(3, (unsigned short)edgeNums[3]);
 			} else {
-				polys[i].InitQuad(v[1], v[2], v[3], v[0], Vertices);
-				polys[i].SetEdge(0, edgeNums[1]);
-				polys[i].SetEdge(1, edgeNums[2]);
-				polys[i].SetEdge(2, edgeNums[3]);
-				polys[i].SetEdge(3, edgeNums[0]);
+				polys[i].InitQuad((unsigned short)v[1], (unsigned short)v[2], (unsigned short)v[3], (unsigned short)v[0], Vertices);
+				polys[i].SetEdge(0, (unsigned short)edgeNums[1]);
+				polys[i].SetEdge(1, (unsigned short)edgeNums[2]);
+				polys[i].SetEdge(2, (unsigned short)edgeNums[3]);
+				polys[i].SetEdge(3, (unsigned short)edgeNums[0]);
 			}
 		} else {
-			polys[i].InitTriangle(v[0], v[1], v[2], Vertices);
-			polys[i].SetEdge(0, edgeNums[0]);
-			polys[i].SetEdge(1, edgeNums[1]);
-			polys[i].SetEdge(2, edgeNums[2]);
+			polys[i].InitTriangle((unsigned short)v[0], (unsigned short)v[1], (unsigned short)v[2], Vertices);
+			polys[i].SetEdge(0, (unsigned short)edgeNums[0]);
+			polys[i].SetEdge(1, (unsigned short)edgeNums[1]);
+			polys[i].SetEdge(2, (unsigned short)edgeNums[2]);
 		}
 		if (NumMaterials > 0)
-			polys[i].SetMaterial(material);
+			polys[i].SetMaterial((unsigned char)material);
 		if (readEdgeNormals) {
 			Vector3 normal;
 			float cosine;
@@ -585,7 +585,7 @@ int phBoundGeometry::LoadBinary(Stream *stream, const Vector3 *scale)
 	stream->ReadInt(&NumVertices, 1);
 	int numMaterials;
 	stream->ReadInt(&numMaterials, 1);
-	NumMaterials = numMaterials;
+	NumMaterials = (unsigned char)numMaterials;
 	stream->ReadInt(&NumPolygons, 1);
 	Init(NumVertices, NumMaterials, NumEdges, NumPolygons);
 	Vector3 *vertices = Vertices;
@@ -619,7 +619,7 @@ int phBoundGeometry::LoadBinary(Stream *stream, const Vector3 *scale)
 			Errorf("phBoundGeometry::LoadBinary - material>=NumMaterials (%d,%d) on poly %d", v[0], NumMaterials, i);
 			return -2;
 		}
-		polygons[i].Material = material;
+		polygons[i].Material = (unsigned char)material;
 		if (polygons[i].Normal.Length2() < 0.9f) {
 			Warningf("phBoundGeometry::LoadBinary - Polygon %i has a non-unit normal vector", i);
 			if (Polygons[i].IsQuad()) {
@@ -768,8 +768,8 @@ bool phBoundGeometry::LoadASCII_v110(datBaseTokenizer &tokenizer)
 		AllocateEdgeNormals();
 	for (i = 0; i < NumEdges; i++) {
 		tokenizer.MatchIToken("edge");
-		edgeList[i].RefVertex1() = tokenizer.GetInt();
-		edgeList[i].RefVertex2() = tokenizer.GetInt();
+		edgeList[i].RefVertex1() = (unsigned short)tokenizer.GetInt();
+		edgeList[i].RefVertex2() = (unsigned short)tokenizer.GetInt();
 		if (readEdgeNormals) {
 			Vector3 normal;
 			tokenizer.GetVector(normal);
@@ -799,26 +799,26 @@ bool phBoundGeometry::LoadASCII_v110(datBaseTokenizer &tokenizer)
 			edgeNums[3] = tokenizer.GetInt();
 			// A last corner of 0 means a triangle, so a quad must not end with vertex 0.
 			if (v[3] != 0) {
-				polys[i].InitQuad(v[0], v[1], v[2], v[3], Vertices);
-				polys[i].SetEdge(0, edgeNums[0]);
-				polys[i].SetEdge(1, edgeNums[1]);
-				polys[i].SetEdge(2, edgeNums[2]);
-				polys[i].SetEdge(3, edgeNums[3]);
+				polys[i].InitQuad((unsigned short)v[0], (unsigned short)v[1], (unsigned short)v[2], (unsigned short)v[3], Vertices);
+				polys[i].SetEdge(0, (unsigned short)edgeNums[0]);
+				polys[i].SetEdge(1, (unsigned short)edgeNums[1]);
+				polys[i].SetEdge(2, (unsigned short)edgeNums[2]);
+				polys[i].SetEdge(3, (unsigned short)edgeNums[3]);
 			} else {
-				polys[i].InitQuad(v[1], v[2], v[3], v[0], Vertices);
-				polys[i].SetEdge(0, edgeNums[1]);
-				polys[i].SetEdge(1, edgeNums[2]);
-				polys[i].SetEdge(2, edgeNums[3]);
-				polys[i].SetEdge(3, edgeNums[0]);
+				polys[i].InitQuad((unsigned short)v[1], (unsigned short)v[2], (unsigned short)v[3], (unsigned short)v[0], Vertices);
+				polys[i].SetEdge(0, (unsigned short)edgeNums[1]);
+				polys[i].SetEdge(1, (unsigned short)edgeNums[2]);
+				polys[i].SetEdge(2, (unsigned short)edgeNums[3]);
+				polys[i].SetEdge(3, (unsigned short)edgeNums[0]);
 			}
 		} else {
-			polys[i].InitTriangle(v[0], v[1], v[2], Vertices);
-			polys[i].SetEdge(0, edgeNums[0]);
-			polys[i].SetEdge(1, edgeNums[1]);
-			polys[i].SetEdge(2, edgeNums[2]);
+			polys[i].InitTriangle((unsigned short)v[0], (unsigned short)v[1], (unsigned short)v[2], Vertices);
+			polys[i].SetEdge(0, (unsigned short)edgeNums[0]);
+			polys[i].SetEdge(1, (unsigned short)edgeNums[1]);
+			polys[i].SetEdge(2, (unsigned short)edgeNums[2]);
 		}
 		if (NumMaterials > 0)
-			polys[i].SetMaterial(material);
+			polys[i].SetMaterial((unsigned char)material);
 		if (readEdgeNormals) {
 			Vector3 normal;
 			float cosine;
@@ -909,8 +909,8 @@ bool phBoundGeometry::Load(datBaseTokenizer &tokenizer, int version)
 			AllocateEdgeNormals();
 		for (i = 0; i < NumEdges; i++) {
 			tokenizer.MatchIToken("edge");
-			edgeList[i].RefVertex1() = tokenizer.GetInt();
-			edgeList[i].RefVertex2() = tokenizer.GetInt();
+			edgeList[i].RefVertex1() = (unsigned short)tokenizer.GetInt();
+			edgeList[i].RefVertex2() = (unsigned short)tokenizer.GetInt();
 			if (readEdgeNormals) {
 				Vector3 normal;
 				tokenizer.GetVector(normal);
@@ -940,26 +940,26 @@ bool phBoundGeometry::Load(datBaseTokenizer &tokenizer, int version)
 				edgeNums[3] = tokenizer.GetInt();
 				// A last corner of 0 means a triangle, so a quad must not end with vertex 0.
 				if (v[3] != 0) {
-					polys[i].InitQuad(v[0], v[1], v[2], v[3], Vertices);
-					polys[i].SetEdge(0, edgeNums[0]);
-					polys[i].SetEdge(1, edgeNums[1]);
-					polys[i].SetEdge(2, edgeNums[2]);
-					polys[i].SetEdge(3, edgeNums[3]);
+					polys[i].InitQuad((unsigned short)v[0], (unsigned short)v[1], (unsigned short)v[2], (unsigned short)v[3], Vertices);
+					polys[i].SetEdge(0, (unsigned short)edgeNums[0]);
+					polys[i].SetEdge(1, (unsigned short)edgeNums[1]);
+					polys[i].SetEdge(2, (unsigned short)edgeNums[2]);
+					polys[i].SetEdge(3, (unsigned short)edgeNums[3]);
 				} else {
-					polys[i].InitQuad(v[1], v[2], v[3], v[0], Vertices);
-					polys[i].SetEdge(0, edgeNums[1]);
-					polys[i].SetEdge(1, edgeNums[2]);
-					polys[i].SetEdge(2, edgeNums[3]);
-					polys[i].SetEdge(3, edgeNums[0]);
+					polys[i].InitQuad((unsigned short)v[1], (unsigned short)v[2], (unsigned short)v[3], (unsigned short)v[0], Vertices);
+					polys[i].SetEdge(0, (unsigned short)edgeNums[1]);
+					polys[i].SetEdge(1, (unsigned short)edgeNums[2]);
+					polys[i].SetEdge(2, (unsigned short)edgeNums[3]);
+					polys[i].SetEdge(3, (unsigned short)edgeNums[0]);
 				}
 			} else {
-				polys[i].InitTriangle(v[0], v[1], v[2], Vertices);
-				polys[i].SetEdge(0, edgeNums[0]);
-				polys[i].SetEdge(1, edgeNums[1]);
-				polys[i].SetEdge(2, edgeNums[2]);
+				polys[i].InitTriangle((unsigned short)v[0], (unsigned short)v[1], (unsigned short)v[2], Vertices);
+				polys[i].SetEdge(0, (unsigned short)edgeNums[0]);
+				polys[i].SetEdge(1, (unsigned short)edgeNums[1]);
+				polys[i].SetEdge(2, (unsigned short)edgeNums[2]);
 			}
 			if (NumMaterials > 0)
-				polys[i].SetMaterial(material);
+				polys[i].SetMaterial((unsigned char)material);
 			if (readEdgeNormals) {
 				for (j = polys[i].GetNumVertices() - 1; j >= 0; j--) {
 					Vector3 normal;
@@ -1054,7 +1054,7 @@ bool phBoundGeometry::LoadAscii(const char *name, const Vector3 *scale)
 	}
 	token.MatchToken("materials:");
 	int numMaterials = token.GetInt();
-	NumMaterials = numMaterials;
+	NumMaterials = (unsigned char)numMaterials;
 	token.MatchToken("edges:");
 	NumEdges = token.GetInt();
 	token.MatchToken("polys:");
@@ -1085,8 +1085,8 @@ bool phBoundGeometry::LoadAscii(const char *name, const Vector3 *scale)
 		Materials[i] = phMaterialMgr::GetInstance()->Load(token);
 	for (i = 0; i < NumEdges; i++) {
 		token.MatchToken("edge");
-		edgeList[i].RefVertex1() = token.GetInt();
-		edgeList[i].RefVertex2() = token.GetInt();
+		edgeList[i].RefVertex1() = (unsigned short)token.GetInt();
+		edgeList[i].RefVertex2() = (unsigned short)token.GetInt();
 	}
 	for (i = 0; i < NumPolygons; i++) {
 		int v[4];
@@ -1097,8 +1097,8 @@ bool phBoundGeometry::LoadAscii(const char *name, const Vector3 *scale)
 			v[1] = token.GetInt();
 			v[2] = token.GetInt();
 			material = token.GetInt();
-			polys[i].InitTriangle(v[0], v[1], v[2], Vertices);
-			polys[i].SetMaterial(material);
+			polys[i].InitTriangle((unsigned short)v[0], (unsigned short)v[1], (unsigned short)v[2], Vertices);
+			polys[i].SetMaterial((unsigned char)material);
 		} else if (strcmp(type, "quad") == 0) {
 			v[0] = token.GetInt();
 			v[1] = token.GetInt();
@@ -1106,10 +1106,10 @@ bool phBoundGeometry::LoadAscii(const char *name, const Vector3 *scale)
 			v[3] = token.GetInt();
 			material = token.GetInt();
 			if (v[3] != 0)
-				polys[i].InitQuad(v[0], v[1], v[2], v[3], Vertices);
+				polys[i].InitQuad((unsigned short)v[0], (unsigned short)v[1], (unsigned short)v[2], (unsigned short)v[3], Vertices);
 			else
-				polys[i].InitQuad(v[1], v[2], v[3], v[0], Vertices);
-			polys[i].SetMaterial(material);
+				polys[i].InitQuad((unsigned short)v[1], (unsigned short)v[2], (unsigned short)v[3], (unsigned short)v[0], Vertices);
+			polys[i].SetMaterial((unsigned char)material);
 		} else {
 			stream->Close();
 			Errorf("phBoundGeom:Load()- Expecting 'tri' or 'quad'; found '%s'", type);

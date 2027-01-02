@@ -78,7 +78,7 @@ void aiOpponentFactory::MakeSim()
 		archetype->SetTypeFlags(0x400, true);
 	}
 	car->Flags |= (unsigned short)((Index + 1) << 4) | 8;
-	car->Player = Index;
+	car->Player = (unsigned char)Index;
 	car->IsOpponent = true;
 }
 
@@ -119,7 +119,7 @@ void aiOpponentFactory::MakeAudio()
 	mcCar *car = GetCar();
 	mcCarAudio *audio = NEW mcCarAudio(true);
 	audio->Init(car, Name, AUDIOMGR->OpponentCarGroup);
-	audio->Player = Index | 0x80;
+	audio->Player = (unsigned char)(Index | 0x80);
 	car->Audio = audio;
 }
 

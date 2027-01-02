@@ -22,7 +22,7 @@ public:
 	void Update(mcPedModelType *type);                   // 0x00542840
 	void InitSpeeds();                                   // 0x005428F0, a guess
 
-	int GetFrame() const { return floorf(Frame); }
+	int GetFrame() const { return (int)floorf(Frame); }
 
 	int Animation;                                       // +0x00
 	bool Loop;                                           // +0x04

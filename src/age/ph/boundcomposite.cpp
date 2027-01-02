@@ -188,7 +188,7 @@ bool phBoundComposite::TestPoint(const Vector3 &point, phIntersection *intersect
 	}
 	if (best >= 0) {
 		Transform3x3InOrder<231, 231, 231>(normal, normal, Matrices[best]);
-		intersection->Set(point, normal, 0.0f, depth, index, false, part);
+		intersection->Set(point, normal, 0.0f, depth, index, false, (unsigned short)part);
 		return true;
 	}
 	return false;
@@ -219,7 +219,7 @@ bool phBoundComposite::TestSegment(const phSegment *segment, phIntersection *int
 			if (Bounds[i]->TestSegment(&local, intersection, intersection->Distance)) {
 				if (isAny)
 					return true;
-				intersection->Part = i;
+				intersection->Part = (unsigned short)i;
 				best = i;
 				hit = true;
 				ActiveBound = i;
@@ -513,7 +513,7 @@ int phBoundComposite::FindIntersections(const phSegment *segment, phIntersection
 			for (int j = 0; j < count; j++) {
 				if (hits[j].Distance <= inDistance && (hits[j].IsFront || hits[j].Distance < inDistance)) {
 					*in = hits[j];
-					in->Part = i;
+					in->Part = (unsigned short)i;
 					inDistance = hits[j].Distance;
 					numIn = 1;
 					ActiveBound = i;
@@ -522,7 +522,7 @@ int phBoundComposite::FindIntersections(const phSegment *segment, phIntersection
 				// The original sets inDistance here too, so that the last one counts as the way out.
 				if (out && hits[j].Distance >= outDistance && (!hits[j].IsFront || hits[j].Distance > outDistance)) {
 					*out = hits[j];
-					out->Part = i;
+					out->Part = (unsigned short)i;
 					inDistance = hits[j].Distance;
 					numOut = 1;
 					ActiveBound = i;

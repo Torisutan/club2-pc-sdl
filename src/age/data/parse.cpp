@@ -121,15 +121,15 @@ void datParser::Read(datBaseTokenizer &tokenizer)
 					break;
 				case datParserRecord::Char:
 					for (char *value = (char *)data; count; count--, value++)
-						*value = tokenizer.GetInt();
+						*value = (char)tokenizer.GetInt();
 					break;
 				case datParserRecord::UnsignedChar:
 					for (unsigned char *value = (unsigned char *)data; count; count--, value++)
-						*value = tokenizer.GetInt();
+						*value = (unsigned char)tokenizer.GetInt();
 					break;
 				case datParserRecord::Short:
 					for (short *value = (short *)data; count; count--, value++)
-						*value = tokenizer.GetInt();
+						*value = (short)tokenizer.GetInt();
 					break;
 				case datParserRecord::Int:
 					for (int *value = (int *)data; count; count--, value++)

@@ -79,7 +79,7 @@ void aiTrafficControl::SetCurrentBefore(unsigned short light)
 	if (i == 0)
 		Current = Count - 1;
 	else
-		Current = i - 1;
+		Current = (short)(i - 1);
 }
 
 // 0x00501AC0
@@ -117,7 +117,7 @@ void aiTrafficControl::Synchronize()
 				if (Indices[index] == ForcedGreenLight)
 					break;
 			}
-			Current = i;
+			Current = (short)i;
 		}
 		Timer = ForceGreenTimer - periods * period;
 	} else if (GreenPeriod == -2.0f) {
@@ -202,7 +202,7 @@ void aiTrafficControl::CalculateIsectRoadIndex()
 	int road = RAILNETWORK->FindNearestRoad(Vector3(x, 0.0f, z));
 	if (road == -1)
 		Errorf("aiTrafficControl::CalculateIsectRoadIndex() could not find a road for the TLC< Road %d, Avg Center (%f , %f)", Intersection, x, z);
-	Intersection = road;
+	Intersection = (unsigned short)road;
 }
 
 // 0x005020A0

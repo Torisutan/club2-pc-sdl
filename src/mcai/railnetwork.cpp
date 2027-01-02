@@ -36,7 +36,7 @@ void aiRailNetwork::SetSpeedLimits(const aiRoad *road, float curveLimit, float l
 		const aiRailNode *end = GetNode(rail->EndNode);
 		const aiRailNode *start = GetNode(rail->StartNode);
 		float curvature = (1.0f - start->Direction.Dot(end->Direction)) / (rail->Length * 0.2f);
-		rail->SpeedLimit = GetSpeedLimit(curvature, curveLimit, limit) * 10.0f;
+		rail->SpeedLimit = (short)(GetSpeedLimit(curvature, curveLimit, limit) * 10.0f);
 	}
 }
 
@@ -317,13 +317,13 @@ void aiRailNetwork::InitRails()
 	for (int i = 0; i < NumRails; i++) {
 		const aiRailNode *start = GetNode(Rails[i].StartNode);
 		const aiRailNode *end = GetNode(Rails[i].EndNode);
-		Rails[i].Length = start->Position.Dist(end->Position) * 10.0f;
+		Rails[i].Length = (short)(start->Position.Dist(end->Position) * 10.0f);
 		if (Rails[i].Length > 0) {
 			float curvature = (1.0f - start->Direction.Dot(end->Direction)) / (Rails[i].Length * 0.2f);
 			if (GetRoad(Rails[i].Road)->Type == aiRoad::TYPE_FREEWAY)
-				Rails[i].SpeedLimit = GetSpeedLimit(curvature, FreewayCurveLimit, FreewayLimit) * 10.0f;
+				Rails[i].SpeedLimit = (short)(GetSpeedLimit(curvature, FreewayCurveLimit, FreewayLimit) * 10.0f);
 			else
-				Rails[i].SpeedLimit = GetSpeedLimit(curvature, RoadCurveLimit, RoadLimit) * 10.0f;
+				Rails[i].SpeedLimit = (short)(GetSpeedLimit(curvature, RoadCurveLimit, RoadLimit) * 10.0f);
 		} else {
 			Warningf("Length of Rail %d is Very Small, Fix it ", i);
 			Rails[i].SpeedLimit = 0;

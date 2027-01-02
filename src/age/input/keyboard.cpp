@@ -260,7 +260,7 @@ void ioKeyboard::Press(int scanCode)
 {
 	int key = GetScanCode(scanCode);
 	if (key && NumPresses < MaxPresses)
-		Presses[NumPresses++] = key;
+		Presses[NumPresses++] = (unsigned char)key;
 }
 
 // 0x00603A90

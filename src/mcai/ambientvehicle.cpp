@@ -148,7 +148,7 @@ void aiAmbientVehicle::UpdateDistance()
 {
 	int distance = TRAFFIC->GetPlayerDistanceClass(Matrix.d);
 	Unknown07A = Distance > distance;
-	Distance = distance;
+	Distance = (unsigned char)distance;
 }
 
 // 0x004EB520
@@ -460,7 +460,7 @@ void aiAmbientVehicle::UpdateSmoke(float seconds)
 			}
 			SmokeTimer = 200;
 		} else {
-			SmokeTimer = timer;
+			SmokeTimer = (unsigned char)timer;
 		}
 	}
 }
@@ -473,7 +473,7 @@ void aiAmbientVehicle::SetDamage(int damage, const Vector3 &position)
 	case DAMAGE_SMOKE:
 	case DAMAGE_BLACK_SMOKE:
 		if (Damage < damage)
-			Damage = damage;
+			Damage = (unsigned char)damage;
 		break;
 	}
 }
@@ -673,7 +673,7 @@ void aiAmbientVehicle::Draw(int pass)
 	Vector4 sphere(center.x, center.y, center.z, GetRadius());
 	if (pass != 0x40) {
 		if (pass == 0x20) {
-			DrawLod = TRAFFIC->GetDistanceClass(center);
+			DrawLod = (unsigned char)TRAFFIC->GetDistanceClass(center);
 			float distance;
 			gfxCullStatus status = gfxPipeline::m_Viewport->TestSphere(sphere, distance);
 			if (distance > Unknown00699860 || status == gfxCulled)

@@ -115,11 +115,11 @@ void mcCityModel::SetBounds(const Vector3 &min, const Vector3 &max)
 {
 	int x, z;
 	LEVEL->GetCell(min, x, z);
-	MinX = x;
-	MinZ = z;
+	MinX = (unsigned char)x;
+	MinZ = (unsigned char)z;
 	LEVEL->GetCell(max, x, z);
-	MaxX = x;
-	MaxZ = z;
+	MaxX = (unsigned char)x;
+	MaxZ = (unsigned char)z;
 }
 
 // 0x005261C0

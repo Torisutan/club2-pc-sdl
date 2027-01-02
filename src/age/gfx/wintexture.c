@@ -88,8 +88,8 @@ gfxTexture *gfxTexture::Create(int width, int height, gfxImage::gfxImageFormat t
 	gfxMipChain *mipChain = gfxMipChain::Create(width, height, type, mipmaps);
 	if (mipChain) {
 		gfxTexture *texture = NEW gfxTexture(mipChain);
-		texture->Width = width;
-		texture->Height = height;
+		texture->Width = (unsigned short)width;
+		texture->Height = (unsigned short)height;
 		unsigned int texEnv;
 		if (type == gfxImage::RGBA8888 || type == gfxImage::RGBA5551)
 			texEnv = gfxTexEnvSmooth | gfxTexEnvAlpha;
@@ -136,8 +136,8 @@ gfxTexture *gfxCreateRenderTarget(int width, int height, unsigned int flags, int
 	if (mipChain) {
 		texture = NEW gfxTexture(mipChain);
 		mipChain->Release();
-		texture->Width = width;
-		texture->Height = height;
+		texture->Width = (unsigned short)width;
+		texture->Height = (unsigned short)height;
 		texture->TexEnv = gfxTexEnvSmooth | gfxTexEnvAlpha | gfxTexEnvClamp;
 	}
 	CurrentHeap = heap;

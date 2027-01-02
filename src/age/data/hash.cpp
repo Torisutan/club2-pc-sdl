@@ -377,7 +377,7 @@ void HashTable::InitFixed(int size, int stringSize)
 {
 	InitCommon(size);
 	Fixed = true;
-	StringSize = stringSize;
+	StringSize = (short)stringSize;
 	BeginAllocate();
 	FixedEntries = NEW FixedHashEntry[Size];
 	EndAllocate();

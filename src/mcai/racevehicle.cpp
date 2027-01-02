@@ -118,7 +118,7 @@ void aiRaceVehicle::Update()
 			Leave();
 			int rail;
 			if (FindRail(rail, 3.0f))
-				Vehicle->JoinTraffic(rail);
+				Vehicle->JoinTraffic((unsigned short)rail);
 		}
 		if (State == STATE_START) {
 			Vehicle->StartPath();

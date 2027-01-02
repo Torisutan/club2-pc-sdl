@@ -82,7 +82,7 @@ void aiCarInput::Impact(const phImpact *impact, const phInst *other)
 // 0x004BBC40
 void aiCarInput::SetRaceLine(int raceLine)
 {
-	RaceLine = raceLine;
+	RaceLine = (short)raceLine;
 }
 
 // 0x004BBC50

@@ -115,7 +115,7 @@ bool sndBank::AddUser(bool)
 		strcat(path, Name);
 		strcat(path, ".XHD");
 		for (; *file; file++)
-			*file = ToUpper(*file);
+			*file = (char)ToUpper(*file);
 		sndSystem::LoadBank(slot, 0, path);
 		sndSystem::Update();
 
@@ -159,7 +159,7 @@ void sndBank::RemoveUser()
 void sndBankMgr::Reserve(int count)
 {
 	if (count && Banks.GetCount() < count)
-		Banks.Resize(count);
+		Banks.Resize((unsigned short)count);
 }
 
 // 0x005D4550

@@ -529,10 +529,10 @@ void mcFEHub::SetupRace()
 	NextRace.NumViews = 1;
 	NextRace.Layout = 0;
 	NextRace.Players[0].SetCar(widgets->VehiclePlayer1->GetInteger());
-	NextRace.Players[0].Paint = widgets->VehicleColorPlayer1->GetInteger();
+	NextRace.Players[0].Paint = (unsigned char)widgets->VehicleColorPlayer1->GetInteger();
 	NextRace.Players[0].Unknown20 = 0;
 	NextRace.Players[1].SetCar(widgets->VehiclePlayer2->GetInteger());
-	NextRace.Players[1].Paint = widgets->VehicleColorPlayer2->GetInteger();
+	NextRace.Players[1].Paint = (unsigned char)widgets->VehicleColorPlayer2->GetInteger();
 	NextRace.Players[1].Unknown20 = 1;
 	CameraChoices[0].Set(Options.Camera[0]);
 	NextRace.Unknown159 = false;
@@ -709,7 +709,7 @@ void mcFEHub::StartRaceEditor()
 {
 	int city = Widgets->City->GetInteger();
 	NextRace.City = city;
-	SelectEditorRace(Widgets->RaceEditorRace->GetInteger() + city * mcEditorRaces::RacesPerCity);
+	SelectEditorRace((unsigned char)(Widgets->RaceEditorRace->GetInteger() + city * mcEditorRaces::RacesPerCity));
 	NextRace.SetRaceName("");
 	SetupRace();
 	NextRace.Unknown039 = true;
@@ -1001,11 +1001,11 @@ void mcFEHub::SetRace()
 		race = widgets->RaceEditorRace->GetInteger() + city * mcEditorRaces::RacesPerCity;
 	else
 		race = -1;
-	NextRace.Unknown038 = race;
+	NextRace.Unknown038 = (unsigned char)race;
 	NextRace.Unknown039 = NextRace.Unknown038 != 255;
 	if (NextRace.Unknown039) {
 		race = widgets->RaceEditorRace->GetInteger() + city * mcEditorRaces::RacesPerCity;
-		SelectEditorRace(race);
+		SelectEditorRace((unsigned char)race);
 		NextRace.SetRaceName(EditorRaces.Races[race].Name);
 		NextRace.City = city;
 		NextRace.TimeOfDay = EditorRace.TimeOfDay;

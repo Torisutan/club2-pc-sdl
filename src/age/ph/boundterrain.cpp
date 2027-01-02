@@ -652,7 +652,7 @@ void phBoundTerrain::FindCells(float startX, float startZ, float endX, float end
 				if (cell >= UnknownA8[0] || cell < 0)
 					return;
 				if (UnknownB4[cell] > 0)
-					Cells[NumCells++] = cell;
+					Cells[NumCells++] = (unsigned short)cell;
 				row++;
 				cell += NumColumns;
 			} while (row < z1);
@@ -661,7 +661,7 @@ void phBoundTerrain::FindCells(float startX, float startZ, float endX, float end
 				if (cell >= UnknownA8[0] || cell < 0)
 					return;
 				if (UnknownB4[cell] > 0)
-					Cells[NumCells++] = cell;
+					Cells[NumCells++] = (unsigned short)cell;
 				row--;
 				cell -= NumColumns;
 			} while (row > z1 - 1.0f);
@@ -673,7 +673,7 @@ void phBoundTerrain::FindCells(float startX, float startZ, float endX, float end
 				if (cell >= UnknownA8[0] || cell < 0)
 					return;
 				if (UnknownB4[cell] > 0)
-					Cells[NumCells++] = cell;
+					Cells[NumCells++] = (unsigned short)cell;
 				column++;
 				cell++;
 			} while (column < x1);
@@ -682,7 +682,7 @@ void phBoundTerrain::FindCells(float startX, float startZ, float endX, float end
 				if (cell >= UnknownA8[0] || cell < 0)
 					return;
 				if (UnknownB4[cell] > 0)
-					Cells[NumCells++] = cell;
+					Cells[NumCells++] = (unsigned short)cell;
 				column--;
 				cell--;
 			} while (column > x1 - 1.0f);
@@ -694,7 +694,7 @@ void phBoundTerrain::FindCells(float startX, float startZ, float endX, float end
 				if (cell >= UnknownA8[0] || cell < 0)
 					return;
 				if (UnknownB4[cell] > 0)
-					Cells[NumCells++] = cell;
+					Cells[NumCells++] = (unsigned short)cell;
 				float nextX = ((column + 1) - x0) / tx;
 				float nextZ = ((row + 1) - z0) / tz;
 				if (nextX > 1.0f && nextZ > 1.0f)
@@ -710,7 +710,7 @@ void phBoundTerrain::FindCells(float startX, float startZ, float endX, float end
 				if (cell >= UnknownA8[0] || cell < 0)
 					return;
 				if (UnknownB4[cell] > 0)
-					Cells[NumCells++] = cell;
+					Cells[NumCells++] = (unsigned short)cell;
 				float nextX = (column - x0) / tx;
 				float nextZ = ((row + 1) - z0) / tz;
 				if (nextX > 1.0f && nextZ > 1.0f)
@@ -728,7 +728,7 @@ void phBoundTerrain::FindCells(float startX, float startZ, float endX, float end
 				if (cell >= UnknownA8[0] || cell < 0)
 					return;
 				if (UnknownB4[cell] > 0)
-					Cells[NumCells++] = cell;
+					Cells[NumCells++] = (unsigned short)cell;
 				float nextX = ((column + 1) - x0) / tx;
 				float nextZ = (row - z0) / tz;
 				if (nextX > 1.0f && nextZ > 1.0f)
@@ -744,7 +744,7 @@ void phBoundTerrain::FindCells(float startX, float startZ, float endX, float end
 				if (cell >= UnknownA8[0] || cell < 0)
 					return;
 				if (UnknownB4[cell] > 0)
-					Cells[NumCells++] = cell;
+					Cells[NumCells++] = (unsigned short)cell;
 				float nextX = (column - x0) / tx;
 				float nextZ = (row - z0) / tz;
 				if (nextX > 1.0f && nextZ > 1.0f)
@@ -791,7 +791,7 @@ void phBoundTerrain::FindCells(const Vector3 &center, float radius) const
 		int cell = NumColumns * centerRow + firstColumn;
 		for (int column = firstColumn; column <= lastColumn; column++, cell++) {
 			if (UnknownB4[cell] > 0)
-				Cells[NumCells++] = cell;
+				Cells[NumCells++] = (unsigned short)cell;
 		}
 	}
 	float z = center.z - Min.z - centerRow * (1.0f / InvCellSize.z);
@@ -816,7 +816,7 @@ void phBoundTerrain::FindCells(const Vector3 &center, float radius) const
 			int cell = NumColumns * i + first;
 			for (int count = last - first; count >= 0; count--, cell++) {
 				if (UnknownB4[cell] > 0)
-					Cells[NumCells++] = cell;
+					Cells[NumCells++] = (unsigned short)cell;
 			}
 			distance += 1.0f / InvCellSize.z;
 		}
@@ -840,7 +840,7 @@ void phBoundTerrain::FindCells(const Vector3 &center, float radius) const
 			int cell = NumColumns * i + first;
 			for (int count = last - first; count >= 0; count--, cell++) {
 				if (UnknownB4[cell] > 0)
-					Cells[NumCells++] = cell;
+					Cells[NumCells++] = (unsigned short)cell;
 			}
 		}
 	}
@@ -866,7 +866,7 @@ void phBoundTerrain::FindCells(const phSegment *segment) const
 			return;
 		}
 		NumCells = 1;
-		Cells[0] = cell;
+		Cells[0] = (unsigned short)cell;
 		return;
 	}
 	if ((segment->StartPos.x < Min.x && segment->EndPos.x < Min.x) || (segment->StartPos.x > Max.x && segment->EndPos.x > Max.x) ||
@@ -884,7 +884,7 @@ void phBoundTerrain::FindCells(const phSegment *segment) const
 			return;
 		}
 		NumCells = 1;
-		Cells[0] = first;
+		Cells[0] = (unsigned short)first;
 		return;
 	}
 	FindCells(segment->StartPos.x, segment->StartPos.z, segment->EndPos.x, segment->EndPos.z);
@@ -1370,7 +1370,7 @@ void phBoundTerrain::TestSmallBound(const phBoundPolygonal *bound, const Matrix3
 						float t = dot / (dot - dots[i]);
 						if (t < hit.Distance && polygon.DetectSegmentDirected(Vertices, hit.Start, (const Vector3 &)points[i])) {
 							hit.Distance = t;
-							hit.Polygon = index;
+							hit.Polygon = (unsigned short)index;
 							hit.Depth = -dots[i];
 						}
 					}
@@ -1385,7 +1385,7 @@ void phBoundTerrain::TestSmallBound(const phBoundPolygonal *bound, const Matrix3
 					if ((t > hit.OutDistance || t < hit.InDistance)
 						&& polygon.DetectSegmentUndirected(Vertices, (const Vector3 &)points[vertex1], (const Vector3 &)points[vertex2])) {
 						if (t <= hit.InDistance && (dots[vertex1] > 0.0f || t < hit.InDistance)) {
-							hit.InPolygon = index;
+							hit.InPolygon = (unsigned short)index;
 							hit.InDistance = t;
 							if (dots[vertex1] > 0.0f)
 								hit.InDepth = -dots[vertex2];
@@ -1393,7 +1393,7 @@ void phBoundTerrain::TestSmallBound(const phBoundPolygonal *bound, const Matrix3
 								hit.InDepth = dots[vertex1];
 						}
 						if (t >= hit.OutDistance && (dots[vertex1] < 0.0f || t > hit.OutDistance)) {
-							hit.OutPolygon = index;
+							hit.OutPolygon = (unsigned short)index;
 							hit.OutDistance = t;
 							if (dots[vertex1] > 0.0f)
 								hit.OutDepth = -dots[vertex2];

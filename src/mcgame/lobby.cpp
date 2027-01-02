@@ -288,7 +288,7 @@ void mcLobby::HandleNickError(PEER peer, int type, const char *badNick)
 	random.SetSeed(current_time());
 	int digit = random.irand() % 10 + '0';
 	int length = strlen(Nick);
-	Nick[length] = digit;
+	Nick[length] = (char)digit;
 	Nick[length + 1] = 0;
 	peerRetryWithNick(peer, Nick);
 }

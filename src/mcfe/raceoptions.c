@@ -850,7 +850,7 @@ void mcFeRaceOptions::ApplySettings(const mcFeRaceSettings &settings)
 				items->AIOpponents->FindOption(0)->Disabled = true;
 			items->PlayersPerTeam->FindOption(1)->Disabled = false;
 		} else {
-			SelectEditorRace(settings.City * mcEditorRaces::RacesPerCity + settings.EditorRace);
+			SelectEditorRace((unsigned char)(settings.City * mcEditorRaces::RacesPerCity + settings.EditorRace));
 			items->Pedestrians->Variable->SetInteger(EditorRace.PedestrianDensity ? 3 : 0);
 			items->Traffic->Variable->SetInteger(EditorRace.AmbientDensity);
 			items->TimeOfDay->Variable->SetInteger(EditorRace.TimeOfDay);

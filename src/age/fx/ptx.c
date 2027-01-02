@@ -80,9 +80,9 @@ void fxParticles::Blast(int count, asBirthRule *rule)
 	while (count--) {
 		rule->InitSpark(&Sparks[SparkCount], *this, SparkCount);
 		asSparkInfo &spark = Sparks[SparkCount];
-		spark.Color[0] = spark.Color[0] * Intensity;
-		spark.Color[1] = spark.Color[1] * Intensity;
-		spark.Color[2] = spark.Color[2] * Intensity;
+		spark.Color[0] = (unsigned char)(spark.Color[0] * Intensity);
+		spark.Color[1] = (unsigned char)(spark.Color[1] * Intensity);
+		spark.Color[2] = (unsigned char)(spark.Color[2] * Intensity);
 		if (Matrix)
 			TransformInOrder<231, 123, 123>(Positions[SparkCount].Position, Positions[SparkCount].Position, *Matrix);
 		SparkCount++;
@@ -200,7 +200,7 @@ void fxMeshCard::DrawShadows(const asSparkPos *sparks, int count)
 fxParticlesMgr::fxParticlesMgr(int size)
 {
 	List = NEW fxParticles *[size];
-	Size = size;
+	Size = (unsigned short)size;
 	Count = 0;
 	Instance = this;
 }
@@ -377,7 +377,7 @@ void fxParticles::Update()
 			int first = info->TexFrameStart;
 			int last = info->TexFrameEnd;
 			if (first < last)
-				Positions[i].TexFrame = first + (Positions[i].TexFrame - first + 1) % (last - first);
+				Positions[i].TexFrame = (char)(first + (Positions[i].TexFrame - first + 1) % (last - first));
 		}
 		i++;
 	}

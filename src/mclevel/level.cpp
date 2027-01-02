@@ -506,7 +506,7 @@ mcLight *mcLevel::AddLight(const Matrix34 &matrix, mcLightType *type)
 {
 	int x, z;
 	GetCell(matrix.d, x, z);
-	short cell = z * CellsX + x;
+	short cell = (short)(z * CellsX + x);
 	return Lights[cell] = NEW mcLight(matrix, type, Lights[cell], cell);
 }
 

@@ -323,7 +323,7 @@ bool phBoundOTGrid::TestSegment(const phSegment *segment, phIntersection *inters
 	while (index != -1) {
 		const phBoundOctree &octree = Octrees[index];
 		if (octree.TestSegment(segment, intersection, maxDistance)) {
-			intersection->Part = index;
+			intersection->Part = (unsigned short)index;
 			hit = true;
 			const Vector3 &position = intersection->Position;
 			// Otherwise a cell further on can have a hit that is nearer.
@@ -360,7 +360,7 @@ bool phBoundOTGrid::TestSegments(phSegmentGroup &group) const
 				for (int i = 0; i < group.NumHits; i++) {
 					int hit = group.Hits[i];
 					hits[hit >> 3] |= 1 << (hit & 7);
-					group.Intersections[hit]->Part = index;
+					group.Intersections[hit]->Part = (unsigned short)index;
 				}
 			}
 		}
@@ -369,9 +369,9 @@ bool phBoundOTGrid::TestSegments(phSegmentGroup &group) const
 	if (isHit && (minX != maxX || minZ != maxZ)) {
 		group.NumHits = 0;
 		for (int i = 0; i < group.Count; i++) {
-			unsigned char bit = 1 << (i & 7);
+			unsigned char bit = (unsigned char)(1 << (i & 7));
 			if (hits[i >> 3] & bit)
-				group.Hits[group.NumHits++] = i;
+				group.Hits[group.NumHits++] = (unsigned short)i;
 		}
 	}
 	group.BoundCenter = boundCenter;

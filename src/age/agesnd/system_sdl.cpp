@@ -351,9 +351,9 @@ int sdlSystem::HandleCommands()
 		for (i = 0; i < MAX_BANKS; i++)
 			Status->BankStatus[i] = Banks[i].Status;
 		for (i = 0; i < MAX_SONGS; i++)
-			Status->SongStatus[i] = sdlSong::Get(i)->GetStatus();
+			Status->SongStatus[i] = (char)sdlSong::Get(i)->GetStatus();
 		for (i = 0; i < MAX_STREAMS; i++)
-			Status->StreamStatus[i] = sdlStream::Get(i)->GetStatus();
+			Status->StreamStatus[i] = (char)sdlStream::Get(i)->GetStatus();
 		sndMixer::Lock();
 		for (i = 0; i < MAX_VOICES; i++) {
 			sdlSfx::Get(i)->Update();
@@ -362,7 +362,7 @@ int sdlSystem::HandleCommands()
 			else
 				Status->HwStatus[i] = HW_VOICE_FREE;
 			Status->VirtualVoice[i] = sdlSfx::Get(i)->GetNumber();
-			Status->SfxStatus[i] = sdlSfx::Get(i)->GetStatus();
+			Status->SfxStatus[i] = (char)sdlSfx::Get(i)->GetStatus();
 		}
 		sndMixer::Unlock();
 		return 1;

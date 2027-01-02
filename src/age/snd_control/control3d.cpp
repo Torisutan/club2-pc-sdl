@@ -172,7 +172,7 @@ void snd3DControl::UpdateSound()
 		if (d < distance) {
 			distance = d;
 			listener = &Listeners[i];
-			Listener = i;
+			Listener = (signed char)i;
 		}
 	}
 

@@ -107,9 +107,9 @@ void crSkeletonData::InitMirror()
 						if (Bones[j].Dofs & DOF_ROTATE_Z)
 							bone->MirrorOffset -= step;
 					}
-					mirror->MirrorOffset = -bone->MirrorOffset;
-					bone->Mirror = mirror->Index;
-					mirror->Mirror = bone->Index;
+					mirror->MirrorOffset = (short)(-bone->MirrorOffset);
+					bone->Mirror = (signed char)mirror->Index;
+					mirror->Mirror = (signed char)bone->Index;
 					break;
 				}
 			}
@@ -123,7 +123,7 @@ bool crSkeletonData::Load(Stream *stream, const char *name)
 	datTokenizer tokenizer(name, stream);
 	int version = tokenizer.CheckIToken("version:") ? tokenizer.GetInt() : 100;
 	tokenizer.MatchToken("NumBones");
-	BoneCount = tokenizer.GetInt();
+	BoneCount = (unsigned char)tokenizer.GetInt();
 
 	char token[256];
 	tokenizer.GetToken(token, sizeof(token));

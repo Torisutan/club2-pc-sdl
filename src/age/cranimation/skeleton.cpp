@@ -38,7 +38,7 @@ void crSkeleton::Init(const crSkeletonData &data, const Matrix34 *root)
 		if (Offsets)
 			Offsets[i] = Bones[i].Offset;
 		Bones[i].Dofs = Data->Bones[i].Dofs;
-		unsigned char parent = i ? data.Bones[i].Parent->Index : 0;
+		unsigned char parent = (unsigned char)(i ? data.Bones[i].Parent->Index : 0);
 		Parents[i] = parent;
 	}
 	Update();

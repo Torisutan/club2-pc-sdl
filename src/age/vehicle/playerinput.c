@@ -88,10 +88,10 @@ void vehPlayerInput::UpdateMouse()
 	if (ioKeyboard::KeyPressed(KEY_D))
 		CarSim->Transmission->Mode = 1 - CarSim->Transmission->Mode;
 	if (ioKeyboard::KeyPressed(KEY_A))
-		Gear = CarSim->Transmission->Upshift();
+		Gear = (short)CarSim->Transmission->Upshift();
 	else if (ioKeyboard::KeyPressed(KEY_Z))
-		Gear = CarSim->Transmission->Downshift();
-	Gear = CarSim->Transmission->CurrentGear;
+		Gear = (short)CarSim->Transmission->Downshift();
+	Gear = (short)CarSim->Transmission->CurrentGear;
 
 	Pitch = (ioKeyboard::KeyDown(KEY_S) ? -1.0f : 0.0f) + (ioKeyboard::KeyDown(KEY_X) ? 1.0f : 0.0f);
 }
@@ -202,8 +202,8 @@ void vehPlayerInput::Playback()
 	Brakes = datReplay::GetByte() * (1.0f / 255.0f);
 	Handbrake = datReplay::GetByte() * (1.0f / 255.0f);
 	Steering = (signed char)datReplay::GetByte() * (1.0f / 127.0f);
-	Gear = datReplay::GetByte();
-	Flags = datReplay::GetByte();
+	Gear = (short)datReplay::GetByte();
+	Flags = (short)datReplay::GetByte();
 	Pitch = (signed char)datReplay::GetByte() * (1.0f / 127.0f);
 	Roll = (signed char)datReplay::GetByte() * (1.0f / 127.0f);
 
@@ -288,9 +288,9 @@ void vehPlayerInput::UpdateKeyboard()
 		CarSim->Brakes = Brakes = ioKeyboard::KeyDown(KEY_DOWN) ? 1.0f : 0.0f;
 		if (ioKeyboard::KeyPressed(KEY_R)) {
 			if (CarSim->Transmission->CurrentGear)
-				Gear = CarSim->Transmission->SetCurrentGear(vehTransmission::GEAR_REVERSE);
+				Gear = (short)CarSim->Transmission->SetCurrentGear(vehTransmission::GEAR_REVERSE);
 			else
-				Gear = CarSim->Transmission->SetCurrentGear(vehTransmission::GEAR_FIRST);
+				Gear = (short)CarSim->Transmission->SetCurrentGear(vehTransmission::GEAR_FIRST);
 		}
 	}
 
@@ -309,10 +309,10 @@ void vehPlayerInput::UpdateKeyboard()
 	if (ioKeyboard::KeyPressed(KEY_D))
 		CarSim->Transmission->Mode = 1 - CarSim->Transmission->Mode;
 	if (ioKeyboard::KeyPressed(KEY_A))
-		Gear = CarSim->Transmission->Upshift();
+		Gear = (short)CarSim->Transmission->Upshift();
 	else if (ioKeyboard::KeyPressed(KEY_Z))
-		Gear = CarSim->Transmission->Downshift();
-	Gear = CarSim->Transmission->CurrentGear;
+		Gear = (short)CarSim->Transmission->Downshift();
+	Gear = (short)CarSim->Transmission->CurrentGear;
 }
 
 
@@ -344,9 +344,9 @@ void vehPlayerInput::UpdatePad()
 		CarSim->Brakes = Brakes = pad.GetButtons() & ioPad::SQUARE ? 1.0f : Clamp(value, 0.0f, 1.0f);
 		if (pad.GetPressed() & ioPad::TRIANGLE) {
 			if (CarSim->Transmission->CurrentGear)
-				Gear = CarSim->Transmission->SetCurrentGear(vehTransmission::GEAR_REVERSE);
+				Gear = (short)CarSim->Transmission->SetCurrentGear(vehTransmission::GEAR_REVERSE);
 			else
-				Gear = CarSim->Transmission->SetCurrentGear(vehTransmission::GEAR_FIRST);
+				Gear = (short)CarSim->Transmission->SetCurrentGear(vehTransmission::GEAR_FIRST);
 		}
 	}
 
@@ -356,10 +356,10 @@ void vehPlayerInput::UpdatePad()
 	CarSim->Steering = SmoothSteering(CarSim->Steering, Steering);
 
 	if (pad.GetPressed() & ioPad::L1)
-		Gear = CarSim->Transmission->Downshift();
+		Gear = (short)CarSim->Transmission->Downshift();
 	else if (pad.GetPressed() & ioPad::L2)
-		Gear = CarSim->Transmission->Upshift();
-	Gear = CarSim->Transmission->CurrentGear;
+		Gear = (short)CarSim->Transmission->Upshift();
+	Gear = (short)CarSim->Transmission->CurrentGear;
 
 	if (pad.GetButtons() & ioPad::R1) {
 		float pitch = AddDeadZone(pad.GetLeftY());

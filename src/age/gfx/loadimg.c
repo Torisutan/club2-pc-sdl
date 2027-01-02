@@ -123,10 +123,10 @@ struct TexHeader {
 static void ReadPalette(Stream *stream, unsigned char *palette, int colors)
 {
 	for (int i = 0; i < colors; i++) {
-		palette[i * 4 + 2] = stream->GetCh();
-		palette[i * 4 + 1] = stream->GetCh();
-		palette[i * 4] = stream->GetCh();
-		palette[i * 4 + 3] = stream->GetCh();
+		palette[i * 4 + 2] = (unsigned char)stream->GetCh();
+		palette[i * 4 + 1] = (unsigned char)stream->GetCh();
+		palette[i * 4] = (unsigned char)stream->GetCh();
+		palette[i * 4 + 3] = (unsigned char)stream->GetCh();
 	}
 }
 
@@ -152,7 +152,7 @@ gfxImage *gfxLoadTexImage(const char *name, bool mipmaps)
 		do {
 			int out = 0;
 			for (int i = 0; i < level->Width * level->Height; i++) {
-				unsigned char color = stream->GetCh();
+				unsigned char color = (unsigned char)stream->GetCh();
 				level->ImageData[out++] = palette[color][0];
 				level->ImageData[out++] = palette[color][1];
 				level->ImageData[out++] = palette[color][2];
@@ -167,8 +167,8 @@ gfxImage *gfxLoadTexImage(const char *name, bool mipmaps)
 		do {
 			int out = 0;
 			for (int i = 0; i < level->Width * level->Height; i++) {
-				unsigned char alpha = stream->GetCh();
-				unsigned char gray = stream->GetCh();
+				unsigned char alpha = (unsigned char)stream->GetCh();
+				unsigned char gray = (unsigned char)stream->GetCh();
 				level->ImageData[out++] = gray;
 				level->ImageData[out++] = gray;
 				level->ImageData[out++] = gray;
@@ -184,8 +184,8 @@ gfxImage *gfxLoadTexImage(const char *name, bool mipmaps)
 		do {
 			int out = 0;
 			for (int i = 0; i < level->Width * level->Height; i++) {
-				unsigned char value = stream->GetCh();
-				unsigned char gray = (value & 15) | value << 4;
+				unsigned char value = (unsigned char)stream->GetCh();
+				unsigned char gray = (unsigned char)((value & 15) | value << 4);
 				level->ImageData[out++] = gray;
 				level->ImageData[out++] = gray;
 				level->ImageData[out++] = gray;
@@ -201,7 +201,7 @@ gfxImage *gfxLoadTexImage(const char *name, bool mipmaps)
 		do {
 			int out = 0;
 			for (int i = 0; i < level->Width * level->Height; i++) {
-				unsigned char gray = stream->GetCh();
+				unsigned char gray = (unsigned char)stream->GetCh();
 				level->ImageData[out++] = gray;
 				level->ImageData[out++] = gray;
 				level->ImageData[out++] = gray;
@@ -216,7 +216,7 @@ gfxImage *gfxLoadTexImage(const char *name, bool mipmaps)
 		do {
 			int out = 0;
 			for (int i = 0; i < level->Width * level->Height; i++) {
-				unsigned char alpha = stream->GetCh();
+				unsigned char alpha = (unsigned char)stream->GetCh();
 				level->ImageData[out++] = 255;
 				level->ImageData[out++] = 255;
 				level->ImageData[out++] = 255;
@@ -233,7 +233,7 @@ gfxImage *gfxLoadTexImage(const char *name, bool mipmaps)
 		do {
 			int out = 0;
 			for (int i = 0; i < level->Width * level->Height; i++) {
-				unsigned char color = stream->GetCh();
+				unsigned char color = (unsigned char)stream->GetCh();
 				level->ImageData[out++] = palette[color][0];
 				level->ImageData[out++] = palette[color][1];
 				level->ImageData[out++] = palette[color][2];
@@ -250,7 +250,7 @@ gfxImage *gfxLoadTexImage(const char *name, bool mipmaps)
 		do {
 			int out = 0;
 			for (int i = 0; i < level->Width * level->Height / 2; i++) {
-				unsigned char colors = stream->GetCh();
+				unsigned char colors = (unsigned char)stream->GetCh();
 				int index = colors & 15;
 				level->ImageData[out++] = palette[index][0];
 				level->ImageData[out++] = palette[index][1];
@@ -271,7 +271,7 @@ gfxImage *gfxLoadTexImage(const char *name, bool mipmaps)
 		do {
 			int out = 0;
 			for (int i = 0; i < level->Width * level->Height / 2; i++) {
-				unsigned char colors = stream->GetCh();
+				unsigned char colors = (unsigned char)stream->GetCh();
 				int index = colors & 15;
 				level->ImageData[out++] = palette[index][0];
 				level->ImageData[out++] = palette[index][1];
@@ -317,7 +317,7 @@ gfxImage *gfxLoadTexImage(const char *name, bool mipmaps)
 				stream->Read(dest, 2);
 				// Red and blue change places.
 				unsigned short pixel = *dest;
-				*dest++ = (pixel >> 10 & 31) | (pixel & 31) << 10 | (pixel & 0x83E0);
+				*dest++ = (unsigned short)((pixel >> 10 & 31) | (pixel & 31) << 10 | (pixel & 0x83E0));
 			}
 			levels--;
 			level = level->Next;
@@ -457,9 +457,9 @@ gfxImage *gfxLoadBmpImage(const char *name, bool mipmaps)
 	for (int i = image->Height; i; i--) {
 		unsigned char *dest = row;
 		for (int j = image->Width; j; j--) {
-			dest[2] = stream->FastGetCh();
-			dest[1] = stream->FastGetCh();
-			dest[0] = stream->FastGetCh();
+			dest[2] = (unsigned char)stream->FastGetCh();
+			dest[1] = (unsigned char)stream->FastGetCh();
+			dest[0] = (unsigned char)stream->FastGetCh();
 			dest += 3;
 		}
 		row += image->BytesPerRow;

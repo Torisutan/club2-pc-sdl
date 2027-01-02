@@ -11,7 +11,7 @@ unsigned short FUN_0060d470(float value)
 		return 0;
 	if (i > 0xffff)
 		return 0xffff;
-	return i;
+	return (unsigned short)i;
 }
 
 // Packs an angle into 11 bits.

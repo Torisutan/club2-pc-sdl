@@ -31,7 +31,7 @@ mcCarPickups::~mcCarPickups()
 // 0x004CEBA0
 void mcCarPickups::Init(int player, mcCar *car, const char *name)
 {
-	Player = player;
+	Player = (short)player;
 	Car = car;
 }
 
@@ -249,7 +249,7 @@ bool mcCarPickups::TakePowerup(int powerup, bool replace, const Vector3 *positio
 			int charges = nitro->Charges;
 			if (charges >= nitro->MaxCharges)
 				return false;
-			nitro->Charges = charges + 1;
+			nitro->Charges = (short)(charges + 1);
 			Car->GetAudio()->PlayPickup();
 			ShowText(mcPowerUpMgr::NITRO);
 		}

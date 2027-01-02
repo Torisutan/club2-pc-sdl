@@ -15,7 +15,7 @@ void atWString::Append(const char *string, int length)
 		wchar_t *grown = NEW wchar_t[size];
 		if (String)
 			memcpy(grown, String, Size * sizeof(wchar_t));
-		Size = size;
+		Size = (unsigned short)size;
 		delete String;
 		String = grown;
 	}
@@ -34,7 +34,7 @@ void atWString::Append(const wchar_t *string, int length)
 		wchar_t *grown = NEW wchar_t[size];
 		if (String)
 			memcpy(grown, String, Size * sizeof(wchar_t));
-		Size = size;
+		Size = (unsigned short)size;
 		delete String;
 		String = grown;
 	}

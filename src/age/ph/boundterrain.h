@@ -68,14 +68,14 @@ protected:
 	// Whether a search has already found the polygon or edge. Our names.
 	bool TestAndSetPolyBit(int index) const
 	{
-		unsigned char bit = 1 << (index & 7);
+		unsigned char bit = (unsigned char)(1 << (index & 7));
 		bool wasSet = (PolyBits[index >> 3] & bit) != 0;
 		PolyBits[index >> 3] |= bit;
 		return wasSet;
 	}
 	bool TestAndSetEdgeBit(int index) const
 	{
-		unsigned char bit = 1 << (index & 7);
+		unsigned char bit = (unsigned char)(1 << (index & 7));
 		bool wasSet = (EdgeBits[index >> 3] & bit) != 0;
 		EdgeBits[index >> 3] |= bit;
 		return wasSet;
@@ -132,7 +132,7 @@ protected:
 	void ClearPolyBits() const;	// our name
 	bool TestAndSetPolyBit(int index) const
 	{
-		unsigned char bit = 1 << (index & 7);
+		unsigned char bit = (unsigned char)(1 << (index & 7));
 		bool wasSet = (PolyBits[index >> 3] & bit) != 0;
 		PolyBits[index >> 3] |= bit;
 		return wasSet;

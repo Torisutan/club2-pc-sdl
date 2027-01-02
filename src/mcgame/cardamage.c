@@ -322,9 +322,9 @@ void mcCarDamage::Hit(const Vector3 &position, const Vector3 &impulse, phCollide
 						type->HeadlightStates[1] = 2;
 				}
 				int health = type->Panels[nearest].Health - (int)force;
-				state.Player = nearest;
+				state.Player = (signed char)nearest;
 				state.Unknown08 = health;
-				state.Unknown0C = type->PanelStates[nearest];
+				state.Unknown0C = (signed char)type->PanelStates[nearest];
 				if (state.Unknown08 < 0) {
 					state.Unknown08 = 15000;
 					state.Unknown0C++;
@@ -521,7 +521,7 @@ void mcCarDamage::Virtual28(phImpact *impact, phInst *inst)
 			if (slide < limit && slide > -limit) {
 				if (audio)
 					audio->Hit(force, true, true, false, -1);
-				float energy = fabs(Dot132(velocity, velocity) - otherVelocity.Mag2()) * SparkEmitMod;
+				float energy = (float)(fabs(Dot132(velocity, velocity) - otherVelocity.Mag2()) * SparkEmitMod);
 				velocity.Scale(0.8f);
 				int sparks = (int)(energy * 0.01f);
 				if (sparks > 50)

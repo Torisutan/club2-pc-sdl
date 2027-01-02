@@ -810,31 +810,31 @@ bool phLevelSimple::CullSphere(const Vector3 &center, float radius, int types)
 				const Matrix34 &matrix = *collider->Collider->Matrix;
 				const phInst *inst = collider->Collider->Inst;
 				if (FUN_005880f0(center, radius, inst, matrix, types))
-					CulledActive[NumCulledActive++] = collider - Active;
+					CulledActive[NumCulledActive++] = (unsigned short)(collider - Active);
 			}
 			for (phLevelCollider *collider = Rooms[room].GetFirstAsleep(Active); collider; collider = collider->GetNext(Active)) {
 				const Matrix34 &matrix = *collider->Collider->Matrix;
 				const phInst *inst = collider->Collider->Inst;
 				if (FUN_005880f0(center, radius, inst, matrix, types))
-					CulledActive[NumCulledActive++] = collider - Active;
+					CulledActive[NumCulledActive++] = (unsigned short)(collider - Active);
 			}
 		}
 		if (isInactive) {
 			for (phLevelInst *inst = Rooms[room].GetFirstInactive(Inactive); inst; inst = inst->GetNext(Inactive)) {
 				if (FUN_005880f0(center, radius, inst->Inst, inst->Inst->Matrix, types))
-					CulledInactive[NumCulledInactive++] = inst - Inactive;
+					CulledInactive[NumCulledInactive++] = (unsigned short)(inst - Inactive);
 			}
 		}
 		if (isStatic) {
 			for (phLevelInst *inst = Rooms[room].GetFirstStatic(Static); inst; inst = inst->GetNext(Static)) {
 				if (FUN_005880f0(center, radius, inst->Inst, inst->Inst->Matrix, types))
-					CulledStatic[NumCulledStatic++] = inst - Static;
+					CulledStatic[NumCulledStatic++] = (unsigned short)(inst - Static);
 			}
 		}
 		if (isFixed) {
 			for (phLevelInst *inst = Rooms[room].GetFirstFixed(Fixed); inst; inst = inst->GetNext(Fixed)) {
 				if (FUN_005880f0(center, radius, inst->Inst, inst->Inst->Matrix, types))
-					CulledFixed[NumCulledFixed++] = inst - Fixed;
+					CulledFixed[NumCulledFixed++] = (unsigned short)(inst - Fixed);
 			}
 		}
 	}
@@ -861,31 +861,31 @@ bool phLevelSimple::CullCircle(const Vector3 &center, float radius, int types)
 				const Matrix34 &matrix = *collider->Collider->Matrix;
 				const phInst *inst = collider->Collider->Inst;
 				if (FUN_00588180(center, radius, inst, matrix, types))
-					CulledActive[NumCulledActive++] = collider - Active;
+					CulledActive[NumCulledActive++] = (unsigned short)(collider - Active);
 			}
 			for (phLevelCollider *collider = Rooms[room].GetFirstAsleep(Active); collider; collider = collider->GetNext(Active)) {
 				const Matrix34 &matrix = *collider->Collider->Matrix;
 				const phInst *inst = collider->Collider->Inst;
 				if (FUN_00588180(center, radius, inst, matrix, types))
-					CulledActive[NumCulledActive++] = collider - Active;
+					CulledActive[NumCulledActive++] = (unsigned short)(collider - Active);
 			}
 		}
 		if (isInactive) {
 			for (phLevelInst *inst = Rooms[room].GetFirstInactive(Inactive); inst; inst = inst->GetNext(Inactive)) {
 				if (FUN_00588180(center, radius, inst->Inst, inst->Inst->Matrix, types))
-					CulledInactive[NumCulledInactive++] = inst - Inactive;
+					CulledInactive[NumCulledInactive++] = (unsigned short)(inst - Inactive);
 			}
 		}
 		if (isStatic) {
 			for (phLevelInst *inst = Rooms[room].GetFirstStatic(Static); inst; inst = inst->GetNext(Static)) {
 				if (FUN_00588180(center, radius, inst->Inst, inst->Inst->Matrix, types))
-					CulledStatic[NumCulledStatic++] = inst - Static;
+					CulledStatic[NumCulledStatic++] = (unsigned short)(inst - Static);
 			}
 		}
 		if (isFixed) {
 			for (phLevelInst *inst = Rooms[room].GetFirstFixed(Fixed); inst; inst = inst->GetNext(Fixed)) {
 				if (FUN_00588180(center, radius, inst->Inst, inst->Inst->Matrix, types))
-					CulledFixed[NumCulledFixed++] = inst - Fixed;
+					CulledFixed[NumCulledFixed++] = (unsigned short)(inst - Fixed);
 			}
 		}
 	}
@@ -939,8 +939,8 @@ phLevelCollider *phLevelCollider::Sort(phLevelCollider *list, phLevelCollider *a
 					sizeB--;
 				}
 				if (tail) {
-					tail->Next = next - array;
-					next->Previous = tail - array;
+					tail->Next = (unsigned short)(next - array);
+					next->Previous = (unsigned short)(tail - array);
 				} else {
 					next->Previous = NO_INDEX;
 					next->Next = NO_INDEX;
@@ -998,8 +998,8 @@ phLevelInst *phLevelInst::Sort(phLevelInst *list, phLevelInst *array)
 					sizeB--;
 				}
 				if (tail) {
-					tail->Next = next - array;
-					next->Previous = tail - array;
+					tail->Next = (unsigned short)(next - array);
+					next->Previous = (unsigned short)(tail - array);
 				} else {
 					next->Previous = NO_INDEX;
 					next->Next = NO_INDEX;
@@ -1023,19 +1023,19 @@ void phLevelSimple::SortRooms()
 	for (int i = 0; i < NumRooms; i++) {
 		phLevelInst *fixed = Rooms[i].GetFirstFixed(Fixed);
 		if (fixed)
-			Rooms[i].First[phLevelRoom::FIXED_LIST] = fixed->SortList(Fixed);
+			Rooms[i].First[phLevelRoom::FIXED_LIST] = (unsigned short)fixed->SortList(Fixed);
 		phLevelInst *still = Rooms[i].GetFirstStatic(Static);
 		if (still)
-			Rooms[i].First[phLevelRoom::STATIC_LIST] = still->SortList(Static);
+			Rooms[i].First[phLevelRoom::STATIC_LIST] = (unsigned short)still->SortList(Static);
 		phLevelInst *inactive = Rooms[i].GetFirstInactive(Inactive);
 		if (inactive)
-			Rooms[i].First[phLevelRoom::INACTIVE_LIST] = inactive->SortList(Inactive);
+			Rooms[i].First[phLevelRoom::INACTIVE_LIST] = (unsigned short)inactive->SortList(Inactive);
 		phLevelCollider *active = Rooms[i].GetFirstActive(Active);
 		if (active)
-			Rooms[i].First[phLevelRoom::ACTIVE_LIST] = active->SortList(Active);
+			Rooms[i].First[phLevelRoom::ACTIVE_LIST] = (unsigned short)active->SortList(Active);
 		phLevelCollider *asleep = Rooms[i].GetFirstAsleep(Active);
 		if (asleep)
-			Rooms[i].First[phLevelRoom::ASLEEP_LIST] = asleep->SortList(Active);
+			Rooms[i].First[phLevelRoom::ASLEEP_LIST] = (unsigned short)asleep->SortList(Active);
 		qsort(Moving, NumMoving, sizeof(Moving[0]), CompareIndices);
 	}
 }
@@ -1044,11 +1044,11 @@ void phLevelSimple::SortRooms()
 phInst *phLevelSimple::GetFirstCulled()
 {
 	ResetCullRoom();
-	CullRoomX = Min(Max((int)floorf((CullCenter.x - CullRadius) * InvRoomSize) - MinRoomX, 0), MaxRoomX - MinRoomX);
-	CullRoomZ = Min(Max((int)floorf((CullCenter.z - CullRadius) * InvRoomSize) - MinRoomZ, 0), MaxRoomZ - MinRoomZ);
+	CullRoomX = (unsigned short)Min(Max((int)floorf((CullCenter.x - CullRadius) * InvRoomSize) - MinRoomX, 0), MaxRoomX - MinRoomX);
+	CullRoomZ = (unsigned short)Min(Max((int)floorf((CullCenter.z - CullRadius) * InvRoomSize) - MinRoomZ, 0), MaxRoomZ - MinRoomZ);
 	MinCullRoomX = CullRoomX;
-	MaxCullRoomX = Max(Min((int)floorf((CullCenter.x + CullRadius) * InvRoomSize) - MinRoomX, MaxRoomX - MinRoomX), 0);
-	MaxCullRoomZ = Max(Min((int)floorf((CullCenter.z + CullRadius) * InvRoomSize) - MinRoomZ, MaxRoomZ - MinRoomZ), 0);
+	MaxCullRoomX = (unsigned short)Max(Min((int)floorf((CullCenter.x + CullRadius) * InvRoomSize) - MinRoomX, MaxRoomX - MinRoomX), 0);
+	MaxCullRoomZ = (unsigned short)Max(Min((int)floorf((CullCenter.z + CullRadius) * InvRoomSize) - MinRoomZ, MaxRoomZ - MinRoomZ), 0);
 	return GetNextCulled();
 }
 
@@ -1269,7 +1269,7 @@ void phLevelSimple::ReleaseStatic(phLevelInst *inst)
 void phLevelSimple::AttachActive(phLevelCollider *collider)
 {
 	int room = CalcRoomIndex(collider->Collider->GetMatrix().d);
-	unsigned short index = collider - Active;
+	unsigned short index = (unsigned short)(collider - Active);
 	if (room == REMOVED_ROOM) {
 		Warningf("phLevelSimple:AttachActive - removing");
 		Rooms[REMOVED_ROOM].AddActive(collider, Active, room);
@@ -1307,7 +1307,7 @@ void phLevelSimple::AttachInactive(phLevelInst *inst)
 	}
 	Rooms[room].AddInactive(inst, Inactive, room);
 	States[inst->Inst->LevelIndex] = STATE_INACTIVE;
-	Indices[inst->Inst->LevelIndex] = inst - Inactive;
+	Indices[inst->Inst->LevelIndex] = (unsigned short)(inst - Inactive);
 	NumInactive++;
 }
 
@@ -1363,7 +1363,7 @@ int phLevelSimple::AddFixedObject(phInst *inst)
 		fixed->Inst = inst;
 		inst->LevelIndex = levelIndex;
 		States[levelIndex] = STATE_FIXED;
-		Indices[levelIndex] = fixed - Fixed;
+		Indices[levelIndex] = (unsigned short)(fixed - Fixed);
 		AttachFixed(fixed);
 		return levelIndex;
 	}
@@ -1382,7 +1382,7 @@ int phLevelSimple::AddStaticObject(phInst *inst, bool canOverhang)
 		inst->LevelIndex = levelIndex;
 		((phInstBreakable *)object->Inst)->StartLevelIndex = levelIndex;
 		States[levelIndex] = STATE_STATIC;
-		Indices[levelIndex] = object - Static;
+		Indices[levelIndex] = (unsigned short)(object - Static);
 		AttachStatic(object, canOverhang);
 		UpdateRoomOverhang(object->Inst->Archetype->Bound->GetOverhang());
 		return levelIndex;
@@ -1579,7 +1579,7 @@ int phLevelSimple::AddActiveObject(phCollider *collider, bool disabled)
 		if (disabled) {
 			DisableActive(object);
 			States[levelIndex] = STATE_ACTIVE;
-			Indices[levelIndex] = object - Active;
+			Indices[levelIndex] = (unsigned short)(object - Active);
 		} else {
 			UpdateRoomOverhang(object->Collider->Inst->Archetype->Bound->GetOverhang());
 			AttachActive(object);
@@ -1607,7 +1607,7 @@ bool phLevelSimple::DeactivateActive(int index)
 	collider->InactiveInst = 0;
 	AttachInactive(inst);
 	States[inst->Inst->LevelIndex] = STATE_INACTIVE;
-	Indices[inst->Inst->LevelIndex] = inst - Inactive;
+	Indices[inst->Inst->LevelIndex] = (unsigned short)(inst - Inactive);
 	ReleaseActive(collider);
 	return true;
 }
@@ -1632,7 +1632,7 @@ void phLevelSimple::Init()
 
 	int i;
 	for (i = 0; i < MaxObjects; i++) {
-		FreeIndices[i] = i;
+		FreeIndices[i] = (unsigned short)i;
 		States[i] = STATE_NONEXISTANT;
 		Indices[i] = 0xffff;
 	}
@@ -1700,7 +1700,7 @@ void phLevelSimple::PutBack(int index, int startIndex)
 		object->Inst->LevelIndex = ((phInstBreakable *)object->Inst)->StartLevelIndex;
 		States[index] = STATE_NONEXISTANT;
 		Indices[index] = 0xffff;
-		ReleaseIndex(index);
+		ReleaseIndex((unsigned short)index);
 	}
 	DetachStatic(object);
 	AttachStatic(object, false);
@@ -1875,7 +1875,7 @@ void phLevelSimple::NotifyInstChange(int levelIndex)
 	case STATE_ASLEEP: {
 		phLevelCollider *collider = &Active[Indices[levelIndex]];
 		collider->InactiveInst->Inst = collider->Collider->Inst;
-		collider->Collider->Inst->LevelIndex = levelIndex;
+		collider->Collider->Inst->LevelIndex = (unsigned short)levelIndex;
 		UpdateRoomOverhang(collider->Collider->Inst->Archetype->Bound->GetOverhang());
 		break;
 	}
@@ -2263,7 +2263,7 @@ phCollider *phLevelSimple::ActivateStatic(int index)
 		collider->StaysAwake = false;
 		collider->Unknown07 = false;
 		States[levelIndex] = STATE_ACTIVE;
-		Indices[levelIndex] = collider - Active;
+		Indices[levelIndex] = (unsigned short)(collider - Active);
 		AttachActive(collider);
 		collider->Collider->Inst->Activated(this);
 		return collider->Collider;
@@ -2328,7 +2328,7 @@ void phLevelSimple::DeleteObject(int levelIndex)
 		}
 		inst->LevelIndex = phInst::NoLevelIndex;
 	}
-	ReleaseIndex(levelIndex);
+	ReleaseIndex((unsigned short)levelIndex);
 }
 
 // 0x005C3560

@@ -60,7 +60,7 @@ bool aiStateDrive::GetSpheres(aiSteerSpheres &spheres, float &speed)
 		}
 		for (int i = 0; i < count; i++)
 			spheres.Next[i].Copy(Spheres[i]);
-		spheres.NumNext = count;
+		spheres.NumNext = (unsigned short)count;
 		speed = 250.0f * 0.44704f;
 		return true;
 	}

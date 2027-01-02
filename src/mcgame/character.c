@@ -49,13 +49,13 @@ void mcRider::Play(crAnimation *animation, int mode)
 	else
 		Frame = 0;
 	FrameStep = 0;
-	PlayMode = mode;
+	PlayMode = (short)mode;
 }
 
 // 0x004D8040
 void mcRider::SetAction(int action, int mode)
 {
-	Action = action;
+	Action = (short)action;
 	if (Action == NONE)
 		Play(0, PLAY_ONCE);
 	else
@@ -1044,7 +1044,7 @@ void mcRider::Update()
 					FrameStep--;
 					if (FrameStep == 0) {
 						Frame--;
-						FrameStep = FramesPerPose;
+						FrameStep = (short)FramesPerPose;
 					}
 				}
 			} else if (Frame <= last) {
@@ -1167,7 +1167,7 @@ void mcRider::Update()
 					FrameStep--;
 					if (FrameStep == 0) {
 						Frame--;
-						FrameStep = FramesPerPose;
+						FrameStep = (short)FramesPerPose;
 					}
 				}
 			} else if (Frame <= last) {

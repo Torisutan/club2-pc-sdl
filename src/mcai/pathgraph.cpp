@@ -130,7 +130,7 @@ void aiPathGraph::AddPassed(const aiPathPoint *point)
 		int index = point - Points;
 		for (int i = 9; i > 0; i--)
 			Passed[i] = Passed[i - 1];
-		Passed[0] = index;
+		Passed[0] = (short)index;
 	}
 }
 
@@ -204,20 +204,20 @@ aiRoad *aiPathGraph::GetNextIsect() const
 void aiPathGraph::SetPoint(int index, const aiPathPoint &point)
 {
 	Points[index].Copy(point);
-	NumPoints = index + 1;
+	NumPoints = (unsigned short)(index + 1);
 }
 
 // 0x004AD260
 void aiPathGraph::Init(int numPoints)
 {
 	if (numPoints > 0) {
-		MaxPoints = numPoints + 2;
+		MaxPoints = (unsigned short)(numPoints + 2);
 		Points = NEW aiPathPoint[MaxPoints];
 	} else {
 		MaxPoints = 0;
 		Points = 0;
 	}
-	NumPoints = numPoints;
+	NumPoints = (unsigned short)numPoints;
 	LapsLeft = 0;
 	NumLaps = 1;
 	RedoStartCutOnLap = false;
@@ -255,17 +255,17 @@ bool aiPathGraph::Load(datBaseTokenizer &tokenizer, mcRaceBase *race)
 
 	Race = race;
 	Shutdown();
-	NumPoints = tokenizer.MatchInt("numWaypoints");
+	NumPoints = (unsigned short)tokenizer.MatchInt("numWaypoints");
 	if (MaxPoints == 0)
 		Init(NumPoints);
 	Clear();
-	NumLaps = numLaps;
+	NumLaps = (short)numLaps;
 	RedoStartCutOnLap = redoStartCutOnLap;
 
 	for (int i = 0; i < NumPoints; i++) {
 		tokenizer.MatchIToken("waypoint");
-		Points[i].Road = tokenizer.GetInt();
-		unsigned short unknown02 = tokenizer.GetInt();
+		Points[i].Road = (unsigned short)tokenizer.GetInt();
+		unsigned short unknown02 = (unsigned short)tokenizer.GetInt();
 		Points[i].Unknown02 = unknown02 > 0;
 		float speed = tokenizer.GetFloat();
 		Points[i].Speed = speed < 0.01f ? -1.0f : speed * MPH;
@@ -276,9 +276,9 @@ bool aiPathGraph::Load(datBaseTokenizer &tokenizer, mcRaceBase *race)
 	for (int j = 0; j < numEdges; j++) {
 		tokenizer.MatchIToken("edge");
 		int value = tokenizer.GetInt();
-		unsigned short from = value < 0 ? GetStartIndex() : value;
+		unsigned short from = value < 0 ? GetStartIndex() : (unsigned short)value;
 		value = tokenizer.GetInt();
-		unsigned short to = value < 0 ? GetEndIndex() : value;
+		unsigned short to = value < 0 ? GetEndIndex() : (unsigned short)value;
 		float probability = tokenizer.GetFloat();
 		int shortcut = tokenizer.GetInt();
 		bool added = false;
@@ -288,7 +288,7 @@ bool aiPathGraph::Load(datBaseTokenizer &tokenizer, mcRaceBase *race)
 				Points[from].Edges[edge].Point = to;
 				Points[from].Edges[edge].Probability = probability;
 				if (shortcut != -1)
-					Points[from].Edges[edge].Shortcut = shortcut;
+					Points[from].Edges[edge].Shortcut = (unsigned short)shortcut;
 				else
 					Points[from].Edges[edge].Shortcut = 0xffff;
 				added = true;
@@ -321,14 +321,14 @@ bool aiPathGraph::Load(datBaseTokenizer &tokenizer, mcRaceBase *race)
 		if (hasStartCut) {
 			if (RedoStartCutOnLap) {
 				if (hasEndCut)
-					LapShortcut = Race->AddShortcut(last->Edges[0].Shortcut, start->Edges[0].Shortcut, lastRoad, firstRoad);
+					LapShortcut = (short)Race->AddShortcut(last->Edges[0].Shortcut, start->Edges[0].Shortcut, lastRoad, firstRoad);
 				else
-					LapShortcut = Race->AddShortcut(start->Edges[0].Shortcut, -1, lastRoad, firstRoad);
+					LapShortcut = (short)Race->AddShortcut(start->Edges[0].Shortcut, -1, lastRoad, firstRoad);
 			} else if (hasEndCut) {
-				LapShortcut = Race->AddShortcut(last->Edges[0].Shortcut, -1, lastRoad, firstRoad);
+				LapShortcut = (short)Race->AddShortcut(last->Edges[0].Shortcut, -1, lastRoad, firstRoad);
 			}
 		} else if (hasEndCut) {
-			LapShortcut = Race->AddShortcut(last->Edges[0].Shortcut, -1, lastRoad, firstRoad);
+			LapShortcut = (short)Race->AddShortcut(last->Edges[0].Shortcut, -1, lastRoad, firstRoad);
 		}
 	}
 	return true;

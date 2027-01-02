@@ -342,7 +342,7 @@ template <class Cell> bool phPolytree<Cell>::TestSegments(phSegmentGroup &group)
 			}
 		}
 		if (isHit) {
-			group.Hits[group.NumHits] = i;
+			group.Hits[group.NumHits] = (unsigned short)i;
 			group.NumHits++;
 		}
 	}

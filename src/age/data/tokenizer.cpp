@@ -78,7 +78,7 @@ int datBaseTokenizer::GetToken(char *buffer, int size)
 		CurrentChar = GetTokenCh();
 		while (CurrentChar != -1 && CurrentChar != '"') {
 			if (length < size - 1)
-				buffer[length++] = CurrentChar;
+				buffer[length++] = (char)CurrentChar;
 			CurrentChar = GetTokenCh();
 		}
 		CurrentChar = GetTokenCh();
@@ -92,7 +92,7 @@ int datBaseTokenizer::GetToken(char *buffer, int size)
 					CurrentChar = GetTokenCh();
 			}
 			if (CurrentChar != -1 && length < size - 1)
-				buffer[length++] = CurrentChar;
+				buffer[length++] = (char)CurrentChar;
 			CurrentChar = GetTokenCh();
 		}
 	}
@@ -178,7 +178,7 @@ int datBaseTokenizer::GetTokenToChar(char *buffer, int size, char end)
 		if (leading && IsSpace(ch))
 			continue;
 		leading = false;
-		buffer[length++] = ch;
+		buffer[length++] = (char)ch;
 	}
 	for (int i = length - 1; i >= 0 && IsSpace(buffer[i]); i--)
 		length--;
@@ -239,7 +239,7 @@ float datAsciiTokenizer::GetFloat()
 {
 	char token[32];
 	if ((GetToken(token, sizeof(token)) && token[0] == '-') || token[0] == '.' || (token[0] >= '0' && token[0] <= '9'))
-		return atof(token);
+		return (float)atof(token);
 	Quitf("%s(%d): Expected float.", Name, Line);
 	return 0.0f;
 }
@@ -656,14 +656,14 @@ bool datBinTokenizer::Put(const char *string, unsigned int)
 // 0x006160F0
 bool datBinTokenizer::PutByte(int value)
 {
-	unsigned char byte = value;
+	unsigned char byte = (unsigned char)value;
 	return File->Write(&byte, sizeof(byte)) == sizeof(byte);
 }
 
 // 0x00616110
 bool datBinTokenizer::PutShort(int value)
 {
-	short word = value;
+	short word = (short)value;
 	return File->Write(&word, sizeof(word)) == sizeof(word);
 }
 

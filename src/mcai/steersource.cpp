@@ -81,7 +81,7 @@ void aiSteerSegment::SetShortcut(aiShortcut *shortcut)
 // 0x004AAC30
 void aiSteerSegment::Begin(int firstSphere)
 {
-	FirstSphere = firstSphere;
+	FirstSphere = (unsigned short)firstSphere;
 	CurrentSphere = -1;
 	NumSpheres = 0;
 }
@@ -291,7 +291,7 @@ int FindSharedNodes(const aiRoad *a, const aiRoad *b, unsigned short *nodes, int
 						found = true;
 				}
 				if (!found)
-					nodes[count++] = node;
+					nodes[count++] = (unsigned short)node;
 			}
 		}
 	}

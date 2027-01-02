@@ -55,7 +55,7 @@ void mcInput::Init(mcCar *car, const char *name)
 // 0x0046A420
 void mcInput::SetPlayer(int player)
 {
-	Player = player;
+	Player = (short)player;
 	Control->SetStick(SelectedStick);
 }
 
@@ -291,7 +291,7 @@ void mcInput::Playback()
 	Handbrake = datReplay::GetByte() * (1.0f / 255.0f);
 	Steering = (signed char)datReplay::GetByte() * (1.0f / 127.0f);
 	Direction = (signed char)datReplay::GetByte();
-	Flags = datReplay::GetShort();
+	Flags = (short)datReplay::GetShort();
 	Pitch = (signed char)datReplay::GetByte() * (1.0f / 127.0f);
 	Roll = (signed char)datReplay::GetByte() * (1.0f / 127.0f);
 	datTimeManager::SetSeconds(datReplay::GetFloat());
@@ -344,7 +344,7 @@ void mcInput::Record()
 	datReplay::RecordByte(brakes);
 	datReplay::RecordByte(handbrake);
 	datReplay::RecordByte(steering);
-	datReplay::RecordByte(Direction);
+	datReplay::RecordByte((unsigned char)Direction);
 	datReplay::RecordShort(flags);
 	datReplay::RecordByte(pitch);
 	datReplay::RecordByte(roll);
@@ -395,11 +395,11 @@ void mcInput::Synchronize()
 		state->SetBrakes(Brakes);
 		state->SetHandbrake(Handbrake);
 		state->SetSteering(Steering);
-		state->Gear = Gear;
+		state->Gear = (unsigned char)Gear;
 		state->Flags = Flags;
 		state->SetPitch(Pitch);
 		state->SetRoll(Roll);
-		state->Direction = Direction;
+		state->Direction = (signed char)Direction;
 		StateValid = true;
 	}
 	if (!StateValid)
@@ -463,7 +463,7 @@ void mcInput::FileIO(datParser &parser)
 
 // 0x0046B200
 mcInput::mcInput(int player, int transmissionMode, int controller)
-	: vehPlayerInput(player)
+	: vehPlayerInput((short)player)
 {
 	CarSim = 0;
 	PedalOnLeftStick = false;
@@ -535,7 +535,7 @@ void mcInput::UpdateKeyboard()
 		UpdatePedals(pedals, &Throttle, &Brakes, &Direction);
 
 		int automatic = CarSim->Transmission->Mode == vehTransmission::MODE_AUTOMATIC;
-		Gear = CarSim->Transmission->CurrentGear;
+		Gear = (short)CarSim->Transmission->CurrentGear;
 
 		float handbrake = !GAMESTATE->PausedLocally && Control->GetValue(ACTION_HANDBRAKE) != 0.0f ? 1.0f : 0.0f;
 		if (HandbrakeRate > 0.0f && handbrake > Handbrake)
@@ -682,7 +682,7 @@ void mcInput::UpdateKeyboard()
 			else if (Flags & FLAG_SHIFT_DOWN)
 				CarSim->Transmission->Downshift();
 		}
-		Gear = CarSim->Transmission->CurrentGear;
+		Gear = (short)CarSim->Transmission->CurrentGear;
 
 		if (!CurrentRace.Unknown159) {
 			Car->GetSim()->SetGear(Direction);

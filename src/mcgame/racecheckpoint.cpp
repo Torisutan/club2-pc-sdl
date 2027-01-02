@@ -226,7 +226,7 @@ void mcRaceCheckpoint::SetNextCheckpoint(mcRaceProgress *progress, const Vector3
 void mcRaceCheckpoint::SetCheckpoint(int checkpoint, mcRaceProgress *progress, const Vector3 &position)
 {
 	int old = progress->Checkpoint;
-	progress->Checkpoint = checkpoint;
+	progress->Checkpoint = (short)checkpoint;
 	if (progress->Checkpoint >= 0)
 		progress->CheckpointDist2 = Checkpoints[progress->Checkpoint].Position.FlatDist2(position);
 	else

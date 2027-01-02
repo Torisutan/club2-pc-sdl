@@ -261,7 +261,7 @@ int PackName(char *dest, const char *name)
 		bits += 6;
 		if (bits >= 8) {
 			if (dest)
-				dest[size] = buffer;
+				dest[size] = (char)buffer;
 			size++;
 			buffer >>= 8;
 			bits -= 8;
@@ -269,7 +269,7 @@ int PackName(char *dest, const char *name)
 	} while (code);
 	if (bits) {
 		if (dest)
-			dest[size] = buffer;
+			dest[size] = (char)buffer;
 		size++;
 	}
 	return size;
@@ -298,7 +298,7 @@ char *PackNames(zipEntry *entries, int count, char *names, int *packedSize)
 			if (prefix) {
 				if (pass == 2) {	// from 128 on, PackName takes a character as a code
 					shared[size] = 128 + FirstPrefixCode + (prefix & 7);
-					shared[size + 1] = 128 + 32 + (prefix >> 3);
+					shared[size + 1] = (char)(128 + 32 + (prefix >> 3));
 				}
 				size += 2;
 			} else {

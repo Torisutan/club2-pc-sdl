@@ -375,27 +375,27 @@ bool mcRaceBase::LoadPersonality(int opponent, datBaseTokenizer &tokenizer)
 	int i = 0;
 	while (i < count) {
 		if (tokenizer.CheckIToken("AvoidSST")) {
-			OpponentInfo[opponent].Personality[mcRaceOpponent::AVOID_SST] = tokenizer.GetInt();
+			OpponentInfo[opponent].Personality[mcRaceOpponent::AVOID_SST] = (signed char)tokenizer.GetInt();
 			i++;
 		}
 		if (tokenizer.CheckIToken("UseSST")) {
-			OpponentInfo[opponent].Personality[mcRaceOpponent::USE_SST] = tokenizer.GetInt();
+			OpponentInfo[opponent].Personality[mcRaceOpponent::USE_SST] = (signed char)tokenizer.GetInt();
 			i++;
 		}
 		if (tokenizer.CheckIToken("RamsPlayer")) {
-			OpponentInfo[opponent].Personality[mcRaceOpponent::RAMS_PLAYER] = tokenizer.GetInt();
+			OpponentInfo[opponent].Personality[mcRaceOpponent::RAMS_PLAYER] = (signed char)tokenizer.GetInt();
 			i++;
 		}
 		if (tokenizer.CheckIToken("FishtailPlayer")) {
-			OpponentInfo[opponent].Personality[mcRaceOpponent::FISHTAIL_PLAYER] = tokenizer.GetInt();
+			OpponentInfo[opponent].Personality[mcRaceOpponent::FISHTAIL_PLAYER] = (signed char)tokenizer.GetInt();
 			i++;
 		}
 		if (tokenizer.CheckIToken("BlockPlayer")) {
-			OpponentInfo[opponent].Personality[mcRaceOpponent::BLOCK_PLAYER] = tokenizer.GetInt();
+			OpponentInfo[opponent].Personality[mcRaceOpponent::BLOCK_PLAYER] = (signed char)tokenizer.GetInt();
 			i++;
 		}
 		if (tokenizer.CheckIToken("AttackCops")) {
-			OpponentInfo[opponent].Personality[mcRaceOpponent::ATTACK_COPS] = tokenizer.GetInt();
+			OpponentInfo[opponent].Personality[mcRaceOpponent::ATTACK_COPS] = (signed char)tokenizer.GetInt();
 			i++;
 		}
 		if (tokenizer.CheckIToken("UseBadPowerups")) {
@@ -696,7 +696,7 @@ void mcRaceBase::PlacePlayers(const Vector4 *position)
 			seed = seed * 214013 + 2531011;
 			player = (seed >> 16 & 0x7fff) % CurrentRace.NumPlayers;
 		} while (!PLAYERMGR->IsValid(player) || places[player] != -1);
-		places[player] = i;
+		places[player] = (signed char)i;
 		Vector4 start(*position);
 		Vector3 offset(0.0f, 0.0f, 0.0f);
 		if (CurrentRace.Unknown039) {
@@ -860,12 +860,12 @@ void mcRaceBase::AddToOrder(int racer)
 			}
 			for (int j = NumOrder - 1; j >= i; j--)
 				Order[j + 1] = Order[j];
-			Order[i] = racer;
+			Order[i] = (unsigned char)racer;
 			NumOrder++;
 			return;
 		}
 	}
-	Order[NumOrder] = racer;
+	Order[NumOrder] = (unsigned char)racer;
 	NumOrder++;
 }
 
@@ -889,7 +889,7 @@ void mcRaceBase::ShowUnlockedCars()
 		}
 		if (count > 0) {
 			char identifier[80];
-			PAUSEMENU->UnlockedCar = cars[0];
+			PAUSEMENU->UnlockedCar = (unsigned char)cars[0];
 			splash->SetText(hudSplashMgr::WIN_RACE, STRINGTABLE.Get("you_unlock_car")->GetText());
 			splash->Start(hudSplashMgr::WIN_RACE);
 			formatf(identifier, sizeof(identifier), "SS_%s", CarNames[cars[0]]);
@@ -1431,7 +1431,7 @@ void mcRaceBase::UnknownA4(bool accept)
 		Popup->SetItem("Accept", row, 0, datCallback((void (datBase::*)())&mcRaceBase::FUN_00485540, this), 0, NullCallback);
 		Popup->InputDisabled = false;
 		if (CurrentRace.Unknown159)
-			Popup->Player = CurrentRace.Unknown15C;
+			Popup->Player = (signed char)CurrentRace.Unknown15C;
 		else
 			Popup->Player = 0;
 	} else
@@ -1547,7 +1547,7 @@ bool mcRaceBase::FUN_00489710()
 			OpponentInfo = NEW mcRaceOpponent[NumOpponents];
 			Opponents = NEW mcOpponentProgress[NumOpponents];
 			for (i = 0; i < NumOpponents; i++) {
-				OpponentInfo[i].Car = editor->OpponentCars[i];
+				OpponentInfo[i].Car = (signed char)editor->OpponentCars[i];
 				Vector3 start(0.0f, 0.0f, 0.0f);
 				GetGridOffset(position, direction, i, NumOpponents, start);
 				start.Add(position);
@@ -1571,7 +1571,7 @@ bool mcRaceBase::FUN_00489710()
 				OpponentInfo[i].Route = editor->FUN_00412b70(count);
 				OpponentInfo[i].Route->Race = this;
 				OpponentInfo[i].Route->RedoStartCutOnLap = false;
-				OpponentInfo[i].Route->NumLaps = NumLaps;
+				OpponentInfo[i].Route->NumLaps = (short)NumLaps;
 			}
 		}
 	} else {
@@ -2339,7 +2339,7 @@ bool mcRaceBase::LoadOpponents(datBaseTokenizer &tokenizer)
 		tokenizer.MatchIToken("cartype");
 		char name[128];
 		tokenizer.GetToken(name, sizeof(name));
-		OpponentInfo[i].Car = mcConfig::LookupCar(name);
+		OpponentInfo[i].Car = (signed char)mcConfig::LookupCar(name);
 		tokenizer.MatchIToken("posdir");
 		Vector3 position, direction;
 		tokenizer.GetVector(position);
@@ -2441,7 +2441,7 @@ bool mcRaceBase::LoadOpponents(datBaseTokenizer &tokenizer)
 	for (int j = 0; j < NumOpponents; j++) {
 		int car = CurrentRace.FUN_0053acb0(j);
 		if (car != 33)
-			OpponentInfo[j].Car = car;
+			OpponentInfo[j].Car = (signed char)car;
 	}
 	return true;
 }

@@ -101,7 +101,7 @@ void aiOpponent::UpdateInput()
 		input->UseSST = true;
 	if (Brain->TakeUseNitro())
 		input->UseNitro = true;
-	input->UsePowerup = Brain->TakeUsePowerup();
+	input->UsePowerup = (signed char)Brain->TakeUsePowerup();
 	input->Unknown116 = Brain->Unknown377;
 	input->Unknown117 = Brain->Unknown376;
 	input->Burnout = Brain->WantsBurnout;
@@ -192,7 +192,7 @@ bool aiOpponent::Init(int index, const char *name, const mcRaceOpponent *data, i
 	}
 	ApplyFriction();
 	SetStartPosition(data->StartPosition);
-	Index = index;
+	Index = (short)index;
 	Stuck = NEW aiCarStuck(Car->GetSim());
 	InitialSpeed = data->InitialSpeed;
 
@@ -216,12 +216,12 @@ bool aiOpponent::Init(int index, const char *name, const mcRaceOpponent *data, i
 			int hookman, race;
 			if (index == 0 && mcConfig::LookupRace(CurrentRace.City, CurrentRace.RaceName, race) &&
 				mcConfig::FindHookman(CurrentRace.City, race, hookman))
-				brain->Hookman = hookman;
+				brain->Hookman = (signed char)hookman;
 			break;
 		}
 		case mcRaceOpponent::KIND_HOOKMAN: {
 			aiHookman *brain = NEW aiHookman(this, data->Route, data->Unknown44);
-			brain->Hookman = CurrentRace.Hookmen[data->Unknown09];
+			brain->Hookman = (signed char)CurrentRace.Hookmen[data->Unknown09];
 			Brain = brain;
 			Kind = KIND_OPPONENT;
 			break;

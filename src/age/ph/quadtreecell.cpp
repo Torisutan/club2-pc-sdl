@@ -237,13 +237,13 @@ void phQuadtreeCell::CollectPolys(bool useBox) const
 			int index = PolyIndices[GetFirstPoly() + i];
 			if (!TestAndSetBit(PolyBits, index)) {
 				if (!useBox) {
-					Polys[NumPolysFound++] = index;
+					Polys[NumPolysFound++] = (unsigned short)index;
 				} else {
 					const Vector3 *vertices = CurrentBound->Vertices;
 					const phPolygon &polygon = CurrentBound->Polygons[index];
 					if (FUN_0060f380(vertices[polygon.GetVertexIndex(0)], vertices[polygon.GetVertexIndex(1)], vertices[polygon.GetVertexIndex(2)],
 						polygon.IsQuad() ? &vertices[polygon.Vertices[3]] : 0, polygon.Normal, SphereCenter, Box, Box.d))
-						Polys[NumPolysFound++] = index;
+						Polys[NumPolysFound++] = (unsigned short)index;
 				}
 			}
 		}
@@ -310,7 +310,7 @@ int phQuadtreeCell::LoadASCII(datBaseTokenizer &tokenizer, int numCells)
 	SetFirstPoly(NextIndex);
 	NextIndex += GetNumPolys();
 	for (int i = 0; i < GetNumPolys(); i++)
-		PolyIndices[GetFirstPoly() + i] = tokenizer.GetInt();
+		PolyIndices[GetFirstPoly() + i] = (unsigned short)tokenizer.GetInt();
 	return numCells;
 }
 

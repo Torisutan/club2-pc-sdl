@@ -203,13 +203,13 @@ int sdlSfx::AllocateVoice(int number)
 
 	for (i = 0; i < MAX_VOICES; i++) {
 		if (Sfx[i].Number == -1) {
-			Sfx[i].Number = number;
+			Sfx[i].Number = (short)number;
 			return i;
 		}
 	}
 	for (i = 0; i < MAX_VOICES; i++) {
 		if (!Sfx[i].Update()) {
-			Sfx[i].Number = number;
+			Sfx[i].Number = (short)number;
 			return i;
 		}
 	}

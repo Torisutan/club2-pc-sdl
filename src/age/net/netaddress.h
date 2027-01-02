@@ -9,7 +9,7 @@ inline unsigned int SwapBytes(unsigned int value)
 
 inline unsigned short SwapBytes(unsigned short value)
 {
-	return (value >> 8) | (value << 8);
+	return (unsigned short)((value >> 8) | (value << 8));
 }
 
 // The address of a computer in the form that winsock wants (sockaddr_in): IP and port with the highest byte first.

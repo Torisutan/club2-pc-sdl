@@ -77,7 +77,7 @@ void mcPedModel::SetType(mcPedModelType *type)
 		Skeleton.Init(*type->Data->Skeleton, &Matrix);
 		int count = GetType()->NumVariants;
 		if (count)
-			Variant = Random.irand() % count;
+			Variant = (char)(Random.irand() % count);
 	}
 }
 
@@ -85,7 +85,7 @@ void mcPedModel::SetType(mcPedModelType *type)
 void mcPedModel::SetVariant(int variant)
 {
 	int last = GetType()->NumVariants - 1;
-	Variant = variant < 0 ? 0 : variant > last ? last : variant;
+	Variant = (char)(variant < 0 ? 0 : variant > last ? last : variant);
 }
 
 // 0x00541BC0

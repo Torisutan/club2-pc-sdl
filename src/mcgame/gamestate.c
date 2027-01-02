@@ -215,7 +215,7 @@ void mcGameState::SetRaceFrameRate()
 		FrameMode = FRAMES_FIXED;
 		Samples = 1;
 		BaseFrameRate = FrameRate = rate;
-		FrameInterval = 60.0f / FrameRate;
+		FrameInterval = (int)(60.0f / FrameRate);
 	} else if (datArgParser::Get("framelock", 0, interval)) {
 		FrameInterval = interval;
 		FrameMode = FRAMES_REALTIME;
@@ -832,7 +832,7 @@ void mcGameState::EnterGameState()
 			if (text != mcLayer::TEXT_NONE) {
 				STRINGTABLE.Kill();
 				mcLayerMgr *layers = mcLayerMgr::Get();
-				layers->GetLayer(mcLayerMgr::LAYER_RACE)->DisplayLoadingText(text);
+				layers->GetLayer(mcLayerMgr::LAYER_RACE)->DisplayLoadingText((char)text);
 				int buttons = 0;
 				if (IsActionKeyPressed(ACTION_PAUSE) || ioKeyboard::KeyPressed(KEY_ESCAPE))
 					buttons = ioPad::START;

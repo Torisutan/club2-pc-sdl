@@ -295,7 +295,7 @@ int fgets(char *buffer, int size, Stream *stream)
 		int ch = stream->FastGetCh();
 		if (ch == -1)
 			break;
-		*buffer++ = ch;
+		*buffer++ = (char)ch;
 		size--;
 		length++;
 		if (ch == '\n')

@@ -25,7 +25,7 @@ bool aiMerge::AddRail(aiRail *rail)
 			Rails[i] = rail;
 			if (i == 1) {
 				// Both have room for as much as the shorter one.
-				short limit = Min(Rails[0]->SpeedLimit * 0.1f, Rails[1]->SpeedLimit * 0.1f) * 10.0f;
+				short limit = (short)(Min(Rails[0]->SpeedLimit * 0.1f, Rails[1]->SpeedLimit * 0.1f) * 10.0f);
 				Rails[0]->SpeedLimit = limit;
 				Rails[1]->SpeedLimit = limit;
 				Rails[0]->Flags |= aiRail::FLAG_MERGE;

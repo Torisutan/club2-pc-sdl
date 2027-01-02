@@ -145,7 +145,7 @@ bool mcPlaylist::Play(sndControl *control, int index, bool wait)
 	if (!control || index >= GetCount())
 		return false;
 
-	Current = index;
+	Current = (short)index;
 	if (GetCount() < 32)
 		NotPlayed ^= 1 << index;
 	control->Stop();

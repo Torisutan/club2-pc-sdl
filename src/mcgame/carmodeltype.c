@@ -100,7 +100,7 @@ void mcCarModelType::UpdatePanel(int panel, const Matrix34 &matrix, const Vector
 			Panels[panel].Inst->SetArchetype(archetype);
 			Panels[panel].Collider->Init(Panels[panel].Inst, &Panels[panel].InertialCS, &Panels[panel].Sleep);
 			if (PHLEVEL)
-				Panels[panel].LevelIndex = PHLEVEL->AddActiveObject(Panels[panel].Collider, false);
+				Panels[panel].LevelIndex = (unsigned short)PHLEVEL->AddActiveObject(Panels[panel].Collider, false);
 		}
 	}
 }

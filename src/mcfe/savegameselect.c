@@ -102,7 +102,7 @@ void mcFeSavegameSelect::UpdatePerimeter()
 		} else {
 			cancel = "BT_back_to_previous_screen";
 			if (items->List->HasCursor()) {
-				int key = items->List->GetCursorKey();
+				int key = (int)items->List->GetCursorKey();
 				if (key >= 0) {
 					accept = "BT_ok_to_load_savegame";
 				} else if (key == ItemNewGame) {
@@ -382,7 +382,7 @@ void mcFeSavegameSelect::HandleEvent(const uiRef<uiWidget> &sender, unsigned int
 				GoBack();
 		} else if (event == uiInputAccept) {
 			if (AcceptsInput() && items->List->HasCursor()) {
-				Selected = items->List->GetCursorKey();
+				Selected = (int)items->List->GetCursorKey();
 				bool logOut = false;         // another player has another account
 				if (Selected >= 0) {
 					if (State == StateWaiting)

@@ -29,8 +29,8 @@ void aiStatePatrol::Enter()
 	int rail = RAILNETWORK->FindRail(position);
 	if (rail < 0)
 		return;
-	Rail = rail;
-	unsigned short best = rail;
+	Rail = (unsigned short)rail;
+	unsigned short best = (unsigned short)rail;
 	float bestDistance = 999999.0f;
 	aiRail *first = RAILNETWORK->GetRail(Rail);
 	aiRoad *road = RAILNETWORK->GetRoad(first->Road);

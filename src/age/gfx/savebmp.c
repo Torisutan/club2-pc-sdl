@@ -102,14 +102,14 @@ void gfxWriteBmpPixels(Stream *stream, const gfxImage *image)
 		for (int y = 0; y < height; y++) {
 			for (int x = 0; x < width; x++) {
 				int offset = (y * width + x) * 2;
-				unsigned short pixel = image->ImageData[offset + 1] << 8 | image->ImageData[offset];
+				unsigned short pixel = (unsigned short)(image->ImageData[offset + 1] << 8 | image->ImageData[offset]);
 				unsigned char color[3];
 				unsigned char blue = pixel & 0x1F;
 				unsigned char green = pixel >> 5 & 0x3F;
 				unsigned char red = pixel >> 11;
-				color[0] = blue << 3 | blue >> 2;
-				color[1] = green << 2 | green >> 4;
-				color[2] = red << 3 | red >> 2;
+				color[0] = (unsigned char)(blue << 3 | blue >> 2);
+				color[1] = (unsigned char)(green << 2 | green >> 4);
+				color[2] = (unsigned char)(red << 3 | red >> 2);
 				stream->Write(color, 3);
 			}
 		}

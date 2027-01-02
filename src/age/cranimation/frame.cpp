@@ -59,11 +59,11 @@ crAnimFrame::~crAnimFrame()
 void crAnimFrame::Init(int count)
 {
 	if (Values) {
-		Count = count;
+		Count = (unsigned short)count;
 		return;
 	}
-	Count = count;
-	Size = RoundUp(count);
+	Count = (unsigned short)count;
+	Size = (unsigned short)RoundUp(count);
 	Values = NEW short[Size];
 }
 
@@ -76,7 +76,7 @@ static short BlendAngle(int weightA, int weightB, int a, int b)
 		a -= 0x10000;
 	else if (difference < -0x8000)
 		a += 0x10000;
-	return (a * weightA + b * weightB) >> 14;
+	return (short)((a * weightA + b * weightB) >> 14);
 }
 
 // 0x005DDB60
@@ -112,11 +112,11 @@ inline void Swap(short &a, short &b)
 // 0x005DDC30
 void crAnimFrame::Mirror(const crSkeletonData *skeleton)
 {
-	Values[0] = -Values[0];
+	Values[0] = (short)(-Values[0]);
 	int count = skeleton ? (skeleton->BoneCount + 1) * 3 : Count;
 	for (int i = 4; i < count; i += 3) {
-		Values[i] = -Values[i];
-		Values[i + 1] = -Values[i + 1];
+		Values[i] = (short)(-Values[i]);
+		Values[i + 1] = (short)(-Values[i + 1]);
 	}
 
 	if (skeleton) {
@@ -183,8 +183,8 @@ Vector3 crAnimFrame::GetVector(int index) const
 // 0x005DDF60
 crTempAnimFrame::crTempAnimFrame(int count, short *values)
 {
-	Count = count;
-	Size = RoundUp(count);
+	Count = (unsigned short)count;
+	Size = (unsigned short)RoundUp(count);
 	Values = values;
 }
 
@@ -210,7 +210,7 @@ crAnimFrame &crAnimFrame::Blend(float weight, const crAnimFrame &a, const crAnim
 	const short *valuesB = b.Values;
 	short *values = Values;
 	do
-		*values++ = (*valuesB++ * weightB + *valuesA++ * weightA) >> 14;
+		*values++ = (short)((*valuesB++ * weightB + *valuesA++ * weightA) >> 14);
 	while (--count);
 
 	// The root can turn all the way around.
@@ -239,7 +239,7 @@ crAnimFrame &crAnimFrame::Blend(float weight, const crAnimFrame &a, const crAnim
 	const short *valuesA = a.Values + first;
 	const short *valuesB = b.Values + first;
 	do
-		*values++ = (*valuesB++ * weightB + *valuesA++ * weightA) >> 14;
+		*values++ = (short)((*valuesB++ * weightB + *valuesA++ * weightA) >> 14);
 	while (--count);
 
 	if (first <= 3) {

@@ -56,7 +56,7 @@ bool mcPed::Activate(mcPedModelType *type, unsigned short rail, float part)
 	Model.SetVisible(true);
 	Inst.InitArchetype();
 	Inst.Activate();
-	Random = irand();
+	Random = (short)irand();
 	return true;
 }
 
@@ -95,7 +95,7 @@ void mcPed::InitControlled(mcPedModelType *type, int variant, mcControlledPed *c
 	if (variant != mcControlledPed::RandomVariant)
 		Model.SetVariant(variant);
 	Controlled = controlled;
-	Random = irand();
+	Random = (short)irand();
 	if (controlled->NumVariants > 1) {
 		if (controlled->NumNodes == 1) {
 			Vector3 position;

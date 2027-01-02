@@ -16,7 +16,7 @@ void aiSteerSphere::Set(const Vector2 &center, float radius, float speed, bool u
 {
 	Place.Set(center, radius);
 	Unknown19 = unknown19;
-	Type = type;
+	Type = (unsigned char)type;
 	Speed = PackSpeed(speed);
 	Unknown1B = 0;
 }

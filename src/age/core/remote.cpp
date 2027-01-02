@@ -184,13 +184,13 @@ static bool GetAddress(const char *host, int port, sockaddr_in *address)
 	} else {
 		hostent *entry = gethostbyname(host);
 		if (entry) {
-			address->sin_family = entry->h_addrtype;
+			address->sin_family = (u_short)entry->h_addrtype;
 			memcpy(&address->sin_addr, entry->h_addr_list[0], entry->h_length);
 		} else {
 			Quitf("GetAddress - gethostbyname failed.");
 		}
 	}
-	address->sin_port = htons(port);
+	address->sin_port = htons((u_short)port);
 	return true;
 }
 

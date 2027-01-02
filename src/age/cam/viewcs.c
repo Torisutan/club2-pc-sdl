@@ -58,7 +58,7 @@ void camViewCS::SetCam(camBaseCS *camera)
 // 0x0057C2E0
 int camViewCS::NewCam(camBaseCS *camera, int type, float time, datCallback callback)
 {
-	Type = type;
+	Type = (short)type;
 	Time = time;
 	Callback = callback;
 	if (camera == Current || type == TransitionCut || !Transition) {

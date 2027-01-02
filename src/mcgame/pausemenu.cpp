@@ -453,10 +453,10 @@ void mcPauseMenu::RestartWithNewCar()
 	ResetMenuPlace();
 	RaceWon = false;
 	NextRace.Players[CarPopup->Player].SetCar(CarNames[Car[0]]);
-	NextRace.Players[CarPopup->Player].Paint = Paint[0];
+	NextRace.Players[CarPopup->Player].Paint = (unsigned char)Paint[0];
 	if (CurrentRace.NumViews == 2) {
 		NextRace.Players[CarPopup->Player == 0].SetCar(CarNames[Car[1]]);
-		NextRace.Players[CarPopup->Player == 0].Paint = Paint[1];
+		NextRace.Players[CarPopup->Player == 0].Paint = (unsigned char)Paint[1];
 	}
 	if (GameMode == MODE_CAREER) {
 		RACEMGR->Race->ReportResult(1);
@@ -874,7 +874,7 @@ mcPauseMenu::mcPauseMenu()
 			while (!tokenizer.CheckToken("color:"))
 				tokenizer.GetLine(line, sizeof(line));
 			for (int j = 0; j < ColorsPerCar; j++)
-				CarColors[i][j] = tokenizer.GetInt();
+				CarColors[i][j] = (unsigned char)tokenizer.GetInt();
 		}
 		Disconnected = false;
 		RaceWon = false;
@@ -914,9 +914,9 @@ void mcPauseMenu::OpenOptions(int item)
 	if (item < 0)
 		item = 0;
 	if (CurrentRace.Unknown159)
-		OptionsPopup->Player = CurrentRace.Unknown15C;
+		OptionsPopup->Player = (signed char)CurrentRace.Unknown15C;
 	else if (Popup->Flags & mcPopup::FLAG_PAUSE)
-		OptionsPopup->Player = GetPlayer();
+		OptionsPopup->Player = (signed char)GetPlayer();
 	else
 		OptionsPopup->Player = 0;
 	Close();
@@ -950,7 +950,7 @@ void mcPauseMenu::OpenOptions(int item)
 	PLAYERMGR->EnableInput(false, false);
 	CanResume = false;
 	OptionsPopup->Unknown488 = false;
-	OptionsPopup->Select(item);
+	OptionsPopup->Select((char)item);
 }
 
 // 0x0047E580
@@ -960,9 +960,9 @@ void mcPauseMenu::OpenAudioOptions(int selected)
 	if (selected < 0)
 		selected = 0;
 	if (CurrentRace.Unknown159)
-		OptionsPopup->Player = CurrentRace.Unknown15C;
+		OptionsPopup->Player = (signed char)CurrentRace.Unknown15C;
 	else if (Popup->Flags & mcPopup::FLAG_PAUSE)
-		OptionsPopup->Player = GetPlayer();
+		OptionsPopup->Player = (signed char)GetPlayer();
 	else
 		OptionsPopup->Player = 0;
 	Close();
@@ -1020,7 +1020,7 @@ void mcPauseMenu::OpenAudioOptions(int selected)
 	PLAYERMGR->EnableInput(false, false);
 	CanResume = false;
 	OptionsPopup->Unknown488 = false;
-	OptionsPopup->Select(selected);
+	OptionsPopup->Select((char)selected);
 }
 
 // 0x0047EC10
@@ -1213,7 +1213,7 @@ void mcPauseMenu::OpenControllerLost(int player)
 		return;
 	CloseAllBut(0);
 	AUDIOMGR->Pause();
-	OptionsPopup->Player = player;
+	OptionsPopup->Player = (signed char)player;
 	OptionsPopup->Clear();
 	OptionsPopup->Kind = mcPopup::KIND_CONTROLLER_LOST;
 	OptionsPopup->SetHeading("PauseMenu");
@@ -1247,7 +1247,7 @@ void mcPauseMenu::AskRestart(int change)
 		CarPopup->SetItem("CM_ContinueSameCar", 1, 0, MENU_CALLBACK(Continue), mcPopup::ITEM_BUTTON, NullCallback);
 	}
 	if (Popup->Flags & mcPopup::FLAG_PAUSE)
-		CarPopup->Player = GetPlayer();
+		CarPopup->Player = (signed char)GetPlayer();
 	else
 		CarPopup->Player = 0;
 	CarPopup->SetHeading(heading);
@@ -1287,9 +1287,9 @@ void mcPauseMenu::OpenCarMenu(int selected)
 		selected = 0;
 	mcRaceConfig config = CurrentRace;
 	if (CurrentRace.Unknown159)
-		CarPopup->Player = CurrentRace.Unknown15C;
+		CarPopup->Player = (signed char)CurrentRace.Unknown15C;
 	else if (Popup->Flags & mcPopup::FLAG_PAUSE)
-		CarPopup->Player = GetPlayer();
+		CarPopup->Player = (signed char)GetPlayer();
 	else
 		CarPopup->Player = 0;
 	Close();
@@ -1341,7 +1341,7 @@ void mcPauseMenu::OpenCarMenu(int selected)
 	PLAYERMGR->EnableInput(false, false);
 	CanResume = false;
 	CarPopup->Unknown488 = false;
-	CarPopup->Select(selected);
+	CarPopup->Select((char)selected);
 }
 
 // 0x00480490
@@ -1362,7 +1362,7 @@ void mcPauseMenu::OpenPause(int player)
 		return;
 	}
 
-	Popup->Player = player;
+	Popup->Player = (signed char)player;
 	Popup->Clear();
 	Popup->Flags = mcPopup::FLAG_PAUSE;
 	mcRaceConfig config = CurrentRace;
@@ -1498,9 +1498,9 @@ void mcPauseMenu::CancelConfirm()
 void mcPauseMenu::Confirm(int action)
 {
 	if (CurrentRace.Unknown159)
-		ConfirmPopup->Player = CurrentRace.Unknown15C;
+		ConfirmPopup->Player = (signed char)CurrentRace.Unknown15C;
 	else
-		ConfirmPopup->Player = GetPlayer();
+		ConfirmPopup->Player = (signed char)GetPlayer();
 	Action = action;
 	CanResume = false;
 	ConfirmPopup->Clear();
@@ -1574,7 +1574,7 @@ void mcPauseMenu::OpenDisconnected(int reason)
 		}
 		OptionsPopup->Clear();
 	}
-	Popup->Player = CurrentRace.Unknown15C;
+	Popup->Player = (signed char)CurrentRace.Unknown15C;
 	ControllerConfig = CurrentRace.Players[CurrentRace.Unknown15C].GetControllerConfig();
 	Popup->Clear();
 	Popup->Flags = mcPopup::FLAG_PAUSE;

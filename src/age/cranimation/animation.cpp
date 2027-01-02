@@ -76,9 +76,9 @@ bool crAnimation::Load(Stream *stream)
 	int flags, frameCount, valueCount;
 	stream->ReadInt(&flags, 1);
 	stream->ReadInt(&frameCount, 1);
-	FrameCount = frameCount;
+	FrameCount = (unsigned short)frameCount;
 	stream->ReadInt(&valueCount, 1);
-	ValueCount = valueCount;
+	ValueCount = (unsigned char)valueCount;
 	stream->ReadFloat(&Movement.x, 3);
 	Distance = Movement.Mag();
 	if (flags & 1)
@@ -93,7 +93,7 @@ bool crAnimation::Load(Stream *stream)
 		for (int j = 0; j < ValueCount; j++) {
 			float value;
 			stream->ReadFloat(&value, 1);
-			values[j] = PackValue(value, j);
+			values[j] = (short)PackValue(value, j);
 		}
 	}
 	stream->Close();
@@ -132,9 +132,9 @@ bool crAnimation::Load(const char *dir, const char *name, bool binary)
 
 	int frameCount, valueCount;
 	stream->ReadInt(&frameCount, 1);
-	FrameCount = frameCount;
+	FrameCount = (unsigned short)frameCount;
 	stream->ReadInt(&valueCount, 1);
-	ValueCount = valueCount;
+	ValueCount = (unsigned char)valueCount;
 	if (flags & 1) {
 		stream->ReadFloat(&Movement.x, 1);
 		stream->ReadFloat(&Movement.y, 1);
@@ -173,13 +173,13 @@ bool crAnimation::Load(const char *dir, const char *name, bool binary)
 			for (int j = 0; j < ValueCount; j += 3) {
 				if (packed[j].Index > -1) {
 					unsigned int value = bits[packed[j].Index];
-					values[j] = PackValue((value & 0x7FF) * packed[j].Scale * (1.0f / 2047.0f) + packed[j].Base, j);
-					values[j + 1] = PackValue((value >> 11 & 0x3FF) * packed[j + 1].Scale * (1.0f / 1023.0f) + packed[j + 1].Base, j);
-					values[j + 2] = PackValue((value >> 21) * packed[j + 2].Scale * (1.0f / 2047.0f) + packed[j + 2].Base, j);
+					values[j] = (short)PackValue((value & 0x7FF) * packed[j].Scale * (1.0f / 2047.0f) + packed[j].Base, j);
+					values[j + 1] = (short)PackValue((value >> 11 & 0x3FF) * packed[j + 1].Scale * (1.0f / 1023.0f) + packed[j + 1].Base, j);
+					values[j + 2] = (short)PackValue((value >> 21) * packed[j + 2].Scale * (1.0f / 2047.0f) + packed[j + 2].Base, j);
 				} else {
-					values[j] = PackValue(packed[j].Base, j);
-					values[j + 1] = PackValue(packed[j + 1].Base, j);
-					values[j + 2] = PackValue(packed[j + 2].Base, j);
+					values[j] = (short)PackValue(packed[j].Base, j);
+					values[j + 1] = (short)PackValue(packed[j + 1].Base, j);
+					values[j + 2] = (short)PackValue(packed[j + 2].Base, j);
 				}
 			}
 		}
@@ -191,7 +191,7 @@ bool crAnimation::Load(const char *dir, const char *name, bool binary)
 			for (int j = 0; j < ValueCount; j++) {
 				float value;
 				stream->ReadFloat(&value, 1);
-				values[j] = PackValue(value, j);
+				values[j] = (short)PackValue(value, j);
 			}
 		}
 	}

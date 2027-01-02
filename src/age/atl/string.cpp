@@ -10,7 +10,7 @@ void atString::Append(const char *string, int length)
 		char *data = NEW char[needed];
 		if (Data)
 			memcpy(data, Data, Size);
-		Size = needed;
+		Size = (unsigned short)needed;
 		delete[] Data;
 		Data = data;
 	}

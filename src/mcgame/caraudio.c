@@ -461,9 +461,9 @@ void mcWheelSound::SetWheel(int wheel, float slip, float speed, float slipSpeed,
 		Wheels[wheel].SlideSpeed = speed - slipSpeed;
 	else
 		Wheels[wheel].SlideSpeed = 0.0f;
-	Wheels[wheel].Surface = material ? material->Sound : -1;
-	Wheels[wheel].Place = material ? material->SndFx : 0;
-	Wheels[wheel].OnGround = onGround;
+	Wheels[wheel].Surface = (char)(material ? material->Sound : -1);
+	Wheels[wheel].Place = (char)(material ? material->SndFx : 0);
+	Wheels[wheel].OnGround = (char)onGround;
 	Wheels[wheel].Suspension = suspension;
 }
 

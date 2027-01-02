@@ -54,7 +54,7 @@ bool netIO::Open(int)
 	} else {
 		hostent *host = gethostbyname(name);
 		if (host) {
-			LocalAddress.Family = host->h_addrtype;
+			LocalAddress.Family = (unsigned short)host->h_addrtype;
 			memcpy(&LocalAddress.IP, host->h_addr_list[0], host->h_length);
 		}
 	}

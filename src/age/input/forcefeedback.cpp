@@ -98,17 +98,17 @@ void ioForceFeedback::PlayCondition(int channel, int type, int effectType, int o
 	SDL_HapticEffect effect;
 	memset(&effect, 0, sizeof(effect));
 	SDL_HapticCondition &condition = effect.condition;
-	condition.type = effectType;
+	condition.type = (SDL_HapticEffectType)effectType;
 	condition.direction.type = SDL_HAPTIC_CARTESIAN;
 	condition.direction.dir[0] = 1;
 	condition.direction.dir[1] = direction;
 	condition.length = SDL_HAPTIC_INFINITY;
-	condition.center[0] = ToLevel(offset);
-	condition.right_coeff[0] = condition.left_coeff[0] = ToLevel(coefficient);
-	condition.right_sat[0] = condition.left_sat[0] = ToLevel(saturation) * 2;
-	condition.right_coeff[1] = condition.left_coeff[1] = ToLevel(8000);
-	condition.right_sat[1] = condition.left_sat[1] = ToLevel(8000) * 2;
-	condition.deadband[1] = ToLevel(500) * 2;
+	condition.center[0] = (Sint16)ToLevel(offset);
+	condition.right_coeff[0] = condition.left_coeff[0] = (Sint16)ToLevel(coefficient);
+	condition.right_sat[0] = condition.left_sat[0] = (Uint16)(ToLevel(saturation) * 2);
+	condition.right_coeff[1] = condition.left_coeff[1] = (Sint16)ToLevel(8000);
+	condition.right_sat[1] = condition.left_sat[1] = (Uint16)(ToLevel(8000) * 2);
+	condition.deadband[1] = (Uint16)(ToLevel(500) * 2);
 	Play(channel, type, effect);
 }
 
@@ -118,13 +118,13 @@ void ioForceFeedback::PlayPeriodic(int channel, int type, int effectType, int ma
 	SDL_HapticEffect effect;
 	memset(&effect, 0, sizeof(effect));
 	SDL_HapticPeriodic &periodic = effect.periodic;
-	periodic.type = effectType;
+	periodic.type = (SDL_HapticEffectType)effectType;
 	periodic.direction.type = SDL_HAPTIC_CARTESIAN;
 	periodic.direction.dir[0] = 1;
 	periodic.length = length;
-	periodic.period = period;
-	periodic.magnitude = ToLevel(magnitude);
-	periodic.fade_length = fade;
+	periodic.period = (Uint16)period;
+	periodic.magnitude = (Sint16)ToLevel(magnitude);
+	periodic.fade_length = (Uint16)fade;
 	Play(channel, type, effect);
 }
 
@@ -146,7 +146,7 @@ void ioForceFeedback::PlayConstant(int channel, int magnitude, int direction)
 		constant.direction.type = SDL_HAPTIC_CARTESIAN;
 		constant.direction.dir[0] = 1;
 		constant.length = SDL_HAPTIC_INFINITY;
-		constant.level = ToLevel((int)roundf(sinf(direction * (PI / 180.0f)) * magnitude));
+		constant.level = (Sint16)ToLevel((int)roundf(sinf(direction * (PI / 180.0f)) * magnitude));
 		Play(channel, CONSTANT, effect);
 	}
 }

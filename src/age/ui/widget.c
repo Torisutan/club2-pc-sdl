@@ -207,7 +207,7 @@ void uiWidget::RemoveFromMaster()
 // 0x0055F880
 void uiWidget::AddToOwner()
 {
-	OwnerRefs = GetMaster()->AddOwned(this);
+	OwnerRefs = (signed char)GetMaster()->AddOwned(this);
 	ListRefs += OwnerRefs;
 	Flags.InOwnerList = true;
 }

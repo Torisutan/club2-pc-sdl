@@ -525,9 +525,9 @@ void mcCityData::LoadRaces(datBaseTokenizer &tokenizer, datBaseTokenizer &info, 
 				info.GetToken(value, sizeof(value));
 				info.MatchToken("{");
 				info.GetToken(value, sizeof(value));
-				RaceInfo[race].TimeOfDay = mcConfig::LookupTOD(value);
+				RaceInfo[race].TimeOfDay = (signed char)mcConfig::LookupTOD(value);
 				info.GetToken(value, sizeof(value));
-				RaceInfo[race].Weather = mcConfig::LookupWeather(value);
+				RaceInfo[race].Weather = (signed char)mcConfig::LookupWeather(value);
 				info.GetToken(value, sizeof(value));
 				if (info.CheckIToken("AmbientDensity:", false)) {
 					info.GetToken(value, sizeof(value));

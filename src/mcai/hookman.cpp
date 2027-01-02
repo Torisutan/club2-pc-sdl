@@ -135,7 +135,7 @@ void aiHookman::UpdateState()
 			if (GetPosition().FlatDist2(player->GetMatrix().d) < MaxFollowDistance * MaxFollowDistance &&
 				fabsf(GetPosition().y - player->GetMatrix().d.y) < MaxFollowHeight &&
 				player->Car->GetModel()->GetHeadlight(0)->HighBeam && NobodyFollows) {
-				PROGRESSMGR->SelectHookman(Opponent->Index);
+				PROGRESSMGR->SelectHookman((unsigned char)Opponent->Index);
 				player->Car->GetSim()->UpdateLocks();
 				NobodyFollows = false;
 				if (!FollowGraph) {

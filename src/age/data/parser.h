@@ -34,15 +34,15 @@ public:
 	virtual ~datParser();
 
 	datParser *AddParser(const char *name, datCallback *callback = 0);
-	void AddValue(const char *name, bool *value, int count = 1) { AddRecord(datParserRecord::Bool, name, value, count, 0); }
-	void AddValue(const char *name, unsigned char *value, int count = 1) { AddRecord(datParserRecord::UnsignedChar, name, value, count, 0); }
-	void AddValue(const char *name, short *value, int count = 1) { AddRecord(datParserRecord::Short, name, value, count, 0); }
-	void AddValue(const char *name, int *value, int count = 1) { AddRecord(datParserRecord::Int, name, value, count, 0); }
-	void AddValue(const char *name, float *value, int count = 1, datCallback *callback = 0) { AddRecord(datParserRecord::Float, name, value, count, callback); }
-	void AddValue(const char *name, Vector2 *value, int count = 1, datCallback *callback = 0) { AddRecord(datParserRecord::Vec2, name, value, count, callback); }
-	void AddValue(const char *name, Vector3 *value, int count = 1, datCallback *callback = 0) { AddRecord(datParserRecord::Vec3, name, value, count, callback); }
-	void AddValue(const char *name, Vector4 *value, int count = 1, datCallback *callback = 0) { AddRecord(datParserRecord::Vec4, name, value, count, callback); }
-	void AddString(const char *name, char *value, int size) { AddRecord(datParserRecord::String, name, value, 1, 0).Size = size; }	// our name
+	void AddValue(const char *name, bool *value, int count = 1) { AddRecord(datParserRecord::Bool, name, value, (unsigned short)count, 0); }
+	void AddValue(const char *name, unsigned char *value, int count = 1) { AddRecord(datParserRecord::UnsignedChar, name, value, (unsigned short)count, 0); }
+	void AddValue(const char *name, short *value, int count = 1) { AddRecord(datParserRecord::Short, name, value, (unsigned short)count, 0); }
+	void AddValue(const char *name, int *value, int count = 1) { AddRecord(datParserRecord::Int, name, value, (unsigned short)count, 0); }
+	void AddValue(const char *name, float *value, int count = 1, datCallback *callback = 0) { AddRecord(datParserRecord::Float, name, value, (unsigned short)count, callback); }
+	void AddValue(const char *name, Vector2 *value, int count = 1, datCallback *callback = 0) { AddRecord(datParserRecord::Vec2, name, value, (unsigned short)count, callback); }
+	void AddValue(const char *name, Vector3 *value, int count = 1, datCallback *callback = 0) { AddRecord(datParserRecord::Vec3, name, value, (unsigned short)count, callback); }
+	void AddValue(const char *name, Vector4 *value, int count = 1, datCallback *callback = 0) { AddRecord(datParserRecord::Vec4, name, value, (unsigned short)count, callback); }
+	void AddString(const char *name, char *value, int size) { AddRecord(datParserRecord::String, name, value, 1, 0).Size = (unsigned short)size; }	// our name
 
 	bool Load(datBaseTokenizer &tokenizer);
 	bool Load(Stream *stream, const char *name);

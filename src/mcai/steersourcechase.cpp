@@ -158,7 +158,7 @@ bool aiSteerSourceChase::UpdateRoadPath()
 	unsigned short last;
 	Vector2 target;
 	if (From) {
-		last = RAILNETWORK->GetIndex(From);
+		last = (unsigned short)RAILNETWORK->GetIndex(From);
 		target.x = From->Center.x;
 		target.y = From->Center.y;
 	} else {
@@ -189,7 +189,7 @@ bool aiSteerSourceChase::UpdateRoadPath()
 	}
 	LastShortcut = shortcut;
 	if (shortcut) {
-		first = shortcut->DestinationIntersection;
+		first = (unsigned short)shortcut->DestinationIntersection;
 		found = RAILNETWORK->GetRouter()->FindNextRoads(first, last, second, third);
 	}
 
@@ -206,8 +206,8 @@ bool aiSteerSourceChase::UpdateRoadPath()
 		aiRoad *to = RAILNETWORK->FindNearestNeighbor(road, end, false);
 		if (from && from != to) {
 			second = first;
-			first = RAILNETWORK->GetIndex(from);
-			third = RAILNETWORK->GetIndex(to);
+			first = (unsigned short)RAILNETWORK->GetIndex(from);
+			third = (unsigned short)RAILNETWORK->GetIndex(to);
 			sameRoad = true;
 		} else {
 			isThere = true;

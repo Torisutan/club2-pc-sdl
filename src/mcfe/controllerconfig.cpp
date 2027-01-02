@@ -221,7 +221,7 @@ void mcFeControllerConfig::HandleEvent(const uiRef<uiWidget> &sender, unsigned i
 				State = StateConfirmReset;
 			} else if (event == uiInputExtra2) {
 				State = StateFill;
-				int action = Items->List->GetCursorKey();
+				int action = (int)Items->List->GetCursorKey();
 				Bindings[BINDINGS_JOYSTICK][action].Source = 0;
 				Bindings[BINDINGS_JOYSTICK][action].Parameter = 0;
 			}
@@ -234,7 +234,7 @@ void mcFeControllerConfig::HandleEvent(const uiRef<uiWidget> &sender, unsigned i
 // 0x0042F680
 bool mcFeControllerConfig::FindInput(int *source, int *parameter)
 {
-	int action = Items->List->GetCursorKey();
+	int action = (int)Items->List->GetCursorKey();
 	bool axis = false;
 	if (IsAxisAction(action) || IsPopupAxisAction(action) || IsPedalAction(action))
 		axis = true;
@@ -362,7 +362,7 @@ void mcFeControllerConfig::FillList()
 // 0x0042FAE0
 void mcFeControllerConfig::Map(int source, int parameter)
 {
-	int action = Items->List->GetCursorKey();
+	int action = (int)Items->List->GetCursorKey();
 	Items->List->SetHasCursorColor(false);
 	int set = source != ioMapper::KEY ? BINDINGS_JOYSTICK : BINDINGS_KEYBOARD;
 	State = StateFill;

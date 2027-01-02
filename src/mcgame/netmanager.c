@@ -65,7 +65,7 @@ mcNetManager *mcNetManager::Create()
 	}
 	int buffers = 100;
 	datArgParser::Get("netbuffers", 0, buffers);
-	NetManagerOwner = NEW mcNetManagerDerived(port, buffers);
+	NetManagerOwner = NEW mcNetManagerDerived((unsigned short)port, buffers);
 	NETMGR = NetManagerOwner;
 	return NETMGR;
 }
@@ -422,7 +422,7 @@ void mcNetManagerDerived::HandlePause(mcPausePacket *packet, int peer)
 {
 	if (MyIndex == 0) {
 		mcPausePacket relay(MCNET_PAUSE_SIMULATION);
-		relay.Player = peer;
+		relay.Player = (unsigned char)peer;
 		SendRel(&relay, -2);
 	}
 	GAMESTATE->Post(mcGameStateBase::REQUEST_PAUSE_SIMULATION);
@@ -435,7 +435,7 @@ void mcNetManagerDerived::HandleResume(mcPausePacket *packet, int peer)
 {
 	if (MyIndex == 0) {
 		mcPausePacket relay(MCNET_RESUME_SIMULATION);
-		relay.Player = peer;
+		relay.Player = (unsigned char)peer;
 		SendRel(&relay, -2);
 	}
 	GAMESTATE->Post(mcGameStateBase::REQUEST_RESUME_SIMULATION);
@@ -495,7 +495,7 @@ void mcNetManagerDerived::HandleCheckpoint(mcCheckpointPacket *packet, int peer)
 	}
 	if (MyIndex == 0) {
 		mcCheckpointPacket relay;
-		relay.Player = peer;
+		relay.Player = (unsigned char)peer;
 		relay.Checkpoint = packet->Checkpoint;
 		relay.Time = packet->Time;
 		relay.Clock = Clock;
@@ -514,7 +514,7 @@ void mcNetManagerDerived::HandleResetFlag(mcResetFlagPacket *packet, int peer)
 		if (MyIndex == 0) {
 			route = ctf->ChooseRoute();
 			mcResetFlagPacket relay;
-			relay.Route = route;
+			relay.Route = (unsigned char)route;
 			relay.Unknown1D = 255;
 			relay.Time = packet->Time;
 			relay.Clock = Clock;
@@ -529,7 +529,7 @@ void mcNetManagerDerived::HandleResetFlag(mcResetFlagPacket *packet, int peer)
 			detonate->SetRoute(route);
 			detonate->ResetCarsLocal();
 			mcResetFlagPacket relay;
-			relay.Route = route;
+			relay.Route = (unsigned char)route;
 			relay.Unknown1D = 255;
 			relay.Time = packet->Time;
 			relay.Clock = Clock;
@@ -558,7 +558,7 @@ void mcNetManagerDerived::HandlePickupFlag(mcPickupFlagPacket *packet, int peer)
 		taken = ((mcRaceDetonate *)race)->PickUpBomb(packet->Player, packet->Refused != 0);
 	if (MyIndex == 0) {
 		mcPickupFlagPacket relay;
-		relay.Player = peer;
+		relay.Player = (unsigned char)peer;
 		relay.Refused = !taken;
 		relay.Time = packet->Time;
 		relay.Clock = Clock;
@@ -636,7 +636,7 @@ void mcNetManagerDerived::HandleSwapFlag(mcSwapFlagPacket *packet, int peer)
 	}
 	if (MyIndex == 0) {
 		mcSwapFlagPacket relay;
-		relay.From = peer;
+		relay.From = (unsigned char)peer;
 		relay.To = packet->To;
 		relay.HoldTime = packet->HoldTime;
 		relay.Time = packet->Time;
@@ -727,7 +727,7 @@ void mcNetManagerDerived::HandleChat(mcChatPacket *packet, int peer)
 		mcChatPacket relay;
 		relay.Command = MCNET_CHAT;
 		relay.Size = sizeof(relay);
-		relay.Player = peer;
+		relay.Player = (unsigned char)peer;
 		relay.To = packet->To;
 		relay.Length = packet->Length;
 		strncpy(relay.Text, packet->Text, relay.Length + 1);
@@ -759,7 +759,7 @@ void mcNetManagerDerived::HandleShootPlayer(mcShootPlayerPacket *packet, int pee
 	}
 	if (MyIndex == 0) {
 		mcShootPlayerPacket relay;
-		relay.Player = peer;
+		relay.Player = (unsigned char)peer;
 		relay.Target = packet->Target;
 		relay.Powerup = packet->Powerup;
 		relay.Time = packet->Time;
@@ -783,7 +783,7 @@ void mcNetManagerDerived::HandlePlayerDamage(mcPlayerDamagePacket *packet, int p
 	}
 	if (MyIndex == 0) {
 		mcPlayerDamagePacket relay;
-		relay.Player = peer;
+		relay.Player = (unsigned char)peer;
 		relay.Damage = packet->Damage;
 		relay.Position = packet->Position;
 		// The others need it for certain only if it is about the one with the bomb.
@@ -811,7 +811,7 @@ void mcNetManagerDerived::HandlePickup(mcPickupPacket *packet, int peer)
 	}
 	if (MyIndex == 0) {
 		mcPickupPacket relay;
-		relay.Player = peer;
+		relay.Player = (unsigned char)peer;
 		relay.PickUp = packet->PickUp;
 		relay.Powerup = packet->Powerup;
 		SendRel(&relay, -2);
@@ -834,8 +834,8 @@ bool mcNetManagerDerived::RequestJoin(const wchar_t *name, const char *password,
 	packet.Port = SwapBytes(netIO::LocalAddress.GetPort());
 	packet.Key = MakeKey();
 	packet.Flags = GetJoinFlags();
-	packet.Car = static_cast<uiVariable *>((uiWidget *)uiBase::Get()->Find(mcFeNames::Player1Car, "uiVariable"))->GetInteger();
-	packet.Paint = static_cast<uiVariable *>((uiWidget *)uiBase::Get()->Find(mcFeNames::Player1Paint, "uiVariable"))->GetInteger();
+	packet.Car = (unsigned char)(static_cast<uiVariable *>((uiWidget *)uiBase::Get()->Find(mcFeNames::Player1Car, "uiVariable"))->GetInteger());
+	packet.Paint = (unsigned char)(static_cast<uiVariable *>((uiWidget *)uiBase::Get()->Find(mcFeNames::Player1Paint, "uiVariable"))->GetInteger());
 	return SendRel(&packet, 1);
 }
 
@@ -909,7 +909,7 @@ void mcNetManagerDerived::HandleRaceConfig(mcRaceConfigPacket *packet, int peer)
 		} else {
 			NextRace.Players[i].SetCar(packet->Cars[i]);
 			NextRace.Players[i].Paint = packet->Paints[i];
-			NextRace.Players[i].Team = packet->GetTeam(i);
+			NextRace.Players[i].Team = packet->GetTeam((unsigned char)i);
 		}
 	}
 	for (i = 0; i < NextRace.NumPlayers; i++) {
@@ -984,7 +984,7 @@ void mcNetManagerDerived::HandleTeamRequest(mcTeamRequestPacket *packet, int pee
 		}
 		mcTeamRequestPacket reply = *packet;
 		player.Team = team;
-		reply.Team = team;
+		reply.Team = (unsigned char)team;
 		int mask = 1 << peer;
 		SendRel(&reply, mask);
 		SendRaceConfig(CONFIG_CHANGED, ~mask & -2);

@@ -274,10 +274,10 @@ bool gfxModel::Read(datBaseTokenizer &t, unsigned int flags, unsigned int fvf, b
 		fvf |= gfxFvfTex2;
 	}
 	t.MatchInt("tangents:");
-	ShaderCount = t.MatchInt("materials:");
+	ShaderCount = (unsigned char)t.MatchInt("materials:");
 	t.MatchInt("adjuncts:");
 	t.MatchInt("primitives:");
-	BoneCount = t.MatchInt("matrices:");
+	BoneCount = (unsigned char)t.MatchInt("matrices:");
 	if (BoneCount == 1)
 		BoneCount = 0;
 	if (version >= 10) {
@@ -521,7 +521,7 @@ bool gfxModel::Read(datBaseTokenizer &t, unsigned int flags, unsigned int fvf, b
 	}
 	else
 		layout = gfxMakeLayout(fvf);
-	layout.Stride = gfxGetVertexSize(fvf);
+	layout.Stride = (unsigned char)gfxGetVertexSize(fvf);
 	gfxCreateVertexArray(Vertices, VertexBuffer, IndexBuffer, layout);
 	CurrentHeap = heap;
 	return true;

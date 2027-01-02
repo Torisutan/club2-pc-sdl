@@ -39,7 +39,7 @@ struct netPacket {
 	enum { PACKET_PLAIN = 0, PACKET_ENCRYPTED = 0x80 };
 
 	netPacket() { PacketType = PACKET_PLAIN; Command = 0; Ack = 0; Sequence = 0; Size = sizeof(*this); }
-	netPacket(int command, int size) { PacketType = PACKET_PLAIN; Command = command; Ack = 0; Sequence = 0; Size = size; }
+	netPacket(int command, int size) { PacketType = PACKET_PLAIN; Command = (unsigned char)command; Ack = 0; Sequence = 0; Size = (unsigned short)size; }
 
 	// sequence with the bit for reliable packets already in it
 	void SetSequence(unsigned int sequence) { Sequence = MakeSequence(sequence, IsReliable(sequence)); }

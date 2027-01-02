@@ -21,7 +21,7 @@ public:
 	virtual void Reset();
 	virtual void Update();
 	virtual void Impact(const phImpact *impact, const phInst *other);
-	virtual void SetPlayer(int player) { Player = player; }	// 0x004BC260
+	virtual void SetPlayer(int player) { Player = (short)player; }	// 0x004BC260
 
 	void SetRaceLine(int raceLine);                      // 0x004BBC40
 	void SetGoal(const aiDriveGoal &goal);               // 0x004BBC50

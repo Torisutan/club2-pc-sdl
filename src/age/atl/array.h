@@ -31,7 +31,7 @@ public:
 	{
 		if (count > Count)
 			Resize(count);
-		Count = count;
+		Count = (unsigned short)count;
 	}
 	T &Append();
 	void Append(T value) { Append() = value; }
@@ -68,8 +68,8 @@ template <class T> inline T *atArray<T>::Resize(int size)
 	int count = size < Count ? size : Count;
 	for (int i = 0; i < count; i++)
 		data[i] = Data[i];
-	Size = size;
-	Count = count;
+	Size = (unsigned short)size;
+	Count = (unsigned short)count;
 	delete[] Data;
 	Data = data;
 	return Data;
@@ -80,12 +80,12 @@ template <class T> void atArray<T>::Reallocate(int count)
 	if (count > Count) {
 		delete[] Data;
 		if (count % 8 != 0)
-			Size = count / 8 * 8 + 8;
+			Size = (unsigned short)(count / 8 * 8 + 8);
 		else
-			Size = count;
+			Size = (unsigned short)count;
 		Data = NEW T[Size];
 	}
-	Count = count;
+	Count = (unsigned short)count;
 }
 
 template <class T> void atArray<T>::Copy(const atArray<T> &array)

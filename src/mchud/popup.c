@@ -244,7 +244,7 @@ void mcPopup::Update()
 					}
 				} while (!IsSelectable(item));
 				if (item != Selected) {
-					Selected = item;
+					Selected = (signed char)item;
 					SelectCallbacks[Selected].Call(0);
 					ItemSound->SetSound("HUD:locked");
 					ItemSound->Play();

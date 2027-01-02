@@ -52,7 +52,7 @@ void mcFeIconMenu::Update()
 		if (Perimeter) {
 			float y = Perimeter->BottomBarOffsetY;
 			y += OffsetToIconBarY;
-			SetPosition(X, y + Perimeter->BottomPosY);
+			SetPosition(X, (int)(y + Perimeter->BottomPosY));
 			alpha = Perimeter->BottomBarOpacity;
 		}
 		if (uiBase::Get()->Find(mcFeNames::Colors, colors, "mcFeColors")) {

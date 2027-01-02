@@ -361,7 +361,7 @@ void mcRaceCTF::ShowResult()
 			if (!hud)
 				continue;
 			int message = hudSplashMgr::WIN;
-			char team = GetPlayer(i)->Team;
+			char team = (char)GetPlayer(i)->Team;
 			if (!winner)
 				formatf(identifier, sizeof(identifier), "TIE");
 			else if (team == winner)

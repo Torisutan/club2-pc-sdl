@@ -30,7 +30,7 @@ void EncodeCheat(char *dest, const char *text)
 {
 	int key = 0x45;
 	while (*text)
-		*dest++ = *text++ + key++;
+		*dest++ = (char)(*text++ + key++);
 	*dest = 0;
 }
 

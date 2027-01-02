@@ -99,7 +99,7 @@ struct mcRaceConfigPacket : public netPacket {
 
 // MCNET_PAUSE_SIMULATION, RESUME_SIMULATION
 struct mcPausePacket : public netPacket {
-	mcPausePacket(int command) { Command = command; Size = sizeof(*this); }
+	mcPausePacket(int command) { Command = (unsigned char)command; Size = sizeof(*this); }
 
 	unsigned char Player;                                // +0x1C
 };
@@ -113,7 +113,7 @@ struct mcComplaintPacket : public netPacket {
 
 // MCNET_GAME_STATE, RACE_STATE
 struct mcStatePacket : public netPacket {
-	mcStatePacket(int command) { Command = command; Size = sizeof(*this); }
+	mcStatePacket(int command) { Command = (unsigned char)command; Size = sizeof(*this); }
 
 	unsigned char State;                                 // +0x1C, for the first one a request of mcGameStateBase
 };

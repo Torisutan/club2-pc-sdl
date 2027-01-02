@@ -297,8 +297,8 @@ void mcNetManager::SendNatStart(int client, int server, int cookie)
 {
 	mcNatStartPacket packet;
 	packet.Cookie = cookie;
-	packet.Peers[0] = client;
-	packet.Peers[1] = server;
+	packet.Peers[0] = (unsigned char)client;
+	packet.Peers[1] = (unsigned char)server;
 	packet.PublicIPs[0] = SwapBytes(Peers[client].PublicAddress.GetIP());
 	packet.PublicIPs[1] = SwapBytes(Peers[server].PublicAddress.GetIP());
 	packet.LocalIPs[0] = SwapBytes(Peers[client].LocalAddress.GetIP());
@@ -312,7 +312,7 @@ void mcNetManager::SendNatStart(int client, int server, int cookie)
 void mcNetManager::SendNatStop(int peer)
 {
 	mcNatStopPacket packet;
-	packet.Peer = peer;
+	packet.Peer = (unsigned char)peer;
 	SendRel(&packet, 1 << peer);
 }
 
@@ -373,7 +373,7 @@ void mcNetManager::SendNewJoinTo(int to, int peer, const netAddress &address)
 	netPeer &joined = Peers[peer];
 	netNewJoinPacket packet;
 	packet.Command = PEER_NEW_JOIN;
-	packet.PeerIndex = peer;
+	packet.PeerIndex = (unsigned char)peer;
 	packet.IP = SwapBytes(address.GetIP());
 	packet.Port = SwapBytes(address.GetPort());
 	packet.Unknown68 = GetPeerJoinFlags(peer);
@@ -775,27 +775,27 @@ void mcNetManager::HandleNegotiateCompleted(int result, const netAddress &from, 
 void mcNetManager::SendRaceConfig(int reason, int mask)
 {
 	mcRaceConfigPacket packet;
-	packet.Reason = reason;
-	packet.Mode = GameMode;
-	packet.City = NextRace.City;
-	packet.TimeOfDay = NextRace.TimeOfDay;
-	packet.Weather = NextRace.Weather;
-	packet.RaceType = NextRace.RaceType;
+	packet.Reason = (unsigned char)reason;
+	packet.Mode = (unsigned char)GameMode;
+	packet.City = (unsigned char)NextRace.City;
+	packet.TimeOfDay = (unsigned char)NextRace.TimeOfDay;
+	packet.Weather = (unsigned char)NextRace.Weather;
+	packet.RaceType = (unsigned char)NextRace.RaceType;
 	packet.Unknown038 = NextRace.Unknown038;
-	packet.NumPlayers = NextRace.NumPlayers;
-	packet.TeamMode = NextRace.Teams;
-	packet.WeaponMode = NextRace.WeaponMode;
-	packet.NumDrops = NextRace.NumDrops;
-	packet.TimeLimit = NextRace.TimeLimit;
-	packet.Unknown030 = NextRace.AllowedCars;
+	packet.NumPlayers = (unsigned char)NextRace.NumPlayers;
+	packet.TeamMode = (unsigned char)NextRace.Teams;
+	packet.WeaponMode = (unsigned char)NextRace.WeaponMode;
+	packet.NumDrops = (unsigned char)NextRace.NumDrops;
+	packet.TimeLimit = (unsigned char)NextRace.TimeLimit;
+	packet.Unknown030 = (unsigned char)NextRace.AllowedCars;
 	packet.Unknown160 = NextRace.Unknown160;
 	packet.Flags = (NextRace.UseCpvs ? 0x10 : 0) | (NextRace.Unknown164 ? 0x08 : 0) | (NextRace.Unknown163 ? 0x04 : 0) | (NextRace.Unknown162 ? 0x02 : 0) |
 		(NextRace.Unknown161 ? 0x01 : 0) | (NextRace.Unknown039 ? 0x20 : 0) | (NextRace.Unknown02C ? 0x40 : 0);
 	strcpy(packet.RaceName, NextRace.RaceName);
 	for (int i = 0; i < mcRaceConfig::MaxPlayers; i++) {
-		packet.Cars[i] = NextRace.Players[i].Car;
+		packet.Cars[i] = (unsigned char)NextRace.Players[i].Car;
 		packet.Paints[i] = NextRace.Players[i].Paint;
-		packet.SetTeam(i, NextRace.Players[i].Team);
+		packet.SetTeam((unsigned char)i, NextRace.Players[i].Team);
 	}
 	SendRel(&packet, mask & ~1);
 }
@@ -834,7 +834,7 @@ void mcNetManager::SendCarState(int player, const mcCarState &state, const mcInp
 void mcNetManager::SendPause()
 {
 	mcPausePacket packet(MCNET_PAUSE_SIMULATION);
-	packet.Player = GetMyIndex();
+	packet.Player = (unsigned char)GetMyIndex();
 	if (MyIndex == 0)
 		HandlePause(&packet, 0);
 	else
@@ -845,7 +845,7 @@ void mcNetManager::SendPause()
 void mcNetManager::SendResume()
 {
 	mcPausePacket packet(MCNET_RESUME_SIMULATION);
-	packet.Player = GetMyIndex();
+	packet.Player = (unsigned char)GetMyIndex();
 	if (MyIndex == 0)
 		HandleResume(&packet, 0);
 	else
@@ -856,7 +856,7 @@ void mcNetManager::SendResume()
 void mcNetManager::SendComplaint(int player)
 {
 	mcComplaintPacket packet;
-	packet.Player = player;
+	packet.Player = (unsigned char)player;
 	SendRel(&packet, 1);
 }
 
@@ -864,7 +864,7 @@ void mcNetManager::SendComplaint(int player)
 void mcNetManager::SendGameState(int state)
 {
 	mcStatePacket packet(MCNET_GAME_STATE);
-	packet.State = state;
+	packet.State = (unsigned char)state;
 	if (MyIndex == 0)
 		HandleGameState(&packet, 0);
 	else
@@ -875,7 +875,7 @@ void mcNetManager::SendGameState(int state)
 void mcNetManager::SendRaceState(int state)
 {
 	mcStatePacket packet(MCNET_RACE_STATE);
-	packet.State = state;
+	packet.State = (unsigned char)state;
 	if (MyIndex == 0)
 		HandleRaceState(&packet, 0);
 	else
@@ -888,8 +888,8 @@ void mcNetManager::SendCheckpoint(int player, int checkpoint, float time)
 	if (MyIndex != player)
 		return;
 	mcCheckpointPacket packet;
-	packet.Player = GetMyIndex();
-	packet.Checkpoint = checkpoint;
+	packet.Player = (unsigned char)GetMyIndex();
+	packet.Checkpoint = (unsigned char)checkpoint;
 	packet.Time = time;
 	packet.Clock = Clock;
 	if (MyIndex == 0)
@@ -904,7 +904,7 @@ void mcNetManager::SendResetFlag(int route, float time)
 	mcResetFlagPacket packet;
 	packet.Time = time;
 	packet.Clock = Clock;
-	packet.Unknown1D = route;
+	packet.Unknown1D = (unsigned char)route;
 	if (MyIndex == 0)
 		HandleResetFlag(&packet, 0);
 	else
@@ -917,7 +917,7 @@ void mcNetManager::SendPickupFlag(int player, float time)
 	if (MyIndex != player)
 		return;
 	mcPickupFlagPacket packet;
-	packet.Player = GetMyIndex();
+	packet.Player = (unsigned char)GetMyIndex();
 	packet.Time = time;
 	packet.Clock = Clock;
 	if (MyIndex == 0)
@@ -932,7 +932,7 @@ void mcNetManager::SendReturnFlag(int player, float holdTime, float time, bool d
 	if (player != -1 && MyIndex != player)
 		return;
 	mcReturnFlagPacket packet;
-	packet.Player = player;
+	packet.Player = (signed char)player;
 	packet.Delivered = delivered;
 	packet.HoldTime = holdTime;
 	packet.Time = time;
@@ -953,7 +953,7 @@ void mcNetManager::SendDropFlag(int player, const Vector3 &position, float time)
 	if (MyIndex != player && player >= 0)
 		return;
 	mcDropFlagPacket packet;
-	packet.Player = player;
+	packet.Player = (signed char)player;
 	packet.Position = position;
 	packet.Time = time;
 	packet.Clock = Clock;
@@ -969,8 +969,8 @@ void mcNetManager::SendSwapFlag(int from, int to, float holdTime, float time)
 	if (MyIndex != from)
 		return;
 	mcSwapFlagPacket packet;
-	packet.From = GetMyIndex();
-	packet.To = to;
+	packet.From = (unsigned char)GetMyIndex();
+	packet.To = (unsigned char)to;
 	packet.HoldTime = holdTime;
 	packet.Time = time;
 	packet.Clock = Clock;
@@ -986,9 +986,9 @@ void mcNetManager::SendShootPlayer(int player, int target, int powerup, float ti
 	if (MyIndex != player)
 		return;
 	mcShootPlayerPacket packet;
-	packet.Player = GetMyIndex();
-	packet.Target = target;
-	packet.Powerup = powerup;
+	packet.Player = (unsigned char)GetMyIndex();
+	packet.Target = (unsigned char)target;
+	packet.Powerup = (unsigned char)powerup;
 	packet.Time = time;
 	packet.Clock = Clock;
 	if (MyIndex == 0)
@@ -1003,9 +1003,9 @@ void mcNetManager::SendSwapAndTrigger(int player, int target, int powerup, float
 	if (MyIndex != player)
 		return;
 	mcSwapAndTriggerPacket packet;
-	packet.Player = player;
-	packet.Target = target;
-	packet.Powerup = powerup;
+	packet.Player = (unsigned char)player;
+	packet.Target = (unsigned char)target;
+	packet.Powerup = (unsigned char)powerup;
 	packet.Time = time;
 	packet.Clock = Clock;
 	if (MyIndex == 0)
@@ -1020,7 +1020,7 @@ void mcNetManager::SendPlayerDamage(int player, const mcDamageState &damage, con
 	if (MyIndex != player)
 		return;
 	mcPlayerDamagePacket packet;
-	packet.Player = GetMyIndex();
+	packet.Player = (unsigned char)GetMyIndex();
 	packet.Damage = damage;
 	packet.Position = position;
 	if (MyIndex == 0)
@@ -1035,8 +1035,8 @@ void mcNetManager::SendPickup(int player, int pickUp, int powerup)
 	if (MyIndex != player)
 		return;
 	mcPickupPacket packet;
-	packet.Player = GetMyIndex();
-	packet.PickUp = pickUp;
+	packet.Player = (unsigned char)GetMyIndex();
+	packet.PickUp = (unsigned char)pickUp;
 	packet.Powerup = powerup;
 	if (MyIndex == 0)
 		HandlePickup(&packet, 0);
@@ -1048,10 +1048,10 @@ void mcNetManager::SendPickup(int player, int pickUp, int powerup)
 void mcNetManager::SendChat(int length, int player, const char *text)
 {
 	mcChatPacket packet;
-	packet.Player = GetMyIndex();
-	packet.To = player;
+	packet.Player = (unsigned char)GetMyIndex();
+	packet.To = (signed char)player;
 	strcpy(packet.Text, text);
-	packet.Length = length;
+	packet.Length = (unsigned char)length;
 	packet.Command = MCNET_CHAT;
 	packet.Size = sizeof(packet);
 	if (MyIndex == 0)
@@ -1102,10 +1102,10 @@ void mcNetManager::SendTeamRequest()
 void mcNetManager::SendPlayerConfig(int car, int paint, int what)
 {
 	mcPlayerConfigPacket packet;
-	packet.What = what;
-	packet.Player = GetMyIndex();
-	packet.Car = car;
-	packet.Paint = paint;
+	packet.What = (unsigned char)what;
+	packet.Player = (unsigned char)GetMyIndex();
+	packet.Car = (unsigned char)car;
+	packet.Paint = (unsigned char)paint;
 	if (MyIndex == 0)
 		HandlePlayerConfig(&packet, 0);
 	else
@@ -1122,7 +1122,7 @@ void mcNetManager::SendAmbientEvents(bool now)
 	}
 	if (NumAmbientEvents) {
 		Ambients->Command = MCNET_AMBIENTS;
-		Ambients->Size = sizeof(*Ambients) - sizeof(Ambients->Events) + NumAmbientEvents * sizeof(mcAmbientEvent);
+		Ambients->Size = (unsigned short)(sizeof(*Ambients) - sizeof(Ambients->Events) + NumAmbientEvents * sizeof(mcAmbientEvent));
 		Ambients->Clock = Clock;
 		NumAmbientEvents = 0;
 		SendRel(Ambients, ~1);
@@ -1264,7 +1264,7 @@ void mcNetManager::SendAmbientPosition(int index, const Vector3 &position)
 	SendAmbientEvents(false);
 	mcAmbientEvent &event = Ambients->Events[NumAmbientEvents];
 	event.Type = mcAmbientEvent::SET_POSITION;
-	event.SetPosition.Index = index;
+	event.SetPosition.Index = (unsigned short)index;
 	event.SetPosition.X = position.x;
 	event.SetPosition.Y = position.y;
 	event.SetPosition.Z = position.z;
@@ -1277,10 +1277,10 @@ void mcNetManager::SendAmbientActivate(int index, int type, int variant, int rai
 	SendAmbientEvents(false);
 	mcAmbientEvent &event = Ambients->Events[NumAmbientEvents];
 	event.Type = mcAmbientEvent::ACTIVATE;
-	event.Activate.Index = index;
-	event.Activate.VehicleType = type;
-	event.Activate.Rail = rail;
-	event.Activate.Variant = variant;
+	event.Activate.Index = (unsigned short)index;
+	event.Activate.VehicleType = (unsigned short)type;
+	event.Activate.Rail = (unsigned short)rail;
+	event.Activate.Variant = (unsigned char)variant;
 	event.Activate.Unknown0B = 0;
 	event.Activate.Position = position;
 	NumAmbientEvents++;
@@ -1292,7 +1292,7 @@ void mcNetManager::SendAmbientChangeLanes(int index, unsigned short fromRail, un
 	SendAmbientEvents(false);
 	mcAmbientEvent &event = Ambients->Events[NumAmbientEvents];
 	event.Type = mcAmbientEvent::CHANGE_LANES;
-	event.ChangeLanes.Index = index;
+	event.ChangeLanes.Index = (unsigned short)index;
 	event.ChangeLanes.FromRail = fromRail;
 	event.ChangeLanes.ToRail = toRail;
 	event.ChangeLanes.TargetT = targetT;
@@ -1305,7 +1305,7 @@ void mcNetManager::SendAmbientDeactivate(int index)
 	SendAmbientEvents(false);
 	mcAmbientEvent &event = Ambients->Events[NumAmbientEvents];
 	event.Type = mcAmbientEvent::DEACTIVATE;
-	event.Deactivate.Index = index;
+	event.Deactivate.Index = (unsigned short)index;
 	NumAmbientEvents++;
 }
 

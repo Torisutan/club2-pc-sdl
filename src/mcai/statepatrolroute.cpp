@@ -20,7 +20,7 @@ void aiStatePatrolRoute::Enter()
 	int rail = aiRailNetwork::Get()->FindRail(Brain->GetPosition());
 	if (rail < 0)
 		return;
-	Rail = rail;
+	Rail = (unsigned short)rail;
 	float bestDistance = 999999.0f;
 	unsigned short best = NoRail;
 	aiRail *first = aiRailNetwork::Get()->GetRail(Rail);
@@ -31,7 +31,7 @@ void aiStatePatrolRoute::Enter()
 			continue;
 		aiRailNode *node = aiRailNetwork::Get()->GetNode(roadRail->EndNode);
 		for (int j = 0; j < node->NumRails; j++) {
-			unsigned short next = node->FirstRail + j;
+			unsigned short next = (unsigned short)(node->FirstRail + j);
 			aiRail *nextRail = aiRailNetwork::Get()->GetRail(next);
 			float distance = aiRailNetwork::Get()->GetRouter()->FindDistance(nextRail, target);
 			if (distance < bestDistance) {

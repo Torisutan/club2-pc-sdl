@@ -417,7 +417,7 @@ void mcUiVehicle3d::RenderIcon(int icon, float alpha, bool current)
 	if (ColorTarget && models) {
 		float aspect = (float)ColorTarget->Height / ColorTarget->Width;
 		float height = type.Width * aspect;
-		int top = (type.Width - height) * 0.5f;
+		int top = (int)((type.Width - height) * 0.5f);
 
 		gfxTexture *smokeTexture = 0;
 		if (uiBase::Get()->Find(SmokeName, smoke, "mcUiSmoke"))
@@ -450,9 +450,9 @@ void mcUiVehicle3d::RenderIcon(int icon, float alpha, bool current)
 			int right = left + gfxPipeline::m_Viewport->CurrentWindow.Width;
 			int up = gfxPipeline::m_Viewport->CurrentWindow.Y;
 			int down = up + gfxPipeline::m_Viewport->CurrentWindow.Height;
-			unsigned char gray = type.mEnvironmentMapIntensity * 255.0f;
+			unsigned char gray = (unsigned char)(type.mEnvironmentMapIntensity * 255.0f);
 			gfxDrawRect(left, up, right, down, 0, ReflectionMap->Height, ReflectionMap->Width, 0, PackColor(gray, gray, gray, 255), 1, 0, 0.0f);
-			gray = type.mEnvironmentMapIntensity * 255.0f;
+			gray = (unsigned char)(type.mEnvironmentMapIntensity * 255.0f);
 			gfxDrawRect(left, up, right, down, 0, 0, ReflectionMap->Width, ReflectionMap->Height, PackColor(gray, gray, gray, 255), 1, 0, 0.0f);
 			if (smokeTexture) {
 				gfxRenderState::SetTexture(smokeTexture);

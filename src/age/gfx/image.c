@@ -32,9 +32,9 @@ gfxImage *gfxImage::Create(int width, int height, gfxImageFormat type, int mipma
 	int heap = CurrentHeap;
 	CurrentHeap = gfxImageHeap;
 	gfxImage *image = NEW gfxImage;
-	image->Width = width;
-	image->Height = height;
-	image->BytesPerRow = width * sm_bppByType[type] >> 3;
+	image->Width = (unsigned short)width;
+	image->Height = (unsigned short)height;
+	image->BytesPerRow = (unsigned short)(width * sm_bppByType[type] >> 3);
 	image->Type = type;
 	image->ImageData = NEW unsigned char[image->BytesPerRow * height];
 	image->TexEnv = 0;
@@ -113,7 +113,7 @@ void gfxImage::Halve()
 	Width >>= 1;
 	Height >>= 1;
 	int size = sm_bppByType[Type] >> 3;
-	BytesPerRow = Width * size;
+	BytesPerRow = (unsigned short)(Width * size);
 	const unsigned char *source = ImageData;
 	unsigned char *dest = ImageData;
 	while (height) {
@@ -173,8 +173,8 @@ void gfxImage::Scale(int width, int height)
 	int bytesPerRow = width * sm_bppByType[Type] >> 3;
 	unsigned char *data = NEW unsigned char[bytesPerRow * height];
 	unsigned char *dest = data;
-	Width = width;
-	Height = height;
+	Width = (unsigned short)width;
+	Height = (unsigned short)height;
 	for (; height; height--) {
 		const unsigned char *upper = ImageData + (y >> 15) * BytesPerRow;
 		const unsigned char *lower = upper + BytesPerRow;
@@ -196,9 +196,9 @@ void gfxImage::Scale(int width, int height)
 					lower[column * 3 + 1] * bottomLeft + lower[column * 3 + 4] * bottomRight) >> 15;
 				unsigned int blue = (upper[column * 3 + 2] * topLeft + upper[column * 3 + 5] * topRight +
 					lower[column * 3 + 2] * bottomLeft + lower[column * 3 + 5] * bottomRight) >> 15;
-				dest[0] = red;
-				dest[1] = green;
-				dest[2] = blue;
+				dest[0] = (unsigned char)red;
+				dest[1] = (unsigned char)green;
+				dest[2] = (unsigned char)blue;
 				dest += 3;
 				x += stepX;
 			}
@@ -219,10 +219,10 @@ void gfxImage::Scale(int width, int height)
 					lower[column * 4 + 2] * bottomLeft + lower[column * 4 + 6] * bottomRight) >> 15;
 				unsigned int alpha = (upper[column * 4 + 3] * topLeft + upper[column * 4 + 7] * topRight +
 					lower[column * 4 + 3] * bottomLeft + lower[column * 4 + 7] * bottomRight) >> 15;
-				dest[0] = red;
-				dest[1] = green;
-				dest[2] = blue;
-				dest[3] = alpha;
+				dest[0] = (unsigned char)red;
+				dest[1] = (unsigned char)green;
+				dest[2] = (unsigned char)blue;
+				dest[3] = (unsigned char)alpha;
 				dest += 4;
 				x += stepX;
 			}
@@ -243,7 +243,7 @@ void gfxImage::Scale(int width, int height)
 	}
 	delete[] ImageData;
 	ImageData = data;
-	BytesPerRow = bytesPerRow;
+	BytesPerRow = (unsigned short)bytesPerRow;
 }
 
 // 0x005F4A00

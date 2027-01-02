@@ -490,7 +490,7 @@ void mcFeChatListMenu::AddItem(int player, const wchar_t *name, const char *text
 				glyphs[i] = glyph;
 		} else {
 			unsigned short first = Font->GetLastAscii();
-			unsigned short last = Font->GetNumGlyphs() - 1;
+			unsigned short last = (unsigned short)(Font->GetNumGlyphs() - 1);
 			if (Font->GetGlyph(first).Code <= c && Font->GetGlyph(last).Code >= c) {
 				while (first <= last) {
 					unsigned short middle = first + ((last - first) >> 1);

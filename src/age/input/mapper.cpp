@@ -69,9 +69,9 @@ void ioMapper::Update()
 			break;
 		case MOUSE_MOVE:
 			if (parameter == 0)
-				value = ioMouse::m_dX + 128;
+				value = (unsigned char)(ioMouse::m_dX + 128);
 			else if (parameter == 1)
-				value = ioMouse::m_dY + 128;
+				value = (unsigned char)(ioMouse::m_dY + 128);
 			break;
 		case MOUSE_ALL_BUTTONS:
 			value = (ioMouse::m_Buttons & parameter) == parameter ? 255 : 0;
@@ -108,7 +108,7 @@ void ioMapper::Update()
 			value = ioJoystick::STICKS[Port].ButtonStates[parameter];
 			break;
 		case JOYSTICK_AXIS:
-			value = ioJoystick::STICKS[Port].Axes[parameter] >> 8;
+			value = (unsigned char)(ioJoystick::STICKS[Port].Axes[parameter] >> 8);
 			break;
 		case JOYSTICK_POV: {
 			int pov = ioJoystick::STICKS[Port].Povs[parameter >> 2];

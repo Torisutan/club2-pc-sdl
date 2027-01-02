@@ -76,18 +76,18 @@ const char *asBirthRule::GetDirName()
 // 0x00579530
 void asBirthRule::InitSpark(asSparkInfo *spark, fxParticles &particles, int index)
 {
-	particles.Positions[index].Flags = BirthFlags;
+	particles.Positions[index].Flags = (unsigned char)BirthFlags;
 	RandomVector(spark->Velocity, Velocity, VelocityVar);
 	spark->InvMass = 1.0f / (Mass + RandomSpread(MassVar));
 	spark->Life = Life + RandomSpread(LifeVar);
 	spark->Drag = Drag + RandomSpread(DragVar);
 	spark->Damp = Damp + RandomSpread(DampVar);
-	spark->TexFrameStart = TexFrameStart;
-	spark->TexFrameEnd = TexFrameEnd;
+	spark->TexFrameStart = (unsigned char)TexFrameStart;
+	spark->TexFrameEnd = (unsigned char)TexFrameEnd;
 	if (BirthFlags & FLAG_ANIMATE)
-		particles.Positions[index].TexFrame = TexFrameStart;
+		particles.Positions[index].TexFrame = (char)TexFrameStart;
 	else
-		particles.Positions[index].TexFrame = RandomBetween(TexFrameStart, TexFrameEnd);
+		particles.Positions[index].TexFrame = (char)RandomBetween(TexFrameStart, TexFrameEnd);
 	particles.Positions[index].Radius = Radius + RandomSpread(RadiusVar);
 	RandomVector(particles.Positions[index].Position, Position, PositionVar);
 	spark->Color[0] = Color[0];
@@ -97,9 +97,9 @@ void asBirthRule::InitSpark(asSparkInfo *spark, fxParticles &particles, int inde
 	particles.Positions[index].Color = PackColor(spark->Color[0], spark->Color[1], spark->Color[2], spark->Color[3]);
 	spark->Gravity = Gravity;
 	spark->DRadius = DRadius + RandomSpread(DRadiusVar);
-	spark->DAlpha = DAlpha + RandomSpread(DAlphaVar);
+	spark->DAlpha = (signed char)(DAlpha + RandomSpread(DAlphaVar));
 	particles.Positions[index].Rotation = 0;
-	spark->DRotation = DRotation + RandomSpread(DRotationVar);
+	spark->DRotation = (signed char)(DRotation + RandomSpread(DRotationVar));
 	particles.Positions[index].Height = Height;
 	if (OnSparkAdded)
 		OnSparkAdded(spark, &particles.Positions[index]);

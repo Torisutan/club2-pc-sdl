@@ -114,7 +114,7 @@ void aiTrafficLight::SetState(int state)
 	if (state == STATE_OFF)
 		State &= STATE_OFF;
 	else
-		State = (State & (STATE_OFF | FLAG_STOP_SIGN)) | state;
+		State = (unsigned char)((State & (STATE_OFF | FLAG_STOP_SIGN)) | state);
 	for (int i = 0; i < NumNodes; i++)
 		RAILNETWORK->SetWait(Nodes[i], State & STATE_RED || State & STATE_YELLOW);
 }
@@ -335,7 +335,7 @@ void aiTrafficLight::Draw(int pass)
 			Distance = 3;
 			return;
 		}
-		Distance = TRAFFIC->GetDistanceClass(GetMatrix().d);
+		Distance = (unsigned char)TRAFFIC->GetDistanceClass(GetMatrix().d);
 	}
 	if (Distance >= 3 || (Banger && Banger->Unknown0F))
 		return;

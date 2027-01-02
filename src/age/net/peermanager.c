@@ -275,7 +275,7 @@ void netPeerManager::SendNewJoin(int peer)
 	netPeer &joined = Peers[peer];
 	netNewJoinPacket packet;
 	packet.Command = PEER_NEW_JOIN;
-	packet.PeerIndex = peer;
+	packet.PeerIndex = (unsigned char)peer;
 	packet.IP = SwapBytes(joined.Address.GetIP());
 	packet.Port = SwapBytes(joined.Address.GetPort());
 	CopyName(packet.Name, joined.Name);
@@ -388,8 +388,8 @@ int netPeerManager::HandleRequestJoin(netRequestJoinPacket *packet, const netAdd
 
 	netWelcomePacket welcome;
 	welcome.Command = PEER_WELCOME;
-	welcome.PeerIndex = index;
-	welcome.MaxPeers = PeerLimit;
+	welcome.PeerIndex = (unsigned char)index;
+	welcome.MaxPeers = (unsigned char)PeerLimit;
 	welcome.IP = SwapBytes(from.GetIP());
 	welcome.Port = SwapBytes(from.GetPort());
 	CopyName(welcome.Name, packet->Name);
@@ -430,7 +430,7 @@ void netPeerManager::AddPeer(int peer, const netAddress &from, const netAddress 
 		ValidMask |= 1 << peer;
 		netNewJoinPacket packet;
 		packet.Command = PEER_NEW_JOIN;
-		packet.PeerIndex = MyIndex;
+		packet.PeerIndex = (unsigned char)MyIndex;
 		packet.IP = SwapBytes(netIO::LocalAddress.GetIP());
 		packet.Port = SwapBytes(netIO::LocalAddress.GetPort());
 		CopyName(packet.Name, Peers[MyIndex].Name);
@@ -469,7 +469,7 @@ bool netPeerManager::HandleWelcome(netWelcomePacket *packet, const netAddress &f
 bool netPeerManager::SendRefusal(const netAddress &address, int reason)
 {
 	netQuitPacket packet;
-	packet.Reason = reason;
+	packet.Reason = (unsigned char)reason;
 	return SendToAddress(address, &packet) > 0 ? true : false;
 }
 
@@ -506,7 +506,7 @@ bool netPeerManager::PhaseReady(int phase)
 		return true;
 	}
 	netPhasePacket packet(PEER_PHASE_READY);
-	packet.Phase = phase;
+	packet.Phase = (unsigned char)phase;
 	return SendRel(&packet, 1);
 }
 
@@ -525,7 +525,7 @@ bool netPeerManager::HostPhaseGo(int phase)
 		return true;
 	}
 	netPhasePacket packet(PEER_PHASE_GO);
-	packet.Phase = phase;
+	packet.Phase = (unsigned char)phase;
 	bool sent = SendRel(&packet, ~1);
 	PhaseGone(phase);
 	return sent;
@@ -875,8 +875,8 @@ void netPeerManager::Quit(int reason)
 		return;
 	}
 	netQuitPacket packet;
-	packet.PeerIndex = MyIndex;
-	packet.Reason = reason;
+	packet.PeerIndex = (unsigned char)MyIndex;
+	packet.Reason = (unsigned char)reason;
 	bool sent;
 	if (MyIndex == 0)
 		sent = Send(&packet, ~1);
@@ -908,8 +908,8 @@ void netPeerManager::Eject(int peer, int reason)
 	}
 	Peers[peer].ClearSendQueue();
 	netQuitPacket packet;
-	packet.PeerIndex = peer;
-	packet.Reason = reason;
+	packet.PeerIndex = (unsigned char)peer;
+	packet.Reason = (unsigned char)reason;
 	if (!Send(&packet, ~1)) {
 		for (int i = 0; i < MaxPeers; i++) {
 			if (ValidMask & (1 << i)) {
@@ -947,7 +947,7 @@ bool netPeerManager::StartPhase(int phase, unsigned int readyTimeout, unsigned i
 		return true;
 	}
 	netPhasePacket packet(PEER_PHASE_STARTING);
-	packet.Phase = phase;
+	packet.Phase = (unsigned char)phase;
 	bool sent = SendRel(&packet, ~1);
 	PhaseStarted(phase);
 	return sent;

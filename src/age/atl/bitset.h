@@ -43,8 +43,8 @@ private:
 inline void atBitSet::Init(int size)
 {
 	delete Words;
-	Size = size;
-	WordCount = (size + 31) >> 5;
+	Size = (unsigned short)size;
+	WordCount = (unsigned short)((size + 31) >> 5);
 	Words = NEW unsigned int[WordCount];
 	ClearAll();
 }

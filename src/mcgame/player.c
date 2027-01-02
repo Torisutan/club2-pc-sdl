@@ -269,7 +269,7 @@ void mcPlayer::EnableInput(bool on, bool all)
 {
 	InputDisabled = !on;
 	if (all)
-		Car->Input->Device = Device;
+		Car->Input->Device = (short)Device;
 	else
 		Car->Input->Device = -1;
 }

@@ -115,7 +115,7 @@ bool aiStateChase::GetSpheres(aiSteerSpheres &spheres, float &speed)
 			}
 			for (int i = 0; i < count; i++)
 				spheres.Next[i].Copy(Spheres[i]);
-			spheres.NumNext = count;
+			spheres.NumNext = (unsigned short)count;
 			if (behind && distance < 500.0f) {
 				speed = 62.5f * 0.44704f;
 				return true;

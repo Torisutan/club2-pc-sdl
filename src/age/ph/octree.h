@@ -53,7 +53,7 @@ template <class T> phPolytreeArray<T>::~phPolytreeArray()
 void ClearBits(unsigned char *bits, int numBits);
 inline bool TestAndSetBit(unsigned char *bits, int index)
 {
-	unsigned char bit = 1 << (index & 7);
+	unsigned char bit = (unsigned char)(1 << (index & 7));
 	bool wasSet = (bits[index >> 3] & bit) != 0;
 	bits[index >> 3] |= bit;
 	return wasSet;
@@ -78,8 +78,8 @@ public:
 	bool IsParent() const { return !IsLeaf; }
 	int GetNumPolys() const { return NumPolys & ~LeafBit; }
 	int GetFirstPoly() const { return FirstPoly & ~LeafBit; }
-	void SetNumPolys(int numPolys) { NumPolys = numPolys; IsLeaf = 1; }
-	void SetFirstPoly(int firstPoly) { FirstPoly = firstPoly; IsLeaf = 1; }
+	void SetNumPolys(int numPolys) { NumPolys = (unsigned short)numPolys; IsLeaf = 1; }
+	void SetFirstPoly(int firstPoly) { FirstPoly = (unsigned short)firstPoly; IsLeaf = 1; }
 
 	void GetChildBox(int child, Vector3 &childMin, Vector3 &childMax, const Vector3 &min, const Vector3 &max, const Vector3 &center) const;
 	Vector3 GetCenter(const Vector3 &min, const Vector3 &max) const;
@@ -168,8 +168,8 @@ public:
 	bool IsParent() const { return !IsLeaf; }
 	int GetNumPolys() const { return NumPolys & ~LeafBit; }
 	int GetFirstPoly() const { return FirstPoly & ~LeafBit; }
-	void SetNumPolys(int numPolys) { NumPolys = numPolys; IsLeaf = 1; }
-	void SetFirstPoly(int firstPoly) { FirstPoly = firstPoly; IsLeaf = 1; }
+	void SetNumPolys(int numPolys) { NumPolys = (unsigned short)numPolys; IsLeaf = 1; }
+	void SetFirstPoly(int firstPoly) { FirstPoly = (unsigned short)firstPoly; IsLeaf = 1; }
 
 	void GetChildBox(int child, Vector3 &childMin, Vector3 &childMax, const Vector3 &min, const Vector3 &max, const Vector3 &center) const;
 	void GetChildren(phQuadtreeCell **children) const;

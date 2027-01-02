@@ -192,7 +192,7 @@ void mcProgressManager::SetupHookmanRace(int city, int hookman, int number)
 	Race = race;
 	State = STATE_HOOKMAN_RACE;
 	if (Data.Hookman != (unsigned char)hookman) {
-		Data.Hookman = hookman;
+		Data.Hookman = (unsigned char)hookman;
 		Changed = true;
 	}
 }
@@ -227,7 +227,7 @@ void mcProgressManager::SetupRoam(int city)
 		SetupNextCareerRace();
 	} else if (!canCruise) {
 		// He is not to be found in the streets.
-		Data.Hookman = hookman;
+		Data.Hookman = (unsigned char)hookman;
 		Changed = true;
 		State = STATE_HOOKMAN_RACE;
 		SetupNextCareerRace();
@@ -267,7 +267,7 @@ void mcProgressManager::WinHookmanRace()
 void mcProgressManager::SelectHookman(unsigned char index)
 {
 	if (State != STATE_DISABLED) {
-		Data.Hookman = CurrentRace.Hookmen[index];
+		Data.Hookman = (unsigned char)CurrentRace.Hookmen[index];
 		Changed = true;
 		Race = CityData[Data.City].HookmanRaces[Data.Hookman].FollowRaces[Data.RacesWon[Data.Hookman]];
 	}

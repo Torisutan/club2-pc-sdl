@@ -45,7 +45,7 @@ bool FeedRoadManager::CanUse(const aiRoad *road)
 // 0x00501400
 int FeedRoadManager::GetRandomRoad(int list)
 {
-	int index = Random.frand() * Roads[list].GetCount();
+	int index = (int)(Random.frand() * Roads[list].GetCount());
 	int count = Roads[list].GetCount();
 	if (index >= count)
 		index = count - 1;

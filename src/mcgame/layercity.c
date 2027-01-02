@@ -98,10 +98,10 @@ void mcLayerCity::InitPhys()
 	int maxActive = 96;
 	int maxInactive = 512;
 	Displayf("mcLayerCity:InitPhys - object limits: fixed %d, static %d, active %d, inactive %d", maxFixed, maxStatic, maxActive, maxInactive);
-	PhysLevel->MaxActive = maxActive;
-	PhysLevel->MaxInactive = maxInactive;
-	PhysLevel->MaxStatic = maxStatic;
-	PhysLevel->MaxFixed = maxFixed;
+	PhysLevel->MaxActive = (unsigned short)maxActive;
+	PhysLevel->MaxInactive = (unsigned short)maxInactive;
+	PhysLevel->MaxStatic = (unsigned short)maxStatic;
+	PhysLevel->MaxFixed = (unsigned short)maxFixed;
 	PhysLevel->Init();
 	PHLEVEL = PhysLevel;
 

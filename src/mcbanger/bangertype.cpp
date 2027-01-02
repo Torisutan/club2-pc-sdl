@@ -211,7 +211,7 @@ void mcBangerType::Load(datBaseTokenizer &tokenizer)
 	SetName(typeName);
 	tokenizer.MatchToken("{");
 	tokenizer.MatchToken("animation:");
-	Animated = tokenizer.GetInt();
+	Animated = (char)tokenizer.GetInt();
 	if (Animated) {
 		Skeleton = NEW crSkeletonData;
 		if (Skeleton->Load(GetName())) {
@@ -225,7 +225,7 @@ void mcBangerType::Load(datBaseTokenizer &tokenizer)
 		}
 	}
 	tokenizer.MatchToken("numparts:");
-	NumParts = tokenizer.GetInt();
+	NumParts = (char)tokenizer.GetInt();
 	int parts = 0;
 	int particles = 0;
 	if (NumParts) {
@@ -320,7 +320,7 @@ void mcBangerType::Load(datBaseTokenizer &tokenizer)
 				}
 			}
 		}
-		NumParts = parts;
+		NumParts = (char)parts;
 		NumParticles = particles;
 	} else {
 		Parts = 0;
@@ -371,15 +371,15 @@ void mcBangerType::Load(datBaseTokenizer &tokenizer)
 		RotationRestore = 4.0f;
 	}
 	if (tokenizer.CheckToken("FixedObject:"))
-		FixedObject = tokenizer.GetByte();
+		FixedObject = (unsigned char)tokenizer.GetByte();
 	if (tokenizer.CheckToken("Obstacle:"))
-		Obstacle = tokenizer.GetByte();
+		Obstacle = (unsigned char)tokenizer.GetByte();
 	if (tokenizer.CheckToken("GfxOnly:"))
-		GfxOnly = tokenizer.GetByte();
+		GfxOnly = (unsigned char)tokenizer.GetByte();
 	if (tokenizer.CheckToken("Drivable:"))
-		Drivable = tokenizer.GetByte();
+		Drivable = (unsigned char)tokenizer.GetByte();
 	if (tokenizer.CheckToken("Far:"))
-		Far = tokenizer.GetByte();
+		Far = (unsigned char)tokenizer.GetByte();
 	tokenizer.MatchToken("}");
 }
 

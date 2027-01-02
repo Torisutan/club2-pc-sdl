@@ -50,7 +50,7 @@ void FillMemory(void *block, int size)
 	if (FillWithAddress) {
 		unsigned char *bytes = (unsigned char *)block;
 		while (size--) {
-			*bytes = (int)bytes;
+			*bytes = (unsigned char)((int)bytes);
 			bytes++;
 		}
 		return;
@@ -64,7 +64,7 @@ void FillMemory(void *block, int size)
 	}
 	unsigned char *bytes = (unsigned char *)words;
 	while (size) {
-		*bytes++ = pattern;
+		*bytes++ = (unsigned char)pattern;
 		pattern >>= 8;
 		size--;
 	}

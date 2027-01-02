@@ -158,12 +158,12 @@ public:
 
 // An edge that two polygons share. phPolyPair in OpenMM2, code/midtown2/ph/phpolypair.h (GPL-3.0), is an older version.
 struct phPolyPair {
-	phPolyPair(int vertex1 = 0, int vertex2 = 0) { Vertex1 = vertex1; Vertex2 = vertex2; }
+	phPolyPair(int vertex1 = 0, int vertex2 = 0) { Vertex1 = (unsigned short)vertex1; Vertex2 = (unsigned short)vertex2; }
 	phPolyPair(const phPolyPair &pair) { Vertex1 = pair.Vertex1; Vertex2 = pair.Vertex2; }	// not inlined at 0x005AEBA0
 	phPolyPair &operator=(const phPolyPair &pair) = default;
 
 	void Set(const phPolyPair &pair) { Vertex1 = pair.Vertex1; Vertex2 = pair.Vertex2; }	// our name, as is the next
-	void Set(int vertex1, int vertex2) { Vertex1 = vertex1; Vertex2 = vertex2; }
+	void Set(int vertex1, int vertex2) { Vertex1 = (unsigned short)vertex1; Vertex2 = (unsigned short)vertex2; }
 	unsigned short GetVertex1() const { return Vertex1; }	// our names, not inlined at 0x005A7FF0 and 0x005A8000
 	unsigned short GetVertex2() const { return Vertex2; }
 	unsigned short &RefVertex1() { return Vertex1; }	// our names, not inlined at 0x004016E0 and 0x005AEBC0

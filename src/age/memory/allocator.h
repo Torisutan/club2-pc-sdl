@@ -17,7 +17,7 @@ struct memMemStats {
 // Blocks of one small size, cut out of larger blocks of the heap.
 class memSmallocator {
 public:
-	memSmallocator(int size) : First(0), Size(size), ChunkSize(size * BlocksPerChunk) {}
+	memSmallocator(int size) : First(0), Size((unsigned short)size), ChunkSize((unsigned short)(size * BlocksPerChunk)) {}
 
 	void Clear() { First = 0; }
 	void *Allocate(memMemoryAllocator *heap);

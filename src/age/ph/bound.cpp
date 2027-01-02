@@ -252,7 +252,7 @@ bool phBound::TestSegments(phSegmentGroup &group) const
 				segment.EndPos.z = (relative.y * group.BoundMatrix->c.y + relative.z * group.BoundMatrix->c.z) + relative.x * group.BoundMatrix->c.x;
 			}
 			if (TestSegment(&segment, group.Intersections[i], group.Intersections[i]->Distance)) {
-				group.Hits[group.NumHits] = i;
+				group.Hits[group.NumHits] = (unsigned short)i;
 				group.NumHits++;
 			}
 		}

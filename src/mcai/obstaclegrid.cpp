@@ -68,9 +68,9 @@ unsigned short aiObstacleGrid::FindCell(int &column, int &row, const Vector3 &po
 		column = 0;
 		return 0xffff;
 	}
-	column = (position.x - Min.x) * 0.05f;
-	row = (position.z - Min.y) * 0.05f;
-	return row * NumColumns + column;
+	column = (int)((position.x - Min.x) * 0.05f);
+	row = (int)((position.z - Min.y) * 0.05f);
+	return (unsigned short)(row * NumColumns + column);
 }
 
 // 0x004FB360

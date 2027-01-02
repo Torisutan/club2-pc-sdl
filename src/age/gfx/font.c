@@ -82,10 +82,10 @@ void gfxDrawFont(const Vector4 &position, const char *text, const gfxFontInfo &f
 		}
 		else if (ch >= font.First && ch <= font.Last && count < MaxLength) {
 			ch -= font.First;
-			places[count][0] = x;
-			places[count][1] = y;
-			texels[count][0] = ch % font.Columns * font.CellWidth;
-			texels[count][1] = ch / font.Columns * font.CellHeight;
+			places[count][0] = (unsigned short)x;
+			places[count][1] = (unsigned short)y;
+			texels[count][0] = (unsigned char)(ch % font.Columns * font.CellWidth);
+			texels[count][1] = (unsigned char)(ch / font.Columns * font.CellHeight);
 			texels[count][2] = font.Width + (font.ExtraWidths ? font.ExtraWidths[ch] : 0);
 			texels[count][3] = font.CellHeight;
 			x += texels[count][2];
@@ -117,8 +117,8 @@ static void CreateFont()
 {
 	FontTexture = gfxTexture::Create(gfxImage::GetFont(FontWidth, FontHeight), false);
 	FontTexture->SetTexEnv(FontTexture->TexEnv & ~gfxTexEnvSmooth);
-	SYSFONT.CellHeight = FontHeight;
-	SYSFONT.Width = SYSFONT.CellWidth = FontWidth;
+	SYSFONT.CellHeight = (unsigned char)FontHeight;
+	SYSFONT.Width = SYSFONT.CellWidth = (unsigned char)FontWidth;
 	ResetCallbacks.Add(datCallback(gfxReleaseFont));		// once for each time it was made
 }
 

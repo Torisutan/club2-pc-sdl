@@ -140,7 +140,7 @@ void phBoundQuadtree::TestSmallBound(const phBoundPolygonal *bound, const Matrix
 					float t = dot / (dot - dots[i]);
 					if (t < hit.Distance && polygon.DetectSegmentDirected(Vertices, hit.Start, (const Vector3 &)points[i])) {
 						hit.Distance = t;
-						hit.Polygon = index;
+						hit.Polygon = (unsigned short)index;
 						hit.Depth = -dots[i];
 					}
 				}
@@ -155,7 +155,7 @@ void phBoundQuadtree::TestSmallBound(const phBoundPolygonal *bound, const Matrix
 				if ((t > hit.OutDistance || t < hit.InDistance)
 					&& polygon.DetectSegmentUndirected(Vertices, (const Vector3 &)points[vertex1], (const Vector3 &)points[vertex2])) {
 					if (t <= hit.InDistance && (dots[vertex1] > 0.0f || t < hit.InDistance)) {
-						hit.InPolygon = index;
+						hit.InPolygon = (unsigned short)index;
 						hit.InDistance = t;
 						if (dots[vertex1] >= 0.0f)
 							hit.InDepth = -dots[vertex2];
@@ -163,7 +163,7 @@ void phBoundQuadtree::TestSmallBound(const phBoundPolygonal *bound, const Matrix
 							hit.InDepth = dots[vertex1];
 					}
 					if (t >= hit.OutDistance && (dots[vertex1] < 0.0f || t > hit.OutDistance)) {
-						hit.OutPolygon = index;
+						hit.OutPolygon = (unsigned short)index;
 						hit.OutDistance = t;
 						if (dots[vertex1] >= 0.0f)
 							hit.OutDepth = -dots[vertex2];

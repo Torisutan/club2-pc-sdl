@@ -79,7 +79,7 @@ void mcPropModelManager::RemoveFromCell(mcPropModel *prop)
 // 0x005211A0
 void mcPropModelManager::AddToCell(mcPropModel *prop)
 {
-	prop->Cell = LEVEL->GetCellIndex(prop->GetPosition());
+	prop->Cell = (short)LEVEL->GetCellIndex(prop->GetPosition());
 	if (prop->Cell != -1) {
 		prop->NextInCell = Cells[prop->Cell];
 		Cells[prop->Cell] = prop;
@@ -89,7 +89,7 @@ void mcPropModelManager::AddToCell(mcPropModel *prop)
 // 0x005211E0
 void mcPropModelManager::ChangeCell(mcPropModel *prop)
 {
-	short cell = LEVEL->GetCellIndex(prop->Matrix->d);
+	short cell = (short)LEVEL->GetCellIndex(prop->Matrix->d);
 	if (prop->Cell != cell) {
 		RemoveFromCell(prop);
 		prop->Cell = cell;
@@ -138,7 +138,7 @@ int mcPropModelManager::GetCell(int x, int z) const
 // 0x005212D0
 void mcPropModel::InitLights()
 {
-	NumLights = ((mcPropModelType *)Type)->Data->GetNumLights();
+	NumLights = (char)(((mcPropModelType *)Type)->Data->GetNumLights());
 	if (NumLights) {
 		Lights = NEW mcLight *[NumLights];
 		memset(Lights, 0, NumLights * sizeof(*Lights));

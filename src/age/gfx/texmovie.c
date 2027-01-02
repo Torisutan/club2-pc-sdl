@@ -73,7 +73,7 @@ void gfxTextureMovie::Update(float seconds)
 	Time += seconds;
 	while (Time >= SecondsPerFrame) {
 		if (Flags & RandomOrder)
-			Frame = LocalRandom.irand(0, FrameCount - 1);
+			Frame = (unsigned char)LocalRandom.irand(0, FrameCount - 1);
 		else if (Flags & Rock) {
 			int next = Frame;
 			if (Flags & Forward) {
@@ -82,14 +82,14 @@ void gfxTextureMovie::Update(float seconds)
 					Frame = FrameCount - 2;
 					Flags &= ~Forward;
 				} else
-					Frame = next;
+					Frame = (unsigned char)next;
 			} else {
 				next--;
 				if (next < 0) {
 					Frame = 1;
 					Flags |= Forward;
 				} else
-					Frame = next;
+					Frame = (unsigned char)next;
 			}
 		} else if (Flags & LoopBackwardRandom) {
 			int next = Frame;
@@ -97,18 +97,18 @@ void gfxTextureMovie::Update(float seconds)
 				next++;
 				if (next > Last) {
 					Frame = Last;
-					First = LocalRandom.irand(0, Last);
+					First = (unsigned char)LocalRandom.irand(0, Last);
 					Flags &= ~Forward;
 				} else
-					Frame = next;
+					Frame = (unsigned char)next;
 			} else {
 				next--;
 				if (next < First) {
 					Frame = First;
-					Last = LocalRandom.irand(First, FrameCount - 1);
+					Last = (unsigned char)LocalRandom.irand(First, FrameCount - 1);
 					Flags |= Forward;
 				} else
-					Frame = next;
+					Frame = (unsigned char)next;
 			}
 		} else if (++Frame == FrameCount)
 			Frame = 0;
@@ -187,14 +187,14 @@ gfxTextureMovie::gfxTextureMovie(const char *name, int frameCount)
 	Next = sm_First;
 	Frames = NEW gfxTexture *[frameCount];
 	Clients = 0;
-	FrameCount = frameCount;
+	FrameCount = (unsigned char)frameCount;
 	Frame = 0;
 	Time = 0.0f;
 	Unknown24 = 0;
 	Unknown28 = 0;
 	Flags = Forward;
 	First = 0;
-	Last = frameCount - 1;
+	Last = (unsigned char)(frameCount - 1);
 	if (!sm_First)
 		ResetCallbacks.Add(datCallback(KillAll));
 	sm_First = this;

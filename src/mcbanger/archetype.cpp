@@ -25,9 +25,9 @@ void mcArchetypeBreak::Load(datBaseTokenizer &tokenizer, phBound *bound)
 	phArchetypeDamp::Load(tokenizer, bound);
 
 	if (tokenizer.CheckToken("impactThreshold:"))
-		ImpactThreshold = tokenizer.GetInt();
+		ImpactThreshold = (short)tokenizer.GetInt();
 	if (tokenizer.CheckToken("disappearsAfterBreak:"))
-		DisappearsAfterBreak = tokenizer.GetInt();
+		DisappearsAfterBreak = (short)tokenizer.GetInt();
 	if (tokenizer.CheckToken("Friction:"))
 		Material.SetFriction(tokenizer.GetFloat());
 	if (tokenizer.CheckToken("Elasticity:"))

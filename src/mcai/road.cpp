@@ -258,13 +258,13 @@ bool aiRoad::Load(datTagFile &file, short version)
 	file.GetFile()->Read(&LeftRadius, sizeof(LeftRadius));
 	RightRadius = LeftRadius;
 	file.GetFile()->Read(&count, sizeof(count));
-	NumRails = count;
+	NumRails = (unsigned char)count;
 	if (NumRails) {
 		Rails = NEW unsigned short[NumRails];
 		file.GetFile()->Read(Rails, NumRails * sizeof(unsigned short));
 	}
 	file.GetFile()->Read(&count, sizeof(count));
-	NumNeighbors = count;
+	NumNeighbors = (unsigned char)count;
 	if (NumNeighbors) {
 		Neighbors = NEW unsigned short[NumNeighbors];
 		file.GetFile()->Read(Neighbors, NumNeighbors * sizeof(unsigned short));

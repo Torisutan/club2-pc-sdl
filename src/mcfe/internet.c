@@ -612,7 +612,7 @@ int mcFeInternet::GetMatchAttributeAddress(int match, netAddress *address)
 		ip = SwapBytes(SBServerGetPublicInetAddress(server));
 		port = SBServerGetPublicQueryPort(server);
 	}
-	address->Set(ip, port);
+	address->Set(ip, (unsigned short)port);
 	return RESULT_OK;
 }
 
@@ -678,7 +678,7 @@ void mcFeInternet::StartNat(int match)
 	unsigned int ip = SwapBytes(SBServerGetPublicInetAddress(server));
 	int port = SBServerGetPublicQueryPort(server);
 	netAddress address;
-	address.Set(ip, port);
+	address.Set(ip, (unsigned short)port);
 	Lobby->SendNatCookie(address, cookie);
 	Lobby->BeginNat(cookie, 1, Lobby);
 	NatState = NAT_BUSY;

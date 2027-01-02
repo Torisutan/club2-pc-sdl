@@ -33,10 +33,10 @@ gfxMipChain::gfxMipChain(int width, int height, gfxImage::gfxImageFormat type, i
 	Next = First;
 	First = this;
 	Texture = texture;
-	Width = width;
-	Height = height;
+	Width = (unsigned short)width;
+	Height = (unsigned short)height;
 	Type = type;
-	Mipmaps = mipmaps;
+	Mipmaps = (unsigned char)mipmaps;
 }
 
 // 0x005F51D0

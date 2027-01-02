@@ -37,11 +37,11 @@ struct phLevelInst {
 	}
 	void InsertBefore(phLevelInst *inst, phLevelInst *array)
 	{
-		inst->Next = this - array;
+		inst->Next = (unsigned short)(this - array);
 		inst->Previous = Previous;
 		if (Previous != NO_INDEX)
-			array[Previous].Next = inst - array;
-		Previous = inst - array;
+			array[Previous].Next = (unsigned short)(inst - array);
+		Previous = (unsigned short)(inst - array);
 	}
 	phLevelInst *Sort(phLevelInst *list, phLevelInst *array);	// by index
 	int GetIndex(const phLevelInst *array) const { return this - array; }
@@ -81,11 +81,11 @@ struct phLevelCollider {
 	}
 	void InsertBefore(phLevelCollider *collider, phLevelCollider *array)
 	{
-		collider->Next = this - array;
+		collider->Next = (unsigned short)(this - array);
 		collider->Previous = Previous;
 		if (Previous != NO_INDEX)
-			array[Previous].Next = collider - array;
-		Previous = collider - array;
+			array[Previous].Next = (unsigned short)(collider - array);
+		Previous = (unsigned short)(collider - array);
 	}
 	phLevelCollider *Sort(phLevelCollider *list, phLevelCollider *array);	// by index
 	int GetIndex(const phLevelCollider *array) const { return this - array; }

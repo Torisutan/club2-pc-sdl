@@ -65,11 +65,11 @@ void datReplay::RecordByte(unsigned char value)
 			Bytes[Index] = value;
 		SameBit <<= 1;
 		if (++Index == PackedBytes) {
-			File->PutCh(SameMask >> 8);
-			File->PutCh(SameMask);
+			File->PutCh((unsigned char)(SameMask >> 8));
+			File->PutCh((unsigned char)SameMask);
 			for (int i = 0; i < PackedBytes; i++) {
 				if (!(SameMask & 1))
-					File->PutCh(Bytes[i]);
+					File->PutCh((unsigned char)Bytes[i]);
 				SameMask >>= 1;
 			}
 		}
@@ -84,16 +84,16 @@ void datReplay::RecordByte(unsigned char value)
 void datReplay::RecordShort(short value)
 {
 	RecordByte(value >> 8);
-	RecordByte(value);
+	RecordByte((unsigned char)value);
 }
 
 // 0x00614730
 void datReplay::RecordInt(int value)
 {
 	RecordByte(value >> 24);
-	RecordByte(value >> 16);
-	RecordByte(value >> 8);
-	RecordByte(value);
+	RecordByte((unsigned char)(value >> 16));
+	RecordByte((unsigned char)(value >> 8));
+	RecordByte((unsigned char)value);
 }
 
 // 0x00614770

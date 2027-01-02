@@ -18,7 +18,7 @@ void FUN_006149c0(char *dest, const char *src)
 			c += 'a' - 'A';
 		else if (c == '/')
 			c = '\\';
-		*dest++ = c;
+		*dest++ = (char)c;
 	} while (c);
 }
 

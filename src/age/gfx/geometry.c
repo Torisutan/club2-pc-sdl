@@ -103,7 +103,7 @@ void gfxGeometry::DrawSkinned(const Matrix34 *matrices) const
 // 0x005F7950
 static unsigned short PackColor5551(unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha)
 {
-	return (((alpha & ~0x7f) << 1 | (blue & ~7)) << 5 | (green & ~7)) << 2 | red >> 3;
+	return (unsigned short)((((alpha & ~0x7f) << 1 | (blue & ~7)) << 5 | (green & ~7)) << 2 | red >> 3);
 }
 
 // 0x005F7980
@@ -149,20 +149,20 @@ void gfxGeometry::AddPacket(int packet, unsigned int fvf, const void *vertices, 
 	p.IndexCount = indexCount;
 	p.VertexCount = vertexCount;
 	p.Type = strip ? gfxTriangleStrip : gfxTriangles;
-	p.Fvf = fvf;
-	p.Stride = stride;
+	p.Fvf = (unsigned short)fvf;
+	p.Stride = (unsigned short)stride;
 	p.Flags = 0;
 	if (matrixCount) {
 		p.Matrices = NEW unsigned char[matrixCount + 1];
-		p.Matrices[0] = matrixCount;
+		p.Matrices[0] = (unsigned char)matrixCount;
 		for (int i = 0; i < matrixCount; i++)
 			p.Matrices[i + 1] = matrices[i];
 	}
 	else
 		p.Matrices = 0;
 	FirstData = NEW PacketData(vertices, vertexCount * stride, indices, indexCount, FirstData);
-	p.FirstVertex = TotalVertices;
-	p.FirstIndex = TotalIndices;
+	p.FirstVertex = (unsigned short)TotalVertices;
+	p.FirstIndex = (unsigned short)TotalIndices;
 	TotalVertices += vertexCount;
 	CurrentFvf = fvf;
 	TotalIndices += indexCount;
@@ -279,8 +279,8 @@ void gfxGeometry::AddPs2Packet(int packet, unsigned int fvf, const void *vertice
 			unsigned short *dest = (unsigned short *)p;
 			for (unsigned int i = 0; i < indexCount; i++) {
 				const Vector2 &tex = *(const Vector2 *)GetVertexPart(vertices, indices[i], stride, offset);
-				dest[i * 2] = (tex.x + 8.0f) * 4096.0f;
-				dest[i * 2 + 1] = (tex.y + 8.0f) * 4096.0f;
+				dest[i * 2] = (unsigned short)((tex.x + 8.0f) * 4096.0f);
+				dest[i * 2 + 1] = (unsigned short)((tex.y + 8.0f) * 4096.0f);
 			}
 			p += indexCount;
 			*p++ = VifOffsetOff;
@@ -342,9 +342,9 @@ void gfxGeometry::AddPs2Packet(int packet, unsigned int fvf, const void *vertice
 			unsigned char *dest = (unsigned char *)p;
 			for (unsigned int i = 0; i < indexCount; i++) {
 				const Vector3 &normal = *(const Vector3 *)GetVertexPart(vertices, indices[i], stride, offset);
-				dest[i * 3] = (normal.x * (127.0f / 128.0f) + 1.0f) * 128.0f;
-				dest[i * 3 + 1] = (normal.y * (127.0f / 128.0f) + 1.0f) * 128.0f;
-				dest[i * 3 + 2] = (normal.z * (127.0f / 128.0f) + 1.0f) * 128.0f;
+				dest[i * 3] = (unsigned char)((normal.x * (127.0f / 128.0f) + 1.0f) * 128.0f);
+				dest[i * 3 + 1] = (unsigned char)((normal.y * (127.0f / 128.0f) + 1.0f) * 128.0f);
+				dest[i * 3 + 2] = (unsigned char)((normal.z * (127.0f / 128.0f) + 1.0f) * 128.0f);
 			}
 			p += (indexCount * 3 + 3) >> 2;
 			*p++ = VifOffsetOff;
@@ -360,9 +360,9 @@ void gfxGeometry::AddPs2Packet(int packet, unsigned int fvf, const void *vertice
 			unsigned short *dest = (unsigned short *)p;
 			for (unsigned int i = 0; i < indexCount; i++) {
 				const Vector3 &normal = *(const Vector3 *)GetVertexPart(vertices, indices[i], stride, offset);
-				dest[i * 3] = (normal.x * (32767.0f / 32768.0f) + 1.0f) * 32768.0f;
-				dest[i * 3 + 1] = (normal.y * (32767.0f / 32768.0f) + 1.0f) * 32768.0f;
-				dest[i * 3 + 2] = (normal.z * (32767.0f / 32768.0f) + 1.0f) * 32768.0f;
+				dest[i * 3] = (unsigned short)((normal.x * (32767.0f / 32768.0f) + 1.0f) * 32768.0f);
+				dest[i * 3 + 1] = (unsigned short)((normal.y * (32767.0f / 32768.0f) + 1.0f) * 32768.0f);
+				dest[i * 3 + 2] = (unsigned short)((normal.z * (32767.0f / 32768.0f) + 1.0f) * 32768.0f);
 			}
 			p += (indexCount * 3 + 1) >> 1;
 			*p++ = VifOffsetOff;
@@ -404,9 +404,9 @@ void gfxGeometry::AddPs2Packet(int packet, unsigned int fvf, const void *vertice
 			unsigned short *dest = (unsigned short *)p;
 			for (unsigned int i = 0; i < indexCount; i++) {
 				const Vector3 &position = *(const Vector3 *)GetVertexPart(vertices, indices[i], stride, 0);
-				dest[i * 4] = (position.x - center.x + (1 << whole)) * (1 << fraction);
-				dest[i * 4 + 1] = (position.y - center.y + (1 << whole)) * (1 << fraction);
-				dest[i * 4 + 2] = (position.z - center.z + (1 << whole)) * (1 << fraction);
+				dest[i * 4] = (unsigned short)((position.x - center.x + (1 << whole)) * (1 << fraction));
+				dest[i * 4 + 1] = (unsigned short)((position.y - center.y + (1 << whole)) * (1 << fraction));
+				dest[i * 4 + 2] = (unsigned short)((position.z - center.z + (1 << whole)) * (1 << fraction));
 				dest[i * 4 + 3] = indices[i] & 0x8000;
 				if (matrixCount)
 					dest[i * 4 + 3] |= *(const int *)GetVertexPart(vertices, indices[i], stride, sizeof(Vector3));
@@ -560,7 +560,7 @@ void gfxGeometry::DrawSkinned(const Matrix44 *matrices) const
 void gfxGeometry::AllocatePackets(int count)
 {
 	Packets = NEW gfxPacket[count];
-	PacketCount = count;
+	PacketCount = (unsigned short)count;
 }
 
 // 0x005F8DB0
@@ -592,7 +592,7 @@ unsigned int gfxGeometry::CreateBuffers(unsigned int &vertexBuffer, unsigned int
 		unsigned short *dest = indices + TotalIndices;
 		const unsigned short *source = FirstData->Indices;
 		for (int i = FirstData->IndexCount; i; i--)
-			*dest++ = *source++ + TotalVertices;
+			*dest++ = (unsigned short)(*source++ + TotalVertices);
 		delete FirstData;
 		FirstData = next;
 	}
@@ -770,7 +770,7 @@ gfxGeometry *gfxGeometry::Create(datBaseTokenizer &t, int version, bool noColors
 			else
 				count = GetIndex(t, version) - 2;
 
-			unsigned short index = GetIndex(t, version);
+			unsigned short index = (unsigned short)GetIndex(t, version);
 			if ((i == 0 && type == StripEven) || (type != Triangles && i)) {
 				indices[indexCount++] = index;
 				winding ^= StripOdd | StripEven;
@@ -780,9 +780,9 @@ gfxGeometry *gfxGeometry::Create(datBaseTokenizer &t, int version, bool noColors
 				winding ^= StripOdd | StripEven;
 			}
 			indices[indexCount++] = index;
-			indices[indexCount++] = GetIndex(t, version);
+			indices[indexCount++] = (unsigned short)GetIndex(t, version);
 			do {
-				indices[indexCount++] = GetIndex(t, version);
+				indices[indexCount++] = (unsigned short)GetIndex(t, version);
 				winding ^= StripOdd | StripEven;
 			} while (--count);
 			if (type != Triangles && i + 1 != primitiveCount) {
@@ -796,7 +796,7 @@ gfxGeometry *gfxGeometry::Create(datBaseTokenizer &t, int version, bool noColors
 		if (blendCount) {
 			t.GetDelimiter("mtx");
 			for (i = 0; i < matrixCount; i++)
-				matrices[i] = GetIndex(t, version);
+				matrices[i] = (unsigned char)GetIndex(t, version);
 			// From the number of the bone to that of the first shader register.
 			for (i = 0; i < vertexCount; i++) {
 				BlendVertex &v = *(BlendVertex *)(vertices + i * stride);
@@ -807,7 +807,7 @@ gfxGeometry *gfxGeometry::Create(datBaseTokenizer &t, int version, bool noColors
 			t.GetDelimiter("mtx");
 			GetIndex(t, version);
 		}
-		geometry->Add(packet, fvf, vertices, vertexCount, indices, indexCount, blendCount ? matrixCount : 0, blendCount ? matrices : 0, strip,
+		geometry->Add(packet, fvf, vertices, (unsigned short)vertexCount, indices, (unsigned short)indexCount, blendCount ? matrixCount : 0, blendCount ? matrices : 0, strip,
 			sphere, reskinCount, 0);
 
 		EnterStringHeap();

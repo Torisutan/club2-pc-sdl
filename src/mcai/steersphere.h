@@ -50,7 +50,7 @@ inline char PackSpeed(float speed)
 {
 	if (speed >= 0.0f) {
 		int value = (int)speed;
-		return value < 127 ? value : 127;
+		return (char)(value < 127 ? value : 127);
 	}
 	return -1;
 }

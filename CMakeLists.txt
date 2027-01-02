@@ -42,7 +42,8 @@ set_target_properties(mc2 PROPERTIES COMPILE_WARNING_AS_ERROR ON)  # a newer com
 # Warnings that are left off in all compilers: parameters a function does not use, as in many virtual functions and callbacks of AGE; the end of a table that is left
 # to be zero; methods of a base class hidden by others of the same name, as AGE's Init and Load; structs without a name in a union. gcc and MSVC: what
 # they guess about values that are not set, arrays and code that is never reached, wrong in every case here (AddressSanitizer looks instead), and strncpy. clang: members nobody has understood yet.
-# To come: conversions of numbers (/wd4244 /wd4245, -Wconversion), and with 64 bit the casts of functions.
+# Numbers that are cut down need a cast. clang alone watches over it: the others cannot tell that from an int in a formula of floats, as in width * 0.5f.
+# To come: numbers with and without sign (/wd4245), and with 64 bit the casts of functions.
 if(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
 	target_compile_options(mc2 PRIVATE /W4 /permissive- /wd4100 /wd4200 /wd4201 /wd4244 /wd4245 /wd4701 /wd4702)
 else()
@@ -51,7 +52,8 @@ else()
 	if(CMAKE_CXX_COMPILER_ID STREQUAL GNU)
 		target_compile_options(mc2 PRIVATE -Wno-maybe-uninitialized -Wno-array-bounds -Wno-stringop-truncation)
 	else()
-		target_compile_options(mc2 PRIVATE -Wno-unused-private-field)
+		target_compile_options(mc2 PRIVATE -Wno-unused-private-field
+			-Wimplicit-int-conversion -Wimplicit-float-conversion -Wfloat-conversion -Wshorten-64-to-32 -Wno-implicit-int-float-conversion)
 	endif()
 endif()
 if(CMAKE_CXX_COMPILER_ID STREQUAL Clang)

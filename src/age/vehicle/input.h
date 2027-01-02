@@ -20,7 +20,7 @@ public:
 	virtual void Impact(const phImpact *, const phInst *) {}
 	virtual void Virtual2C(int) {}
 	virtual int Virtual30() { return 0; }
-	virtual void SetPlayer(int player) { Player = player; }
+	virtual void SetPlayer(int player) { Player = (short)player; }
 
 	void SetThrottle(float throttle) { Throttle = throttle; }
 	void SetBrakes(float brakes) { Brakes = brakes; }

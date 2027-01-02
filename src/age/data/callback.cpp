@@ -84,7 +84,7 @@ datCallbackArray::datCallbackArray(datCallback *callbacks, int size)
 {
 	Callbacks = callbacks;
 	Count = 0;
-	Size = size;
+	Size = (unsigned short)size;
 }
 
 

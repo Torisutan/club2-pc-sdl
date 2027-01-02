@@ -136,7 +136,7 @@ bool aiRouter::FindWay(unsigned short index, const Vector3 &position, int maxBra
 	NumWayBranches = 0;
 	FindNearRails(position);
 	for (int i = 0; i < node->NumRails; i++)
-		FindWay(node->FirstRail + i, 0.0f);
+		FindWay((unsigned short)(node->FirstRail + i), 0.0f);
 	return Way[0] != 0xffff;
 }
 
@@ -149,7 +149,7 @@ float aiRouter::FindWayDistance(const aiRail *rail, const Vector3 &position, int
 	FindNearRails(position);
 	float nearest = FLT_MAX;
 	for (int i = 0; i < node->NumRails; i++) {
-		unsigned short next = node->FirstRail + i;
+		unsigned short next = (unsigned short)(node->FirstRail + i);
 		MaxWayBranches = maxBranches;
 		MaxWayDistance = maxDistance;
 		BestWayDistance = FLT_MAX;
@@ -171,7 +171,7 @@ void aiRouter::SetNextRoad(unsigned short from, unsigned short to, unsigned shor
 	unsigned char index = 15;
 	for (int i = 0; i < numNeighbors; i++) {
 		if (road->Neighbors[i] == next)
-			index = i;
+			index = (unsigned char)i;
 	}
 	if (to % 2) {
 		NextRoads[from][to >> 1] &= 0x0f;

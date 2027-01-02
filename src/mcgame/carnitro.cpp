@@ -135,6 +135,6 @@ void carNitro::Update()
 // 0x004CEBA0
 void carNitro::Init(int player, mcCar *car, const char *)
 {
-	Player = player;
+	Player = (short)player;
 	Car = car;
 }

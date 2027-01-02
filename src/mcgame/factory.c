@@ -131,7 +131,7 @@ void mcPlayerFactory::MakeSim()
 		archetype->SetTypeFlags(0x800, true);
 	}
 	car->Flags |= (unsigned short)((Player + 1) << 4);
-	car->Player = Player;
+	car->Player = (unsigned char)Player;
 	car->IsOpponent = false;
 }
 
@@ -264,7 +264,7 @@ void mcPlayerFactory::MakeAudio()
 	}
 	mcCarAudio *audio = NEW mcCarAudio(remote || simple);
 	audio->Init(car, Name, remote ? AUDIOMGR->OpponentCarGroup : AUDIOMGR->PlayerCarGroup);
-	audio->Player = Player;
+	audio->Player = (unsigned char)Player;
 	car->Audio = audio;
 }
 

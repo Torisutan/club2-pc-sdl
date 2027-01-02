@@ -443,7 +443,7 @@ void mcRaceDetonate::ResetCarsLocal()
 		position.w = eulers.y;
 		racer->SetStartPosition(position);
 		racer->Reset();
-		car->GetSim()->Nitro->Charges = charges;
+		car->GetSim()->Nitro->Charges = (short)charges;
 		car->Pickups->TakePowerup(powerup, 0, 0);
 		racer->SetStartPosition(start);
 		Printf("mcRaceDetonate::ResetCarsLocal %d\n", i);
@@ -551,7 +551,7 @@ void mcRaceDetonate::ShowResult()
 			if (!hud)
 				continue;
 			int message = hudSplashMgr::WIN;
-			char team = GetPlayer(i)->Team;
+			char team = (char)GetPlayer(i)->Team;
 			if (!winner)
 				formatf(identifier, sizeof(identifier), "TIE");
 			else if (team == winner)

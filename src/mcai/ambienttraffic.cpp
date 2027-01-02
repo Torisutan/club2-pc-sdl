@@ -348,7 +348,7 @@ bool aiAmbientTraffic::Deactivate(aiAmbientVehicle *vehicle)
 bool aiAmbientTraffic::FadeIn(unsigned char &alpha)
 {
 	int value = alpha + FadeStep;
-	alpha = value;
+	alpha = (unsigned char)value;
 	return value > 255;
 }
 
@@ -679,7 +679,7 @@ void aiAmbientTraffic::TryToChangeLanes(aiAmbientVehicle *vehicles, int index, c
 	if (start.Dist2(end) < MinLaneChange2)
 		return;
 	if (NETMGR->GetMyIndex() >= 0)
-		NETMGR->SendAmbientChangeLanes(index, RAILNETWORK->GetIndex(vehicle.Rail), rail, part);
+		NETMGR->SendAmbientChangeLanes(index, (unsigned short)RAILNETWORK->GetIndex(vehicle.Rail), rail, part);
 	ChangeLanes(&vehicle, rail, part);
 }
 
@@ -707,12 +707,12 @@ void aiAmbientCreator::ChooseTypes(aiAmbientTraffic *traffic)
 bool aiAmbientTraffic::LoadTypes(const char *city)
 {
 	Table.Load(city, CurrentRace.GetTimeOfDayName());
-	short count = Table.GetCount();
+	short count = (short)Table.GetCount();
 	if (count > 0) {
 		Types.SetCount(count);
 		for (int i = 0; i < GetNumTypes(); i++) {
 			Types[i] = NEW aiAmbientVehicleType;
-			GetType(i)->Load(Table.GetEntry(i)->Name, Table.GetEntry(i)->Count);
+			GetType(i)->Load(Table.GetEntry(i)->Name, (short)Table.GetEntry(i)->Count);
 			NumVehicles += Table.GetEntry(i)->Count;
 			Table.GetEntry(i);
 		}
@@ -962,7 +962,7 @@ bool aiAmbientTraffic::Load(const char *city, int)
 	} else {
 		NumVehicles = 0;
 	}
-	Creator.SetNumRoads(Table.Densities.GetCount());
+	Creator.SetNumRoads((unsigned char)Table.Densities.GetCount());
 	ChooseTypes();
 	Step = NumVehicles / 30 + 1;
 	MergeMgr->Init();
@@ -991,7 +991,7 @@ void aiAmbientTraffic::CreateVehicles(int count, bool isFirst)
 		int k = 0;
 		for (i = Creator.NextRoad; i < last && done < count; i++, k++) {
 			if (isUsable[k]) {
-				unsigned short number = roads->Roads[0][i];
+				unsigned short number = (unsigned short)roads->Roads[0][i];
 				isUsable[k] = false;
 				const aiRoad *road = RAILNETWORK->GetRoad(number);
 				int type = ChooseType(road, GetNumTypes());
@@ -1031,7 +1031,7 @@ void aiAmbientTraffic::CreateVehicles(int count, bool isFirst)
 					index++;
 					if (index >= numRoads)
 						index = 0;
-					unsigned short number = roads->Roads[0][index];
+					unsigned short number = (unsigned short)roads->Roads[0][index];
 					if (RAILNETWORK->GetRoad(number)->Hood == hood && CreateVehicle(type, number, !isFirst)) {
 						made++;
 						break;

@@ -197,7 +197,7 @@ void lvlTrackManager::Draw()
 lvlTrackManagerList::lvlTrackManagerList(int size)
 {
 	List = NEW lvlTrackManager *[size];
-	Size = size;
+	Size = (unsigned short)size;
 	Count = 0;
 	Instance = this;
 	MaxDrawnVertices = 1024;

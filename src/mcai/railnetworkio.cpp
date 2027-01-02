@@ -246,9 +246,9 @@ void aiRailNetwork::LoadTrafficControls()
 		for (int i = 0; i < count; i++) {
 			tokenizer.GetDelimiter("{");
 			aiTrafficControl *control = GetTrafficControl(tokenizer.MatchInt("trafficControlID"));
-			control->CrossTraffic = tokenizer.MatchInt("crossTrafficEnabled");
+			control->CrossTraffic = (short)tokenizer.MatchInt("crossTrafficEnabled");
 			control->GreenPeriod = tokenizer.MatchFloat("greenPeriod");
-			control->ForcedGreenLight = tokenizer.MatchInt("forcedGreenLightID");
+			control->ForcedGreenLight = (unsigned short)tokenizer.MatchInt("forcedGreenLightID");
 			control->ForceGreenTimer = tokenizer.MatchFloat("forceGreenTimer");
 			tokenizer.GetDelimiter("}");
 		}
@@ -467,7 +467,7 @@ bool aiRailNetwork::LoadNetwork(const char *city, bool lights)
 		NumWaitNodes = 0;
 		for (i = 0; i < NumNodes; i++) {
 			if (Nodes[i].Flags & aiRailNode::FLAG_CROSSING) {
-				WaitNodes[NumWaitNodes].Init(i);
+				WaitNodes[NumWaitNodes].Init((unsigned short)i);
 				NumWaitNodes++;
 			}
 		}

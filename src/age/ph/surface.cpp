@@ -64,15 +64,15 @@ void lvlMaterial::LoadData(datBaseTokenizer &tokenizer)
 	if (tokenizer.CheckToken("}", false))
 		return;
 	tokenizer.MatchToken("ptxindex:");
-	PtxIndex[0] = tokenizer.GetInt();
-	PtxIndex[1] = tokenizer.GetInt();
+	PtxIndex[0] = (short)tokenizer.GetInt();
+	PtxIndex[1] = (short)tokenizer.GetInt();
 	tokenizer.MatchToken("ptxthreshold:");
 	PtxThreshold[0] = tokenizer.GetFloat();
 	PtxThreshold[1] = tokenizer.GetFloat();
 	if (tokenizer.CheckToken("}", false))
 		return;
 	tokenizer.MatchToken("SndFx:");
-	SndFx = tokenizer.GetInt();
+	SndFx = (short)tokenizer.GetInt();
 }
 
 // 0x005CDC20

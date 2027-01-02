@@ -55,7 +55,7 @@ void mcRaceHookmen::CopyOpponents()
 		OpponentInfo[i].Kind = mcRaceOpponent::KIND_HOOKMAN;
 		OpponentInfo[i].Route = CruiseRoutes[i];
 		OpponentInfo[i].Unknown44 = FollowRoutes[i];
-		OpponentInfo[i].Unknown09 = i;
+		OpponentInfo[i].Unknown09 = (signed char)i;
 	}
 }
 
@@ -425,7 +425,7 @@ void mcRaceHookmen::Unknown18()
 						player->GetCar()->GetSim()->ResetDamage();
 						player->Reset();
 						((aiHookman *)lost->Brain)->Cruise();
-						PROGRESSMGR->SelectHookman(lost->Index);
+						PROGRESSMGR->SelectHookman((unsigned char)lost->Index);
 						mcBangerManager::Get()->Reset();
 						player->StartHandOfGod();
 					}

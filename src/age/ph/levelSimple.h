@@ -44,36 +44,36 @@ struct phLevelRoom {
 	{
 		if (First[ACTIVE_LIST] != EMPTY)
 			array[First[ACTIVE_LIST]].InsertBefore(collider, array);
-		collider->Room = room;
-		First[ACTIVE_LIST] = collider - array;
+		collider->Room = (unsigned short)room;
+		First[ACTIVE_LIST] = (unsigned short)(collider - array);
 	}
 	void AddAsleep(phLevelCollider *collider, phLevelCollider *array, int room)
 	{
 		if (First[ASLEEP_LIST] != EMPTY)
 			array[First[ASLEEP_LIST]].InsertBefore(collider, array);
-		collider->Room = room;
-		First[ASLEEP_LIST] = collider - array;
+		collider->Room = (unsigned short)room;
+		First[ASLEEP_LIST] = (unsigned short)(collider - array);
 	}
 	void AddInactive(phLevelInst *inst, phLevelInst *array, int room)
 	{
 		if (First[INACTIVE_LIST] != EMPTY)
 			array[First[INACTIVE_LIST]].InsertBefore(inst, array);
-		inst->Room = room;
-		First[INACTIVE_LIST] = inst - array;
+		inst->Room = (unsigned short)room;
+		First[INACTIVE_LIST] = (unsigned short)(inst - array);
 	}
 	void AddStatic(phLevelInst *inst, phLevelInst *array, int room)
 	{
 		if (First[STATIC_LIST] != EMPTY)
 			array[First[STATIC_LIST]].InsertBefore(inst, array);
-		inst->Room = room;
-		First[STATIC_LIST] = inst - array;
+		inst->Room = (unsigned short)room;
+		First[STATIC_LIST] = (unsigned short)(inst - array);
 	}
 	void AddFixed(phLevelInst *inst, phLevelInst *array, int room)
 	{
 		if (First[FIXED_LIST] != EMPTY)
 			array[First[FIXED_LIST]].InsertBefore(inst, array);
-		inst->Room = room;
-		First[FIXED_LIST] = inst - array;
+		inst->Room = (unsigned short)room;
+		First[FIXED_LIST] = (unsigned short)(inst - array);
 	}
 
 	void RemoveActive(phLevelCollider *collider, phLevelCollider *array)
@@ -196,7 +196,7 @@ private:
 
 	bool HasMoved(int index) const
 	{
-		unsigned char bit = 1 << (index & 7);
+		unsigned char bit = (unsigned char)(1 << (index & 7));
 		return (IsMoving[index >> 3] & bit) != 0;
 	}
 	void ClearMoved(int index) { IsMoving[index >> 3] &= ~(1 << (index & 7)); }

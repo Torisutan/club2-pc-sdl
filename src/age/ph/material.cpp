@@ -180,10 +180,10 @@ void phMaterialSound::LoadData(datBaseTokenizer &tokenizer)
 		return;
 	tokenizer.MatchToken("effect:");
 	if (!tokenizer.CheckToken("none"))
-		Effect = tokenizer.GetShort();
+		Effect = (short)tokenizer.GetShort();
 	tokenizer.MatchToken("sound:");
 	if (!tokenizer.CheckToken("none"))
-		Sound = tokenizer.GetShort();
+		Sound = (short)tokenizer.GetShort();
 }
 
 // 0x005CE4C0

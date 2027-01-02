@@ -194,7 +194,7 @@ bool datArgParser::Get(const char *name, unsigned int index, float &value)
 {
 	datArgValues *option = (datArgValues *)ArgHash.Access(name);
 	if (option && index < option->Count) {
-		value = atof(option->Values[index]);
+		value = (float)atof(option->Values[index]);
 		return true;
 	}
 	return false;

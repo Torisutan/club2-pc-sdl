@@ -29,7 +29,7 @@ static bool ShowLeaks = true;
 // 0x00575B10
 void memMemoryAllocator::node::SetSource(const char *file, int line)
 {
-	Line = line;
+	Line = (unsigned short)line;
 	if (UseAllocIds)
 		AllocId = AllocCount;
 	else
@@ -526,7 +526,7 @@ void *memMemoryAllocator::Allocate(unsigned int size, bool isArray, const char *
 			if (FillAllocations)
 				FillMemory(n->GetData(), size);
 			block = n->GetData();
-			n->MemoryBucket = CurrentHeap;
+			n->MemoryBucket = (unsigned short)CurrentHeap;
 		} else {
 			block = (char *)((unsigned int)(Heap + HeapOffset + 31) & ~15);
 			HeapOffset += aligned + sizeof(node);
@@ -543,7 +543,7 @@ void *memMemoryAllocator::Allocate(unsigned int size, bool isArray, const char *
 				Quitf("Heap overrun (%d bytes requested)", size);
 			if (FillAllocations)
 				FillMemory(last->GetData(), size);
-			last->MemoryBucket = CurrentHeap;
+			last->MemoryBucket = (unsigned short)CurrentHeap;
 		}
 	} else {
 		block = Heap + HeapOffset;

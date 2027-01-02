@@ -100,8 +100,8 @@ bool txtSubtitles::LoadLines(const char *movie)
 			char *startColon = strchr(start, ':');
 			char *endColon = strchr(end, ':');
 			if (!startColon) {
-				startTime = atof(start);
-				endTime = atof(end);
+				startTime = (float)atof(start);
+				endTime = (float)atof(end);
 			} else {
 				if (strlen(start) != 11) {
 					Errorf("Badly formed time stamp in %s.sub (%s)", name, start);
@@ -111,7 +111,7 @@ bool txtSubtitles::LoadLines(const char *movie)
 				startColon[3] = 0;
 				startTime = (float)atof(startColon + 1) * 60.0f;
 				startColon[6] = '.';
-				startTime += atof(startColon + 4);
+				startTime = (float)(startTime + atof(startColon + 4));
 
 				if (strlen(end) != 11) {
 					Errorf("Badly formed time stamp in %s.sub (%s)", name, end);
@@ -121,7 +121,7 @@ bool txtSubtitles::LoadLines(const char *movie)
 				endColon[3] = 0;
 				endTime = (float)atof(startColon + 1) * 60.0f;
 				endColon[6] = '.';
-				endTime += atof(startColon + 4);
+				endTime = (float)(endTime + atof(startColon + 4));
 			}
 
 			if (!stricmp(english, "time correction")) {

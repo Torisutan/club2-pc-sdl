@@ -121,9 +121,9 @@ mcUiKey *mcUiKeyboard::MakeKey(const char *text, const char *shiftText, int rows
 	mcUiKey *key = NEW mcUiKey;
 	key->SetTextTo(text);
 	key->SetShiftText(shiftText);
-	key->Action = action;
-	key->Rows = rows;
-	key->Columns = columns;
+	key->Action = (short)action;
+	key->Rows = (unsigned char)rows;
+	key->Columns = (unsigned char)columns;
 	return key;
 }
 
@@ -173,8 +173,8 @@ void mcUiKeyboard::Create(int rows, int columns, int size, const char *text, int
 	MaxLength = size - 1;
 	Text = NEW char[size];
 	SetText(text);
-	Rows = rows;
-	Columns = columns;
+	Rows = (unsigned char)rows;
+	Columns = (unsigned char)columns;
 	int index = 0;
 	int i;
 	if (keys & KEYS_DIGITS) {
@@ -262,33 +262,33 @@ void mcUiKeyboard::Create(int rows, int columns, int size, const char *text, int
 	Keys[index] = MakeKey("KB_Backspace", "KB_Backspace", 1, 3, mcUiKey::Backspace);
 	for (i = 1; i < Keys[index]->Columns; i++)
 		Keys[index + i] = Keys[index];
-	BackspaceKey = index;
+	BackspaceKey = (unsigned char)index;
 	index += i;
 	Keys[index] = MakeKey("KB_Accept", "KB_Accept", 1, 4, mcUiKey::Accept);
 	for (i = 1; i < Keys[index]->Columns; i++)
 		Keys[index + i] = Keys[index];
-	AcceptKey = index;
+	AcceptKey = (unsigned char)index;
 	index += i;
 	Keys[index] = MakeKey("KB_Space", "KB_Space", 1, 3, mcUiKey::Space);
 	for (i = 1; i < Keys[index]->Columns; i++)
 		Keys[index + i] = Keys[index];
-	SpaceKey = index;
+	SpaceKey = (unsigned char)index;
 	index += i;
-	Rows = index / Columns;
+	Rows = (unsigned char)(index / Columns);
 	if (index % Columns)
 		Rows++;
 	if (keys & KEYS_SAVED_TEXTS) {
 		for (i = 0; i < Rows - 1; i++) {
 			Keys[index] = MakeKey("KB_Empty", "KB_Empty", 1, columns, mcUiKey::SavedText);
-			SavedTextKeys[i] = index;
+			SavedTextKeys[i] = (unsigned char)index;
 			index++;
 		}
 		Keys[index] = MakeKey("Back", "Back", 1, columns / 2, mcUiKey::Back);
-		SavedTextKeys[i] = index;
+		SavedTextKeys[i] = (unsigned char)index;
 		index++;
 		Keys[index] = MakeKey("KB_Set", "KB_Set", 1, columns / 2, mcUiKey::SetText);
-		SetTextKey = index;
-		SavedTextKeys[i + 1] = index;
+		SetTextKey = (unsigned char)index;
+		SavedTextKeys[i + 1] = (unsigned char)index;
 	}
 	Created = true;
 }
@@ -301,7 +301,7 @@ void mcUiKeyboard::MoveCursor(bool vertical, bool forward)
 		int step = forward ? 1 : -1;
 		int column, row;
 		do {
-			MoveRow(step);
+			MoveRow((signed char)step);
 			column = Column;
 			row = Row;
 		} while (GetKey(row, column) == Keys[CurrentKey] || (IsTextEmpty() && GetKey(row, column)->Action == mcUiKey::Accept) ||
@@ -311,7 +311,7 @@ void mcUiKeyboard::MoveCursor(bool vertical, bool forward)
 		int step = forward ? 1 : -1;
 		int column, row;
 		do {
-			MoveColumn(step);
+			MoveColumn((signed char)step);
 			column = Column;
 			row = Row;
 		} while (GetKey(row, column) == Keys[CurrentKey] || (IsTextEmpty() && GetKey(row, column)->Action == mcUiKey::Accept) ||

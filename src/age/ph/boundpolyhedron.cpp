@@ -768,7 +768,7 @@ void phBoundPolygonal::GetAllSegments(float radius2, DispSegment *dispSegment, S
 				const Vector3 &vertex = Vertices[i];
 				TransformInOrder<231, 123, 123>(dispSegment->Start, vertex, matrix);
 				if (phCollisionPrim::SegmentSphereTest(radius2, dispSegment->Start, (const Vector3 &)points[i])) {
-					dispSegment->Vertex = i;
+					dispSegment->Vertex = (unsigned short)i;
 					dispSegment->Polygon = 0xffff;
 					dispSegment->Distance = 2.0f;
 					dispSegment++;
@@ -866,7 +866,7 @@ void phBoundPolygonal::TestBoundPolyPolyUseDotSmall(const phBoundPolygonal *othe
 						float t = dot / change;
 						if (t < segment.Distance && polygon.DetectSegmentDirected(vertices, segment.Start, (const Vector3 &)points[vertex])) {
 							segment.Distance = t;
-							segment.Polygon = i;
+							segment.Polygon = (unsigned short)i;
 							segment.Depth = -dots[vertex];
 						}
 					}
@@ -884,7 +884,7 @@ void phBoundPolygonal::TestBoundPolyPolyUseDotSmall(const phBoundPolygonal *othe
 					if ((t > segment.OutDistance || t < segment.InDistance)
 						&& polygon.DetectSegmentUndirected(vertices, (const Vector3 &)points[vertex1], (const Vector3 &)points[vertex2])) {
 						if (t <= segment.InDistance && (dots[vertex1] > 0.0f || t < segment.InDistance)) {
-							segment.InPolygon = i;
+							segment.InPolygon = (unsigned short)i;
 							segment.InDistance = t;
 							if (dots[vertex1] >= 0.0f)
 								segment.InDepth = -dots[vertex2];
@@ -892,7 +892,7 @@ void phBoundPolygonal::TestBoundPolyPolyUseDotSmall(const phBoundPolygonal *othe
 								segment.InDepth = dots[vertex1];
 						}
 						if (t >= segment.OutDistance && (dots[vertex1] < 0.0f || t > segment.OutDistance)) {
-							segment.OutPolygon = i;
+							segment.OutPolygon = (unsigned short)i;
 							segment.OutDistance = t;
 							if (dots[vertex1] >= 0.0f)
 								segment.OutDepth = -dots[vertex2];

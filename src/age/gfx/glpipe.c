@@ -88,13 +88,13 @@ gfxVertexLayout gfxMakeLayout(unsigned int fvf)
 	gfxVertexLayout layout;
 	layout.OnScreen = false;
 	layout.OwnColors = false;
-	layout.Stride = gfxGetVertexSize(fvf);
+	layout.Stride = (unsigned char)gfxGetVertexSize(fvf);
 	layout.Offsets[gfxPartPosition] = 0;
-	layout.Offsets[gfxPartColor] = fvf & gfxFvfColor ? gfxGetVertexOffset(fvf, gfxFvfColor) : -1;
+	layout.Offsets[gfxPartColor] = (signed char)(fvf & gfxFvfColor ? gfxGetVertexOffset(fvf, gfxFvfColor) : -1);
 	int textures = fvf >> gfxFvfTexCountShift & 7;
-	layout.Offsets[gfxPartTexCoord0] = textures > 0 ? gfxGetVertexOffset(fvf, gfxFvfTex1) : -1;
-	layout.Offsets[gfxPartTexCoord1] = textures > 1 ? gfxGetVertexOffset(fvf, gfxFvfTex2) : -1;
-	layout.Offsets[gfxPartNormal] = fvf & gfxFvfNormal ? gfxGetVertexOffset(fvf, gfxFvfNormal) : -1;
+	layout.Offsets[gfxPartTexCoord0] = (signed char)(textures > 0 ? gfxGetVertexOffset(fvf, gfxFvfTex1) : -1);
+	layout.Offsets[gfxPartTexCoord1] = (signed char)(textures > 1 ? gfxGetVertexOffset(fvf, gfxFvfTex2) : -1);
+	layout.Offsets[gfxPartNormal] = (signed char)(fvf & gfxFvfNormal ? gfxGetVertexOffset(fvf, gfxFvfNormal) : -1);
 	layout.Offsets[gfxPartWeights] = -1;
 	return layout;
 }

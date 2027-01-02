@@ -110,7 +110,7 @@ void mcFeLanguageSelect::HandleEvent(const uiRef<uiWidget> &sender, unsigned int
 		}
 	} else if (event == uiInputAccept) {
 		if (AcceptsInput() && items->List->HasCursor()) {
-			Selected = items->List->GetCursorKey();
+			Selected = (int)items->List->GetCursorKey();
 			bool changed = false;
 			if (LanguageID != Selected) {
 				changed = true;
