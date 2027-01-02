@@ -231,7 +231,7 @@ vec4 Pixel();
 
 void main()
 {
-	vec4 color = clamp(Pixel(), 0.0, 1.0);
+	vec4 color = Pixel();                                // more than 1 in the light of the headlights, which the fog still takes from
 	int alpha = int(color.a * 255.0 + 0.5);
 	bool passes = (AlphaTest & 1) != 0 && alpha < AlphaRef || (AlphaTest & 2) != 0 && alpha == AlphaRef || (AlphaTest & 4) != 0 && alpha > AlphaRef;
 	if (!passes)
