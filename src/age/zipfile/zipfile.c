@@ -3,18 +3,19 @@
 #include "core/new.h"
 #include "core/output.h"
 #include "data/memory.h"
+#include "data/pager.h"
 #include "data/stream.h"
 #include "data/string.h"
 #include "data/timer.h"
 #include <stdlib.h>
 #include <string.h>
-#include <windows.h>
+#include <SDL3/SDL_asyncio.h>
 
 
 enum { MaxHandles = 16, BufferSize = 4096, SectorShift = 11, SectorSize = 1 << SectorShift, Alignment = 128 };
 
 // The key of an encrypted directory. All zero in this build: nothing is encrypted.
-static GUID DirectoryKey;
+static unsigned int DirectoryKey[4];
 
 bool zipFile::s_8to6CompressNameHeap;
 bool zipFile::s_PrefixCompressNameHeap;
@@ -80,7 +81,7 @@ zipFile::~zipFile()
 	FreeAligned(Entries);
 	if (FileHandle != -1 && Methods) {
 		Methods->Close(FileHandle);
-		CloseHandle(PagingHandle);
+		datPager::CloseFile(PagingHandle);
 	}
 	sm_First = Next;
 }
@@ -383,9 +384,9 @@ void Decipher(const unsigned int *v, unsigned int *w, const unsigned int *key)
 // 0x005FD000
 void Decrypt(unsigned int *data, int size)
 {
-	if (DirectoryKey.Data1 || DirectoryKey.Data2 || DirectoryKey.Data3) {
+	if (DirectoryKey[0] || DirectoryKey[1]) {
 		for (int i = 0; i < size; i += 8, data += 2)
-			Decipher(data, data, (unsigned int *)&DirectoryKey);
+			Decipher(data, data, DirectoryKey);
 	}
 }
 
@@ -695,7 +696,7 @@ int zipFile::zipOpen(const char *name, bool readOnly)
 }
 
 // 0x005FDB50
-bool zipFile::zipPaging(const char *name, corePagingInfo *info, int *handle)
+bool zipFile::zipPaging(const char *name, corePagingInfo *info, void **handle)
 {
 	for (zipFile *file = sm_First; file; file = file->Next) {
 		zipEntry *entry = file->Locate(name);
@@ -707,7 +708,7 @@ bool zipFile::zipPaging(const char *name, corePagingInfo *info, int *handle)
 			if (handle) {
 				*info = *entry;
 				info->Offset >>= SectorShift;
-				*handle = (int)file->PagingHandle;
+				*handle = file->PagingHandle;
 				if (sm_LogOpen) {
 					char path[256];
 					FUN_006149c0(path, name);
@@ -735,8 +736,7 @@ bool zipFile::Init(const char *name, coreFileMethods *methods, bool install)
 		if (result) {
 			stream->Close();
 			FileHandle = Methods->Open(name, true);
-			PagingHandle = CreateFileA(name, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, 0, OPEN_EXISTING,
-				FILE_ATTRIBUTE_NORMAL | FILE_FLAG_NO_BUFFERING | FILE_FLAG_OVERLAPPED, 0);
+			PagingHandle = SDL_AsyncIOFromFile(name, "r");
 			return result;
 		}
 	}

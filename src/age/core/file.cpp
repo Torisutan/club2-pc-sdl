@@ -1,75 +1,96 @@
 // Names: Midtown Madness 2 linker map (file.obj). The functions of the disk behind them have our names.
 #include "core/file.h"
 #include "core/output.h"
-#include <string.h>
-#include <windows.h>
+#include <SDL3/SDL.h>
 
 
 coreFileMethods coreFileStandard = {
 	coreRawOpenFile, coreRawCreateFile, coreRawReadFile, coreRawWriteFile, coreRawSeekFile, coreRawCloseFile, coreRawEnumFiles, 0, 0, 0
 };
 
+// The files that are open. A handle is an index.
+enum { MaxFiles = 64 };
+static SDL_IOStream *Files[MaxFiles];
+
+static int AddFile(const char *name, const char *mode)
+{
+	for (int i = 0; i < MaxFiles; i++) {
+		if (!Files[i]) {
+			Files[i] = SDL_IOFromFile(name, mode);
+			return Files[i] ? i : -1;
+		}
+	}
+	Errorf("Out of file handles.");
+	return -1;
+}
+
 // 0x00618790
 static int DiskOpenFile(const char *name, bool readOnly)
 {
-	if (readOnly)
-		return (int)CreateFile(name, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, 0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
-	else
-		return (int)CreateFile(name, GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ, 0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
+	return AddFile(name, readOnly ? "rb" : "r+b");
 }
 
 // 0x006187D0
 static int DiskCreateFile(const char *name)
 {
-	return (int)CreateFile(name, GENERIC_READ | GENERIC_WRITE, 0, 0, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, 0);
+	return AddFile(name, "w+b");
 }
 
 // 0x006187F0
 static int DiskSeekFile(int handle, int offset, int whence)
 {
-	return SetFilePointer((HANDLE)handle, offset, 0, whence);
+	return (int)SDL_SeekIO(Files[handle], offset, (SDL_IOWhence)whence);
 }
 
 // 0x00618810
 static int DiskWriteFile(int handle, const void *data, int size)
 {
-	DWORD written;
-	return WriteFile((HANDLE)handle, data, size, &written, 0) ? written : -1;
+	return (int)SDL_WriteIO(Files[handle], data, size) == size ? size : -1;
 }
 
 // 0x00618840
 static int DiskReadFile(int handle, void *data, int size)
 {
-	DWORD read;
-	while (!ReadFile((HANDLE)handle, data, size, &read, 0))
-		Errorf("ReadFile returned %d, retrying", GetLastError());
+	int read = (int)SDL_ReadIO(Files[handle], data, size);
+	if (read < size && SDL_GetIOStatus(Files[handle]) == SDL_IO_STATUS_ERROR) {
+		Errorf("Cannot read: %s", SDL_GetError());
+		return -1;
+	}
 	return read;
 }
 
 // 0x006188A0
 static int DiskCloseFile(int handle)
 {
-	return CloseHandle((HANDLE)handle) ? 0 : -1;
+	bool closed = SDL_CloseIO(Files[handle]);
+	Files[handle] = 0;
+	return closed ? 0 : -1;
+}
+
+struct EnumFilesData {
+	coreEnumFilesCallback Callback;
+	void *Data;
+	int Count;
+};
+
+static SDL_EnumerationResult SDLCALL EnumFile(void *data, const char *folder, const char *name)
+{
+	EnumFilesData &files = *(EnumFilesData *)data;
+	char path[512];
+	SDL_PathInfo info;
+	SDL_snprintf(path, sizeof(path), "%s%s", folder, name);
+	files.Count++;
+	if (files.Callback && SDL_GetPathInfo(path, &info))
+		files.Callback(name, info.type == SDL_PATHTYPE_DIRECTORY, files.Data);
+	return SDL_ENUM_CONTINUE;
 }
 
 // 0x006188C0
 int coreRawEnumFiles(const char *path, coreEnumFilesCallback callback, void *data)
 {
-	int count = 0;
-	char pattern[256];
-	strcpy(pattern, path);
-	strcat(pattern, "\\*");
-	WIN32_FIND_DATA find;
-	HANDLE handle = FindFirstFile(pattern, &find);
-	if (handle != INVALID_HANDLE_VALUE) {
-		do {
-			count++;
-			if (callback)
-				callback(find.cFileName, (find.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) != 0, data);
-		} while (FindNextFile(handle, &find));
-		FindClose(handle);
-	}
-	return count;
+	EnumFilesData files = { callback, data, 0 };
+	SDL_EnumerateDirectory(path, EnumFile, &files);
+	return files.Count;
 }
 
 // coreRemoteInstall changes these to reach the files of another computer.

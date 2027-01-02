@@ -12,7 +12,7 @@ struct corePagingInfo {
 
 typedef void (*coreEnumFilesCallback)(const char *name, bool isFolder, void *data);
 
-// The functions a Stream uses to reach its file: disk, memory, an archive, another computer.
+// Names are in UTF-8. The functions a Stream uses to reach its file: disk, memory, an archive, another computer.
 struct coreFileMethods {
 	int (*Open)(const char *name, bool readOnly);
 	int (*Create)(const char *name);
@@ -23,7 +23,7 @@ struct coreFileMethods {
 	int (*EnumFiles)(const char *path, coreEnumFilesCallback callback, void *data);
 	int (*Size)(int handle);
 	int (*Flush)(int handle);
-	bool (*Paging)(const char *name, corePagingInfo *info, int *handle);
+	bool (*Paging)(const char *name, corePagingInfo *info, void **handle);
 };
 
 // Our names. The second is for a stream that is written.

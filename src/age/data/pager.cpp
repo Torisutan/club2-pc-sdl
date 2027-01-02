@@ -4,14 +4,13 @@
 #include "core/output.h"
 #include "data/string.h"
 #include <stdio.h>
-#include <windows.h>
+#include <SDL3/SDL.h>
 
 
 const unsigned int PageSize = 1 << datPager::PageShift;
 enum { MaxRequests = 32 };
 
 enum { REQUEST_WAITING = 1, REQUEST_READING, REQUEST_DONE };
-enum { READ_DONE, READ_BUSY, READ_FAILED };
 
 // A read that is waiting or under way.
 struct datPagerRequest {
@@ -26,12 +25,12 @@ struct datPagerRequest {
 
 static int CurrentRequest = -1;
 static datPagerRequest Requests[MaxRequests];
-static OVERLAPPED Overlapped;
+static SDL_AsyncIOQueue *Queue;
 static unsigned int DiscPage;
 
 // The Paging method for a plain file.
 // 0x00616580
-static bool PageStandardFile(const char *name, corePagingInfo *info, int *handle)
+static bool PageStandardFile(const char *name, corePagingInfo *info, void **handle)
 {
 	info->Name = StringDuplicate(name, __FILE__, __LINE__);
 	info->Offset = 0;
@@ -52,16 +51,16 @@ bool datPager::FindFile(const char *name, datPager &pager, const coreFileMethods
 		name++;
 	if (!methods)
 		methods = CurrentFileMethods;
-	bool (*paging)(const char *name, corePagingInfo *info, int *handle) = methods->Paging;
+	bool (*paging)(const char *name, corePagingInfo *info, void **handle) = methods->Paging;
 	if (!paging)
 		paging = PageStandardFile;
 	corePagingInfo info;
-	int handle;
+	void *handle;
 	if (paging && paging(name, &info, &handle)) {
 		if (info.CompressedSize == info.Size) {
 			pager.FirstPage = info.Offset;
 			pager.PageCount = (info.Size + PageSize - 1) / PageSize;
-			pager.Handle = (void *)handle;
+			pager.Handle = (SDL_AsyncIO *)handle;
 			pager.Name = info.Name;
 			return true;
 		}
@@ -117,44 +116,59 @@ void datPager::FindNearest()
 	CurrentRequest = nearest;
 }
 
+// The file may be closed while it is read.
+void datPager::CloseFile(SDL_AsyncIO *file)
+{
+	if (file) {
+		if (!Queue)
+			Queue = SDL_CreateAsyncIOQueue();
+		SDL_CloseAsyncIO(file, false, Queue, 0);
+	}
+}
+
 // Finishes the current read and starts the next. False when there is nothing left to read.
 // 0x006169B0
 bool datPager::Update()
 {
+	if (!Queue)
+		Queue = SDL_CreateAsyncIOQueue();
 	if (CurrentRequest == -1)
 		FindNearest();
 	while (CurrentRequest != -1) {
 		datPagerRequest &request = Requests[CurrentRequest];
+		datPager *pager = request.Pager;
 		if (request.State == REQUEST_WAITING) {
-			DWORD read;
-			datPager *pager = request.Pager;
 			if (pager->FirstPage == 0)
-				pager->Handle = CreateFile(pager->Name, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, 0, OPEN_EXISTING,
-					FILE_ATTRIBUTE_NORMAL | FILE_FLAG_NO_BUFFERING | FILE_FLAG_OVERLAPPED, 0);
-			Overlapped.Offset = (pager->FirstPage + request.FirstPage) << PageShift;
-			Overlapped.OffsetHigh = 0;
-			ReadFile(pager->Handle, request.Dest, request.PageCount << PageShift, &read, &Overlapped);
-			request.State = REQUEST_READING;
+				pager->Handle = SDL_AsyncIOFromFile(pager->Name, "r");
+			// Not past the end of the file: SDL takes a short read for a failure.
+			Sint64 offset = (Sint64)(pager->FirstPage + request.FirstPage) << PageShift;
+			Sint64 size = pager->Handle ? SDL_min(SDL_GetAsyncIOSize(pager->Handle) - offset, request.PageCount << PageShift) : 0;
+			if (size > 0 && SDL_ReadAsyncIO(pager->Handle, request.Dest, offset, size, Queue, 0)) {
+				request.State = REQUEST_READING;
+			} else {
+				Errorf("Cannot read '%s', retrying: %s", pager->Name, SDL_GetError());
+				if (pager->FirstPage == 0)
+					CloseFile(pager->Handle);
+			}
 			return true;
 		} else if (request.State == REQUEST_READING) {
-			DWORD read = 0;
-			int status = GetOverlappedResult(request.Pager->Handle, &Overlapped, &read, FALSE) ? READ_DONE : READ_BUSY;
-			if (status != READ_DONE && GetLastError() != ERROR_IO_PENDING && GetLastError() != ERROR_IO_INCOMPLETE) {
-				Errorf("Dammit, GetLastError = %d, retrying", GetLastError());
+			SDL_AsyncIOOutcome outcome;
+			do {
+				if (!SDL_GetAsyncIOResult(Queue, &outcome))
+					return true;
+			} while (outcome.type != SDL_ASYNCIO_TASK_READ);	// a file was closed
+			if (pager->FirstPage == 0)
+				CloseFile(pager->Handle);
+			if (outcome.result != SDL_ASYNCIO_COMPLETE) {
+				Errorf("Cannot read '%s', retrying", pager->Name);
 				request.State = REQUEST_WAITING;
-				status = READ_FAILED;
-			}
-			if (status == READ_DONE) {
-				if (request.Pager->FirstPage == 0)
-					CloseHandle(request.Pager->Handle);
-				if (request.Callback->Function)
-					request.Callback->Function(request.Dest, request.Parameter);
-				request.State = REQUEST_DONE;
-				request.Dest = 0;
-				FindNearest();
-			} else if (status == READ_BUSY) {
 				return true;
 			}
+			if (request.Callback->Function)
+				request.Callback->Function(request.Dest, request.Parameter);
+			request.State = REQUEST_DONE;
+			request.Dest = 0;
+			FindNearest();
 		}
 	}
 	return false;

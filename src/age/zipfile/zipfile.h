@@ -51,7 +51,7 @@ public:
 	static int zipClose(int handle);
 	static int zipEnumFiles(const char *path, coreEnumFilesCallback callback, void *data);
 	static int zipSize(int handle);
-	static bool zipPaging(const char *name, corePagingInfo *info, int *handle);
+	static bool zipPaging(const char *name, corePagingInfo *info, void **handle);
 
 	static bool sm_LogOpen;
 	static bool s_8to6CompressNameHeap;
@@ -67,7 +67,7 @@ private:
 
 	zipFile *Next;                       // +0x00
 	int FileHandle;                      // +0x04, or the address of an archive in memory
-	void *PagingHandle;                  // +0x08, our name: a second, unbuffered handle for the pager
+	struct SDL_AsyncIO *PagingHandle;    // +0x08, our name: a second handle for the pager
 	char *Names;                         // +0x0C
 	zipEntry *Entries;                   // +0x10
 	int EntryCount;                      // +0x14
