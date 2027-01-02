@@ -37,7 +37,10 @@ Carried over from the Rayman ports:
     source. A commit that only renames proves that the compiled code is the same.
 12. **LAN first, online last.** Playing with the retail program over LAN is kept while it costs nothing.
 13. **Online: a small server of our own** (user, 2027-01-02), after that of the [port of LEGO Racers 2](https://github.com/Torisutan/racers2-pc-sdl/blob/main/docs/SERVER.md): one program
-    for Linux and Windows, one UDP port, IPv4 and IPv6, a list of games and a relay, no copy of GameSpy's service. A host stays the host: unlike there the races do not run on the server.
+    for Linux and Windows, one UDP port, IPv4 and IPv6, a list of games and a relay. A host stays the host: unlike there the races do not run on the server.
+    For the player it is what GameSpy was (user, 2027-01-02: "like gamespy back in the day, but better and more secure"): the lobby of the game with its rooms, chat and list of games,
+    and players are introduced to each other so that packets go directly, through the relay only where that fails. The protocol is our own, not GameSpy's: nobody can use the server
+    against others, an address is shown only to those who join the same game, no passwords, and results that a host reports are not taken as proof of anything.
     The network code of the game stays as it is and sees the others as if on a LAN. No server is set by default until the user names one.
 
 ## Rules
@@ -165,7 +168,10 @@ Carried over from the Rayman ports:
       whether the relay is enough or the server also has to introduce the players to each other, for which the game has messages of its own (NAT_START, NAT_STOP, NAT_RESULT)
 - [ ] the server: nothing is kept or told before the sender has returned a cookie, no answer is larger than the question, limits for games, players and bytes, for each address and in all;
       installed as a service without rights
-- [ ] the game's side: hosts announce themselves, games of the server stand in the list of LAN games, packets go through the relay, over IPv6 too (the game itself knows only IPv4)
+- [ ] the design written down before the code: which of the calls in `src/gamespy` the lobby needs (rooms, chat, list, report of a game, NAT), what each becomes on our server, what is left
+      out at first (ranks), and whether chat and names need encryption and keys
+- [ ] the game's side: the lobby and the list of games of the game work with the server, players reach each other directly or through the relay, over IPv6 too (the game itself knows only
+      IPv4)
 - [ ] proof: a race between two networks
 
 ## State
