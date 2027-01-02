@@ -53,7 +53,7 @@ public:
 	~crRagdollType();
 
 	bool Load(const crSkeletonData *skeleton, const char *name);
-	void FUN_0057ee00(const crSkeleton &skeleton);       // the bones in the pose for which the parts were made, a guess
+	void SetRestPose(const crSkeleton &skeleton);       // the bones in the pose for which the parts were made, a guess
 	void Unload();
 	void SetName(const char *name);
 	void AddRef() { RefCount++; }

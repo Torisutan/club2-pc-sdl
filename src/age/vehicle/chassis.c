@@ -156,7 +156,7 @@ void vehChassis::MakeCollider(const char *name, phInst *inst)
 
 	if (InertiaBox.x == 0.0f && InertiaBox.y == 0.0f && InertiaBox.z == 0.0f) {
 		InertiaBox.Scale(Size, 1.25f);
-		Unknown48.Set(1.25f, 1.25f, 1.25f);
+		InertiaScale.Set(1.25f, 1.25f, 1.25f);
 	}
 
 	phInertialCS *inertialCS = NEW phInertialCS;
@@ -377,8 +377,8 @@ void vehChassis::AfterLoad()
 
 	Vector3 angInertia;
 	ComputeBoxAngInertia(Mass, Size.x, Size.y, Size.z, angInertia);
-	Unknown48 = GetICS()->AngInertia;
-	Unknown48.Divide(angInertia);
+	InertiaScale = GetICS()->AngInertia;
+	InertiaScale.Divide(angInertia);
 
 	((vehBound *)GetBound())->SetFriction(BoundFriction);
 	((vehBound *)GetBound())->SetElasticity(BoundElasticity);
@@ -489,31 +489,31 @@ void vehChassis::UpdateInputs()
 		HoldStill = false;
 
 	if (HoldStill) {
-		WheelFrontLeft->FUN_0056e720(1.0f);
-		WheelBackLeft->FUN_0056e720(1.0f);
+		WheelFrontLeft->BrakeWithFriction(1.0f);
+		WheelBackLeft->BrakeWithFriction(1.0f);
 		if (WheelFrontRight)
-			WheelFrontRight->FUN_0056e720(1.0f);
+			WheelFrontRight->BrakeWithFriction(1.0f);
 		if (WheelBackRight)
-			WheelBackRight->FUN_0056e720(1.0f);
+			WheelBackRight->BrakeWithFriction(1.0f);
 		if (WheelExtraLeft)
-			WheelExtraLeft->FUN_0056e720(1.0f);
+			WheelExtraLeft->BrakeWithFriction(1.0f);
 		if (WheelExtraRight)
-			WheelExtraRight->FUN_0056e720(1.0f);
+			WheelExtraRight->BrakeWithFriction(1.0f);
 	}
 
 	if (throttle > 0.95f && brakes > 0.95f
 		&& (Transmission->CurrentGear == vehTransmission::GEAR_FIRST || Transmission->CurrentGear == vehTransmission::GEAR_REVERSE)) {
 		if (Drivetrains[0].WheelCount == WheelCount) {
 			Transmission->Disengaged = true;
-			Transmission->FUN_005677e0(1);
+			Transmission->SetShiftDirection(1);
 		} else {
 			int i;
 			if (Freetrain) {
 				for (i = 0; i < Freetrain->WheelCount; i++)
-					Freetrain->Wheels[i]->FUN_0056e720(1.0f);
+					Freetrain->Wheels[i]->BrakeWithFriction(1.0f);
 			}
 			for (i = 0; i < Drivetrains[0].WheelCount; i++)
-				Drivetrains[0].Wheels[i]->FUN_0056e720(0.0f);
+				Drivetrains[0].Wheels[i]->BrakeWithFriction(0.0f);
 		}
 	}
 
@@ -572,7 +572,7 @@ void vehChassis::UpdateForces()
 
 	int i;
 	for (i = 0; i < WheelCount; i++)
-		Wheels[i].FUN_0056d870();
+		Wheels[i].PlaceProbe();
 	if (PHLEVEL) {
 		for (i = 0; i < WheelCount; i++) {
 			vehWheel *wheel = &Wheels[i];

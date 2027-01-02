@@ -89,7 +89,7 @@ bool mcRider::MirrorAction(crAnimFrame &frame)
 }
 
 // 0x004D8150
-bool mcRider::Virtual30(phImpact *impact, phInst *other)
+bool mcRider::Impact(phImpact *impact, phInst *other)
 {
 	if (Ragdoll && Animation) {
 		if (PHLEVEL->States[other->LevelIndex] == phLevel::STATE_FIXED) {
@@ -181,7 +181,7 @@ void mcRider::FreeRagdoll()
 }
 
 // 0x004D8590
-void mcRider::Virtual2C(const Vector3 *impulse)
+void mcRider::Fall(const Vector3 *impulse)
 {
 	if (Ragdoll)
 		return;
@@ -235,7 +235,7 @@ mcRiderInst::~mcRiderInst()
 // 0x004D8750
 bool mcRiderInst::Virtual18(phImpact *impact, phInst *other)
 {
-	return Rider->Virtual30(impact, other);
+	return Rider->Impact(impact, other);
 }
 
 // 0x004D8760
@@ -346,7 +346,7 @@ void mcRider::InitRagdoll(const char *type)
 			skeleton.Init(*SkeletonData, 0);
 			stand->Frames[0].Pose(skeleton, true);
 			skeleton.Update();
-			RagdollType->FUN_0057ee00(skeleton);
+			RagdollType->SetRestPose(skeleton);
 			const Vector3 &angInertia = RagdollType->Archetype->GetAngInertia();
 			if (angInertia.x == 0.0f && angInertia.y == 0.0f && angInertia.z == 0.0f) {
 				phArchetypePhys *archetype = (phArchetypePhys *)RagdollType->Archetype;
@@ -1186,7 +1186,7 @@ void mcRider::Update()
 }
 
 // 0x004DB7E0
-void mcRider::Virtual28(int)
+void mcRider::Draw(int)
 {
 	SetPaint(Paint);
 	if (Model && !(Flags & FLAG_ACTIVE)) {

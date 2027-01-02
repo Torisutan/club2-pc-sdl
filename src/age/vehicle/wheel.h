@@ -26,8 +26,8 @@ public:
 	void ComputeConstants();
 	void SetNormalLoad(float load);
 	void SetInputs(float steering, float brakes, float handbrake);
-	void FUN_0056e720(float scale);
-	void FUN_0056d870();
+	void BrakeWithFriction(float scale);
+	void PlaceProbe();
 	void CopyVars(const vehWheel *wheel);
 	void ComputeDwtdw(float torque, float *slope, float *limit, float *slipSlope);
 	float GetVisualDispVert();
@@ -125,9 +125,9 @@ private:
 	void CalcSuspensionForce(float disp, bool hit, float cosAngle, float bumpRate);
 	float ComputeFriction(float slip, float *slipFraction);
 	float GetBumpDisplacement(float distance);
-	void FUN_0056d4a0(float *slip, float velocity, float speed);
-	float FUN_0056d500(float distance, float cosAngle);
-	void FUN_0056db00(float *disp, float limit, float move, float relax, float *slide, bool *sticking);
+	void ComputeSlip(float *slip, float velocity, float speed);
+	float ComputeSuspensionDisp(float distance, float cosAngle);
+	void MoveTire(float *disp, float limit, float move, float relax, float *slide, bool *sticking);
 
 	static float WeatherFriction;
 };

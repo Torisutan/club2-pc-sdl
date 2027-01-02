@@ -25,7 +25,7 @@ vehSim::vehSim()
 	Collider = 0;
 	ModelOffset.Set(0.0f, -0.75f, 0.0f);
 	CenterOfMass.Set(0.0f, 0.2f, 0.0f);
-	Unknown48 = Vector3::One;
+	InertiaScale = Vector3::One;
 	Steering = 0.0f;
 	Throttle = 0.0f;
 	Brakes = 0.0f;

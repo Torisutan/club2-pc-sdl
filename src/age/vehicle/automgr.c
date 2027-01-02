@@ -217,7 +217,7 @@ void vehAutoMgr::Update()
 	for (i = 0; i < FluidCount; i++)
 		Fluids[i]->Update();
 	for (i = 0; i < WheelCount; i++)
-		Wheels[i]->FUN_0056d870();
+		Wheels[i]->PlaceProbe();
 	for (i = 0; i < SimCount; i++)
 		Sims[i]->ProbeGround();
 	for (i = 0; i < DrivetrainCount; i++)

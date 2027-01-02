@@ -21,7 +21,7 @@ public:
 	virtual void UpdateKeyboard();
 	virtual void UpdatePad();
 	virtual void Virtual44() {}
-	virtual void Virtual48() {}
+	virtual void PlayForces() {}
 	virtual void Playback();
 	virtual void Record();
 

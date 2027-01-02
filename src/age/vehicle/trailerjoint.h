@@ -37,7 +37,7 @@ private:
 	static float RollFriction1, RollFriction2, RollFriction3;
 	static float FreeLean;
 	static float FreeRoll;
-	static float Unknown006C521C;
+	static float RollDamping;
 };
 
 #endif

@@ -85,7 +85,7 @@ static fxTurnedAxes TurnedAxes[TurnCount];
 static Vector3 CameraRight;
 
 // 0x0057BCA0
-void FUN_0057bca0()
+void fxUpdateBillboardAxes()
 {
 	const Matrix44 &camera = gfxRenderState::GetCamera();
 	CameraRight.Set(camera.a.x, camera.a.y, camera.a.z);
@@ -145,7 +145,7 @@ static inline void Vertex(float x, float y, float z, unsigned int color, const f
 }
 
 // 0x0057BF60
-void FUN_0057bf60(int tile, float angle, float x, float y, float z, float width, float height, unsigned int color)
+void fxDrawBillboard(int tile, float angle, float x, float y, float z, float width, float height, unsigned int color)
 {
 	const fxTile &part = CurrentTiles[tile];
 	float rightX, rightY, rightZ, upX, upY, upZ;
@@ -191,7 +191,7 @@ void fxEndBillboards()
 }
 
 // 0x0057C200
-void FUN_0057c200(int columns)
+void fxSetBillboardColumns(int columns)
 {
 	CurrentTiles = TileTables[columns];
 }

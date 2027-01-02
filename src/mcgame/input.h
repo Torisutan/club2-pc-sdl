@@ -70,12 +70,12 @@ public:
 	virtual void FileIO(datParser &parser);
 	virtual const char *GetClassName() { return "vehInput"; }
 	virtual void Reset();
-	virtual void Virtual2C(int);
+	virtual void ApplySettings(int);
 	virtual void SetPlayer(int player);
 	virtual void UpdateMouse() { UpdateKeyboard(); }
 	virtual void UpdateKeyboard();
 	virtual void UpdatePad() { UpdateKeyboard(); }
-	virtual void Virtual48();
+	virtual void PlayForces();
 	virtual void Playback();
 	virtual void Record();
 

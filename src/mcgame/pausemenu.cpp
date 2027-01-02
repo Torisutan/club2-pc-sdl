@@ -532,7 +532,7 @@ void mcPauseMenu::RestartWithNewConfig()
 	int profile = CurrentRace.Players[CarPopup->Player].Unknown20;
 	if (profile != -1) {
 		Options.SetControllerConfig(profile, ControllerConfig);
-		::GetPlayer(CarPopup->Player)->GetCar()->GetInput()->Virtual2C(CarPopup->Player);
+		::GetPlayer(CarPopup->Player)->GetCar()->GetInput()->ApplySettings(CarPopup->Player);
 	}
 	FUN_00539f20();
 	if (NETMGR->IsActive()) {

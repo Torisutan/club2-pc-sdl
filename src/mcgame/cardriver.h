@@ -54,9 +54,9 @@ public:
 
 	virtual void Reset();
 	virtual void Update();
-	virtual void Virtual28(int);                         // draws him
-	virtual void Virtual2C(const Vector3 *impulse);
-	virtual bool Virtual30(phImpact *impact, phInst *other);
+	virtual void Draw(int);                         // draws him
+	virtual void Fall(const Vector3 *impulse);
+	virtual bool Impact(phImpact *impact, phInst *other);
 
 	void Init(vehCarSim *carSim, vehInput *input, const char *name, const char *type, const char *character, bool isPlayer);	// 0x004D9220
 	void InitRagdoll(const char *type);

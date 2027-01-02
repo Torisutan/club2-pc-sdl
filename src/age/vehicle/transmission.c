@@ -191,9 +191,9 @@ void vehTransmission::Update()
 	GearTime += datTimeManager::GetSeconds();
 }
 
-// Called with 0 by the engine when a gear change is over. No known name.
+// Called with 0 by the engine when a gear change is over.
 // 0x005677E0
-void vehTransmission::FUN_005677e0(int direction)
+void vehTransmission::SetShiftDirection(int direction)
 {
 	ShiftDirection = direction;
 	if (direction)
@@ -226,9 +226,9 @@ int vehTransmission::SetCurrentGear(int gear)
 		if (gear > GEAR_FIRST) {
 			GearTime = 0.0f;
 			if (gear > CurrentGear)
-				FUN_005677e0(1);
+				SetShiftDirection(1);
 			else if (gear < CurrentGear)
-				FUN_005677e0(-1);
+				SetShiftDirection(-1);
 		}
 		CurrentGear = gear;
 	}

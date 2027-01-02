@@ -89,7 +89,7 @@ void mcPlayerFactory::MakeInput()
 	mcInput *input = NEW mcInput(0, 1, 0);
 	input->Init(car, Name);
 	input->SetPlayer(Controller);
-	input->Virtual2C(Controller);
+	input->ApplySettings(Controller);
 	car->Input = input;
 }
 

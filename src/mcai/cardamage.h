@@ -13,7 +13,7 @@ public:
 
 	~aiCarDamage();
 
-	virtual void Virtual28(phImpact *impact, phInst *inst);
+	virtual void Impact(phImpact *impact, phInst *inst);
 
 	aiOpponent *Opponent;                                // +0xC8
 };

@@ -23,9 +23,9 @@ public:
 	virtual const char *GetClassName() { return "vehDriver"; }
 	virtual void Reset();
 	virtual void Update();
-	virtual void Virtual28(int) {}
-	virtual void Virtual2C(const Vector3 *) {}	// of a bike that falls over: the impulse of the blow, or 0
-	virtual bool Virtual30(phImpact *, phInst *) { return false; }	// a collision
+	virtual void Draw(int) {}
+	virtual void Fall(const Vector3 *) {}	// of a bike that falls over: the impulse of the blow, or 0
+	virtual bool Impact(phImpact *, phInst *) { return false; }	// a collision
 
 	void Init(vehSim *carSim, const char *name);
 

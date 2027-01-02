@@ -326,7 +326,7 @@ void mcPlayer::Draw()
 	OCCLUDERS->SetView(view);
 	Camera->SetView();
 	mcCarReflection::FUN_00511e20();
-	FUN_0057bca0();
+	fxUpdateBillboardAxes();
 	if (LEVEL && LEVEL->EnvMap)
 		LEVEL->EnvMap->Position = &Car->GetPosition();
 

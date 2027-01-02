@@ -71,7 +71,7 @@ void aiCarInput::Impact(const phImpact *impact, const phInst *other)
 			if (Car->GetSim()->IsBike() && HitAmount > 0.5f) {
 				Vector3 push = impact->GetTotalImpulse(other);
 				if (Car->Driver)
-					Car->Driver->Virtual2C(&push);
+					Car->Driver->Fall(&push);
 				Car->GetSim()->SetMode(vehCarSim::MODE_WIPEOUT);
 				Car->GetDamage()->Unknown60 = Car->GetDamage()->WipeoutDelay;
 			}

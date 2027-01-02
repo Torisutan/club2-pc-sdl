@@ -31,7 +31,7 @@ public:
 	virtual void FileIO(datParser &parser);
 	virtual void Reset();
 	virtual void Update();
-	virtual void Virtual28(phImpact *impact, phInst *inst);	// 0x004D0630, a collision
+	virtual void Impact(phImpact *impact, phInst *inst);	// 0x004D0630, a collision
 	virtual void AddDamage(float damage);                // 0x004CFD10
 	virtual float GetScale(const phCollider *other) const;	// 0x004CF910, for the damage that another object does
 

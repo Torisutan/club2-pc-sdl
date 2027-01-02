@@ -15,7 +15,7 @@ aiCarDamage::~aiCarDamage()
 }
 
 // 0x004C40D0
-void aiCarDamage::Virtual28(phImpact *impact, phInst *inst)
+void aiCarDamage::Impact(phImpact *impact, phInst *inst)
 {
-	mcCarDamage::Virtual28(impact, inst);
+	mcCarDamage::Impact(impact, inst);
 }

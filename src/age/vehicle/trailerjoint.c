@@ -17,7 +17,7 @@ float dgTrailerJoint::RollFriction2 = 0.1f;
 float dgTrailerJoint::RollFriction3 = 2.0f;
 float dgTrailerJoint::FreeLean = 0.05f;
 float dgTrailerJoint::FreeRoll = 0.1f;
-float dgTrailerJoint::Unknown006C521C;
+float dgTrailerJoint::RollDamping;
 
 // 0x005714B0
 dgTrailerJoint::dgTrailerJoint()
@@ -119,7 +119,7 @@ void dgTrailerJoint::DoJointTorque(const Matrix34 &matrix1, const Matrix34 &tran
 		roll = (float)atan2(local.Dot(side), local.Dot(axis));
 		float inertia = 1.0f / (ICS2->InvAngInertia.z + ICS1->InvAngInertia.z);
 		float spring = 40.0f / PI * inertia;
-		float damping = Unknown006C521C * inertia;
+		float damping = RollDamping * inertia;
 		float friction = 10.0f * inertia;
 		float sign = rollVelocity > 0.00001f ? 1.0f : rollVelocity < -0.00001f ? -1.0f : 0.0f;
 		torque += matrix2.c * ((sign * friction * RollFriction2 + spring * roll * RollFriction1) + (rollVelocity * RollFriction3) * damping);

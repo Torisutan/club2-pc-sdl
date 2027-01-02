@@ -381,7 +381,7 @@ void DrawSparks()
 	int batch = numVisible;
 	if (batch > MaxBatch)
 		batch = MaxBatch;
-	FUN_0057c200(1);
+	fxSetBillboardColumns(1);
 	fxBeginBillboards(batch);
 	for (i = 0; i < numVisible; i++) {
 		if (numDrawn >= batch) {
@@ -432,10 +432,10 @@ void DrawSparks()
 			float size = spark->Size * 0.5f;
 			unsigned int color = LerpColor(spark->ColorBirth, spark->ColorDeath, t, alpha);
 			length *= spark->Size;
-			FUN_0057bf60(0, angle, spark->Position.x, spark->Position.y, spark->Position.z, length + size, size, color);
+			fxDrawBillboard(0, angle, spark->Position.x, spark->Position.y, spark->Position.z, length + size, size, color);
 		} else {
 			unsigned int color = LerpColor(spark->ColorBirth, spark->ColorDeath, t);
-			FUN_0057bf60(0, 0.0f, spark->Position.x, spark->Position.y, spark->Position.z, spark->Size, spark->Size, color);
+			fxDrawBillboard(0, 0.0f, spark->Position.x, spark->Position.y, spark->Position.z, spark->Size, spark->Size, color);
 		}
 		numDrawn++;
 	}

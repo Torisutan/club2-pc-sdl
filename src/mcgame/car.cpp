@@ -135,7 +135,7 @@ void mcCar::Update()
 			if (GetDamage()->Damage < GetDamage()->MaxDamage && GetSim()->IsBike() && Sim->GetICS()->Matrix.b.y < 0.3f) {
 				GetSim()->SetMode(vehCarSim::MODE_WIPEOUT);
 				if (Driver)
-					Driver->Virtual2C(0);
+					Driver->Fall(0);
 				GetDamage()->Unknown60 = GetDamage()->WipeoutDelay;
 				Displayf("mcCar::Update() -- WIPEOUT because of orientation");
 			}
@@ -226,11 +226,11 @@ bool mcCar::Virtual18(phImpact *impact, phInst *other)
 	if (Input)
 		Input->Impact(impact, other);
 	if (Driver && GetSim()->Mode == vehCarSim::MODE_DRIVE)
-		Driver->Virtual30(impact, other);
+		Driver->Impact(impact, other);
 	if (Damage) {
 		if (!Unknown7E || (impact->ColliderA && (impact->ColliderA->Inst->Archetype->TypeFlags & 0x800)) ||
 			(impact->ColliderB && (impact->ColliderB->Inst->Archetype->TypeFlags & 0x800)))
-			Damage->Virtual28(impact, other);
+			Damage->Impact(impact, other);
 	}
 	return false;
 }

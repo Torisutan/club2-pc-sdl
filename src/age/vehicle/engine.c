@@ -185,12 +185,12 @@ void vehEngine::Update()
 		}
 		if (GCLTimer == 0.0f) {
 			WaitingOnGCL = 0;
-			Transmission->FUN_005677e0(0);
+			Transmission->SetShiftDirection(0);
 		} else if (Transmission->ShiftDirection > 0 && Transmission->CurrentGear > vehTransmission::GEAR_FIRST
 			&& fabsf(-(Transmission->GetRatio() * Drivetrain->AngVelocity)) > Speed) {
 			GCLTimer = 0.0f;
 			WaitingOnGCL = 0;
-			Transmission->FUN_005677e0(0);
+			Transmission->SetShiftDirection(0);
 		}
 	}
 

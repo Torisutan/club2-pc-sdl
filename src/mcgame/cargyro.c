@@ -109,7 +109,7 @@ void mcCarGyro::Update()
 			turn *= Drift;
 			torque.Scale(up, -turn);
 			arm.Subtract(position, inertialCS->Matrix.d);
-			FUN_00570790(torque, arm, inertialCS->InvAngInertia.y);
+			ApplyTorqueAt(torque, arm, inertialCS->InvAngInertia.y);
 		} else if (Drift > 0.0f && handbrake > 0.0f && speed > 10.0f) {
 			float turn = speed;
 			if (speed < 25.0f)
@@ -133,7 +133,7 @@ void mcCarGyro::Update()
 			turn *= Drift;
 			torque.Scale(up, -turn);
 			arm.Subtract(position, inertialCS->Matrix.d);
-			FUN_00570790(torque, arm, inertialCS->InvAngInertia.y);
+			ApplyTorqueAt(torque, arm, inertialCS->InvAngInertia.y);
 		}
 	}
 
@@ -266,7 +266,7 @@ void mcCarGyro::Update()
 			Vector3 torque, arm;
 			torque.Scale(axis, lean);
 			arm.Subtract(position, inertialCS->Matrix.d);
-			FUN_00570790(torque, arm, inertialCS->InvAngInertia.z);
+			ApplyTorqueAt(torque, arm, inertialCS->InvAngInertia.z);
 			if (TwoWheelDrag != 0.0f) {
 				Vector3 drag;
 				drag.Normalize(inertialCS->Velocity);
@@ -315,7 +315,7 @@ void mcCarGyro::Update()
 		arm.Subtract(inertialCS->Matrix.d);
 		Vector3 torque;
 		torque.Scale(axis, lift * inertialCS->AngInertia.x);
-		FUN_00570790(torque, arm, inertialCS->InvAngInertia.x);
+		ApplyTorqueAt(torque, arm, inertialCS->InvAngInertia.x);
 	}
 
 	if (Turn > 0.0f) {
@@ -377,7 +377,7 @@ void mcCarGyro::Update()
 			turn *= inertialCS->AngInertia.y;
 			torque.Scale(up, -(turn * Turn));
 		}
-		FUN_00570790(torque, arm, inertialCS->InvAngInertia.y);
+		ApplyTorqueAt(torque, arm, inertialCS->InvAngInertia.y);
 	}
 
 	// In the air
@@ -527,7 +527,7 @@ void mcBikeGyro::Update()
 		turn *= inertialCS->AngInertia.y;
 		turn *= Turn;
 		torque.Scale(up, turn);
-		FUN_00570790(torque, arm, inertialCS->InvAngInertia.y);
+		ApplyTorqueAt(torque, arm, inertialCS->InvAngInertia.y);
 	}
 
 	if ((Flags & FLAG_DRIFT) && Drift > 0.0f && handbrake > 0.0f && ((vehCarSim *)CarSim)->Burnout > 0.0f) {
@@ -542,7 +542,7 @@ void mcBikeGyro::Update()
 			turn = -turn;
 			torque.Scale(up, turn);
 			arm.Subtract(position, inertialCS->Matrix.d);
-			FUN_00570790(torque, arm, inertialCS->InvAngInertia.y);
+			ApplyTorqueAt(torque, arm, inertialCS->InvAngInertia.y);
 		}
 	}
 
@@ -575,7 +575,7 @@ void mcBikeGyro::Update()
 				turn = -(spin * turn);
 				torque.Scale(up, turn);
 				arm.Subtract(position, inertialCS->Matrix.d);
-				FUN_00570790(torque, arm, inertialCS->InvAngInertia.y);
+				ApplyTorqueAt(torque, arm, inertialCS->InvAngInertia.y);
 			}
 			if (BrakeWobbleAmplitude != 0.0f) {
 				if (WobbleTime < 0.0f) {
@@ -696,7 +696,7 @@ void mcBikeGyro::Update()
 			float lean = (error * LeanTorque - rate * datTimeManager::GetInvSeconds() * 0.1f) * CarSim->Aero->Scale * inertialCS->AngInertia.z;
 			torque.Scale(axis, -lean);
 			arm.Subtract(position, inertialCS->Matrix.d);
-			FUN_00570790(torque, arm, inertialCS->InvAngInertia.z);
+			ApplyTorqueAt(torque, arm, inertialCS->InvAngInertia.z);
 		}
 	}
 
@@ -736,12 +736,12 @@ void mcBikeGyro::Update()
 			float lift = (float)(pitch - target) * WheelieTorque - axis.Dot(inertialCS->AngVelocity) * datTimeManager::GetInvSeconds() * 0.1f;
 			arm.Subtract(wheels[1].ContactMatrix.d, inertialCS->Matrix.d);
 			torque.Scale(axis, lift * inertialCS->AngInertia.x);
-			FUN_00570790(torque, arm, inertialCS->InvAngInertia.x);
+			ApplyTorqueAt(torque, arm, inertialCS->InvAngInertia.x);
 			if (BoostTime > 0.0f) {
 				if (CarSim->Wheels[1].OnGround) {
 					Vector3 force;
 					force.Scale(CarSim->Wheels[1].ContactMatrix.c, -(inertialCS->GetMass() * WheelieBoostAcceleration));
-					FUN_00570dd0(force, CarSim->Wheels[1].ContactMatrix.d);
+					ApplyForceAt(force, CarSim->Wheels[1].ContactMatrix.d);
 				}
 				BoostTime -= datTimeManager::GetSeconds();
 				if (BoostTime < 0.0f)
@@ -778,7 +778,7 @@ void mcBikeGyro::Update()
 			float lift = (float)(pitch - target) * WheelieTorque - axis.Dot(inertialCS->AngVelocity) * datTimeManager::GetInvSeconds() * 0.1f;
 			arm.Subtract(wheels[0].ContactMatrix.d, inertialCS->Matrix.d);
 			torque.Scale(axis, lift * inertialCS->AngInertia.x);
-			FUN_00570790(torque, arm, inertialCS->InvAngInertia.x);
+			ApplyTorqueAt(torque, arm, inertialCS->InvAngInertia.x);
 			if (BoostTime > 0.0f) {
 				BoostTime -= datTimeManager::GetSeconds();
 				if (BoostTime < 0.0f)

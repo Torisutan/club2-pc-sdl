@@ -410,7 +410,7 @@ void mcRain::DrawSplashes()
 		gfxRenderState::SetTexture(SplashTexture);
 	int count = 0;
 	int batch = 32;
-	FUN_0057c200(1);
+	fxSetBillboardColumns(1);
 	fxBeginBillboards(batch);
 	int left = NumSplashes;
 	for (int i = 0; left > 0; i++) {
@@ -423,7 +423,7 @@ void mcRain::DrawSplashes()
 		float size = Splashes[i].Size;
 		float height = size * SplashYScale;
 		unsigned int color = PackColor(Color.x, Color.y, Color.z, Splashes[i].Alpha);
-		FUN_0057bf60(0, 0.0f, Splashes[i].Position.x, Splashes[i].Position.y + height, Splashes[i].Position.z, Splashes[i].Size, height, color);
+		fxDrawBillboard(0, 0.0f, Splashes[i].Position.x, Splashes[i].Position.y + height, Splashes[i].Position.z, Splashes[i].Size, height, color);
 		count++;
 		left--;
 	}

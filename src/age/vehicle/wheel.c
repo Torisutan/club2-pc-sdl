@@ -24,7 +24,7 @@ bool SuspensionStop;                                     // 0x006C5211, our name
 
 
 // 0x0056D500
-float vehWheel::FUN_0056d500(float distance, float cosAngle)
+float vehWheel::ComputeSuspensionDisp(float distance, float cosAngle)
 {
 	float reach = Radius * 1.414f;
 	float above = SuspensionLimit + 0.5f;
@@ -161,8 +161,8 @@ void vehWheel::Update()
 		float wheelSpeed = AngVelocity * Radius;
 		float absLat = fabsf(LatVelocity);
 		float absLong = fabsf(LongVelocity);
-		FUN_0056d4a0(&SlipLat, LatVelocity, LongVelocity);
-		FUN_0056d4a0(&SlipLong, SlipVelocity, LongVelocity);
+		ComputeSlip(&SlipLat, LatVelocity, LongVelocity);
+		ComputeSlip(&SlipLong, SlipVelocity, LongVelocity);
 
 		// How far the tire may be bent before it slides
 		float longScale = Sign(SlipVelocity) / TireSpringLong;
@@ -222,8 +222,8 @@ void vehWheel::Update()
 		float longSlide = 0.0f;
 		float latSlide = 0.0f;
 		bool longSticking, latSticking;
-		FUN_0056db00(&TireDispLong, longLimit, longMove, relax, &longSlide, &longSticking);
-		FUN_0056db00(&TireDispLat, latLimit, latMove, relax, &latSlide, &latSticking);
+		MoveTire(&TireDispLong, longLimit, longMove, relax, &longSlide, &longSticking);
+		MoveTire(&TireDispLat, latLimit, latMove, relax, &latSlide, &latSticking);
 		float latRate = latSlide * datTimeManager::GetInvSeconds();
 		TireForceLat = -(TireDispLat * TireSpringLat) - latRate * TireDampLat;
 		float longRate = longSlide * datTimeManager::GetInvSeconds();
@@ -279,7 +279,7 @@ void vehWheel::Update()
 		InertialCS->ApplyCenterForce(force, ContactMatrix.d);
 		Vector3 torque;
 		torque.Cross(offset, force);
-		torque.Multiply(CarSim->Unknown48);
+		torque.Multiply(CarSim->InertiaScale);
 		InertialCS->AddTorque(torque);
 	} else {
 		OnGround = false;
@@ -507,7 +507,7 @@ float vehWheel::ComputeFriction(float slip, float *slipFraction)
 }
 
 // 0x0056D4A0
-void vehWheel::FUN_0056d4a0(float *slip, float velocity, float speed)
+void vehWheel::ComputeSlip(float *slip, float velocity, float speed)
 {
 	speed = fabsf(speed);
 	if (velocity == 0.0f)
@@ -520,7 +520,7 @@ void vehWheel::FUN_0056d4a0(float *slip, float velocity, float speed)
 
 // Places the wheel and the probe. vehSim calls it before it tests the probes.
 // 0x0056D870
-void vehWheel::FUN_0056d870()
+void vehWheel::PlaceProbe()
 {
 	const Matrix34 &matrix = CarSim ? CarSim->GetMatrix() : InertialCS->Matrix;
 
@@ -560,7 +560,7 @@ float vehWheel::GetBumpDisplacement(float distance)
 
 // Moves the tire over the ground. At the limit it slides back, and slide becomes 0.
 // 0x0056DB00
-void vehWheel::FUN_0056db00(float *disp, float limit, float move, float relax, float *slide, bool *sticking)
+void vehWheel::MoveTire(float *disp, float limit, float move, float relax, float *slide, bool *sticking)
 {
 	float newDisp;
 	if (move >= 0.0f) {
@@ -604,7 +604,7 @@ void vehWheel::SetInputs(float steering, float brakes, float handbrake)
 
 // Brakes with a part of the largest friction, whatever BrakeCoef is.
 // 0x0056E720
-void vehWheel::FUN_0056e720(float scale)
+void vehWheel::BrakeWithFriction(float scale)
 {
 	BrakeTorque = StaticFric * NormalLoad * Radius * scale;
 }
@@ -758,7 +758,7 @@ void vehWheel::ComputeDwtdw(float torque, float *slope, float *limit, float *sli
 		float friction = GroundFriction * StaticFric;
 
 		float tilt = Min(WheelMatrix.c.Dot(ContactMatrix.c), ContactMatrix.a.Dot(WheelMatrix.a));
-		CalcSuspensionForce(FUN_0056d500(Contact.Distance, tilt), true, cosAngle, bumpRate);
+		CalcSuspensionForce(ComputeSuspensionDisp(Contact.Distance, tilt), true, cosAngle, bumpRate);
 
 		float disp = SuspensionDisp - Radius;
 		ContactMatrix.d.AddScaled(WheelMatrix.d, WheelMatrix.b, disp - GetVisualDispVert());

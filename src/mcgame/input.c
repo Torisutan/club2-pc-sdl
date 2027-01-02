@@ -60,7 +60,7 @@ void mcInput::SetPlayer(int player)
 }
 
 // 0x0046A440
-void mcInput::Virtual2C(int)
+void mcInput::ApplySettings(int)
 {
 	Unknown44 = 0;
 	TransmissionMode = SelectedTransmissionMode;
@@ -71,7 +71,7 @@ void mcInput::Virtual2C(int)
 
 // Plays the forces of a wheel or joystick.
 // 0x0046A480
-void mcInput::Virtual48()
+void mcInput::PlayForces()
 {
 	if (SelectedStick == -1)
 		return;
@@ -472,7 +472,7 @@ mcInput::mcInput(int player, int transmissionMode, int controller)
 	Unknown40 = 3;
 	Control = NEW mcControl;
 	SetPlayer(controller);
-	Virtual2C(player);
+	ApplySettings(player);
 	Direction = 0;
 	LastSteering = 0.0f;
 	SSSValue = 1.0f;
@@ -703,6 +703,6 @@ void mcInput::UpdateKeyboard()
 				Car->Pickups->UsePowerup((Flags & FLAG_POWERUP_BACKWARDS) != 0);
 		}
 	}
-	mcInput::Virtual48();
+	mcInput::PlayForces();
 	Synchronize();
 }

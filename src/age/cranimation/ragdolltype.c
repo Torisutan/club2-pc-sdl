@@ -15,7 +15,7 @@
 
 
 // 0x0057EE00
-void crRagdollType::FUN_0057ee00(const crSkeleton &skeleton)
+void crRagdollType::SetRestPose(const crSkeleton &skeleton)
 {
 	phBoundComposite *bound = GetBound();
 	int count = bound->NumBounds;
@@ -140,7 +140,7 @@ bool crRagdollType::LoadParts()
 		Vector3 orient(ORIGIN);
 		if (t.CheckToken("icsOrient:"))
 			t.GetVector(orient);
-		RootMatrix.Set(FUN_005ce800(offset, orient));
+		RootMatrix.Set(MatrixFromRotation(offset, orient));
 
 		t.MatchToken("numLinks:");
 		int numLinks = t.GetInt();
@@ -186,7 +186,7 @@ bool crRagdollType::LoadParts()
 				t.GetVector(offset);
 				t.MatchToken("initOrient:");
 				t.GetVector(orient);
-				matrix.Set(FUN_005ce800(offset, orient));
+				matrix.Set(MatrixFromRotation(offset, orient));
 				bound->FirstMatrices[index].Set(matrix);
 				if (hasBones) {
 					Bones.Init(numBones);

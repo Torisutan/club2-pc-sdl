@@ -123,7 +123,7 @@ void swPtxPool::Draw(int)
 	gfxRenderState::SetBlendSet(gfxBlendNormal, 128);
 	int drawn = 0;
 	gfxRenderState::SetTexture(Texture);
-	FUN_0057c200(Columns);
+	fxSetBillboardColumns(Columns);
 	gfxRenderState::SetBlendSet(gfxBlendNormal, 128);
 	int inBatch = 0;
 	int count = VisibleCount;
@@ -161,7 +161,7 @@ void swPtxPool::Draw(int)
 				} else
 					tile = particle->Tile;
 				unsigned int color = LerpColor(particle->ColorBirth, particle->ColorDeath, particle->Age, 1.0f);
-				FUN_0057bf60(tile, particle->Rule->Keys[angle].Angle, particle->Position.x, particle->Position.y, particle->Position.z,
+				fxDrawBillboard(tile, particle->Rule->Keys[angle].Angle, particle->Position.x, particle->Position.y, particle->Position.z,
 					particle->Rule->Keys[key].Radius.x, particle->Rule->Keys[key].Radius.y, color);
 				drawn++;
 				inBatch++;
@@ -207,7 +207,7 @@ void swPtxPool::Draw(int)
 				} else
 					tile = particle->Tile;
 				unsigned int color = LerpColor(particle->ColorBirth, particle->ColorDeath, particle->Age, 1.0f);
-				FUN_0057bf60(tile, particle->Rule->Keys[angle].Angle, particle->Position.x, particle->Position.y, particle->Position.z,
+				fxDrawBillboard(tile, particle->Rule->Keys[angle].Angle, particle->Position.x, particle->Position.y, particle->Position.z,
 					particle->Rule->Keys[key].Radius.x, particle->Rule->Keys[key].Radius.y, color);
 				drawn++;
 				inBatch++;
@@ -565,7 +565,7 @@ void swPtxSystem::Init(const char *rule, int count)
 void swPtxSystem::DrawParticles()
 {
 	int drawn = 0;
-	FUN_0057c200(Rule->Columns);
+	fxSetBillboardColumns(Rule->Columns);
 	swPtxParticle *particle = Active->GetNext(Group->Particles);
 	while (drawn < Count) {
 		int count = Count - drawn < BatchSize ? Count - drawn : BatchSize;
@@ -584,7 +584,7 @@ void swPtxSystem::DrawParticles()
 			} else {
 				tile = particle->Tile;
 			}
-			FUN_0057bf60(tile, rule->Keys[angle].Angle, particle->Position.x, particle->Position.y, particle->Position.z,
+			fxDrawBillboard(tile, rule->Keys[angle].Angle, particle->Position.x, particle->Position.y, particle->Position.z,
 				rule->Keys[key].Radius.x, rule->Keys[key].Radius.y, rule->Keys[key].Color);
 			particle = particle->GetNext(Group->Particles);
 		}

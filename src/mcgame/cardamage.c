@@ -67,7 +67,7 @@ void mcCarDamage::SetState(const mcDamageState &state, const Vector3 &position)
 	if (state.DamagedOut) {
 		if (Car->Driver) {
 			Vector3 impulse = position;
-			Car->Driver->Virtual2C(&impulse);
+			Car->Driver->Fall(&impulse);
 		}
 		if (Car->GetSim()->Mode != vehCarSim::MODE_NEUTRAL) {
 			Car->GetSim()->SetMode(vehCarSim::MODE_UNKNOWN2);
@@ -83,7 +83,7 @@ void mcCarDamage::SetState(const mcDamageState &state, const Vector3 &position)
 	} else if (state.OutOfControl) {
 		if (Car->Driver) {
 			Vector3 impulse = position;
-			Car->Driver->Virtual2C(&impulse);
+			Car->Driver->Fall(&impulse);
 		}
 		if (Car->GetSim()->Mode != vehCarSim::MODE_NEUTRAL) {
 			Car->GetSim()->SetMode(vehCarSim::MODE_WIPEOUT);
@@ -386,7 +386,7 @@ mcCarDamage::mcCarDamage()
 }
 
 // 0x004D0630
-void mcCarDamage::Virtual28(phImpact *impact, phInst *inst)
+void mcCarDamage::Impact(phImpact *impact, phInst *inst)
 {
 	if (!(Damage < MaxDamage))
 		return;

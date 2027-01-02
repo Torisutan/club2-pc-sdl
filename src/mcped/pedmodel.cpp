@@ -196,7 +196,7 @@ void mcPedModelType::Load(const char *folder, const char *name, const char *exte
 			skeleton.Init(*Data->Skeleton, 0);
 			stand->Frames[0].Pose(skeleton, false);
 			skeleton.Update();
-			ragdoll->FUN_0057ee00(skeleton);
+			ragdoll->SetRestPose(skeleton);
 			if (ragdoll->Archetype->GetAngInertia().IsZero())
 				((phArchetypePhys *)ragdoll->Archetype)->CalcAngInertia();
 			ragdoll->Archetype->SetTypeFlags(0x2000, true);

@@ -1342,7 +1342,7 @@ void mcCarModel::Draw(int pass)
 			if (!UnknownA161) {
 				if (lod <= 1 && Driver && !(Driver->Flags & vehDriver::FLAG_ACTIVE)) {
 					gfxRenderState::SetWorld(gfxIdentity);
-					Driver->Virtual28(0);
+					Driver->Draw(0);
 				} else if (lod <= 0 && Driver && GetType()->Drivers[lod] && !hasPanels) {
 					gfxRenderState::SetWorld(Driver->DriverMatrix);
 					GetType()->Drivers[lod]->Draw(GetType()->Drivers[lod]->Shaders, 0);

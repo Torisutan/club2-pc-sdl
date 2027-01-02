@@ -28,7 +28,7 @@ public:
 	void SetNeutral();
 	void SetForward();
 	int SetCurrentGear(int gear);
-	void FUN_005677e0(int direction);
+	void SetShiftDirection(int direction);
 	float GetRatio() const { return Mode ? AutoRatios[CurrentGear] : ManualRatios[CurrentGear]; }
 
 	vehEngine *Engine;

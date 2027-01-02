@@ -48,3 +48,26 @@ Names that replaced a placeholder with an address. MM2: the linker map of Midtow
 | `FUN_006128e0` | `CreateTable` | HashTable | ours |
 | `FUN_006166b0` | `SchedulePageIn` | data/pager | ours, after its message |
 | `FUN_00574d20` | `ClearPivots` | model/getpivot | ours |
+| `FUN_0057bca0` | `fxUpdateBillboardAxes` | fx/billboard | ours |
+| `FUN_0057bf60` | `fxDrawBillboard` | fx/billboard | ours |
+| `FUN_0057c200` | `fxSetBillboardColumns` | fx/billboard | ours |
+| `FUN_005677e0` | `SetShiftDirection` | vehTransmission | ours |
+| `FUN_0056d4a0` | `ComputeSlip` | vehWheel | ours |
+| `FUN_0056d500` | `ComputeSuspensionDisp` | vehWheel | ours |
+| `FUN_0056d870` | `PlaceProbe` | vehWheel | ours |
+| `FUN_0056db00` | `MoveTire` | vehWheel | ours |
+| `FUN_0056e720` | `BrakeWithFriction` | vehWheel | ours |
+| `FUN_00570790` | `ApplyTorqueAt` | vehGyro | ours |
+| `FUN_00570880` | `ApplyTorqueAt` | vehGyro | ours |
+| `FUN_00570dd0` | `ApplyForceAt` | vehGyro | ours |
+| `Unknown006C521C` | `RollDamping` | dgTrailerJoint | ours |
+| `FUN_0057ee00` | `SetRestPose` | crRagdollType | ours |
+| `FUN_005ce800` | `MatrixFromRotation` | ph/phmath | ours |
+| `Unknown48` | `InertiaScale` | vehSim | ours |
+| `Unknown1FC` | `PaddingBottom` | txtFontTex | ours |
+| `Virtual28` | `Draw` | vehDriver | ours |
+| `Virtual2C` | `Fall` | vehDriver | ours |
+| `Virtual30` | `Impact` | vehDriver | ours, after vehInput::Impact |
+| `Virtual28` | `Impact` | vehDamage | ours, after vehInput::Impact |
+| `Virtual2C` | `ApplySettings` | vehInput | ours |
+| `Virtual48` | `PlayForces` | vehPlayerInput | ours |

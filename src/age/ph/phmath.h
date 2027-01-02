@@ -6,7 +6,7 @@
 // Mathematics for the physics library. The file name and the names of the arguments are ours.
 
 // The rotation is an axis whose length is the angle.
-Matrix34 FUN_005ce800(const Vector3 &position, const Vector3 &rotation);
+Matrix34 MatrixFromRotation(const Vector3 &position, const Vector3 &rotation);
 // The frame of the segment between two points: d is the middle and b the direction, which is also returned with its length.
 void FUN_005ce950(const Vector3 &start, const Vector3 &end, Matrix34 &matrix, Vector3 &direction, float *length);
 // Whether the angles of a triangle at its first two corners are not above 90 degrees.

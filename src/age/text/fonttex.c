@@ -351,7 +351,7 @@ void txtFontTex::Draw(float x, float y, const wchar_t *text, float scaleX, float
 					format->Width = right;
 			}
 		}
-		format->Height = (int)((Unknown1FC + lineY[lastLine] + OffsetY + 1.0f) * scaleY);
+		format->Height = (int)((PaddingBottom + lineY[lastLine] + OffsetY + 1.0f) * scaleY);
 	}
 
 	if (measureOnly)
@@ -517,7 +517,7 @@ bool txtFontTex::Load(const char *name, bool verbose)
 		MaxWidth = SpaceWidth * 2;
 	if (version >= 1.02f) {
 		stream->ReadInt(&OffsetY, 1);
-		stream->ReadInt(&Unknown1FC, 1);
+		stream->ReadInt(&PaddingBottom, 1);
 		stream->ReadInt(&Unknown200, 1);
 		stream->ReadInt(&Unknown204, 1);
 		stream->ReadInt(&Unknown208, 1);
@@ -687,7 +687,7 @@ txtFontTex::txtFontTex()
 	Spacing = 1;
 	SpaceWidth = 32;
 	MaxWidth = 32;
-	OffsetY = Unknown1FC = 0;
+	OffsetY = PaddingBottom = 0;
 	Unknown200 = Unknown204 = Unknown208 = Unknown20C = 0;
 	Unknown210[0] = Unknown210[1] = Unknown210[2] = Unknown210[3] = 0;
 	HalfPixel = false;

@@ -25,9 +25,9 @@ public:
 	virtual void Update();
 	virtual void Virtual2C() {}
 
-	void FUN_00570790(const Vector3 &torque, const Vector3 &arm, float scale);
-	void FUN_00570880(const Vector3 &torque, const Vector3 &arm, const Vector3 &axis);
-	void FUN_00570dd0(const Vector3 &force, const Vector3 &position);
+	void ApplyTorqueAt(const Vector3 &torque, const Vector3 &arm, float scale);
+	void ApplyTorqueAt(const Vector3 &torque, const Vector3 &arm, const Vector3 &axis);
+	void ApplyForceAt(const Vector3 &force, const Vector3 &position);
 
 	vehSim *CarSim;
 	vehDrivetrain *Drivetrain;

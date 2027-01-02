@@ -4,7 +4,7 @@
 
 
 // 0x005CE800
-Matrix34 FUN_005ce800(const Vector3 &position, const Vector3 &rotation)
+Matrix34 MatrixFromRotation(const Vector3 &position, const Vector3 &rotation)
 {
 	Matrix34 matrix;
 	matrix.Identity();

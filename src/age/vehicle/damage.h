@@ -18,7 +18,7 @@ public:
 	virtual const char *GetClassName() { return "vehDamage"; }
 	virtual void Reset();
 	virtual void Update() {}
-	virtual void Virtual28(phImpact *, phInst *) {}	// a collision
+	virtual void Impact(phImpact *, phInst *) {}	// a collision
 
 	bool Enabled;                                        // +0x0C
 };

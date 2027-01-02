@@ -18,7 +18,7 @@ public:
 	virtual void Reset();
 	virtual void Update() {}
 	virtual void Impact(const phImpact *, const phInst *) {}
-	virtual void Virtual2C(int) {}
+	virtual void ApplySettings(int) {}
 	virtual int Virtual30() { return 0; }
 	virtual void SetPlayer(int player) { Player = (short)player; }
 

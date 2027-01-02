@@ -45,7 +45,7 @@ void vehGyro::Init(vehSim *carSim, const char *name)
 }
 
 // 0x00570880
-void vehGyro::FUN_00570880(const Vector3 &torque, const Vector3 &arm, const Vector3 &axis)
+void vehGyro::ApplyTorqueAt(const Vector3 &torque, const Vector3 &arm, const Vector3 &axis)
 {
 	phInertialCS *inertialCS = CarSim->GetICS();
 	Vector3 v;
@@ -53,7 +53,7 @@ void vehGyro::FUN_00570880(const Vector3 &torque, const Vector3 &arm, const Vect
 	v.Scale(-(inertialCS->InvAngInertia.Dot(axis) * inertialCS->GetMass()));
 	inertialCS->AddForce(v);
 	v.Set(torque);
-	v.Multiply(CarSim->Unknown48);
+	v.Multiply(CarSim->InertiaScale);
 	inertialCS->AddTorque(v);
 }
 
@@ -107,7 +107,7 @@ void vehGyro::Update()
 
 
 // 0x00570DD0
-void vehGyro::FUN_00570dd0(const Vector3 &force, const Vector3 &position)
+void vehGyro::ApplyForceAt(const Vector3 &force, const Vector3 &position)
 {
 	phInertialCS *inertialCS = CarSim->GetICS();
 	inertialCS->ApplyCenterForce(force, position);
@@ -119,7 +119,7 @@ void vehGyro::FUN_00570dd0(const Vector3 &force, const Vector3 &position)
 	Vector3 axis;
 	axis.Normalize(torque);
 	arm.Subtract(position, inertialCS->Matrix.d);
-	FUN_00570880(torque, arm, axis);
+	ApplyTorqueAt(torque, arm, axis);
 }
 
 // 0x005C3560
@@ -136,7 +136,7 @@ void vehGyro::Reset()
 }
 
 // 0x00570790
-void vehGyro::FUN_00570790(const Vector3 &torque, const Vector3 &arm, float scale)
+void vehGyro::ApplyTorqueAt(const Vector3 &torque, const Vector3 &arm, float scale)
 {
 	phInertialCS *inertialCS = CarSim->GetICS();
 	Vector3 v;
@@ -144,7 +144,7 @@ void vehGyro::FUN_00570790(const Vector3 &torque, const Vector3 &arm, float scal
 	v.Scale(-(inertialCS->GetMass() * scale));
 	inertialCS->AddForce(v);
 	v.Set(torque);
-	v.Multiply(CarSim->Unknown48);
+	v.Multiply(CarSim->InertiaScale);
 	inertialCS->AddTorque(v);
 }
 

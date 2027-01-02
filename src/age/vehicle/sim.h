@@ -60,7 +60,7 @@ public:
 	int SuspensionCount;
 	vehSuspension *Suspensions;
 	Vector3 Unknown3C;
-	Vector3 Unknown48;
+	Vector3 InertiaScale;
 	Vector3 ModelOffset;
 	Vector3 CenterOfMass;
 	phCollider *Collider;

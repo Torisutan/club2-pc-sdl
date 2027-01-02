@@ -495,7 +495,7 @@ void vehCarSim::UpdateInputs()
 		StandstillBrake = 0.0f;
 	if (StandstillBrake > 0.0f) {
 		for (i = 0; i < WheelCount; i++)
-			Wheels[i].FUN_0056e720(StandstillBrake);
+			Wheels[i].BrakeWithFriction(StandstillBrake);
 		Transmission->Disengaged = true;
 	}
 
@@ -558,14 +558,14 @@ void vehCarSim::UpdateInputs()
 		Transmission->SetCurrentGear(vehTransmission::GEAR_FIRST);
 		if (Drivetrains->WheelCount == WheelCount) {
 			Transmission->Disengaged = true;
-			Transmission->FUN_005677e0(1);
+			Transmission->SetShiftDirection(1);
 		} else {
 			if (Freetrain) {
 				for (i = 0; i < Freetrain->WheelCount; i++)
-					Freetrain->Wheels[i]->FUN_0056e720(2.0f);
+					Freetrain->Wheels[i]->BrakeWithFriction(2.0f);
 			}
 			for (i = 0; i < Drivetrains->WheelCount; i++)
-				Drivetrains->Wheels[i]->FUN_0056e720(0.0f);
+				Drivetrains->Wheels[i]->BrakeWithFriction(0.0f);
 		}
 		if (Burnout < 1.0f && !BurnoutState) {
 			Vector3 center;

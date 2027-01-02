@@ -83,7 +83,7 @@ private:
 	int SpaceWidth;                                      // +0x1F0
 	int MaxWidth;                                        // +0x1F4
 	int OffsetY;                                         // +0x1F8
-	int Unknown1FC;                                      // +0x1FC
+	int PaddingBottom;                                      // +0x1FC
 	int Unknown200;                                      // +0x200, the font has shadow textures if one of these four is not 0
 	int Unknown204;                                      // +0x204
 	int Unknown208;                                      // +0x208
