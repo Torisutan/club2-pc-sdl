@@ -123,7 +123,8 @@ Carried over from the Rayman ports:
 - [x] proof: scenarios unchanged; sound level per second compared with a recording from before
 
 ### Phase 4: LAN
-- [ ] map of the protocol (`docs/NETWORK.md`); two instances: host, join, race to the end, leave, host quits
+- [x] map of the protocol (`docs/NETWORK.md`)
+- [ ] two instances: host, join, race to the end, leave, host quits
 - [ ] port against retail; packets recorded as test data
 - [ ] proof: an unattended LAN scenario that later phases run as a gate
 
@@ -154,7 +155,7 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** the map of the protocol (Phase 4), on the branch `opengl`. Phase 2 waits for a run on the Intel card, which needs the user's word; see **OpenGL**. What is left of Phase 1 waits for the user's word on the numbers below 1.2e-38.
+- **Next:** two instances on one computer (Phase 4), on the branch `opengl`. Phase 2 waits for a run on the Intel card, which needs the user's word; see **OpenGL**. What is left of Phase 1 waits for the user's word on the numbers below 1.2e-38.
 - **Modern builds against retail** (MSVC, clang and gcc alike, every field of every frame): menu, cruise, battle, checkpoint and the sweep equal. Motorcycle differs in 11
   frames from 921 on and police in 38 from 1536 on, each in one body that comes to rest, only in numbers below 1.2e-38 or in the sign of a zero; after that
   they are equal to the end. The registers of the x87 have a wider exponent, so retail rounds such numbers later. SSE2 cannot do that without extra code.
