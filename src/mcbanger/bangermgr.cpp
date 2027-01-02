@@ -113,7 +113,7 @@ void mcBangerManager::Update()
 	int player = 0;
 	bool found = false;
 	for (int i = 0; i < PLAYERMGR->GetNumPlayers() && !found; i++) {
-		if (!CurrentRace.Unknown159 || CurrentRace.Players[i].Controller != -1) {
+		if (!CurrentRace.Unknown159 || CurrentRace.Players[i].Unknown20 != -1) {
 			player = i;
 			found = true;
 		}
