@@ -13,6 +13,7 @@
 #include "vector/geometry.h"
 #include "vector/matrix44.h"
 #include "vector/sumorder.h"
+#include "vector/wide.h"
 
 
 enum { MaxBrokenColliders = 10 };
@@ -804,73 +805,69 @@ void phSimulator::Virtual04(phImpact *impact)
 }
 
 
+// The damping of the three axes, from the constant part, which is followed by the linear and the square one. Retail stores the first two
+// numbers after each step and keeps the third in a register. Our name; inlined twice.
+inline void CalcDamping(const phArchetypeDamp *archetype, int constant, const Vector3 &velocity, float &x, float &y, Wide &z)
+{
+	x = 0.0f;
+	y = 0.0f;
+	z = 0.0f;
+	if (archetype->IsDampingOn(constant + 2)) {
+		const Vector3 &square = archetype->Damping[constant + 2];
+		x = (Wide((Wide(fabsf(velocity.x)) * velocity.x).Store()) * square.x).Store();
+		y = (Wide(fabsf(velocity.y)) * velocity.y * square.y).Store();
+		z = Wide((Wide(fabsf(velocity.z)) * velocity.z).Store()) * square.z;
+	}
+	if (archetype->IsDampingOn(constant + 1)) {
+		const Vector3 &linear = archetype->Damping[constant + 1];
+		x = (Wide(velocity.x) * linear.x + x).Store();
+		y = (Wide(velocity.y) * linear.y + y).Store();
+		z = z + (Wide(velocity.z) * linear.z).Store();
+	}
+	if (archetype->IsDampingOn(constant)) {
+		const Vector3 &part = archetype->Damping[constant];
+		x = (Wide(velocity.x > 0.0f ? part.x : -part.x) + x).Store();
+		y = (Wide(velocity.y > 0.0f ? part.y : -part.y) + y).Store();
+		z = z + (velocity.z > 0.0f ? part.z : -part.z);
+	}
+
+	// Not more than what stops the object.
+	float seconds = datTimeManager::GetSeconds();
+	float invSeconds = datTimeManager::GetInvSeconds();
+	if (Wide(fabsf(x)) * seconds > fabsf(velocity.x))
+		x = (Wide(velocity.x) * invSeconds).Store();
+	if (Wide(fabsf(y)) * seconds > fabsf(velocity.y))
+		y = (Wide(velocity.y) * invSeconds).Store();
+	if (z.Abs() * seconds > fabsf(velocity.z))
+		z = Wide(velocity.z) * invSeconds;
+}
+
+// Adds a force or torque along the axes of the object. Our name; inlined twice.
+inline void AddLocal(Vector3 &sum, float x, float y, Wide z, const Matrix34 &matrix)
+{
+	float worldX = (z * matrix.c.x + Wide(y) * matrix.b.x + Wide(x) * matrix.a.x).Store();
+	float worldY = (z * matrix.c.y + Wide(y) * matrix.b.y + Wide(x) * matrix.a.y).Store();
+	Wide worldZ = z * matrix.c.z + Wide(y) * matrix.b.z + Wide(x) * matrix.a.z;
+	sum.Set((Wide(worldX) + sum.x).Store(), (Wide(worldY) + sum.y).Store(), (worldZ + sum.z).Store());
+}
+
 // 0x00584A90
 void phSimulator::ApplyDamping(phArchetypeDamp *archetype, phCollider *collider)
 {
 	phInertialCS *ics = collider->InertialCS;
-	Vector3 velocity, temp;
-	const Matrix34 *matrix = &ics->Matrix;
-	const Vector3 &v = ics->Velocity;
-	velocity.Set(v.Dot(matrix->a), matrix->b.Dot(v), matrix->c.Dot(v));
-	Vector3 damping(0.0f, 0.0f, 0.0f);
-	if (archetype->IsDampingOn(phArchetypeDamp::LINEAR_V2)) {
-		damping.Abs(velocity);
-		damping.Multiply(velocity);
-		damping.Multiply(archetype->Damping[phArchetypeDamp::LINEAR_V2]);
-	}
-	if (archetype->IsDampingOn(phArchetypeDamp::LINEAR_V)) {
-		temp.Set(velocity);
-		temp.Multiply(archetype->Damping[phArchetypeDamp::LINEAR_V]);
-		damping.Add(temp);
-	}
-	if (archetype->IsDampingOn(phArchetypeDamp::LINEAR_C)) {
-		temp.Set(archetype->Damping[phArchetypeDamp::LINEAR_C]);
-		damping.x += velocity.x > 0.0f ? temp.x : -temp.x;
-		damping.y += velocity.y > 0.0f ? temp.y : -temp.y;
-		damping.z += velocity.z > 0.0f ? temp.z : -temp.z;
-	}
-	float seconds = datTimeManager::GetSeconds();
-	float invSeconds = datTimeManager::GetInvSeconds();
-	if (fabsf(damping.x) * seconds > fabsf(velocity.x))
-		damping.x = velocity.x * invSeconds;
-	if (fabsf(damping.y) * seconds > fabsf(velocity.y))
-		damping.y = velocity.y * invSeconds;
-	if (fabsf(damping.z) * seconds > fabsf(velocity.z))
-		damping.z = velocity.z * invSeconds;
-	damping.Scale(-ics->Mass);
-	temp.Dot3x3(damping, ics->Matrix);
-	collider->AddForce(temp);
+	const Matrix34 &matrix = ics->Matrix;
+	Vector3 velocity;
+	float x, y;
+	Wide z(0.0f);
 
-	ics = collider->InertialCS;
-	matrix = &ics->Matrix;
-	const Vector3 &w = ics->AngVelocity;
-	velocity.Set(w.Dot(matrix->a), matrix->b.Dot(w), matrix->c.Dot(w));
-	damping.Zero();
-	if (archetype->IsDampingOn(phArchetypeDamp::ANGULAR_V2)) {
-		damping.Abs(velocity);
-		damping.Multiply(velocity);
-		damping.Multiply(archetype->Damping[phArchetypeDamp::ANGULAR_V2]);
-	}
-	if (archetype->IsDampingOn(phArchetypeDamp::ANGULAR_V)) {
-		temp.Set(velocity);
-		temp.Multiply(archetype->Damping[phArchetypeDamp::ANGULAR_V]);
-		damping.Add(temp);
-	}
-	if (archetype->IsDampingOn(phArchetypeDamp::ANGULAR_C)) {
-		temp.Set(archetype->Damping[phArchetypeDamp::ANGULAR_C]);
-		damping.x += velocity.x > 0.0f ? temp.x : -temp.x;
-		damping.y += velocity.y > 0.0f ? temp.y : -temp.y;
-		damping.z += velocity.z > 0.0f ? temp.z : -temp.z;
-	}
-	if (fabsf(damping.x) * seconds > fabsf(velocity.x))
-		damping.x = velocity.x * invSeconds;
-	if (fabsf(damping.y) * seconds > fabsf(velocity.y))
-		damping.y = velocity.y * invSeconds;
-	if (fabsf(damping.z) * seconds > fabsf(velocity.z))
-		damping.z = velocity.z * invSeconds;
-	damping.Multiply(ics->AngInertia);
-	temp.Dot3x3(Vector3(-damping.x, -damping.y, -damping.z), ics->Matrix);
-	collider->AddTorque(temp);
+	velocity.Set(WideDot(ics->Velocity, matrix.a).Store(), WideDot(ics->Velocity, matrix.b).Store(), WideDot(ics->Velocity, matrix.c).Store());
+	CalcDamping(archetype, phArchetypeDamp::LINEAR_C, velocity, x, y, z);
+	float mass = -ics->Mass;
+	AddLocal(ics->Force, (Wide(x) * mass).Store(), (Wide(y) * mass).Store(), z * mass, matrix);
+
+	velocity.Set(WideDot(ics->AngVelocity, matrix.a).Store(), WideDot(ics->AngVelocity, matrix.b).Store(), WideDot(ics->AngVelocity, matrix.c).Store());
+	CalcDamping(archetype, phArchetypeDamp::ANGULAR_C, velocity, x, y, z);
+	AddLocal(ics->Torque, -(Wide(x) * ics->AngInertia.x).Store(), -(Wide(y) * ics->AngInertia.y).Store(), -(z * ics->AngInertia.z), matrix);
 }
 
 // 0x00584FE0

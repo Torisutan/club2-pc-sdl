@@ -91,12 +91,12 @@ Carried over from the Rayman ports:
 - [x] results of the C library (sine, power, ..) in physics, cars, traffic and camera rounded where retail rounds them; the shared products of vectors and matrices in the order that
       retail uses most
 - [x] the single products whose order in retail is another one, physics first (decision 3)
-- [ ] numbers below 1.2e-38, which the x87 rounds later than SSE2 (State): reproduced, as the user decided (decision 3)
+- [x] numbers below 1.2e-38, which the x87 rounds later than SSE2: reproduced where they show (decision 3)
 - [x] results of the C library in HUD, menus, drawing, editors and sound rounded where retail rounds them
 - [x] gcc (x86, MinGW) builds the game and gives the same lines as MSVC and clang
 - [x] the import libraries and the data that the build takes from the game are made without the old compiler, whose tools leave
 - [x] a sweep that loads and runs all three cities at every time of day and weather, once under AddressSanitizer too
-- [ ] proof: scenarios and sweep equal retail in every field, with the three compilers
+- [x] proof: scenarios and sweep equal retail in every field, with the three compilers
 
 ### Phase 2: the OpenGL renderer
 - [x] inventory of states, vertex formats, texture formats, blend modes and programs actually used (`docs/RENDERER.md`)
@@ -155,10 +155,10 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** on the branch `opengl`: the numbers below 1.2e-38 (Phase 1), then the run on the Intel card (Phase 2, the user allows it; see **OpenGL**), then the proof of Phase 4.
-- **Modern builds against retail** (MSVC, clang and gcc alike, every field of every frame): menu, cruise, battle, checkpoint and the sweep equal. Motorcycle differs in 11
-  frames from 921 on and police in 38 from 1536 on, each in one body that comes to rest, only in numbers below 1.2e-38 or in the sign of a zero; after that
-  they are equal to the end. The registers of the x87 have a wider exponent, so retail rounds such numbers later. SSE2 cannot do that without extra code.
+- **Next:** on the branch `opengl`: the run on the Intel card (Phase 2, the user allows it; see **OpenGL**), then the proof of Phase 4.
+- **Modern builds against retail** (MSVC, clang and gcc alike, every field of every frame): all scenarios and the sweep equal. Below 1.2e-38 a float has fewer bits, but the
+  registers of the x87 have a wider exponent, so retail rounds such numbers only when it stores them. `Wide` (`src/age/vector/wide.h`) does the same, in
+  `phInertialCS::UpdateSample` and `phSimulator::ApplyDamping`: bodies that come to rest. Nowhere else did it show; a new difference in such numbers needs it there too.
 - **Pictures** (`--shots`): two runs of one program can differ by a few steps of 255 in some pixels (seen in motorcycle and in Los Angeles at dawn), so a difference is
   judged by repeating both.
 - **OpenGL:** on a GeForce MX130 menu, cruise, battle and checkpoint equal retail with the three compilers, the sweep with clang; 58 pictures differ from those of

@@ -5,6 +5,7 @@
 #include "ph/mathinertia.h"
 #include "vector/mathutil.h"
 #include "vector/sumorder.h"
+#include "vector/wide.h"
 #include "ph/collider.h"
 
 
@@ -483,28 +484,28 @@ void phInertialCS::UpdateSample(float seconds)
 	if (UsesGradients) {
 		UpdateContacts(seconds);
 	} else {
-		Momentum.Add(Impulse);
-		Momentum.AddScaled(Force, seconds);
-		Velocity.Scale(Momentum, InvMass);
+		WideAdd(Momentum, Impulse);
+		WideAddScaled(Momentum, Force, seconds);
+		WideScale(Velocity, Momentum, InvMass);
 
-		AngMomentum.Add(AngImpulse);
-		AngMomentum.AddScaled(Torque, seconds);
-		// The angular velocity around the axes of the object.
-		float x = AngMomentum.Dot(Matrix.a) * InvAngInertia.x;
-		float y = Matrix.b.Dot(AngMomentum) * InvAngInertia.y;
-		float z = Matrix.c.Dot(AngMomentum) * InvAngInertia.z;
+		WideAdd(AngMomentum, AngImpulse);
+		WideAddScaled(AngMomentum, Torque, seconds);
+		// The angular velocity around the axes of the object. Retail stores the first two and keeps the third in a register.
+		float x = (WideDot(AngMomentum, Matrix.a) * InvAngInertia.x).Store();
+		float y = (WideDot(AngMomentum, Matrix.b) * InvAngInertia.y).Store();
+		Wide z = WideDot(AngMomentum, Matrix.c) * InvAngInertia.z;
 		int isClamped = 0;
 		x = Clamp(x, -MaxAngSpeed.x, MaxAngSpeed.x, &isClamped);
 		y = Clamp(y, -MaxAngSpeed.y, MaxAngSpeed.y, &isClamped);
-		z = Clamp(z, -MaxAngSpeed.z, MaxAngSpeed.z, &isClamped);
+		z = Clamp(z, Wide(-MaxAngSpeed.z), Wide(MaxAngSpeed.z), &isClamped);
 		if (isClamped) {
-			AngMomentum.Scale(Matrix.a, x * AngInertia.x);
-			AngMomentum.AddScaled(Matrix.b, y * AngInertia.y);
-			AngMomentum.AddScaled(Matrix.c, z * AngInertia.z);
+			WideScale(AngMomentum, Matrix.a, Wide(x) * AngInertia.x);
+			WideAddScaled(AngMomentum, Matrix.b, Wide(y) * AngInertia.y);
+			WideAddScaled(AngMomentum, Matrix.c, z * AngInertia.z);
 		}
-		AngVelocity.Scale(Matrix.a, x);
-		AngVelocity.AddScaled(Matrix.b, y);
-		AngVelocity.AddScaled(Matrix.c, z);
+		WideScale(AngVelocity, Matrix.a, x);
+		WideAddScaled(AngVelocity, Matrix.b, y);
+		WideAddScaled(AngVelocity, Matrix.c, z);
 	}
 
 	float speed2 = Velocity.Length2();
