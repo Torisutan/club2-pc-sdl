@@ -148,6 +148,9 @@ Carried over from the Rayman ports:
       numbers (C4245), code that is never reached, conditions that repeat or contradict. Off is what is style: `override`, C casts, `int` for sizes
 - [x] scenarios, sweep and LAN under AddressSanitizer and UBSan without findings; from then on a gate
 - [ ] names and traces of byte matching (decision 11), module by module
+  - [x] comments about compiler and linker, needless forms, empty functions without a name
+  - [x] functions of `age/vector`
+  - [ ] the other modules: 185 `FUN_`, 328 `Unknown..`, 26 `Virtual..`; empty virtual functions and members that nothing uses go
 - [ ] packets the same on every system; everything received is checked; decoders fuzzed
 - [ ] proof: a LAN race between Windows and Linux
 
@@ -190,7 +193,7 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** names and traces of byte matching (Phase 5).
+- **Next:** names, module by module (Phase 5): `age/data`, `age/gfx`, `age/fx`, then `age/ph`.
 - **Gate of the sanitizers:** the seven scenarios, the sweep and `lan_leave`, `lan_host_leaves`, `lan_lost` have no findings of AddressSanitizer (preset `asan`) and UBSan (`linux-ubsan`, which
   names each place; `ubsan` on Windows, which stops there, for the LAN). `lan_battle` was not run with them. Under AddressSanitizer battle, motorcycle and checkpoint can differ from
   retail, not the same ones each time: its addresses change the order of the physics.
