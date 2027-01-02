@@ -17,7 +17,7 @@ mcPedPath::mcPedPath()
 void mcPedPath::Init(const mcControlledPed *controlled)
 {
 	Controlled = controlled;
-	Node = 1;
+	Reset();
 	Position.Set(controlled->Nodes[0].Position);
 	Direction.Set(controlled->Nodes[0].Direction);
 }
@@ -25,7 +25,8 @@ void mcPedPath::Init(const mcControlledPed *controlled)
 // 0x00546C80
 void mcPedPath::Reset()
 {
-	Node = 1;
+	// The original took the second node of a path that has only one too.
+	Node = Controlled->NumNodes > 1 ? 1 : 0;
 }
 
 // 0x00546C90
