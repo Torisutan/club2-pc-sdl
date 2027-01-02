@@ -672,7 +672,7 @@ void mcPowerUp::DrawBolt(const Matrix34 &matrix, const Vector3 &position, float 
 	tail.w = 0.0f;
 	Vector3 bias = matrix.a * 2.0f;
 	DrawLightning(matrix.d, position, M34_IDENTITY, head, tail, 5, LocalRandom.irand(), 4, bias, time, false, 2.0f);
-	static Vector3 points[3];
+	static Vector3 points[4];                            // the last stays 0
 	int i;
 	if (hit) {
 		for (i = 0; i < 3; i++) {
@@ -683,7 +683,6 @@ void mcPowerUp::DrawBolt(const Matrix34 &matrix, const Vector3 &position, float 
 		}
 	}
 	float pointTime = (time - 0.075f) * 2.0f;
-	// The original goes one too far here: what follows the array is the flag for its constructor.
 	for (i = 0; i < 4; i++) {
 		DrawLightning(position, points[i] + position, M34_IDENTITY, head, tail, 5, LocalRandom.irand(), 3, Vector3(0.0f, 0.0f, 0.0f), pointTime, true, 1.0f);
 	}
