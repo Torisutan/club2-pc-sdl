@@ -447,7 +447,7 @@ void mcPlayer::UpdateRemote()
 	if (!velocityChanged) {
 		Vector3 positionDelta;
 		positionDelta.Subtract(goal.d, current.d);
-		float error = positionDelta.Length();
+		float error = positionDelta.Mag();
 		if (settings->Position.Snap && error > settings->Position.SnapLimit) {
 			current.Set(goal);
 			moved = true;

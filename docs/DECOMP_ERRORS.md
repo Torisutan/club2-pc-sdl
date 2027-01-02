@@ -22,3 +22,6 @@ Where the imported source does something else than the retail program. Found her
 | `AcceptedSequences` (0x00674640) | 0, retail has 10: after one lost unreliable packet all later ones of that peer were refused | every initial value in the source compared with retail's data | fixed |
 | `MinRoll`, `MaxRoll` of `dgTrailerJoint` (0x00673E60, 0x00673E64) | 0.1745, retail has the number before it in the last bit, as from 10 * 0.01745 | the same | fixed |
 | `mcBangerManager::Update` (0x00478300) | looked for the player at this computer by `Players[].Controller` (+0x14), retail by the field for the camera (+0x20): in a network game always player 0, and when the host was gone the game of everybody else crashed | network scenario under AddressSanitizer; then the members of global structures that each of 7677 functions uses compared with retail's: no other error | fixed |
+| `mcPlayer::UpdateRemote` (0x00469590) | the distance of a remote car from `Length` where retail adds the squares in the order of `Mag` | LAN scenario against retail, then the instructions compared | fixed |
+| `Quaternion::Dot`, in `Quaternion::Angle` (0x00468720) | added z, y, x, w; retail w, z, y, x | the same | fixed |
+| `Quaternion::Slerp` (0x0060CD40) | rounded the sines before they were used; retail rounds only the products | the same | fixed |

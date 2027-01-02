@@ -25,7 +25,7 @@ public:
 	float InvMag() const { float mag2 = Mag2(); return mag2 != 0.0f ? 1.0f / sqrtf(mag2) : 0.0f; }
 
 	void Negate() { x = -x; y = -y; z = -z; w = -w; }
-	float Dot(const Quaternion &q) const { return z * q.z + y * q.y + x * q.x + w * q.w; }
+	float Dot(const Quaternion &q) const { return w * q.w + z * q.z + y * q.y + x * q.x; }
 	float Angle(const Quaternion &q) const	// not inlined at 0x00468720
 	{
 		float cosine = Dot(q);
