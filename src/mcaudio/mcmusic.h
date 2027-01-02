@@ -8,7 +8,6 @@
 #include "data/wstring.h"
 #include "snd_control/control.h"
 
-struct IDirectMusicScript;
 class sndBank;
 
 // A list of songs or of lines of speech, by name.
@@ -60,27 +59,6 @@ private:
 	atArray<atWString> Titles;           // +0x20
 };
 
-// Passes the race's events on by name.
-class mcMusicScript {
-public:
-	virtual ~mcMusicScript();
-
-	void LoadRace();
-	void UnloadRace();
-	void RaceIntro();
-	void RaceStart();
-	void RaceDone();
-	void PlayerWon();
-	void PlayerCheckpoint();
-	void OpponentWon();
-
-private:
-	bool SetVariable(const char *name, int value);
-	bool Call(const char *routine);
-
-	IDirectMusicScript *Script;          // +0x04
-};
-
 // Plays the music of the front end and of the race. Playlist 0 has all songs, 1 has those of the race, from 2 on they are the
 // cities' lists, and the negative numbers are the lists of the player's own songs.
 class mcMusic : public datBase {
@@ -95,12 +73,8 @@ public:
 	void Update();
 	void Stop();
 
-	void RaceIntro();
-	void RaceStart();
-	void PlayerCheckpoint();
 	void PlayerWon();
 	void OpponentWon();
-	void RaceDone();
 	void StartRaceMusic();
 	void Follow(int opponent);
 	void LeaveRace();
@@ -151,7 +125,6 @@ private:
 	atArray<atWString> UserPlaylistNames;                // +0xC8
 	mcMP3Playlist *LooseSongs;           // +0xD0
 	sndVolumeGroup *Group;               // +0xD4
-	mcMusicScript *Script;               // +0xD8
 };
 
 #endif

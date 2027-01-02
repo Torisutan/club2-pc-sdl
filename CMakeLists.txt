@@ -7,14 +7,6 @@ if(NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
 	message(FATAL_ERROR "only 32-bit for now: cmake -A Win32, or the x86 tools of Visual Studio")
 endif()
 
-# The DirectX 9 SDK, only for DirectMusic, which newer SDKs have no header for.
-file(READ local.json LOCAL)
-string(JSON DX9SDK GET ${LOCAL} dx9sdk)
-file(TO_CMAKE_PATH ${DX9SDK} DX9SDK)
-foreach(name dmusici dmusicc dmusbuff dmplugin dmerror dls1 dls2)  # without the rest, which would hide the headers of the current SDK
-	configure_file(${DX9SDK}/Include/${name}.h dmusic/${name}.h COPYONLY)
-endforeach()
-
 # tools/gamedata.py makes these from the files of the game: the imports of Bink, and the font.
 set(RETAIL ${PROJECT_SOURCE_DIR}/build/gamedata)
 if(NOT EXISTS ${RETAIL}/retail_data.cpp)
@@ -25,7 +17,6 @@ file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.c src/*.cpp)
 set(ENGINE ${SOURCES})
 list(FILTER ENGINE EXCLUDE REGEX "/src/zlib/")
 set_source_files_properties(${ENGINE} PROPERTIES LANGUAGE CXX)  # the .c files of the game are C++ too
-set_source_files_properties(src/mcaudio/musicscript.c PROPERTIES INCLUDE_DIRECTORIES ${CMAKE_BINARY_DIR}/dmusic)
 
 # SDL3, linked into the program, without the parts that the game does not use.
 include(FetchContent)

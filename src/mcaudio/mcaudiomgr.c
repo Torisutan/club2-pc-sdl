@@ -264,8 +264,6 @@ void mcAudioMgr::OpponentWon()
 // 0x0052B100
 float mcAudioMgr::RaceIntro()
 {
-	if (Music)
-		Music->RaceIntro();
 	if (Speech)
 		return Speech->RaceIntro();
 	return 0.0f;
@@ -292,8 +290,6 @@ void mcAudioMgr::RaceStart()
 	RaceOver = false;
 	InReplay = false;
 	FadeMusic = false;
-	if (Music)
-		Music->RaceStart();
 	if (Speech)
 		Speech->RaceStart();
 }
@@ -303,8 +299,6 @@ void mcAudioMgr::RaceDone()
 {
 	if (!RaceOver) {
 		RaceOver = true;
-		if (Music)
-			Music->RaceDone();
 		if (Speech)
 			Speech->PlayerFinished();
 	}
@@ -330,8 +324,6 @@ void mcAudioMgr::StopSpeech()
 // 0x0052B210
 void mcAudioMgr::PlayerCheckpoint(int player)
 {
-	if (Music)
-		Music->PlayerCheckpoint();
 	if (Speech)
 		Speech->PlayerCheckpoint(player);
 }

@@ -83,7 +83,6 @@ void sdlSystem::Quit()
 	}
 	ZipFileCount = 0;
 	ZipMethods = 0;
-	CoUninitialize();
 	Started = false;
 }
 
@@ -245,7 +244,6 @@ void sdlSystem::Init()
 {
 	if (!sndMixer::Init())
 		return;
-	CoInitialize(0);
 	for (int i = 0; i < MAX_BANKS; i++) {
 		Banks[i].Data = 0;
 		Banks[i].Header = 0;

@@ -10,7 +10,7 @@ You need your own copy of the game: this repository contains no game data.
 ## Status
 
 **Early, nothing to play yet.** The source builds with current MSVC, clang and gcc, 32-bit. It draws with OpenGL 3.3, in a window of SDL3, and mixes its
-sound itself; videos still need Bink, the ambience DirectMusic. The decisions, the phases and
+sound itself; only the videos still need Bink. The decisions, the phases and
 what comes next are in [docs/PLAN.md](docs/PLAN.md).
 
 Drawn by this engine:

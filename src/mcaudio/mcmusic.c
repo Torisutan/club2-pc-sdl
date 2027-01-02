@@ -42,27 +42,6 @@ void mcMusic::Stop()
 		Control->Stop();
 }
 
-// 0x0052DCA0
-void mcMusic::RaceIntro()
-{
-	if (Script)
-		Script->RaceIntro();
-}
-
-// 0x0052DCB0
-void mcMusic::RaceStart()
-{
-	if (Script)
-		Script->RaceStart();
-}
-
-// 0x0052DCC0
-void mcMusic::PlayerCheckpoint()
-{
-	if (Script)
-		Script->PlayerCheckpoint();
-}
-
 // 0x0052DCD0
 void mcMusic::PlayerWon()
 {
@@ -70,10 +49,6 @@ void mcMusic::PlayerWon()
 		RacePlaylist = 0;
 		Playlist = RaceOverPlaylist;
 		Fades[0] = 1.0f;
-	}
-	if (Script) {
-		Script->PlayerWon();
-		Script->RaceDone();
 	}
 }
 
@@ -85,17 +60,6 @@ void mcMusic::OpponentWon()
 		Playlist = RaceOverPlaylist;
 		Fades[0] = 1.0f;
 	}
-	if (Script) {
-		Script->OpponentWon();
-		Script->RaceDone();
-	}
-}
-
-// 0x0052DD70
-void mcMusic::RaceDone()
-{
-	if (Script)
-		Script->RaceDone();
 }
 
 // 0x0052DD80
@@ -397,7 +361,6 @@ bool mcMP3Playlist::GetTitle(int index, wchar_t *title, int size)
 // 0x0052E8E0
 mcMusic::mcMusic()
 {
-	Script = 0;
 	Group = 0;
 	RaceControl = 0;
 	Control = 0;
@@ -431,7 +394,6 @@ mcMusic::~mcMusic()
 	delete RaceOverPlaylist;
 	delete AllSongs;
 	delete RaceControl;
-	delete Script;
 	BANKMGR->Unload("fe_hard");
 	BANKMGR->Unload("stream");
 }
@@ -470,8 +432,6 @@ void mcMusic::UnloadRace()
 	RaceMusicPlaylist = 0;
 	delete RaceOverPlaylist;
 	RaceOverPlaylist = 0;
-	if (Script)
-		Script->UnloadRace();
 	BANKMGR->Unload("stream");
 	AUDIOMGR->Update();
 }
@@ -652,8 +612,6 @@ void mcMusic::StartRaceMusic()
 		Playlist = RaceMusicPlaylist;
 		PlayNextSong();
 	}
-	if (Script)
-		Script->RaceIntro();
 }
 
 // 0x0052F310
@@ -1073,6 +1031,4 @@ void mcMusic::LoadRace()
 			Song = 0;
 	}
 	Playlist = 0;
-	if (Script)
-		Script->LoadRace();
 }
