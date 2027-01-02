@@ -244,7 +244,7 @@ void mcGameState::DoPauseSimulation()
 {
 	if (SimulationPaused)
 		Warningf("DoPauseSimulation() - simulation already paused");
-	ioForceFeedback *device = FORCEFEEDBACK;
+	ioForceFeedback *device = &FORCEFEEDBACK;
 	if (device->IsConnected(SelectedStick)) {
 		device->StopSurface(SelectedStick);
 		device->StopConstant(SelectedStick);
@@ -277,7 +277,7 @@ void mcGameState::DoResumeSimulation()
 // 0x004031E0
 void mcGameState::DoPauseLocally()
 {
-	ioForceFeedback *device = FORCEFEEDBACK;
+	ioForceFeedback *device = &FORCEFEEDBACK;
 	if (device->IsConnected(SelectedStick)) {
 		device->StopSurface(SelectedStick);
 		device->StopConstant(SelectedStick);

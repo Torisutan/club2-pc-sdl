@@ -10,7 +10,7 @@ You need your own copy of the game: this repository contains no game data.
 ## Status
 
 **Early, nothing to play yet.** The source builds with current MSVC, clang and gcc, 32-bit. It draws with OpenGL 3.3, in a window of SDL3; sound and
-videos are still Miles and Bink, the input DirectInput. The decisions, the phases and
+videos are still Miles and Bink. The decisions, the phases and
 what comes next are in [docs/PLAN.md](docs/PLAN.md).
 
 Drawn by this engine:

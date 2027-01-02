@@ -7,6 +7,7 @@
 #include "data/args.h"
 #include "data/regress.h"
 #include "core/output.h"
+#include "input/forcefeedback.h"
 #include "input/input.h"
 #include "input/keyboard.h"
 #include "input/mouse.h"
@@ -105,8 +106,10 @@ void gfxPipeline::Manage()
 				ioKeyboard::GetBufferedInput(&key, 0);		// forgets what was pressed elsewhere
 			break;
 		case SDL_EVENT_WINDOW_FOCUS_LOST:
-			if (!datRegress::IsActive())
+			if (!datRegress::IsActive()) {
 				Flags |= FLAG_INACTIVE;
+				FORCEFEEDBACK.StopAll();
+			}
 			break;
 		case SDL_EVENT_KEY_DOWN:
 			if (!event.key.repeat)

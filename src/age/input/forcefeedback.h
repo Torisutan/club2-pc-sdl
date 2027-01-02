@@ -1,28 +1,27 @@
-// The forces that a wheel or joystick plays. The names are ours, close to those in the messages.
+// The forces that a wheel plays. The names are ours, close to those in the messages of the exe.
 #ifndef INPUT_FORCEFEEDBACK_H
 #define INPUT_FORCEFEEDBACK_H
 
-#include "force.h"
+#include "joystick.h"
 
-struct HWND__;
+struct SDL_Haptic;
+union SDL_HapticEffect;
 
-// Saturations, coefficients and magnitudes go up to 10000, a direction is in degrees, a period in milliseconds.
-// Every kind of force keeps the values it was last played with, so that DirectInput is only called when they change.
+// A channel is the number of a joystick. Saturations, coefficients and magnitudes go up to 10000, a direction is in degrees, a period
+// in milliseconds. Every force keeps the values it was last played with, so that the device is only told when they change.
 class ioForceFeedback {
 public:
-	enum { MaxChannels = 2 };
+	enum { MaxChannels = ioJoystick::MaxSticks };
 
 	enum ForceType {
 		SPRING,
 		CONSTANT,
 		DAMPER,
-		SIDE_COLLISION,
 		FRONTAL_COLLISION,
 		DIRT_ROAD,
 		BUMPY_ROAD,
 		SLIPPERY_ROAD,
 		SURFACE,
-		AIRBORNE,
 		ForceTypeCount
 	};
 
@@ -34,13 +33,12 @@ public:
 		SURFACE_SAWTOOTH_DOWN
 	};
 
-	ioForceFeedback(HWND__ *window);
+	void Begin();                                        // after the joysticks
+	void End();
 
-	bool IsConnected(int channel);
-	bool IsPlaying(int channel, int type);
+	bool IsConnected(int channel) const { return channel >= 0 && channel < MaxChannels && Devices[channel]; }	// 0x006006C0
 
 	void PlaySpring(int channel, int offset, int saturation, int coefficient);
-	void PlayConstant(int channel, int magnitude);
 	void PlayConstant(int channel, int magnitude, int direction);
 	void PlayDamper(int channel, int coefficient);
 	void PlayFrontalCollision(int channel, int magnitude);
@@ -48,80 +46,33 @@ public:
 	void PlayBumpyRoad(int channel, int magnitude);
 	void PlaySlipperyRoad(int channel, int magnitude);
 	void PlaySurface(int channel, int type, int magnitude, int period);
-	void PlayAirborne(int channel);
+	void PlayAirborne(int channel);                      // no forces until StopAirborne
 
-	void Stop(int channel, int type);
-	void StopSpring(int channel);
-	void StopConstant(int channel);
-	void StopDamper(int channel);
-	void StopDirtRoad(int channel);
-	void StopBumpyRoad(int channel);
-	void StopSlipperyRoad(int channel);
-	void StopSurface(int channel);
+	void StopSpring(int channel) { Stop(channel, SPRING); }                 // 0x006007F0
+	void StopConstant(int channel) { Stop(channel, CONSTANT); }             // 0x006020F0
+	void StopDamper(int channel) { Stop(channel, DAMPER); }                 // 0x00600880
+	void StopDirtRoad(int channel) { Stop(channel, DIRT_ROAD); }            // 0x00602110
+	void StopBumpyRoad(int channel) { Stop(channel, BUMPY_ROAD); }          // 0x00602130
+	void StopSlipperyRoad(int channel) { Stop(channel, SLIPPERY_ROAD); }    // 0x00602150
+	void StopSurface(int channel) { Stop(channel, SURFACE); }               // 0x00602170
 	void StopAirborne(int channel);
+	void StopAll();                                      // while the window does not have the focus
+
+	bool Airborne[MaxChannels];
 
 private:
-	// Which effect of a kind plays what
-	enum { CONDITION_SPRING, CONDITION_DAMPER, CONDITION_SLIPPERY_ROAD };
-	enum { CONSTANT_CONSTANT, CONSTANT_SIDE_COLLISION };
-	enum { PERIODIC_FRONTAL_COLLISION, PERIODIC_DIRT_ROAD, PERIODIC_BUMPY_ROAD, PERIODIC_SURFACE };
+	void Play(int channel, int type, const SDL_HapticEffect &effect);
+	void Start(int channel, int type);
+	void Stop(int channel, int type);
+	void PlayCondition(int channel, int type, int effectType, int offset, int saturation, int coefficient, int direction);
+	void PlayPeriodic(int channel, int type, int effectType, int magnitude, int period, unsigned int length, int fade);
 
-	struct SpringValues {
-		int Offset;
-		int Saturation;
-		int Coefficient;
-	};
-
-	struct ConstantValues {
-		int Magnitude;
-		int Direction;
-	};
-
-	struct SurfaceValues {
-		int Type;
-		int Magnitude;
-		int Period;
-	};
-
-	void Clear();
-	void Begin(HWND__ *window);
-	void InitSineTable();
-
-	bool IsSameSpring(int channel, int offset, int saturation, int coefficient);
-	bool IsSameConstant(int channel, int magnitude);
-	bool IsSameDamper(int channel, int coefficient);
-	bool IsSameFrontalCollision(int channel, int magnitude);
-	bool IsSameDirtRoad(int channel, int magnitude);
-	bool IsSameBumpyRoad(int channel, int magnitude);
-	bool IsSameSlipperyRoad(int channel, int magnitude);
-	bool IsSameSurface(int channel, int type, int magnitude, int period);
-
-	char Unknown0000[0x2000];                            // +0x0000
-
-public:
-	bool Airborne[MaxChannels];                          // +0x2000
-
-private:
-	ioForce Unknown2004;                                 // +0x2004
-	ioConditionForce Condition;                          // +0x2054
-	ioConstantForce Constant;                            // +0x20A4
-	ioPeriodicForce Periodic;                            // +0x20F4
-	ioPeriodicForce Unknown2144;                         // +0x2144, one of the three kinds, never played
-	bool ResumeDamper[MaxChannels];                      // +0x2194, after the slippery road
-	bool ResumeSpring[MaxChannels];                      // +0x2196
-	bool ResumeForces[MaxChannels][ForceTypeCount];      // +0x2198, after the car has landed
-	int SineTable[360];                                  // +0x21AC, times 1000
-	SpringValues SpringForce[MaxChannels];               // +0x274C
-	ConstantValues ConstantForce[MaxChannels];           // +0x2764
-	int DamperForce[MaxChannels];                        // +0x2774
-	ConstantValues SideCollisionForce[MaxChannels];      // +0x277C
-	int FrontalCollisionForce[MaxChannels];              // +0x278C
-	int DirtRoadForce[MaxChannels];                      // +0x2794
-	int BumpyRoadForce[MaxChannels];                     // +0x279C
-	int SlipperyRoadForce[MaxChannels];                  // +0x27A4
-	SurfaceValues SurfaceForce[MaxChannels];             // +0x27AC
+	SDL_Haptic *Devices[MaxChannels];
+	int Effects[MaxChannels][ForceTypeCount];            // the numbers that SDL has for them, -1 for none
+	bool Playing[MaxChannels][ForceTypeCount];
+	bool Resume[MaxChannels][ForceTypeCount];            // after the car has landed
 };
 
-extern ioForceFeedback *FORCEFEEDBACK;
+extern ioForceFeedback FORCEFEEDBACK;
 
 #endif

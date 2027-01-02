@@ -14,7 +14,6 @@
 #include "gfx/rstate.h"
 #include "gfx/texture.h"
 #include "gfx/update.h"
-#include "input/forcefeedback.h"
 #include "mcgame/game.h"
 #include "mcgame/gamestate.h"
 #include "mcgame/layermgr.h"
@@ -32,7 +31,6 @@
 
 int ExceptMain();
 extern bool HashAutoRecompute;
-extern HWND hwndMain;
 bool Unknown006CE211;                                    // next to the one of phConfig; nothing reads it
 int FUN_004af3a0();                                      // always 0; probably the language of a console
 void FUN_005c3560();                                     // empty
@@ -138,7 +136,6 @@ int Main()
 
 	do {
 		mcConfig::Begin("assets_p.dat");
-		FORCEFEEDBACK = NEW ioForceFeedback(hwndMain);
 		FUN_005c3560();
 
 		mcGame *game = mcGame::Create();

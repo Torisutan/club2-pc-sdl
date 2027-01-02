@@ -707,7 +707,7 @@ void mcPauseMenu::PlayMovie()
 // 0x0047DC20
 void StopForceFeedback()
 {
-	ioForceFeedback *feedback = FORCEFEEDBACK;
+	ioForceFeedback *feedback = &FORCEFEEDBACK;
 	if (feedback->IsConnected(SelectedStick)) {
 		feedback->StopSurface(SelectedStick);
 		feedback->StopConstant(SelectedStick);

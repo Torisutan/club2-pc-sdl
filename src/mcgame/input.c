@@ -79,7 +79,7 @@ void mcInput::Virtual48()
 		return;
 	if (Player < 0)
 		return;
-	ioForceFeedback *feedback = FORCEFEEDBACK;
+	ioForceFeedback *feedback = &FORCEFEEDBACK;
 	if (!feedback->IsConnected(SelectedStick))
 		return;
 

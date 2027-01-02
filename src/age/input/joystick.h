@@ -30,6 +30,7 @@ public:
 	int GetPov(int pov) const { return Povs[pov]; }
 
 private:
+	friend class ioForceFeedback;
 	friend class ioPad;
 	friend class ioMapper;
 

@@ -449,7 +449,7 @@ void mcCarDamage::Virtual28(phImpact *impact, phInst *inst)
 	if (force > 1000.0f && forceDelay <= 0.0f)
 		forceDelay = 0.15f;
 	if (forceDelay > 0.0f) {
-		ioForceFeedback *device = FORCEFEEDBACK;
+		ioForceFeedback *device = &FORCEFEEDBACK;
 		forceDelay -= datTimeManager::GetSeconds();
 		float strength = force * (1.0f / 30000.0f);
 		if (device->IsConnected(SelectedStick))

@@ -25,6 +25,6 @@ Only names without geometry: qualcomm, testphysics, stunt1 to 3, arena1 to 3, ba
 
 - In the files and never used: `MysteryPowerUp` and `ResetOnLap` of a power-up, `PedDensity` and `ForcedCar` of a race. Kept in the source for the first
   two, in case they come back.
-- Written and never read, kept: `HookmanWasBeaten`, `IsWheel`, `IsJoystick`, `IsGamepad`, `DifficultyOpen` (`-unlockdifficulty`, belongs to the
+- Written and never read, kept: `HookmanWasBeaten`, `DifficultyOpen` (`-unlockdifficulty`, belongs to the
   difficulty above).
 - Files that no code opens: 51 loading screens as video (`.bik`), `unlockingrules_demo.csv`, three `.pedlist`.

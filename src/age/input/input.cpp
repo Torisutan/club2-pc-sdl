@@ -17,8 +17,10 @@ void ioInput::Begin()
 {
 	if (datRegress::IsActive())
 		bUseJoystick = false;
-	if (bUseJoystick)
+	if (bUseJoystick) {
 		ioJoystick::BeginAll();
+		FORCEFEEDBACK.Begin();
+	}
 	ioPad::BeginAll();
 }
 
@@ -26,8 +28,10 @@ void ioInput::Begin()
 void ioInput::End()
 {
 	ioPad::EndAll();
-	if (bUseJoystick)
+	if (bUseJoystick) {
+		FORCEFEEDBACK.End();
 		ioJoystick::EndAll();
+	}
 }
 
 // 0x006048A0
