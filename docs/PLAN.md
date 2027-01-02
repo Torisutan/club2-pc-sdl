@@ -76,7 +76,7 @@ Carried over from the Rayman ports:
       (`src/age/data/regress.h`, `src/mcgame/regress.cpp`, `tools/regress.py`)
 - [x] the same harness in the retail program, at the same functions (`tools/retail.py`, `tools/retail/hook.cpp`)
 - [x] the precision of the x87 in retail measured while it runs
-- [x] scenarios: menu, checkpoint race, cruise, battle mode, police chase, motorcycle
+- [x] scenarios: menu, checkpoint race, cruise, battle mode, police chase, motorcycle, two players
 - [x] proof: retail gives the same lines in two runs of every scenario
 - [x] the VC7 build against retail; drafts that differ repaired until all scenarios are equal
 
@@ -160,10 +160,8 @@ Carried over from the Rayman ports:
   Frame time is that of Direct3D: cruise 4.95 ms (4.90, median of seven rounds), battle 7.2 ms (7.1, three rounds).
   A video and a larger window (1280 × 960) look right as well. Changing the mode of the window in the
   menu and back gives the same pictures, to the pixel, as a start in that mode. Not tried: full screen.
-- **Two players** (`-players=2 -layout=single`, Los Angeles at dusk, as a network game would have it): the last build with Direct3D equals retail. Since the
-  OpenGL renderer MSVC and clang take other random numbers in 65 of 600 frames from 205 on, nothing else differs; gcc differs from the first frame. Open; not
-  `mcPlayerCamera::Current`. To be found before the network is ported. In split screen, which no menu of the PC version offers, Direct3D showed one view over the whole window;
-  now it has its half.
+- **Two players** (scenario `twoplayers`, as a network game would have it) equals retail with the three compilers. The first player has the whole window
+  although the layout is split: that is retail's own behavior, see `docs/BUGS.md`.
 - **Graphics card of the runs:** "environment" in `local.json` keeps test runs away from the card that draws the desktop.
 - **Arithmetic:** the retail code runs the x87 in single precision, so each operation rounds as in SSE2. What differs: the order in which the original
   compiler adds and multiplies (the steps of a loop it unrolled can each have their own), quotients by a constant, which it turns into products with the rounded
