@@ -57,6 +57,7 @@ public:
 	static void QuitClass();
 	static void CreateDefaultGroup();
 	static void DeleteDefaultGroup();
+	static const sndVolumeGroup *GetDefaultGroup() { return DefaultGroup; }	// our name
 	static void UpdateAll();
 	static void StopAll();
 	static void SetReverbVolume(float volume);

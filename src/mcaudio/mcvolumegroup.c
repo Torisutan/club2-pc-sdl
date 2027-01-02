@@ -1,5 +1,6 @@
 #include "mcaudio/mcvolumegroup.h"
 #include "mcgame/options.h"
+#include "snd_control/control.h"
 
 
 // 0x0052BD50
@@ -53,12 +54,14 @@ void mcVolumeGroup::UpdateOptions()
 // 0x0052BE70
 void mcVolumeGroup::SetPaused(bool paused, int option1, int option2)
 {
-	for (mcVolumeGroup *group = (mcVolumeGroup *)First; group; group = (mcVolumeGroup *)group->Next) {
+	for (sndVolumeGroup *group = First; group; group = group->Next) {
 		if (group->MuteOnPause) {
-			if (group->Option != option1 && group->Option != option2)
-				group->sndVolumeGroup::SetPaused(paused);
+			// The default group has no option. The original read behind it.
+			int option = group == sndControl::GetDefaultGroup() ? NoOption : ((mcVolumeGroup *)group)->Option;
+			if (option != option1 && option != option2)
+				group->SetPaused(paused);
 			else
-				group->sndVolumeGroup::SetPaused(!paused);
+				group->SetPaused(!paused);
 		}
 	}
 }
