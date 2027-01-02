@@ -158,7 +158,12 @@ Carried over from the Rayman ports:
   runs and was restarted by Windows, one run crashed in it and one picture was black. The samplers were changed for each texture then; not run there since, so
   not known to be repaired. (2) One run of about 150 ended with an access violation within a second of its start, not seen again in 40 starts.
   Frame time is that of Direct3D: cruise 4.95 ms (4.90, median of seven rounds), battle 7.2 ms (7.1, three rounds).
-  A video and a larger window (1280 × 960) look right as well. Not tried: changing the mode while it runs, full screen, two players.
+  A video and a larger window (1280 × 960) look right as well. Changing the mode of the window in the
+  menu and back gives the same pictures, to the pixel, as a start in that mode. Not tried: full screen.
+- **Two players** (`-players=2 -layout=single`, Los Angeles at dusk, as a network game would have it): the last build with Direct3D equals retail. Since the
+  OpenGL renderer MSVC and clang take other random numbers in 65 of 600 frames from 205 on, nothing else differs; gcc differs from the first frame. Open; not
+  `mcPlayerCamera::Current`. To be found before the network is ported. In split screen, which no menu of the PC version offers, Direct3D showed one view over the whole window;
+  now it has its half.
 - **Graphics card of the runs:** "environment" in `local.json` keeps test runs away from the card that draws the desktop.
 - **Arithmetic:** the retail code runs the x87 in single precision, so each operation rounds as in SSE2. What differs: the order in which the original
   compiler adds and multiplies (the steps of a loop it unrolled can each have their own), quotients by a constant, which it turns into products with the rounded
