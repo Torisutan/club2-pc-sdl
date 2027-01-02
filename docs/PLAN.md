@@ -41,6 +41,8 @@ Carried over from the Rayman ports:
     For the player it is what GameSpy was (user, 2027-01-02: "like gamespy back in the day, but better and more secure"): the lobby of the game with its rooms, chat and list of games,
     and players are introduced to each other so that packets go directly, through the relay only where that fails. The protocol is our own, not GameSpy's: nobody can use the server
     against others, an address is shown only to those who join the same game, no passwords, and results that a host reports are not taken as proof of anything.
+    Everything that goes over the internet is encrypted and authenticated, to the server and between players, with a known library and no cryptography of our own (user, 2027-01-02).
+    The relay passes on what it cannot read. Games on a LAN stay as they are, for the retail program.
     The network code of the game stays as it is and sees the others as if on a LAN. No server is set by default until the user names one.
 
 ## Rules
@@ -169,7 +171,8 @@ Carried over from the Rayman ports:
 - [ ] the server: nothing is kept or told before the sender has returned a cookie, no answer is larger than the question, limits for games, players and bytes, for each address and in all;
       installed as a service without rights
 - [ ] the design written down before the code: which of the calls in `src/gamespy` the lobby needs (rooms, chat, list, report of a game, NAT), what each becomes on our server, what is left
-      out at first (ranks), and whether chat and names need encryption and keys
+      out at first (ranks), how keys are exchanged and how a player knows the server is the right one. Look first at Valve's GameNetworkingSockets (open source: encryption, ways through a NAT; its relay
+      network is only for Steam): the library itself, or only its order of steps, direct first and then the relay
 - [ ] the game's side: the lobby and the list of games of the game work with the server, players reach each other directly or through the relay, over IPv6 too (the game itself knows only
       IPv4)
 - [ ] proof: a race between two networks
