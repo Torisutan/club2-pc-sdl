@@ -73,8 +73,8 @@ void gfxEndDraw()
 	gfxRenderState::SetBlendSet((gfxBlendSet)0, 0x80);
 	if (ShowFrameTime) {
 		char line[64];
-		sprintf(line, "CPU UP=%5.2f DRAW=%5.2f[%5.2f/%5.2f] FPS=%.0f", UpdateTime, DrawTime, BeginDrawTime, EndDrawTime,
-			FrameTime ? 1010.0f / FrameTime : 0.0f);
+		sprintf(line, "CPU UP=%5.2f DRAW=%5.2f[%5.2f/%5.2f] FPS=%.0f", HalfAwayFromZero(UpdateTime), HalfAwayFromZero(DrawTime),
+			HalfAwayFromZero(BeginDrawTime), HalfAwayFromZero(EndDrawTime), HalfAwayFromZero(FrameTime ? 1010.0f / FrameTime : 0.0f));
 		gfxDrawFont(gfxPipeline::m_iWidth - (strlen(line) * 8 + 40), 24, line, 0xFFFFFFFF);
 	}
 	Timer timer;

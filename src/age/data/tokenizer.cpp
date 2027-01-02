@@ -432,7 +432,7 @@ bool datAsciiTokenizer::Put(int value)
 bool datAsciiTokenizer::Put(float value)
 {
 	char buffer[64];
-	int length = sprintf(buffer, "%f ", value);
+	int length = sprintf(buffer, "%f ", HalfAwayFromZero(value));
 	return File->Write(buffer, length) == length;
 }
 
@@ -440,7 +440,7 @@ bool datAsciiTokenizer::Put(float value)
 bool datAsciiTokenizer::Put(const Vector2 &v)
 {
 	char buffer[128];
-	int length = sprintf(buffer, "%f\t%f ", v.x, v.y);
+	int length = sprintf(buffer, "%f\t%f ", HalfAwayFromZero(v.x), HalfAwayFromZero(v.y));
 	return File->Write(buffer, length) == length;
 }
 
@@ -448,7 +448,7 @@ bool datAsciiTokenizer::Put(const Vector2 &v)
 bool datAsciiTokenizer::Put(const Vector3 &v)
 {
 	char buffer[128];
-	int length = sprintf(buffer, "%f\t%f\t%f ", v.x, v.y, v.z);
+	int length = sprintf(buffer, "%f\t%f\t%f ", HalfAwayFromZero(v.x), HalfAwayFromZero(v.y), HalfAwayFromZero(v.z));
 	return File->Write(buffer, length) == length;
 }
 
@@ -456,7 +456,7 @@ bool datAsciiTokenizer::Put(const Vector3 &v)
 bool datAsciiTokenizer::Put(const Vector4 &v)
 {
 	char buffer[128];
-	int length = sprintf(buffer, "%f\t%f\t%f\t%f ", v.x, v.y, v.z, v.w);
+	int length = sprintf(buffer, "%f\t%f\t%f\t%f ", HalfAwayFromZero(v.x), HalfAwayFromZero(v.y), HalfAwayFromZero(v.z), HalfAwayFromZero(v.w));
 	return File->Write(buffer, length) == length;
 }
 

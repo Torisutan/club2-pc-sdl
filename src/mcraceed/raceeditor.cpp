@@ -2520,7 +2520,8 @@ void mcRaceEditor::WriteRaceFiles()
 		for (int j = 0; j < Race->GetPathFindingShortcut(i)->NumPoints; j++) {
 			const aiShortcutPoint &point = Race->GetPathFindingShortcut(i)->Points[j];
 			char line[256];
-			formatf(line, sizeof(line), "\n\t%.6f 0.000000 %.6f %.6f 0 -1.00000", point.Position.x, point.Position.y, point.Radius);
+			formatf(line, sizeof(line), "\n\t%.6f 0.000000 %.6f %.6f 0 -1.00000", HalfAwayFromZero(point.Position.x), HalfAwayFromZero(point.Position.y),
+				HalfAwayFromZero(point.Radius));
 			tokenizer.Put(line, 0);
 		}
 		tokenizer.Put("\n}\n\n", 0);
@@ -2530,9 +2531,9 @@ void mcRaceEditor::WriteRaceFiles()
 	const Vector3 &start = Points[FUN_0040dfe0(0)].Position;
 	Vector2 position;
 	position.Set(start.x, start.z);
-	formatf(text, sizeof(text), "%.5f\t0.0000\t%.5f\t", position.x, position.y);
+	formatf(text, sizeof(text), "%.5f\t0.0000\t%.5f\t", HalfAwayFromZero(position.x), HalfAwayFromZero(position.y));
 	tokenizer.Put(text, 0);
-	formatf(text, sizeof(text), "%.5f\t0.0000\t%.5f\n", direction.x, direction.y);
+	formatf(text, sizeof(text), "%.5f\t0.0000\t%.5f\n", HalfAwayFromZero(direction.x), HalfAwayFromZero(direction.y));
 	tokenizer.Put(text, 0);
 	tokenizer.Put("numCheckpoints ", 0);
 	formatf(text, sizeof(text), "%d", mcRacePoint::GetCount());
@@ -2576,9 +2577,9 @@ void mcRaceEditor::WriteRaceFiles()
 		formatf(text, sizeof(text), "%s\n", CarNames[OpponentCars[opponent]]);
 		tokenizer.Put(text, 0);
 		tokenizer.Put("\tPosDir ", 0);
-		formatf(text, sizeof(text), "%.5f\t0.0000\t%.5f\t", position.x, position.y);
+		formatf(text, sizeof(text), "%.5f\t0.0000\t%.5f\t", HalfAwayFromZero(position.x), HalfAwayFromZero(position.y));
 		tokenizer.Put(text, 0);
-		formatf(text, sizeof(text), "%.5f\t0.0000\t%.5f\n", direction.x, direction.y);
+		formatf(text, sizeof(text), "%.5f\t0.0000\t%.5f\n", HalfAwayFromZero(direction.x), HalfAwayFromZero(direction.y));
 		tokenizer.Put(text, 0);
 		tokenizer.Put("\tDisabledAtStart 0\n", 0);
 		tokenizer.Put("\tRemoveAtEnd 0\n", 0);

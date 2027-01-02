@@ -230,7 +230,7 @@ void mcFeSavegameSelectListMenu::AddSavegame(long long key, const char *name, in
 	char cityText[80];
 	formatf(cityText, sizeof(cityText), "CM_%s", CityNames[city]);
 	char percentText[20];
-	formatf(percentText, sizeof(percentText), "%3.1f%%", percent);
+	formatf(percentText, sizeof(percentText), "%3.1f%%", HalfAwayFromZero(percent));
 	wchar_t text[100];
 	WStringFormat(text, UNICODE_COPY("%s - %s - %s"), UNICODE_COPY(name), UNICODE_COPY(percentText), STRINGTABLE.Get(cityText)->GetText());
 	SetText(item, 0, text);

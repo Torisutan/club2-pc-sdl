@@ -210,7 +210,7 @@ crAnimation *crAnimation::Create(const char *dir, const char *name, bool binary)
 			animation = 0;
 		} else {
 			char scale[64];
-			formatf(scale, sizeof(scale), "-scale=%f", TranslationRange);
+			formatf(scale, sizeof(scale), "-scale=%f", HalfAwayFromZero(TranslationRange));
 			Table.Insert(name, animation);
 		}
 	} else {

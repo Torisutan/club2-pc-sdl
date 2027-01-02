@@ -49,11 +49,6 @@ static coreFileMethods LoadingFileMethods;
 // 0x00401010
 int main(int argc, char **argv)
 {
-#ifdef _WIN32
-	// printf rounds ties away from zero, as the C library of the original.
-	*__local_stdio_printf_options() &= ~_CRT_INTERNAL_PRINTF_STANDARD_ROUNDING;
-#endif
-
 	static char memory[100000 + 16];
 	static void *alignedMemory = (void *)((int)(memory + 15) & ~15);
 

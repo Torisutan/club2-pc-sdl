@@ -1,4 +1,5 @@
 #include "mcgame/regress.h"
+#include "core/output.h"
 #include "data/random.h"
 #include "data/regress.h"
 #include "data/timemgr.h"
@@ -75,7 +76,7 @@ void RegressEndFrame()
 			}
 			if (player->GetCar()) {
 				const Vector3 &position = player->GetCar()->GetPosition();
-				datRegress::Note("player=%.2f,%.2f,%.2f", position.x, position.y, position.z);
+				datRegress::Note("player=%.2f,%.2f,%.2f", HalfAwayFromZero(position.x), HalfAwayFromZero(position.y), HalfAwayFromZero(position.z));
 			}
 		}
 
