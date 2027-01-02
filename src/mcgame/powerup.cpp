@@ -678,6 +678,7 @@ void mcPowerUp::DrawBolt(const Matrix34 &matrix, const Vector3 &position, float 
 		for (i = 0; i < 3; i++) {
 			Matrix34 rotation;
 			rotation.MakeRotate(matrix.c, LocalRandom.frand() * 3.14f);
+			rotation.d.Zero();                               // not set in the original
 			TransformInOrder<132, 132, 132>(points[i], matrix.a, rotation);
 			points[i].Scale(LocalRandom.frand() * 5.0f);
 		}

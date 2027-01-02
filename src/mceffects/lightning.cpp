@@ -84,6 +84,10 @@ void UpdateProgress(int)
 // 0x0050A520
 void GetPointColor(int point, int count, Vector4 &color)
 {
+	if (FadeDist2 == 0.0f) {
+		color.Set(0.0f, 0.0f, 0.0f, 0.0f);               // a bolt without a length
+		return;
+	}
 	Vector3 head;
 	head.Lerp(Progress, Points[0], Points[count - 1]);
 	const Vector3 &position = Points[point];
