@@ -1,9 +1,8 @@
 // Stands in for the GameSpy library when the exe is linked from our sources: its servers are gone, and its code is not done.
 // Every call fails the way it does without a connection to the internet. Games in the local network do not use it.
+#include "core/time.h"
 #include "gamespy/natneg.h"
 #include "gamespy/peer.h"
-#include <windows.h>
-#include <mmsystem.h>
 
 extern "C" {
 
@@ -26,7 +25,7 @@ void peerEnumPlayers(PEER peer, RoomType roomType, peerEnumPlayersCallback callb
 PEERBool peerStartReportingWithSocket(PEER peer, unsigned int socket, unsigned short port) { return PEERFalse; }
 void peerStopGame(PEER peer) {}
 void peerStateChanged(PEER peer) {}
-unsigned int current_time() { return timeGetTime(); }
+unsigned int current_time() { return coreGetTime(); }
 
 int NNBeginNegotiationWithSocket(unsigned int gamesocket, int cookie, int clientindex, NegotiateProgressFunc progresscallback,
 	NegotiateCompletedFunc completedcallback, void *userdata) { return 1; }	// not 0: an error

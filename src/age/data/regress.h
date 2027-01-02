@@ -18,7 +18,7 @@ public:
 	static bool IsActive();
 	static unsigned int GetFrame() { return Frame; }
 
-	static unsigned int GetTicks();
+	static unsigned long long GetTicks();
 	static unsigned int GetMilliseconds();
 	static void Sleep(int milliseconds);                 // moves the time on
 	static void GetKeys(unsigned char *keys);            // 256, 0x80 for those that are down

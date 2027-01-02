@@ -28,9 +28,9 @@ static float BeginDrawTime;
 static float FrameTime;
 static float UpdateTime;
 static bool ShowFrameTimeBars;							// not used
-static unsigned int FrameStart;
-static unsigned int UpdateStart;
-static unsigned int DrawStart;
+static unsigned long long FrameStart;
+static unsigned long long UpdateStart;
+static unsigned long long DrawStart;
 unsigned int gfxPipeline::ClearColor = 0xFF0A0A1E;
 static int HeapCheck = CheckHeapOnce;
 bool (*gfxQuitCallback)() = ReturnTrue;

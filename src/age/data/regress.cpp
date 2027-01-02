@@ -109,9 +109,9 @@ bool datRegress::IsActive()
 	return State > 0;
 }
 
-unsigned int datRegress::GetTicks()
+unsigned long long datRegress::GetTicks()
 {
-	return (unsigned int)Time;
+	return Time;
 }
 
 unsigned int datRegress::GetMilliseconds()

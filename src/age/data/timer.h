@@ -10,10 +10,10 @@ public:
 
 	float GetMilliseconds() const { return (Ticks() - StartTime) * TicksToMilliseconds; }
 
-	static float ToMilliseconds(unsigned int ticks) { return ticks * TicksToMilliseconds; }	// our name
+	static float ToMilliseconds(unsigned long long ticks) { return ticks * TicksToMilliseconds; }	// our name
 
-	static unsigned int QuickTicks();
-	static unsigned int Ticks();
+	static unsigned long long QuickTicks();
+	static unsigned long long Ticks();
 	static void Sleep(int milliseconds);
 
 	static float TicksToSeconds;
@@ -21,7 +21,7 @@ public:
 private:
 	static float TicksToMilliseconds;
 
-	unsigned int StartTime;
+	unsigned long long StartTime;
 };
 
 #endif

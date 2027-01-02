@@ -1185,7 +1185,7 @@ void mcCarModel::DrawWaterReflection()
 }
 
 
-unsigned int DrawStart;                              // 0x006993A4
+unsigned long long DrawStart;                            // 0x006993A4
 
 inline float GetRandomFactor(float amount)
 {

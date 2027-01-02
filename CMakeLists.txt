@@ -50,7 +50,7 @@ elseif(CMAKE_CXX_COMPILER_ID STREQUAL GNU)
 	target_compile_definitions(mc2 PRIVATE _GLIBCXX_INCLUDE_NEXT_C_HEADERS)  # the math.h of C: sin of a float in double precision, not sinf
 	target_compile_definitions(mc2 PRIVATE __USE_MINGW_ANSI_STDIO=0)  # the printf of Windows
 endif()
-target_link_libraries(mc2 PRIVATE SDL3::SDL3-static opengl32 ws2_32 winmm)
+target_link_libraries(mc2 PRIVATE SDL3::SDL3-static opengl32 ws2_32)
 # The physics orders and hashes objects by address (docs/BUGS.md): without fixed addresses a run does not repeat itself.
 if(MSVC)
 	target_link_options(mc2 PRIVATE /DYNAMICBASE:NO)
