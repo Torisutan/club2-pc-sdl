@@ -363,7 +363,6 @@ void vehWheel::Reset()
 	SuspensionRate = 0.0f;
 	PushRate = 0.0f;
 	RollingTorque = 0.0f;
-	Unknown17C = 0.0f;
 	CamberAngle = 0.0f;
 	Rotation = 0.0f;
 	SteeringAngle = 0.0f;

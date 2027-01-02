@@ -33,7 +33,6 @@ void vehDriver::Init(vehSim *carSim, const char *name)
 	InertialCS = carSim->GetICS();
 	BodyMatrix = &carSim->GetMatrix();
 	SetName(name);
-	Unknown08 |= 1;
 	Load();
 	GetPivot(DriverPivot, name, "driver");
 	Flags |= FLAG_ACTIVE;

@@ -10,7 +10,6 @@ struct crBone {
 	crBone();
 
 	Matrix34 Local;                      // +0x00, relative to the parent
-	Vector3 Unknown30;                   // +0x30
 	Vector3 Offset;                      // +0x3C, Local.d in the default pose
 	int Dofs;                            // +0x48
 	Matrix34 *Global;                    // +0x4C
@@ -59,7 +58,6 @@ public:
 	crBoneData *Child;                   // +0x48
 	crBoneData *Parent;                  // +0x4C
 	Vector3 Offset;                      // +0x50, from the parent
-	int Unknown5C;                       // +0x5C
 	unsigned short Index;                // +0x60
 	short MirrorOffset;                  // +0x62, from the first value of this bone to that of the bone Mirror
 	signed char Mirror;                  // +0x64, the same bone on the other side of the body, or -1

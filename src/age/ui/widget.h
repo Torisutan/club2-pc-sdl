@@ -154,7 +154,6 @@ protected:
 	signed char OwnerRefs;               // +0x1D, those of them that come from AddToOwner
 	unsigned short ActivateDelay;        // +0x1E
 	std::multimap<unsigned int, Translation> Translations; // +0x20
-	int Unknown2C;                       // +0x2C
 	uiWidgetFile File;                   // +0x30
 	uiRef<uiMaster> Master;              // +0x40
 	union {                              // +0x44

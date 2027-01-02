@@ -23,9 +23,9 @@ enum {
 enum { HeaderSize = 16, MaxData = 4096 };
 
 struct Packet {
-	Packet(int type, int result = 0, int length = HeaderSize) { Unknown00 = 0; Type = type; Result = result; Length = length; }
+	Packet(int type, int result = 0, int length = HeaderSize) { Reserved = 0; Type = type; Result = result; Length = length; }
 
-	int Unknown00;
+	int Reserved;
 	int Type;
 	int Result;
 	int Length;                          // of the whole packet

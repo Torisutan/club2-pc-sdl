@@ -24,8 +24,6 @@ void crBlenderSlot::Reset()
 	Weight = 1.0f;
 	FirstBone = 0;
 	LastBone = -1;
-	Unknown30 = false;
-	Unknown31 = false;
 	Loop = false;
 	Hold = false;
 	Locked = false;
@@ -41,7 +39,7 @@ crBlenderSlot::~crBlenderSlot()
 // 0x005DD680
 bool crBlenderSlot::IsTransparent() const
 {
-	if (!Active || Unknown31 || Weight != 1.0f || Phase < BlendInEnd || Phase > BlendOutStart || FirstBone != 0 || LastBone != -1)
+	if (!Active || Weight != 1.0f || Phase < BlendInEnd || Phase > BlendOutStart || FirstBone != 0 || LastBone != -1)
 		return true;
 	if (Blender)
 		return Blender->IsTransparent();
@@ -82,7 +80,7 @@ void crBlenderSlot::Blend(crAnimFrame &frame)
 		temp = *Frame;
 		frame.Blend(Weight, frame, temp, FirstBone, LastBone);
 	} else if (Blender) {
-		if (Weight == 1.0f && !Unknown30 && !Unknown31 && FirstBone == 0 && LastBone == -1)
+		if (Weight == 1.0f && FirstBone == 0 && LastBone == -1)
 			Blender->Blend(&frame);
 		else {
 			temp = frame;
@@ -106,7 +104,6 @@ void crBlenderSlot::Stop()
 // 0x005DD8D0
 crBlenderSlot::crBlenderSlot()
 {
-	Unknown0C = 0;
 	Reset();
 }
 

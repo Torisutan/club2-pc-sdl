@@ -22,14 +22,12 @@ bool gfxRenderState::Lighting = true;
 float gfxRenderState::FogEnd;
 unsigned int gfxRenderState::Color;
 unsigned char gfxRenderState::AlphaRef;
-float gfxRenderState::Unknown008583E4;
 gfxCompare gfxRenderState::ZCompare;
 float gfxRenderState::FogStart;
 gfxTexture *gfxRenderState::Texture;
 gfxBlendSet gfxRenderState::BlendSet;
 const gfxMaterial *gfxRenderState::Material;
 bool gfxRenderState::ZWriteEnable;
-int gfxRenderState::Unknown00858408;
 unsigned int gfxRenderState::FogColor;
 unsigned int gfxRenderState::Ambient;
 bool gfxRenderState::m_Touched;
@@ -147,12 +145,6 @@ void gfxRenderState::SetDestBlend(gfxBlend blend)
 void gfxRenderState::SetBlendOp(gfxBlendOp op)
 {
 	glBlendEquation(op == gfxBlendOpReverseSubtract ? GL_FUNC_REVERSE_SUBTRACT : GL_FUNC_ADD);
-}
-
-// 0x005EDCC0
-void gfxRenderState::FUN_005edcc0(int value)
-{
-	Unknown00858408 = value;
 }
 
 // 0x005EDCD0
@@ -462,12 +454,6 @@ void gfxRenderState::SetFogEnd(float end)
 	UpdateFogScale();
 }
 
-// 0x005EE8F0
-void gfxRenderState::FUN_005ee8f0(float value)
-{
-	Unknown008583E4 = value;
-}
-
 // 0x005EE900
 void gfxRenderState::SetCamera(const Matrix44 &camera)
 {
@@ -536,7 +522,6 @@ void gfxRenderState::Default()
 	SetTexFilter(0, true, true, true);
 	State.TexSource[1] = gfxTexCoord1;
 	SetColorWrite(true, true);
-	FUN_005edcc0(1);
 }
 
 void gfxRenderState::SetFresnel(const Vector4 &fresnel)

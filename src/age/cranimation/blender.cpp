@@ -9,7 +9,6 @@
 crBlender::crBlender(crSkeleton *skeleton, int slotCount, int, bool autoPose)
 {
 	Skeleton = skeleton;
-	Unknown0C = 0;
 	SlotCount = slotCount;
 	Slots = NEW crBlenderSlot[slotCount];
 	AutoPose = autoPose;

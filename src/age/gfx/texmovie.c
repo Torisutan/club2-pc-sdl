@@ -190,8 +190,6 @@ gfxTextureMovie::gfxTextureMovie(const char *name, int frameCount)
 	FrameCount = (unsigned char)frameCount;
 	Frame = 0;
 	Time = 0.0f;
-	Unknown24 = 0;
-	Unknown28 = 0;
 	Flags = Forward;
 	First = 0;
 	Last = (unsigned char)(frameCount - 1);
@@ -213,8 +211,6 @@ gfxTextureMovie::gfxTextureMovie(const gfxTextureMovie &movie)
 	Flags = movie.Flags;
 	First = movie.First;
 	Last = movie.Last;
-	Unknown24 = movie.Unknown24;
-	Unknown28 = movie.Unknown28;
 	Frames = NEW gfxTexture *[FrameCount];
 	for (int i = 0; i < FrameCount; i++)
 		Frames[i] = movie.Frames[i];

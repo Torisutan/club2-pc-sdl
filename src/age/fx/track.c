@@ -291,6 +291,5 @@ void lvlTrackManager::Init(const Matrix34 &, float wheelWidth, int maxVertices)
 		Vertices[i].TexCoord = 0.0f;
 	}
 	Mask = maxVertices - 1;
-	Unknown58 = false;
 	Reset();
 }

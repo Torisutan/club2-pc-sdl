@@ -61,7 +61,6 @@ public:
 	static gfxViewport *VP;
 	static gfxViewport *OrthoVP;
 	static gfxViewport *m_Viewport;
-	static bool Unknown0085AE84;
 
 private:
 	static void gfxWindowCreate(const char *title);

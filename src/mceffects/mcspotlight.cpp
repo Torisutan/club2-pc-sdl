@@ -78,7 +78,6 @@ void mcSpotlightBeam::Init(float, float, int, int, const char *name)
 {
 	Length = Width = 1.0f;
 	Settings->SetName(name);
-	Settings->SetUnknown08(1);
 	Settings->Load();
 	Layers = 0;
 }

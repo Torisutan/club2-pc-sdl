@@ -464,9 +464,9 @@ bool gfxModel::Read(datBaseTokenizer &t, unsigned int flags, unsigned int fvf, b
 		loader->SetVariable("$skinned", BoneCount ? "1" : "0");
 		for (int i = 0; i < ShaderCount; i++) {
 			if (flags & NoTextures) {
-				FUN_00614ab0(Shaders[i]->Name0);
+				delete[] Shaders[i]->Name0;
 				Shaders[i]->Name0 = 0;
-				FUN_00614ab0(Shaders[i]->Name1);
+				delete[] Shaders[i]->Name1;
 				Shaders[i]->Name1 = 0;
 			}
 			else

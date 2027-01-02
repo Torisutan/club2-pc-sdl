@@ -5,7 +5,5 @@ char *StringDuplicate(const char *string, const char *file, int line);
 
 void NormalizePath(char *dest, const char *src);
 void StringCopy(char *dest, const char *src, int size);
-const char *FUN_00614a90(const char *string, const char *file, int line);
-void FUN_00614ab0(const char *string);
 
 #endif

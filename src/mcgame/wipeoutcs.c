@@ -32,7 +32,6 @@ void mcWipeoutCS::Init(vehSim *sim, const char *name)
 	Target = &sim->GetMatrix();
 	if (name) {
 		SetName(name);
-		Unknown08 |= 1;
 		parFileIO::Load();
 	}
 }

@@ -49,8 +49,6 @@ public:
 	float Time;                                          // +0x18
 	float SecondsPerFrame;                               // +0x1C
 	short ShownFrame;                                    // +0x20
-	int Unknown24;                                       // +0x24
-	int Unknown28;                                       // +0x28
 
 	static gfxTextureMovie *sm_First;
 };

@@ -37,10 +37,8 @@ private:
 	};
 
 	Line Lines[MaxLines];                                // +0x00C
-	char Unknown28C[0x20];                               // +0x28C
 	int Language;                                        // +0x2AC
 	int Current;                                         // +0x2B0
-	int Unknown2B4;                                      // +0x2B4
 	Vector2 Position;                                    // +0x2B8, 1 is the size of the screen
 	Vector4 TalkColor;                                   // +0x2C0
 	Vector4 ThoughtColor;                                // +0x2D0

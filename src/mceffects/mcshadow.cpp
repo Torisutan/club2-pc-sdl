@@ -224,8 +224,6 @@ void mcCarShadow::DrawVolume(const Matrix34 &matrix, Vector3 light, float, float
 	float shade = alpha * 0.05f * 255.0f;
 	unsigned int color = ((0xffffff00 | (unsigned char)shade) << 8 | (unsigned char)shade) << 8 | (unsigned char)shade;
 	gfxShadowLight shadowLight;
-	shadowLight.Unknown0c.Zero();
-	shadowLight.Unknown18 = -1.0f;
 	shadowLight.Position.Set(direction);
 	shadowLight.Directional = 1;
 	gfxRenderState::SetTexture(0, 0);

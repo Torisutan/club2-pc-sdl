@@ -34,7 +34,7 @@ public:
 		return 0;
 	}
 
-	int Unknown00;
+	int PaintIndex;                                      // +0x00, from 1, of the textures of a car or character in all colors; 0: none
 	char *Name;                                          // +0x04
 	unsigned short Width;                                // +0x08
 	unsigned short Height;                               // +0x0A

@@ -73,12 +73,6 @@ public:
 	static void SetDefaultScanCode(int key, int scanCode);
 
 private:
-	// A button of a pad and the place of its pressure in the data of the pad.
-	struct Pressure {
-		unsigned int Button;
-		int Index;
-	};
-
 	unsigned int GetEventIdMatchingKeyId(int key);
 	bool IsKeyDue(int key);
 	bool IsKeyAllowed(int key, const bool *down, int blocks);
@@ -87,7 +81,6 @@ private:
 	void ReadKeys(bool *down);
 
 	void AddStickStrength(float x, float y);
-	static float GetPressure(const ioPad &pad, unsigned int button);
 	float GetButtonStrength(int pad, int key);
 	void ReadStickStrength(int pad);
 	void ReadButtonStrengths(int pad);
@@ -113,7 +106,6 @@ private:
 	static unsigned int DefaultButtons[KeyCount];
 	static int DefaultScanCodes[KeyCount];
 	static bool DefaultRepeats[KeyCount];
-	static Pressure Pressures[KeyCount];
 	static bool Initialized;
 	static int DefaultDevices;
 	static int DefaultBlocks;

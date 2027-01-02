@@ -168,7 +168,6 @@ void mcCarDamage::Init(mcCar *car, const char *name)
 	Sim = car->Sim;
 	SetName(name);
 	float mass = Car->Sim->GetICS()->GetMass();
-	Unknown08 |= 1;
 	MaxDamage = mass * 250.0f;
 	MedDamage = mass * 125.0f;
 	ImpactThreshold = mass;

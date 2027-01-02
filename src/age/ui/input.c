@@ -13,7 +13,6 @@
 unsigned int uiInput::DefaultButtons[KeyCount];
 int uiInput::DefaultScanCodes[KeyCount];
 bool uiInput::DefaultRepeats[KeyCount];
-uiInput::Pressure uiInput::Pressures[KeyCount];
 bool uiInput::Initialized;
 int uiInput::DefaultDevices = 0x33331;
 int uiInput::DefaultBlocks = 7;
@@ -82,31 +81,6 @@ void uiInput::InitClass()
 	DefaultButtons[Extra2] = ioPad::SQUARE;
 	DefaultButtons[Extra3] = ioPad::L2;
 	DefaultButtons[Extra4] = ioPad::R2;
-
-	Pressures[0].Index = 0;
-	Pressures[0].Button = ioPad::RIGHT;
-	Pressures[1].Index = 1;
-	Pressures[1].Button = ioPad::LEFT;
-	Pressures[2].Index = 2;
-	Pressures[2].Button = ioPad::UP;
-	Pressures[3].Index = 3;
-	Pressures[3].Button = ioPad::DOWN;
-	Pressures[4].Index = 4;
-	Pressures[4].Button = ioPad::TRIANGLE;
-	Pressures[5].Index = 5;
-	Pressures[5].Button = ioPad::CIRCLE;
-	Pressures[6].Index = 6;
-	Pressures[6].Button = ioPad::CROSS;
-	Pressures[7].Index = 7;
-	Pressures[7].Button = ioPad::SQUARE;
-	Pressures[8].Index = 8;
-	Pressures[8].Button = ioPad::L1;
-	Pressures[9].Index = 9;
-	Pressures[9].Button = ioPad::R1;
-	Pressures[10].Index = 10;
-	Pressures[10].Button = ioPad::L2;
-	Pressures[11].Index = 11;
-	Pressures[11].Button = ioPad::R2;
 	Initialized = true;
 }
 
@@ -332,27 +306,12 @@ bool uiInput::IsKeyPressed(int key)
 	return false;
 }
 
-// The pads of the PlayStation 2 tell how hard a button is pressed. On the PC there is only the loop left.
-inline float uiInput::GetPressure(const ioPad &pad, unsigned int button)
-{
-	float pressure = 0.0f;
-	for (int i = 0; i < KeyCount; i++) {
-		if (button & Pressures[i].Button)
-			pressure = pad.GetPressure(Pressures[i].Index);
-	}
-	return pressure;
-}
-
 // 0x005619E0
 float uiInput::GetButtonStrength(int pad, int key)
 {
 	float strength = 0.0f;
 	const ioPad &state = ioPad::GetPad(pad);
 	unsigned int buttons = state.GetButtons();
-	if (state.IsUnknown08()) {
-		strength = Max(strength, GetPressure(state, Buttons[key]));
-		buttons &= ioPad::SELECT | ioPad::L3 | ioPad::R3 | ioPad::START;
-	}
 	if (Buttons[key] & buttons)
 		strength = Max(strength, KeyStrength);
 	return strength;

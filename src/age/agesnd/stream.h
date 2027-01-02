@@ -31,7 +31,6 @@ private:
 	int Number;                          // +0x04
 	int Position;                        // +0x08
 
-	static int Unknown6D09F0;
 	static int Count;
 	static sndStream *Streams;
 };

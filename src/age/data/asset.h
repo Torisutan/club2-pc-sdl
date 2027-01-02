@@ -17,9 +17,6 @@ public:
 	virtual void FullPath(char *path, int size, const char *name, const char *extension) = 0;
 	virtual void PushFolder(const char *folder) = 0;
 	virtual void PopFolder() = 0;
-	virtual int Unknown10(int, int) { return 0; }
-	virtual void Unknown14(int) {}
-	virtual const char *FUN_006137a0(int);
 	virtual Stream *Open(const char *name, const char *extension, bool binary, bool readOnly);
 	virtual Stream *Create(const char *name, const char *extension, bool binary);
 	virtual bool IsRelative(const char *path);

@@ -48,13 +48,13 @@ void gfxShaderLoader::SetAttribute(gfxShader *shader, const char *name, const ch
 {
 	if (!strcmp(name, "$tex0")) {
 		if (shader->Name0)
-			FUN_00614ab0(shader->Name0);
-		shader->Name0 = FUN_00614a90(value, __FILE__, __LINE__);
+			delete[] shader->Name0;
+		shader->Name0 = StringDuplicate(value, __FILE__, __LINE__);
 	}
 	if (!strcmp(name, "$tex1")) {
 		if (shader->Name1)
-			FUN_00614ab0(shader->Name1);
-		shader->Name1 = FUN_00614a90(value, __FILE__, __LINE__);
+			delete[] shader->Name1;
+		shader->Name1 = StringDuplicate(value, __FILE__, __LINE__);
 	}
 }
 
@@ -80,11 +80,11 @@ void gfxShaderLoader::LoadTextures(gfxShader *shader)
 	const char *name = shader->Name0;
 	if (name) {
 		gfxGetTextureMovie(&shader->Texture0, name, true, false, false);
-		FUN_00614ab0(name);
+		delete[] name;
 	}
 	name = shader->Name1;
 	if (name) {
 		gfxGetTextureMovie(&shader->Texture1, name, true, false, false);
-		FUN_00614ab0(name);
+		delete[] name;
 	}
 }

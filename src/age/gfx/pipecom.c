@@ -10,7 +10,6 @@
 #include <string.h>
 
 
-bool gfxPipeline::Unknown0085AE84;
 
 static int FramesToScreenShot;
 static char ScreenShotName[64];

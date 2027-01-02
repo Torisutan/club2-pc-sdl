@@ -50,9 +50,6 @@ public:
 	static void SetFogEnd(float end);						// our name
 	static bool GetAlphaBlend() { return AlphaBlend; }
 	static gfxCompare GetZCompare() { return ZCompare; }
-	static void FUN_005ee8f0(float value);
-	static float GetUnknown008583E4() { return Unknown008583E4; }
-	static void FUN_005edcc0(int value);
 	static void SetWorld(const Matrix44 &world);			// 0x005EDB30, our name
 	static void SetWorld(const Matrix34 &world);			// 0x005EDB50
 	static void SetAlphaBlend(bool enable);					// our name, the alpha test goes with it
@@ -125,14 +122,12 @@ private:
 	static float FogEnd;
 	static unsigned int Color;
 	static unsigned char AlphaRef;
-	static float Unknown008583E4;
 	static gfxCompare ZCompare;
 	static float FogStart;
 	static gfxTexture *Texture;
 	static gfxBlendSet BlendSet;
 	static const gfxMaterial *Material;
 	static bool ZWriteEnable;
-	static int Unknown00858408;
 	static unsigned int FogColor;
 	static unsigned int Ambient;
 	static unsigned int EnabledLights;						// a bit for each

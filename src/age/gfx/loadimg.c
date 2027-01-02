@@ -115,7 +115,7 @@ struct TexHeader {
 	unsigned short Height;
 	unsigned short Type;
 	unsigned short Mipmaps;
-	unsigned short Unknown08;
+	unsigned short Unused;
 	unsigned short TexEnvLow;
 	unsigned short TexEnvHigh;
 };

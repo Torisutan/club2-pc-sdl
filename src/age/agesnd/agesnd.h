@@ -135,7 +135,6 @@ struct sAgeSndStatus {
 	char HwStatus[MAX_VOICES];           // +0x04C
 	char SfxStatus[MAX_VOICES];          // +0x08C
 	short VirtualVoice[MAX_VOICES];      // +0x0CC, the sndSfx that has the voice, or -1
-	int Unknown14C[24];                  // +0x14C
 };
 
 // A command as it stands in the buffer. Type 0 ends the list. The names are ours.

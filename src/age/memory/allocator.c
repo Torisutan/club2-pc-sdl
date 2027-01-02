@@ -67,7 +67,6 @@ memMemoryAllocator::~memMemoryAllocator()
 void memMemoryAllocator::Init(void *heap, unsigned int size, bool useNodes, bool checkAlloc)
 {
 	Heap = (char *)heap;
-	Unknown14 = 0;
 	Small8.Clear();
 	Small12.Clear();
 	Small16.Clear();

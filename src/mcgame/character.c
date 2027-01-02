@@ -302,7 +302,7 @@ void mcRider::LoadPaints(gfxModel *model, const char *name, bool isPlayer)
 			Paints[paint] = gfxGetTexture(paintName, true, true);
 			if (!Paints[paint])
 				break;
-			Paints[paint]->Unknown00 = 1;
+			Paints[paint]->PaintIndex = 1;
 		}
 		if (paint > 0) {
 			TextureName = StringDuplicate(buffer, __FILE__, __LINE__);

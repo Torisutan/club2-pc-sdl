@@ -103,8 +103,6 @@ void swPtxPool::Draw(int)
 	gfxRenderState::SetZCompare(gfxCompareLessEqual);
 	bool zWrite = gfxRenderState::GetZWriteEnable();
 	gfxRenderState::SetZWriteEnable(false);
-	float unknown = gfxRenderState::GetUnknown008583E4();
-	gfxRenderState::FUN_005ee8f0(0.0f);
 	bool lighting = gfxRenderState::GetLighting();
 	gfxRenderState::SetLighting(false);
 	gfxCullMode cull = gfxRenderState::GetCull();
@@ -218,7 +216,6 @@ void swPtxPool::Draw(int)
 
 	gfxRenderState::SetZCompare(zCompare);
 	gfxRenderState::SetZWriteEnable(zWrite);
-	gfxRenderState::FUN_005ee8f0(unknown);
 	gfxRenderState::SetLighting(lighting);
 	gfxRenderState::SetCull(cull);
 	gfxRenderState::SetAlphaBlend(alphaBlend);
@@ -428,7 +425,6 @@ swPtxSystem::swPtxSystem()
 	Position.Zero();
 	Velocity.Zero();
 	Oldest = 0;
-	Unknown34 = 0;
 }
 
 // 0x0055ADC0
@@ -449,8 +445,6 @@ swPtxPool::swPtxPool(int count)
 	Texture = 0;
 	VisibleBlend2Count = 0;
 	VisibleCount = 0;
-	Unknown20 = 0;
-	Unknown24 = 0;
 	Columns = 1;
 }
 
@@ -603,8 +597,6 @@ void swPtxSystem::Draw(int)
 	gfxRenderState::SetZCompare(gfxCompareLessEqual);
 	bool zWrite = gfxRenderState::GetZWriteEnable();
 	gfxRenderState::SetZWriteEnable(false);
-	float unknown = gfxRenderState::GetUnknown008583E4();
-	gfxRenderState::FUN_005ee8f0(0.0f);
 	bool lighting = gfxRenderState::GetLighting();
 	gfxRenderState::SetLighting(false);
 	gfxCullMode cull = gfxRenderState::GetCull();
@@ -628,7 +620,6 @@ void swPtxSystem::Draw(int)
 
 	gfxRenderState::SetZCompare(zCompare);
 	gfxRenderState::SetZWriteEnable(zWrite);
-	gfxRenderState::FUN_005ee8f0(unknown);
 	gfxRenderState::SetLighting(lighting);
 	gfxRenderState::SetCull(cull);
 	gfxRenderState::SetAlphaBlend(alphaBlend);

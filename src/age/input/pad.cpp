@@ -50,7 +50,6 @@ bool ioPad::sm_UseKeymap;
 ioPad::ioPad()
 {
 	Type = 1;
-	Unknown08 = false;
 	LastButtons = 0;
 }
 

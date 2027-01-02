@@ -32,7 +32,6 @@ public:
 	const crAnimation *Animation;        // +0x00
 	const crAnimFrame *Frame;            // +0x04
 	crBlender *Blender;                  // +0x08
-	int Unknown0C;                       // +0x0C
 	bool Active;                         // +0x10
 	bool Paused;                         // +0x11
 	bool Finished;                       // +0x12, the animation passed one of its ends in the last update
@@ -43,8 +42,6 @@ public:
 	float Weight;                        // +0x24
 	int FirstBone;                       // +0x28
 	int LastBone;                        // +0x2C, -1 for all
-	bool Unknown30;                      // +0x30
-	bool Unknown31;                      // +0x31
 	bool Loop;                           // +0x32
 	bool Hold;                           // +0x33, stay at the end instead of stopping
 	bool Locked;                         // +0x34, refuse another animation
@@ -67,7 +64,6 @@ public:
 
 	crSkeleton *Skeleton;                // +0x00
 	crAnimFrame Frame;                   // +0x04
-	int Unknown0C;                       // +0x0C
 	int SlotCount;                       // +0x10
 	crBlenderSlot *Slots;                // +0x14
 	bool AutoPose;                       // +0x18

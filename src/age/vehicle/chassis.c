@@ -346,7 +346,6 @@ void vehChassis::ConnectDrivetrains()
 void vehChassis::Init(const char *name)
 {
 	SetName(name);
-	Unknown08 |= 1;
 	parFileIO::Load();
 }
 
@@ -560,7 +559,6 @@ void vehChassis::Update()
 // 0x0056A5F0
 void vehChassis::UpdateForces()
 {
-	vehSim::UpdateForces();
 	if (vehManager::GetInstance())
 		return;
 

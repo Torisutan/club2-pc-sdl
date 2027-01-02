@@ -719,7 +719,6 @@ void LoadCheckpointModels()
 		formatf(name, sizeof(name), "%s_%s", LookNames[k], "losangeles");
 		Looks[k] = NEW mcCP;
 		Looks[k]->SetName(name);
-		Looks[k]->SetUnknown08();
 		Looks[k]->Load();
 	}
 	if (datArgParser::Get("alwaysdrawcp"))

@@ -71,3 +71,5 @@ Names that replaced a placeholder with an address. MM2: the linker map of Midtow
 | `Virtual28` | `Impact` | vehDamage | ours, after vehInput::Impact |
 | `Virtual2C` | `ApplySettings` | vehInput | ours |
 | `Virtual48` | `PlayForces` | vehPlayerInput | ours |
+| `Unknown00` | `PaintIndex` | gfxTexture | ours |
+| `Unknown200` to `Unknown20C` | `ShadowExtents` | txtFontTex | ours |

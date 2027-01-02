@@ -908,11 +908,9 @@ void aiAmbientVehicle::CreateEffects()
 
 	Smoke = NEW fxParticles;
 	Smoke->Init(0x80, 1, 1, 4, 0);
-	Smoke->Unknown70 = 0.0f;
 	Smoke->SetTexture(gfxGetTexture("fx_smoke_particle", true, false), false);
 	BlackSmoke = NEW fxParticles;
 	BlackSmoke->Init(0xa0, 1, 1, 4, 0);
-	BlackSmoke->Unknown70 = 0.0f;
 	BlackSmoke->SetTexture(gfxGetTexture("fx_smoke_particle", true, false), false);
 
 	TireSmoke = SWPTX->Add("tune/vehicle/ambientTireSmoke", 256);

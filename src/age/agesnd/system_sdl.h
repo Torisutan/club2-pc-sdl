@@ -22,18 +22,12 @@ struct sdlFormat {
 	unsigned char Extra[22];             // +0x12
 };
 
-// A piece of sound in a bank. The members without a name are read from the file, but not used.
+// A piece of sound in a bank.
 struct sdlSample {
 	int Offset;                          // +0x00, in the .xbd file
 	unsigned char Volume;                // +0x04
-	unsigned char Unknown05;             // +0x05
 	char FineTune;                       // +0x06, in cents
 	unsigned char Note;                  // +0x07, at which it sounds as recorded
-	int Unknown08;                      // +0x08
-	int Unknown0C;                      // +0x0C
-	int Unknown10;                      // +0x10
-	int Unknown14;                      // +0x14
-	int Unknown18;                      // +0x18
 	unsigned int LoopStart;              // +0x1C
 	bool Looped;                         // +0x20
 	unsigned char FormatSize;            // +0x21

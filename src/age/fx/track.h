@@ -52,8 +52,6 @@ private:
 	int SegmentCount;                                    // +0x4C
 	bool Starting;                                       // +0x50
 	bool Continued;                                      // +0x51, the track goes on from StartLeft and StartRight
-	int Unknown54;
-	bool Unknown58;
 };
 
 class lvlTrackManagerList {

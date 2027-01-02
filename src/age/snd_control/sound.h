@@ -17,14 +17,12 @@ public:
 	virtual void AddUser() { UserCount++; }
 	virtual void RemoveUser() { UserCount--; }
 	virtual int GetUserCount() { return UserCount; }
-	virtual void Unknown10() { Unknown08++; }
 	virtual int GetType() = 0;
 	virtual int IsLooped() = 0;
 	virtual const char *GetName() = 0;
 
 private:
 	int UserCount;                       // +0x04
-	int Unknown08;                       // +0x08
 };
 
 // A note of a program in a bank of samples.
@@ -43,7 +41,6 @@ public:
 	int Note;                            // +0x10
 	int Slot;                            // +0x14, of the bank in the driver, or -1
 	int Looped;                          // +0x18
-	int Unknown1C;                       // +0x1C
 	atString Name;                       // +0x20
 	atString File;                       // +0x28
 };

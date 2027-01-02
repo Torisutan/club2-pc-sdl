@@ -18,7 +18,6 @@ public:
 	enum {
 		NoShaders = 1,
 		Instanced = 2,
-		Unknown10 = 0x10,
 		Unlit = 0x20,
 		Binary = 0x40,
 		NoTextures = 0x80,

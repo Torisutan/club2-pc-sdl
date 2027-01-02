@@ -40,7 +40,6 @@ public:
 	bool IsConnected() const { return Type == 4; }
 	unsigned int GetButtons() const { return Buttons; }
 	unsigned int GetButtonsIfConnected() const { return Type == 4 ? Buttons : 0; }
-	float GetPressure(int button) const { return 0.0f; }
 	// The left stick, from -1 to 1. 0x0046A270 and 0x0046A2C0.
 	float GetLeftX() const { return Clamp((LeftX - 127.5f) * (1.0f / 127.5f), -1.0f, 1.0f); }
 	float GetLeftY() const { return Clamp((LeftY - 127.5f) * (1.0f / 127.5f), -1.0f, 1.0f); }
@@ -50,7 +49,6 @@ public:
 	unsigned int GetPressed() const { return (LastButtons ^ Buttons) & Buttons; }	// the buttons that were not down in the frame before
 	unsigned int GetChanged() const { return LastButtons ^ Buttons; }
 	bool AreSticksOn() const { return HasSticks; }
-	bool IsUnknown08() const { return Unknown08; }
 
 private:
 	friend class ioMapper;
@@ -63,7 +61,6 @@ private:
 
 	int Index;                      // +0x00
 	int Type;                       // +0x04, 1 at first, 4 after Begin
-	bool Unknown08;                 // +0x08
 	unsigned int Buttons;           // +0x0C
 	unsigned char LeftX;            // +0x10, 0 to 255 with 128 in the middle
 	unsigned char LeftY;            // +0x11

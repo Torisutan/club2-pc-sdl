@@ -59,9 +59,7 @@ private:
 
 	char Name[64];
 	int Count;
-	int Unknown48;
 	datParserRecord *First;
-	int Unknown50;
 	int Depth;
 	bool Quiet;	// no warning about a name that is not in the list
 };

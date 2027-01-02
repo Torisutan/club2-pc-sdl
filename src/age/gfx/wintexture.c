@@ -25,7 +25,7 @@ gfxTexture::gfxTexture(gfxMipChain *mipChain)
 	Next = sm_First;
 	MipChain = mipChain;
 	MipChain->AddRef();
-	Unknown00 = 0;
+	PaintIndex = 0;
 	sm_First = this;
 }
 

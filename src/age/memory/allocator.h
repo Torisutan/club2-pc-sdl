@@ -135,7 +135,6 @@ private:
 	char *Heap;                                          // +0x08
 	unsigned int HeapSize;                               // +0x0C
 	unsigned int HeapOffset;                             // +0x10
-	int Unknown14;                                       // +0x14
 	void *LowWater;                                      // +0x1C, blocks below it are not used again
 	bool UseNodes;                                       // +0x20, without them no block can be freed
 	bool Initialized;                                    // +0x21

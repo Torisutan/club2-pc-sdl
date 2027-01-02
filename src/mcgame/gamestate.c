@@ -177,7 +177,6 @@ void mcGameState::SetFrontEndFrameRate()
 	gfxPipeline::Flags |= gfxPipeline::FLAG_KEEP_RUNNING;
 	ApplyFrameRate();
 	gfxPipeline::ClearColor = 0xFF0A0A1D;
-	gfxPipeline::Unknown0085AE84 = false;
 }
 
 // 0x00402F00
@@ -194,7 +193,6 @@ void mcGameState::SetMovieFrameRate()
 	gfxPipeline::Flags &= ~gfxPipeline::FLAG_KEEP_RUNNING;
 	ApplyFrameRate();
 	gfxPipeline::ClearColor = 0xFF000000;
-	gfxPipeline::Unknown0085AE84 = false;
 	mcConfig::FreeRenderTargets();
 }
 
@@ -236,7 +234,6 @@ void mcGameState::SetRaceFrameRate()
 	gfxPipeline::Flags |= gfxPipeline::FLAG_KEEP_RUNNING;
 	ApplyFrameRate();
 	gfxPipeline::ClearColor = 0xFF0A0A1D;
-	gfxPipeline::Unknown0085AE84 = CurrentRace.NumViews > 1;
 }
 
 // 0x004030C0

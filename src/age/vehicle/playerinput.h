@@ -20,7 +20,6 @@ public:
 	virtual void UpdateMouse();
 	virtual void UpdateKeyboard();
 	virtual void UpdatePad();
-	virtual void Virtual44() {}
 	virtual void PlayForces() {}
 	virtual void Playback();
 	virtual void Record();
@@ -31,7 +30,6 @@ public:
 	bool OnePedal;                                       // +0x30, one axis for the throttle and the brakes
 	bool PedalOnLeftStick;                               // +0x31
 	float ThrottleTime;                                  // +0x34, since the throttle went down
-	int Unknown38;                                       // +0x38
 	int PedalState;                                      // +0x3C
 
 protected:

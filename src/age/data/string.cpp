@@ -49,25 +49,3 @@ char *StringDuplicate(const char *string, const char *file, int line)
 	int size = strlen(string) + 1;
 	return (char *)memcpy(new(file, line) char[size], string, size);
 }
-
-// True for a string that never needs a copy. No string is one in this build. 0x004BD000
-bool FUN_004bd000(const char *string)
-{
-	return false;
-}
-
-// 0x00614A90
-const char *FUN_00614a90(const char *string, const char *file, int line)
-{
-	if (FUN_004bd000(string))
-		return string;
-	return StringDuplicate(string, file, line);
-}
-
-// Frees what FUN_00614a90 returned.
-// 0x00614AB0
-void FUN_00614ab0(const char *string)
-{
-	if (!FUN_004bd000(string))
-		delete[] (char *)string;
-}

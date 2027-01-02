@@ -552,7 +552,6 @@ mcRain::mcRain()
 	char name[64];
 	formatf(name, sizeof(name), "%s_%s_%s", CurrentRace.GetCityName(), CurrentRace.GetTimeOfDayName(), CurrentRace.GetWeatherName());
 	SetName(name);
-	Unknown08 |= 1;
 	Load();
 }
 

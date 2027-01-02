@@ -5,7 +5,6 @@
 sndSound::sndSound()
 {
 	UserCount = 0;
-	Unknown08 = 0;
 }
 
 // 0x005D69F0

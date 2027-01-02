@@ -23,7 +23,6 @@ public:
 	virtual void Init(vehSim *carSim, const char *name);
 	virtual void Reset();
 	virtual void Update();
-	virtual void Virtual2C() {}
 
 	void ApplyTorqueAt(const Vector3 &torque, const Vector3 &arm, float scale);
 	void ApplyTorqueAt(const Vector3 &torque, const Vector3 &arm, const Vector3 &axis);

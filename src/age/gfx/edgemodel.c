@@ -42,11 +42,9 @@ gfxEdgePacket::gfxEdgePacket()
 	VertexCount = 0;
 	TriangleCount = 0;
 	EdgeCount = 0;
-	Unknown0c = 0;
 	Vertices = 0;
 	Triangles = 0;
 	Edges = 0;
-	Unknown1c = 0;
 }
 
 // 0x005EA2B0
@@ -543,7 +541,6 @@ void gfxEdgeModel::DrawVolume(const gfxShadowLight *light, float distance, int b
 	if (stencil)
 		gfxRenderState::SetColorWrite(false, false);
 	gfxRenderState::SetAlphaBlend(true);
-	gfxRenderState::FUN_005ee8f0(0.0f);
 	gfxRenderState::SetCull(gfxCullCounterClockwise);
 	if (!stencil) {
 		gfxRenderState::SetBlendSet((gfxBlendSet)7, 128);

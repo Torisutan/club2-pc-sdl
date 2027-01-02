@@ -61,7 +61,6 @@ void mcPowerUpMgr::Destroy()
 void mcPowerUpMgr::Load(const char *name)
 {
 	SetName(name);
-	Unknown08 |= 1;
 	parFileIO::Load();
 }
 

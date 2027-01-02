@@ -46,7 +46,6 @@ void mcInput::Init(mcCar *car, const char *name)
 	Car = car;
 	CarSim->Transmission->Mode = TransmissionMode;
 	SetName(name);
-	Unknown08 |= 1;
 	Load();
 	if (Control)
 		Control->Rebuild();

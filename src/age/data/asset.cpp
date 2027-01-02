@@ -132,12 +132,6 @@ void datAssetManager::FullPath(char *path, int size, const char *dir, const char
 	PopFolder();
 }
 
-// 0x006137A0
-const char *datAssetManager::FUN_006137a0(int)
-{
-	return "";
-}
-
 // 0x006137B0
 Stream *datAssetManager::Open(const char *name, const char *extension, bool binary, bool readOnly)
 {

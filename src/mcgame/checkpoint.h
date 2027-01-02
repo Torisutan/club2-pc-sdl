@@ -22,8 +22,6 @@ public:
 	virtual const char *GetDirName();
 	virtual const char *GetClassName();
 
-	void SetUnknown08() { Unknown08 |= 1; }
-
 	int Unknown0C;
 	Vector4 m_lineStartColor;                            // +0x10
 	Vector4 m_lineEndColor;                              // +0x20

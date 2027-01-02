@@ -39,7 +39,6 @@ void vehGyro::Init(vehSim *carSim, const char *name)
 	CarSim = carSim;
 	Drivetrain = CarSim->Drivetrains;
 	SetName(name);
-	Unknown08 |= 1;
 	Load();
 	Flags |= FLAG_LEAN | FLAG_DRIFT | FLAG_SPIN | FLAG_1;
 }

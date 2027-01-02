@@ -536,8 +536,8 @@ void mcCarModelType::SetPaint(gfxModel *model, int paint)
 	gfxShader **shaders = model->Shaders;
 	for (int i = 0; i < model->ShaderCount; i++) {
 		gfxTexture *texture = shaders[i]->Texture0;
-		if (texture && texture->Unknown00 > 0 && texture->Unknown00 <= NumPaintTextures)
-			shaders[i]->Texture0 = PaintTextures[texture->Unknown00 - 1][paint];
+		if (texture && texture->PaintIndex > 0 && texture->PaintIndex <= NumPaintTextures)
+			shaders[i]->Texture0 = PaintTextures[texture->PaintIndex - 1][paint];
 	}
 }
 
@@ -549,8 +549,8 @@ void mcCarModelType::RemovePaint(gfxModel *model)
 	gfxShader **shaders = model->Shaders;
 	for (int i = 0; i < model->ShaderCount; i++) {
 		gfxTexture *texture = shaders[i]->Texture0;
-		if (texture && texture->Unknown00 > 0 && texture->Unknown00 <= NumPaintTextures)
-			shaders[i]->Texture0 = OwnTextures[texture->Unknown00 - 1];
+		if (texture && texture->PaintIndex > 0 && texture->PaintIndex <= NumPaintTextures)
+			shaders[i]->Texture0 = OwnTextures[texture->PaintIndex - 1];
 	}
 }
 
@@ -592,11 +592,11 @@ void mcCarModelType::LoadPaints(gfxModel *model, int)
 			PaintTextures[NumPaintTextures][paint] = gfxGetTexture(paintName, true, true);
 			if (!PaintTextures[NumPaintTextures][paint])
 				break;
-			PaintTextures[NumPaintTextures][paint]->Unknown00 = NumPaintTextures + 1;
+			PaintTextures[NumPaintTextures][paint]->PaintIndex = NumPaintTextures + 1;
 		}
 		if (paint > 0) {
 			OwnTextures[NumPaintTextures] = shaders[i]->Texture0;
-			OwnTextures[NumPaintTextures]->Unknown00 = NumPaintTextures + 1;
+			OwnTextures[NumPaintTextures]->PaintIndex = NumPaintTextures + 1;
 			PaintNames[NumPaintTextures] = StringDuplicate(buffer, __FILE__, __LINE__);
 			CurrentTextures[NumPaintTextures] = OwnTextures[NumPaintTextures];
 			NumPaints = paint;

@@ -9,7 +9,6 @@ static int BumpPriorities[4] = { 1, 1, 1, 1 };
 vehFeedback::vehFeedback()
 {
 	Enabled = false;
-	Unknown08 = -1;
 	Device = 0;
 	MaxInterval = 3.0f;
 	Interval = 0.1f;

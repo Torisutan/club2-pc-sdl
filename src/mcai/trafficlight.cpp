@@ -35,7 +35,6 @@ void aiTrafficLightMgr::Begin(int pass)
 		gfxRenderState::SetAlphaBlend(true);
 		gfxRenderState::SetZCompare(gfxCompareLessEqual);
 		gfxRenderState::SetZWriteEnable(false);
-		gfxRenderState::FUN_005ee8f0(1.0f);
 		LightSavedCull = gfxRenderState::GetCull();
 		gfxRenderState::SetCull(gfxCullNone);
 	}
@@ -47,7 +46,6 @@ void aiTrafficLightMgr::End(int pass)
 	if (pass == 0x40) {
 		gfxRenderState::SetBlendSet(gfxBlendNormal, 128);
 		gfxRenderState::SetZWriteEnable(true);
-		gfxRenderState::FUN_005ee8f0(0.0f);
 		gfxRenderState::SetCull(LightSavedCull);
 	}
 }

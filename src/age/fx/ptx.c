@@ -255,12 +255,9 @@ fxParticles::fxParticles()
 	Sparks = 0;
 	Positions = 0;
 	Texture = 0;
-	Unknown54 = 0;
 	SpewCount = 0.0f;
 	BirthRule = 0;
 	Wind.Zero();
-	Unknown6C = 0;
-	Unknown70 = -9.8f;
 	Intensity = 1.0f;
 	Lighting = true;
 	DrawMask = -1;

@@ -36,7 +36,6 @@ vehPlayerInput::vehPlayerInput(short player)
 	OnePedal = false;
 	PedalOnLeftStick = false;
 	ThrottleTime = 0.0f;
-	Unknown38 = 0;
 	Device = DEVICE_KEYBOARD;
 }
 

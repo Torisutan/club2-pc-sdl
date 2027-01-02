@@ -357,7 +357,7 @@ void txtFontTex::Draw(float x, float y, const wchar_t *text, float scaleX, float
 	if (measureOnly)
 		return;
 	int numPasses = 1;
-	if (Unknown204 || Unknown200 || Unknown208 || Unknown20C)
+	if (HasShadow())
 		numPasses = 2;
 	for (short pass = 0; pass < numPasses; pass++)
 		for (short texture = 0; texture < NumTextures; texture++) {
@@ -462,7 +462,6 @@ void txtFontTex::Init(int numGlyphs, const char *name)
 		ShadowImages[i] = 0;
 	}
 	NumTextures = 0;
-	Unknown184 = 0;
 	delete[] Name;
 	Name = StringDuplicate(name, __FILE__, __LINE__);
 	if (Glyphs)
@@ -518,10 +517,7 @@ bool txtFontTex::Load(const char *name, bool verbose)
 	if (version >= 1.02f) {
 		stream->ReadInt(&OffsetY, 1);
 		stream->ReadInt(&PaddingBottom, 1);
-		stream->ReadInt(&Unknown200, 1);
-		stream->ReadInt(&Unknown204, 1);
-		stream->ReadInt(&Unknown208, 1);
-		stream->ReadInt(&Unknown20C, 1);
+		stream->ReadInt(ShadowExtents, 4);
 	}
 
 	stream->ReadInt(&NumGlyphs, 1);
@@ -537,7 +533,7 @@ bool txtFontTex::Load(const char *name, bool verbose)
 	for (i = 0; i < NumTextures; i++) {
 		sprintf(file, "%s_%02d", name, i);
 		Textures[i] = gfxGetTexture(file, true, false);
-		if (Unknown204 || Unknown200 || Unknown208 || Unknown20C) {
+		if (HasShadow()) {
 			strcat(file, "s");
 			ShadowTextures[i] = gfxGetTexture(file, true, false);
 		}
@@ -585,7 +581,6 @@ void txtFontTex::Kill()
 	delete[] Glyphs;
 	Glyphs = 0;
 	NumTextures = 0;
-	Unknown184 = 0;
 	NumGlyphs = 0;
 }
 
@@ -675,7 +670,6 @@ txtFontTex::txtFontTex()
 	FirstFont = this;
 	Name = 0;
 	RefCount = 1;
-	Unknown184 = 0;
 	NumTextures = 0;
 	for (int i = 0; i < MaxTextures; i++) {
 		Textures[i] = 0;
@@ -688,8 +682,7 @@ txtFontTex::txtFontTex()
 	SpaceWidth = 32;
 	MaxWidth = 32;
 	OffsetY = PaddingBottom = 0;
-	Unknown200 = Unknown204 = Unknown208 = Unknown20C = 0;
-	Unknown210[0] = Unknown210[1] = Unknown210[2] = Unknown210[3] = 0;
+	ShadowExtents[0] = ShadowExtents[1] = ShadowExtents[2] = ShadowExtents[3] = 0;
 	HalfPixel = false;
 	Glyphs = 0;
 	NumGlyphs = 0;

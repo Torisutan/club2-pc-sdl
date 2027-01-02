@@ -11,7 +11,7 @@ class vehDrivetrain;
 class vehTransmission;
 
 // Speeds are in radians per second, RPMs in turns per minute. The order of the members is mostly that of vehEngine in OpenMM2,
-// code/midtown2/veh/vehengine.h (GPL-3.0). FileIO names those from MaxHorsePower to AngInertia, except TorqueScale and Unknown1C.
+// code/midtown2/veh/vehengine.h (GPL-3.0). FileIO names those from MaxHorsePower to AngInertia, except TorqueScale.
 class vehEngine : public datBase {
 public:
 	vehEngine();
@@ -36,7 +36,6 @@ public:
 	float MaxRPM;
 	float GCL;
 	float TorqueScale;
-	float Unknown1C;
 	float BoostDuration;
 	float BoostHP;
 	float GearChangeThrottle;
@@ -44,7 +43,6 @@ public:
 	float MaxSpeed;
 	float OptSpeed;
 	float IdleSpeed;
-	float Unknown3C;
 	float HighSpeedCoef; // scales the torque curve above OptSpeed
 	float TorqueCoef;
 	float sq5add1; // half of sqrt(5) + 1

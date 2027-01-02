@@ -341,7 +341,7 @@ uiWidget::~uiWidget()
 
 // 0x00560DC0
 uiWidget::uiWidget(const char *name, const uiRef<uiMaster> &master, bool addToMaster, bool giveId)
-	: Name(0), Id(0), ListRefs(0), OwnerRefs(0), ActivateDelay(0), Unknown2C(0)
+	: Name(0), Id(0), ListRefs(0), OwnerRefs(0), ActivateDelay(0)
 {
 	Flags.All = 7;                       // Active, CanSend, CanReceive
 	Master = master;

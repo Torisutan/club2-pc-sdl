@@ -38,7 +38,6 @@ protected:
 	};
 
 	bool Enabled;                                        // +0x04
-	int Unknown08;                                       // +0x08
 	const ioPad *Device;                                    // +0x0C
 	float MaxInterval;                                   // +0x10
 	Timer Timers[MaxMotors];                             // +0x14, since the last change of the force

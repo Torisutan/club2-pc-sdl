@@ -96,12 +96,9 @@ public:
 	int DrawMask;                                        // +0x48, the kinds of view that show them
 	bool Lighting;                                       // +0x4C
 	float Intensity;                                     // +0x50
-	int Unknown54;
 	float SpewCount;                                     // +0x58, the part of the next particle
 	asBirthRule *BirthRule;                              // +0x5C
 	Vector3 Wind;                                        // +0x60
-	int Unknown6C;
-	float Unknown70;                                     // +0x70, -9.8
 
 	// Fewer particles far away from all cameras.
 	static float GetDetail(const Vector3 &position);

@@ -61,7 +61,6 @@ const char *parFileIO::GetClassName()
 parFileIO::parFileIO()
 {
 	Name = 0;
-	Unknown08 = 0;
 }
 
 // Not inline: a class derived from this one calls it.

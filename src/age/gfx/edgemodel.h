@@ -23,8 +23,6 @@ public:
 // Where the light of a shadow comes from.
 struct gfxShadowLight {
 	Vector3 Position;                                    // +0x00, the direction if Directional
-	Vector3 Unknown0c;
-	float Unknown18;
 	int Directional;                                     // +0x1C
 };
 
@@ -68,11 +66,9 @@ public:
 	int VertexCount;                                     // +0x00
 	int TriangleCount;                                   // +0x04
 	int EdgeCount;                                       // +0x08
-	int Unknown0c;                                       // +0x0C
 	Vertex *Vertices;                                    // +0x10
 	Triangle *Triangles;                                 // +0x14
 	Edge *Edges;                                         // +0x18
-	int Unknown1c;                                       // +0x1C
 };
 
 class gfxEdgeModel {

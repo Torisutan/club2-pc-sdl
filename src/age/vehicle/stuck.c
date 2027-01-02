@@ -46,7 +46,6 @@ void vehStuck::Init(vehSim *carSim, const char *name)
 	CarSim = carSim;
 	InertialCS = CarSim->Collider->InertialCS;
 	SetName(name);
-	Unknown08 |= 1;
 	Load();
 	ComputeConstants(this);
 }

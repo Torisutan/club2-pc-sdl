@@ -24,7 +24,6 @@ public:
 
 protected:
 	char *Name;
-	int Unknown08;
 };
 
 #endif

@@ -208,7 +208,7 @@ struct Ps2Blend {
 	float Weight;
 	int Position;                                        // in the memory of the vector unit
 	int Matrix;                                          // the same
-	int Unknown18[2];                                    // never set
+	int Pad[2];
 };
 
 inline const void *GetVertexPart(const void *vertices, int index, int stride, int offset)

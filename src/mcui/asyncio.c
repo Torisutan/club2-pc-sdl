@@ -48,7 +48,7 @@ void mcVehicleResource::LoadColors()
 				Textures[TextureCount][color] = gfxGetTexture(file, true, true);
 				if (!Textures[TextureCount][color])
 					break;
-				Textures[TextureCount][color]->Unknown00 = TextureCount + 1;
+				Textures[TextureCount][color]->PaintIndex = TextureCount + 1;
 			}
 			if (color > 0) {
 				OldTextures[TextureCount] = shaders[i]->Texture0;
@@ -59,7 +59,7 @@ void mcVehicleResource::LoadColors()
 				TextureCount++;
 			}
 		} else {
-			shaders[i]->Texture0 = Textures[Textures[known][0]->Unknown00 - 1][0];
+			shaders[i]->Texture0 = Textures[Textures[known][0]->PaintIndex - 1][0];
 		}
 	}
 }
@@ -71,8 +71,8 @@ void mcVehicleResource::SetColor(int color)
 		gfxShader **shaders = Models.Body->Shaders;
 		for (int i = 0; i < Models.Body->ShaderCount; i++) {
 			gfxTexture *texture = shaders[i]->Texture0;
-			if (texture && texture->Unknown00 > 0 && texture->Unknown00 <= TextureCount)
-				shaders[i]->Texture0 = Textures[texture->Unknown00 - 1][color];
+			if (texture && texture->PaintIndex > 0 && texture->PaintIndex <= TextureCount)
+				shaders[i]->Texture0 = Textures[texture->PaintIndex - 1][color];
 		}
 	}
 }
@@ -84,8 +84,8 @@ void mcVehicleResource::RestoreTextures()
 		gfxShader **shaders = Models.Body->Shaders;
 		for (int i = 0; i < Models.Body->ShaderCount; i++) {
 			gfxTexture *texture = shaders[i]->Texture0;
-			if (texture && texture->Unknown00 > 0 && texture->Unknown00 <= TextureCount)
-				shaders[i]->Texture0 = OldTextures[texture->Unknown00 - 1];
+			if (texture && texture->PaintIndex > 0 && texture->PaintIndex <= TextureCount)
+				shaders[i]->Texture0 = OldTextures[texture->PaintIndex - 1];
 		}
 	}
 }

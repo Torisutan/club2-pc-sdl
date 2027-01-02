@@ -7,7 +7,6 @@
 #include "zipfile/zipfile.h"
 
 
-int sndStream::Unknown6D09F0;
 int sndStream::Count;
 sndStream *sndStream::Streams;
 
@@ -53,7 +52,6 @@ void sndStream::Init(int count)
 {
 	Streams = NEW sndStream[count];
 	Count = count;
-	Unknown6D09F0 = 0;
 }
 
 // 0x005D8120

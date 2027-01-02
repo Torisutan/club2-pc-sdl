@@ -183,7 +183,6 @@ public:
 	Matrix44 Screen;                                     // +0x048, from the clip space to pixels
 	Matrix44 Camera;                                     // +0x088
 	Matrix44 World;                                      // +0x0C8
-	char Unknown108[0x20];
 	unsigned int Flags;                                  // +0x128, what DoFlush has to do
 	float DefaultAspect;                                 // +0x12C
 	int Kind;                                            // +0x130, 1: Ortho was called last

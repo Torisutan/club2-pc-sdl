@@ -70,13 +70,13 @@ private:
 	friend void txtPrintFonts();
 
 	void Init(int numGlyphs, const char *name);
+	bool HasShadow() const { return ShadowExtents[0] || ShadowExtents[1] || ShadowExtents[2] || ShadowExtents[3]; }
 
 	gfxTexture *Textures[MaxTextures];                   // +0x000
 	gfxImage *Images[MaxTextures];                       // +0x060
 	gfxTexture *ShadowTextures[MaxTextures];             // +0x0C0
 	gfxImage *ShadowImages[MaxTextures];                 // +0x120
 	int NumTextures;                                     // +0x180
-	int Unknown184;                                      // +0x184
 	int GlyphEnd[MaxTextures];                           // +0x188, the first glyph that is not in this texture or one before it
 	int LineHeight;                                      // +0x1E8
 	int Spacing;                                         // +0x1EC, between characters
@@ -84,11 +84,7 @@ private:
 	int MaxWidth;                                        // +0x1F4
 	int OffsetY;                                         // +0x1F8
 	int PaddingBottom;                                      // +0x1FC
-	int Unknown200;                                      // +0x200, the font has shadow textures if one of these four is not 0
-	int Unknown204;                                      // +0x204
-	int Unknown208;                                      // +0x208
-	int Unknown20C;                                      // +0x20C
-	int Unknown210[4];                                   // +0x210
+	int ShadowExtents[4];                                // +0x200, the font has shadow textures if one is not 0
 	bool HalfPixel;                                      // +0x220, draw half a pixel to the left and up
 	txtGlyph *Glyphs;                                    // +0x224, sorted by code
 	int NumGlyphs;                                       // +0x228

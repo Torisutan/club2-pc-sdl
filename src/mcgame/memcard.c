@@ -7,7 +7,6 @@
 #include "data/asset.h"
 #include "data/stream.h"
 #include "data/unicode.h"
-#include "input/memcard.h"
 #include "mcgame/userdata.h"
 #include "mcraceed/raceeditor.h"
 #include "text/stringdata.h"
@@ -406,7 +405,6 @@ void mcMemCard::Update()
 	int result = ERROR_NONE;
 	switch (State) {
 	case STATE_IDLE:
-		FUN_00604360(&result);
 		break;
 	case STATE_CREATE:
 		DoCreate(result);

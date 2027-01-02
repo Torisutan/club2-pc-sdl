@@ -24,12 +24,10 @@ public:
 	virtual const char *GetClassName() { return "vehSim"; }
 	virtual void Reset();
 	virtual void Update();
-	virtual void UpdateForces();
+	virtual void UpdateForces() {}
 	virtual void UpdateInputs() {}
 	virtual void ApplyPush();
 	virtual void ProbeGround() {}
-	virtual void Virtual38() {}
-	virtual void Virtual3C() {}
 	virtual int OnGround() { return 0; }
 
 	void SetResetPosition(const Vector3 &position);
@@ -59,7 +57,6 @@ public:
 	vehAxle *Axles;
 	int SuspensionCount;
 	vehSuspension *Suspensions;
-	Vector3 Unknown3C;
 	Vector3 InertiaScale;
 	Vector3 ModelOffset;
 	Vector3 CenterOfMass;

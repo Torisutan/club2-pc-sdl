@@ -21,7 +21,6 @@ public:
 
 	float GetYScale() const { return YScale; }
 	float GetFalloff() const { return Falloff; }
-	void SetUnknown08(int bits) { Unknown08 |= bits; }
 
 	int Unknown0C;
 	Vector4 Color;                                       // +0x10, w: the brightness

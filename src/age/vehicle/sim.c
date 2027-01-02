@@ -47,7 +47,6 @@ vehSim::vehSim()
 	ResetPosition.Zero();
 	ResetVelocity.Zero();
 	ResetAngVelocity.Zero();
-	Unknown3C.Zero();
 }
 
 // 0x00574F90
@@ -58,7 +57,6 @@ vehSim::~vehSim()
 // 0x00574FA0
 void vehSim::Reset()
 {
-	Unknown3C.Zero();
 	Steering = 0.0f;
 	Throttle = 0.0f;
 	Brakes = 0.0f;
@@ -72,13 +70,6 @@ void vehSim::Reset()
 void vehSim::Update()
 {
 	Speed = GetICS()->Velocity.Length();
-}
-
-// 0x00575010
-void vehSim::UpdateForces()
-{
-	Unknown3C.Add(GetICS()->LastFramePush);
-	Unknown3C.Scale(0.8f);
 }
 
 // 0x00575060

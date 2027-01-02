@@ -64,7 +64,6 @@ void vehEngine::Reset()
 	CurrentHP = 0.0f;
 	Torque = 0.0f;
 	TorqueScale = 1.0f;
-	Unknown1C = 1.0f;
 	WaitingOnGCL = 1;
 	Disabled = 0;
 	GCLTimer = 0.0f;

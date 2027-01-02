@@ -22,7 +22,6 @@ datParser::datParser(const char *name)
 	formatf(Name, sizeof(Name), "%s", name);
 	Count = 0;
 	First = 0;
-	Unknown50 = 0;
 	Depth = 0;
 	Quiet = false;
 }

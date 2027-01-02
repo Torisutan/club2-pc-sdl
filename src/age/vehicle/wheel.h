@@ -92,7 +92,6 @@ public:
 	float SuspensionSpring;
 	float SuspensionStiffening;
 	float SuspensionDamp;
-	float Unknown17C;
 	float CamberAngle;
 
 	float Slip; // over 0.5 the tire slides

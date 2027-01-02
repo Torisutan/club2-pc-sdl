@@ -8,7 +8,6 @@
 // 0x005DEEB0
 crBone::crBone()
 {
-	Unknown30.Zero();
 	Local.Identity();
 	Global = 0;
 }
@@ -22,7 +21,6 @@ crBoneData::crBoneData()
 	Child = 0;
 	Offset.Zero();
 	Position.Zero();
-	Unknown5C = 0;
 	Index = 0;
 	Mirror = -1;
 	RotateMin.Set(-PI, -PI, -PI);

@@ -199,7 +199,6 @@ txtSubtitles::txtSubtitles()
 		Lines[i].Thought = false;
 	}
 	Current = -1;
-	Unknown2B4 = 10;
 	Position.x = 0.0f;
 	Position.y = 0.88f;
 	Time = 0.0f;

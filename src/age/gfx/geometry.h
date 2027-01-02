@@ -73,7 +73,6 @@ public:
 
 	unsigned short PacketCount;                          // +0x00
 	unsigned short VertexCount;                          // +0x02
-	int Unknown04;
 	gfxPacket *Packets;                                  // +0x08
 
 private:

@@ -55,8 +55,6 @@ public:
 	int Next;                                            // +0x14
 	int VisibleCount;                                    // +0x18
 	int VisibleBlend2Count;                              // +0x1C
-	int Unknown20;
-	int Unknown24;
 	int ActiveCount;                                     // +0x28
 	gfxTexture *Texture;                                 // +0x2C
 	int Columns;                                         // +0x30, of tiles in the texture
@@ -88,7 +86,6 @@ public:
 	float SpewCount;                                     // +0x18, the part of the next particle
 	Vector3 Position;                                    // +0x1C
 	Vector3 Velocity;                                    // +0x28
-	int Unknown34;
 
 private:
 	void InitParticle(swPtxParticle *particle);
