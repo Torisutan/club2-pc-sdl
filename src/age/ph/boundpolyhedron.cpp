@@ -1380,6 +1380,10 @@ bool phBoundPolygonal::FindImpacts(const phBoundPolygonal *boundB, const Vector3
 	int numEdgesA = 0;
 	int numEdgesB = 0;
 	int i;
+	// FindSlideEdge does not set it where it finds nothing early. In the original it then has the value from the edge before or, as the two share
+	// their place on the stack, from the last two edges; before the first it was never 0 where we looked.
+	bool isHit = true;
+	bool &isOnWay = isHit;
 	for (i = 0; i < countA; i++) {
 		if (!IntersectionsA[i].IsVertex && !IntersectionsA[i].IsInterior)
 			numEdgesA++;
@@ -1459,7 +1463,6 @@ bool phBoundPolygonal::FindImpacts(const phBoundPolygonal *boundB, const Vector3
 					continue;
 				Vector3 directionA;
 				directionA.Subtract(a->EndPos, a->StartPos);
-				bool isHit;
 				FUN_005bd9d0(a->StartPos, a->EndPos, directionA, b->StartPos, b->EndPos, directionB, normal, positionA, positionB, &distance,
 					&isHit);
 				if (!isHit && !FUN_00610aa0(a->StartPos, a->EndPos, directionA, b->StartPos, b->EndPos, directionB, movement, &positionA,
@@ -1673,7 +1676,6 @@ bool phBoundPolygonal::FindImpacts(const phBoundPolygonal *boundB, const Vector3
 			velocity.Subtract(otherVelocity);
 			velocity.Scale(invSeconds);
 			int edge = -1;
-			bool isOnWay;
 			if (FindSlideEdge(intersection, velocity, impact->Tolerance, *otherMatrix, inverse, direction, normal, middle, &distance, &edge,
 				&isOnWay)) {
 				intersection->Unknown91_0 = true;
