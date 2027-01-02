@@ -31,7 +31,7 @@ bool GetPivot(const char *dir, Matrix34 &pivot, const char *baseName, const char
 	if (stream) {
 		stream->Read(&pivot, sizeof(pivot));
 		Matrix34 *copy = NEW Matrix34;
-		memcpy(copy, &pivot, sizeof(pivot));
+		*copy = pivot;
 		PivotHash.Insert(name, copy);
 		stream->Close();
 		return true;
@@ -61,7 +61,7 @@ void FUN_00574d20()
 {
 	HashPosition position;
 	for (bool found = PivotHash.GetFirstEntry(position); found; found = PivotHash.GetNextEntry(position))
-		delete position.Data;
+		delete (Matrix34 *)position.Data;
 	PivotHash.Kill();
 }
 

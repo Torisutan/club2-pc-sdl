@@ -383,7 +383,7 @@ void mcUiVehicle3d::RenderIcon(int icon, float alpha, bool current)
 	Matrix44 offset;
 	offset.MakeTranslate(type.OffsetX, type.OffsetY, 0.0f);
 	offset.Dot(camera);
-	memcpy(&camera, &offset, sizeof(camera));
+	camera = offset;
 
 	Matrix44 world;
 	if (current) {

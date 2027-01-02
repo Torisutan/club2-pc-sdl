@@ -332,8 +332,8 @@ void mcPVS::InitCells()
 		for (node = lists[i]; node; node = node->Next)
 			cell.InstModels[j++] = (mcInstCityModel *)node->Model;
 	}
-	delete lists;
-	delete nodes;
+	delete[] lists;
+	delete[] nodes;
 }
 
 // 0x00523F00

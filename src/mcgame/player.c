@@ -93,7 +93,7 @@ mcPlayer::mcPlayer(int index, const char *carName, int controller, bool hasView)
 	Unknown54 = true;
 	if (datArgParser::Get("noPlayerPos"))
 		Unknown54 = false;
-	memset(&State, 0, sizeof(State));
+	memset((void *)&State, 0, sizeof(State));
 	StateValid = false;
 	FlagTime = 0.0f;
 	FlagPlayers = 0;

@@ -518,7 +518,7 @@ void mcCullable::DrawSphere()
 		matrix.Identity3x3();
 		matrix.d = GetCenter();
 		Matrix44 world;
-		memcpy(&world, &gfxRenderState::GetWorld(), sizeof(world));
+		world = gfxRenderState::GetWorld();
 		gfxRenderState::SetWorld(matrix);
 		vglColor3f(1.0f, 1.0f, 1.0f);
 		DrawWireSphere(GetRadius(), matrix, 10, true);

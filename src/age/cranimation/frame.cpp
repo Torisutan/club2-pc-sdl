@@ -94,7 +94,7 @@ void crAnimFrame::CopyAbove(const crAnimFrame &frame, float angle)
 {
 	int limit = (int)(angle * (32767.0f / PI));
 	for (int i = 0; i < Count; i += 3) {
-		if (fabsf(frame.Values[i]) >= limit || fabsf(frame.Values[i + 1]) >= limit || fabsf(frame.Values[i + 2]) >= limit) {
+		if (abs(frame.Values[i]) >= limit || abs(frame.Values[i + 1]) >= limit || abs(frame.Values[i + 2]) >= limit) {
 			Values[i] = frame.Values[i];
 			Values[i + 1] = frame.Values[i + 1];
 			Values[i + 2] = frame.Values[i + 2];

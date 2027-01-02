@@ -17,6 +17,9 @@ file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.c src/*.cpp)
 set(ENGINE ${SOURCES})
 list(FILTER ENGINE EXCLUDE REGEX "/src/zlib/")
 set_source_files_properties(${ENGINE} PROPERTIES LANGUAGE CXX)  # the .c files of the game are C++ too
+set(THIRD_PARTY ${SOURCES})
+list(FILTER THIRD_PARTY INCLUDE REGEX "/src/zlib/")
+set_source_files_properties(${THIRD_PARTY} PROPERTIES COMPILE_OPTIONS -w)  # only our own code has to be without warnings
 
 # SDL3, linked into the program, without the parts that the game does not use.
 include(FetchContent)
@@ -35,6 +38,7 @@ include(tools/ffmpeg.cmake)
 add_executable(mc2 WIN32 ${SOURCES} ${RETAIL}/retail_data.cpp)
 target_include_directories(mc2 PRIVATE src src/age)
 target_compile_definitions(mc2 PRIVATE _CRT_SECURE_NO_WARNINGS _CRT_NONSTDC_NO_WARNINGS _WINSOCK_DEPRECATED_NO_WARNINGS)
+set_target_properties(mc2 PROPERTIES COMPILE_WARNING_AS_ERROR ON)  # a newer compiler with new warnings: cmake --compile-no-warning-as-error
 if(CMAKE_CXX_COMPILER_ID STREQUAL Clang)
 	target_compile_options(mc2 PRIVATE -Wno-c++11-narrowing)  # the numbers of the events of age/ui are enumerators above INT_MAX
 	if(NOT MSVC)
@@ -42,7 +46,8 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL Clang)
 	endif()
 elseif(CMAKE_CXX_COMPILER_ID STREQUAL GNU)
 	# Arithmetic in SSE2 as with the other compilers. The code reads floats as integers and the like, which only gcc would use against it.
-	target_compile_options(mc2 PRIVATE -msse2 -mfpmath=sse -ffp-contract=off -fno-strict-aliasing -Wno-narrowing)
+	target_compile_options(mc2 PRIVATE -msse2 -mfpmath=sse -ffp-contract=off -fno-strict-aliasing -Wno-narrowing
+		-Wno-multichar)  # the marks of file formats, which all three compilers read alike
 	target_compile_definitions(mc2 PRIVATE __USE_MINGW_ANSI_STDIO=0)  # the printf of Windows
 endif()
 if(NOT MSVC)

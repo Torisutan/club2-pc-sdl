@@ -13,10 +13,11 @@ uiString::uiString(int length)
 	Size = 0;
 	if (length) {
 		int size = length + 1;
-		String = NEW char[size];
+		char *copy = NEW char[size];
+		copy[0] = 0;
+		String = copy;
 		Size = size;
 		Owned = true;
-		String[0] = 0;
 	}
 }
 
@@ -24,7 +25,7 @@ uiString::uiString(int length)
 uiString::~uiString()
 {
 	if (Owned)
-		delete String;
+		delete[] String;
 }
 
 // 0x00566ED0
@@ -35,7 +36,7 @@ void uiString::Assign(const char *string, int length)
 
 	if (length) {
 		if (Owned)
-			delete String;
+			delete[] String;
 		int size = length + 1;
 		String = NEW char[size];
 		Size = size;
@@ -44,26 +45,27 @@ void uiString::Assign(const char *string, int length)
 
 	if (Size == 0) {
 		if (Owned == true)
-			delete String;
+			delete[] String;
 		if (string && *string) {
-			String = NEW char[strlen(string) + 1];
-			strcpy(String, string);
+			char *copy = NEW char[strlen(string) + 1];
+			strcpy(copy, string);
+			String = copy;
 			Owned = true;
 		} else {
 			String = "";
 			Owned = false;
 		}
 	} else if (string)
-		formatf(String, Size - 1, string);
+		formatf((char *)String, Size - 1, string);	// with a fixed size the string is ours
 	else
-		String[0] = 0;
+		((char *)String)[0] = 0;
 }
 
 // 0x00566FB0
 void uiString::Take(char *string)
 {
 	if (Owned == true)
-		delete String;
+		delete[] String;
 	Size = 0;
 	if (string) {
 		String = string;

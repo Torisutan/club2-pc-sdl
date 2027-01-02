@@ -34,8 +34,8 @@ void NNProcessData(char *data, int len, struct sockaddr_in *fromaddr) {}
 void NNCancel(int cookie) {}
 void NNFreeNegotiateList() {}
 
-char *SBServerGetStringValue(SBServer server, char *keyname, char *def) { return def; }
-int SBServerGetIntValue(SBServer server, char *key, int idefault) { return idefault; }
+const char *SBServerGetStringValue(SBServer server, const char *keyname, const char *def) { return def; }
+int SBServerGetIntValue(SBServer server, const char *key, int idefault) { return idefault; }
 unsigned short SBServerGetPublicQueryPort(SBServer server) { return 0; }
 int SBServerHasPrivateAddress(SBServer server) { return 0; }
 int SBServerDirectConnect(SBServer server) { return 0; }

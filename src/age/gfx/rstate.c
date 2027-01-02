@@ -296,7 +296,7 @@ void gfxRenderState::SetBlendSet(gfxBlendSet set, unsigned char alphaRef)
 {
 	BlendSet = set;
 	BlendAlphaRef = alphaRef;
-	switch (set) {
+	switch ((int)set) {
 	case 0:
 		SetSrcBlend(gfxBlendSrcAlpha);
 		SetDestBlend(gfxBlendInvSrcAlpha);

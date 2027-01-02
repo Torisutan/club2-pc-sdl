@@ -279,7 +279,7 @@ void fprintf(Stream *stream, const char *format, ...)
 Stream *Stream::OpenMemory(const char *name, void *data, int size, bool ownsData)
 {
 	Stream *stream = AllocStream(name, 0, &memFile);
-	stream->Handle = (int)stream | ownsData;
+	stream->Handle = (int)stream | (ownsData ? 1 : 0);
 	stream->Buffer = (char *)data;
 	stream->BufferSize = size;
 	stream->CurrentBufferSize = size;

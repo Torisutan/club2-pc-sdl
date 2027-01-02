@@ -101,7 +101,7 @@ void datOutput::SetOutputMask(unsigned int mask)
 static void DefaultPrinter(int level, const char *format, va_list args)
 {
 	char message[4096];
-	char line[4096];
+	char line[sizeof(message) + 32];                     // with the colors
 
 	vsprintf(message, format, args);
 	if (((ShowPopupErrors && level == LEVEL_ERROR) || (ShowPopupQuits && level == LEVEL_FATAL)) && !datRegress::IsActive()) {

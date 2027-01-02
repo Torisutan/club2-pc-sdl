@@ -144,25 +144,6 @@ bool phBound::SaveASCII(datBaseTokenizer &tokenizer, phBound *bound, int version
 	return bound->SaveASCIIData(tokenizer, 110);
 }
 
-// The bounds that are loaded, by name. They are only kept if there is a table, and nothing makes one.
-static HashTable *Bounds;
-
-// 0x0059DE20
-bool FindBound(const char *name, phBound **bound)
-{
-	if (Bounds->Access(name, (const void **)bound))
-		return true;
-	Bounds->Insert(name, 0);
-	return false;
-}
-
-// 0x0059DE50
-void AddBound(const char *name, phBound *bound)
-{
-	Bounds->Delete(name);
-	Bounds->Insert(name, bound);
-}
-
 // 0x0059DF50
 phBound *LoadBoundFile(const char *name)
 {
@@ -278,11 +259,5 @@ phBound *LoadBoundFile(const char *name)
 phBound *LoadBound(const char *name)
 {
 	memUseHeap heap(3);
-	phBound *found;
-	if (Bounds && FindBound(name, &found))
-		return found;
-	phBound *bound = LoadBoundFile(name);
-	if (Bounds && bound)
-		AddBound(name, bound);
-	return bound;
+	return LoadBoundFile(name);
 }

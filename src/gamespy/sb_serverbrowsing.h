@@ -9,8 +9,8 @@ extern "C" {
 
 typedef struct _SBServer *SBServer;
 
-char *SBServerGetStringValue(SBServer server, char *keyname, char *def);	// 0x00552CD0
-int SBServerGetIntValue(SBServer server, char *key, int idefault);	// 0x00553210
+const char *SBServerGetStringValue(SBServer server, const char *keyname, const char *def);	// 0x00552CD0
+int SBServerGetIntValue(SBServer server, const char *key, int idefault);	// 0x00553210
 unsigned short SBServerGetPublicQueryPort(SBServer server);	// 0x00552D10
 int SBServerHasPrivateAddress(SBServer server);          // 0x00552D40
 int SBServerDirectConnect(SBServer server);              // 0x00552D50

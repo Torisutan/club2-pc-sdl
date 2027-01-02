@@ -14,7 +14,7 @@ public:
 	const char *Get() const { return String; }
 
 protected:
-	char *String;                 // +0x04
+	const char *String;           // +0x04
 };
 
 // Points to a string that somebody else owns.
@@ -25,7 +25,7 @@ public:
 	virtual void Set(const char *string)
 	{
 		if (string)
-			String = (char *)string;
+			String = string;
 		else
 			String = "";
 	}

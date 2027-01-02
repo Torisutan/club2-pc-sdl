@@ -170,7 +170,7 @@ void mcLevel::SetSun(int index)
 {
 	gfxLight light;
 	gfxRenderState::SetAmbient(PackColor((const Vector3 &)Conditions.AmbientLight));
-	memset(&light, 0, sizeof(light));
+	memset((void *)&light, 0, sizeof(light));
 	light.Type = gfxLight::Directional;
 	light.Direction.Set(Conditions.DirectionalLightDirection.x, Conditions.DirectionalLightDirection.y, Conditions.DirectionalLightDirection.z);
 	light.Direction.Normalize();

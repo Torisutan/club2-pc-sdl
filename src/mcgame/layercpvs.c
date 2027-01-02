@@ -72,9 +72,9 @@ void mcLayerCpvs::Load()
 			LEVEL->LoadCpvs();
 			delete archive;
 			datAssetManager::SetPath(oldPath);
-			delete oldPath;
+			delete[] oldPath;
 			CurrentFileMethods = oldMethods;
-			delete data;
+			delete[] data;
 		}
 	}
 	Displayf("Used CPV buffer size = %x\n", gfxCpvBufferUsed);

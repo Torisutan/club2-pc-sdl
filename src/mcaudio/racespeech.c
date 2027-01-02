@@ -905,7 +905,7 @@ void mcRaceSpeech::Update()
 			if (TrafficLeft && !(LocalRandom.irand() & 4)) {
 				if (race) {
 					bool heavy = race->TrafficDensity >= HeavyTraffic;
-					lines = &Lines[Opponent][LINE_TRAFFIC_LIGHT + heavy ? 1 : 0];
+					lines = &Lines[Opponent][(LINE_TRAFFIC_LIGHT + heavy) ? 1 : 0];
 					if (!lines->HasPlaylist())
 						lines = 0;
 				}

@@ -347,7 +347,7 @@ bool gfxCreatePrograms()
 		if (!(PixelShaders[i] = Compile(GL_FRAGMENT_SHADER, PixelCommon, PixelSources[i])))
 			return false;
 	glGetIntegerv(GL_UNIFORM_BUFFER_OFFSET_ALIGNMENT, &UniformAlignment);
-	memset(&LastState, 0, sizeof(LastState));
+	memset((void *)&LastState, 0, sizeof(LastState));
 	StateBuffer.Create(GL_UNIFORM_BUFFER);
 	BoneBuffer.Create(GL_UNIFORM_BUFFER);
 	return true;

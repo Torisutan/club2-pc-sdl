@@ -15,7 +15,7 @@
 bool IsNetworkAvailable();
 
 // Messages of the debug version. The release still computes their arguments, which is all that shows them: the texts are ours.
-#define NetDebugf (void)
+#define NetDebugf(...) ((void)0)
 
 int ResendDelay = 1000;                  // 0x0067463C, milliseconds
 unsigned int AcceptedSequences = 10;     // 0x00674640

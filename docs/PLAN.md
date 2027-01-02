@@ -136,6 +136,7 @@ Carried over from the Rayman ports:
 - [x] `windows.h` only where Windows itself is meant: heap, message box, crash report, images, sound format, start of the program, sockets
 - [x] 32-bit Linux build with clang and gcc, without warnings about types
 - [x] the scenarios on Linux equal retail
+- [x] no warning of the compilers' default level in our code, and warnings are errors (zlib is left out)
 - [ ] extremely strict warnings as errors, module by module until all of `src` has them: MSVC `/W4 /permissive-` and more, clang `-Weverything` and gcc
       `-Wall -Wextra -Wpedantic -Wconversion -Wshadow` and more; each warning left off is listed with its reason
 - [ ] scenarios, sweep and LAN under AddressSanitizer and UBSan without findings; from then on a gate

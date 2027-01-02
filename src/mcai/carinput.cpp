@@ -414,8 +414,8 @@ void aiCarInput::Update()
 			if (Unknown116 && steering < 0.075f && Throttle >= 1.0f && CarSim->Speed > 10.0f && CarSim->Speed < 50.0f) {
 				Pitch = -Clamp((float)(-45.0f * 0.01745f - Asin(CarSim->GetMatrix().c.y)) * 2.0f, -1.0f, 1.0f);
 				Flags |= mcInput::FLAG_WEIGHT_TRANSFER;
-			// A mistake of the original: the bracket stands in the wrong place.
-			} else if (Unknown117 && fabsf(Steering < 0.075f) && Throttle >= 1.0f && CarSim->Speed > 50.0f) {
+			// A mistake of the original: it means fabsf(Steering) < 0.075f.
+			} else if (Unknown117 && Steering < 0.075f && Throttle >= 1.0f && CarSim->Speed > 50.0f) {
 				Pitch = -1.0f;
 				Flags |= mcInput::FLAG_WEIGHT_TRANSFER;
 			}

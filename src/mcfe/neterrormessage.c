@@ -40,11 +40,12 @@ bool mcFeNetErrorMessage::IsMoving()
 // 0x0043F7D0
 void mcFeNetErrorMessage::HandleEvent(const uiRef<uiWidget> &sender, unsigned int event, const datRef<uiEventData> &data)
 {
-	if (sender == Items->MsgBox && event == mcFeMsgBoxClosed)
+	if (sender == Items->MsgBox && event == mcFeMsgBoxClosed) {
 		if (Error == DuplicateLogon)
 			HUB->Back();
 		else
 			HUB->Back();
+	}
 }
 
 // 0x0043F800

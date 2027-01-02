@@ -111,7 +111,7 @@ void datStack::DoTraceback(int length, StackFrame *frame, FILE *file, const char
 		char buffer[512];
 		LookupAddress(buffer, address);
 		if (file)
-			fprintf(file, "%s,", buffer, separator);
+			fprintf(file, "%s,", buffer);
 		else
 			Displayf("%s", buffer);
 	}

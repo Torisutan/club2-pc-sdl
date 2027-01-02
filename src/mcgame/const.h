@@ -65,10 +65,10 @@ public:
 	int NumHoods;                                        // +0x0008, the parts of the city
 	const char *HoodNames[MaxHoods];                     // +0x000C
 	int NumRaces;                                        // +0x004C
-	char *RaceNames[MaxRaces];                           // +0x0050
+	const char *RaceNames[MaxRaces];                     // +0x0050
 	mcRaceInfo RaceInfo[MaxRaces];                       // +0x0140
 	int NumHookmen;                                      // +0x08C0
-	char *HookmanNames[MaxHookmen];                      // +0x08C4
+	const char *HookmanNames[MaxHookmen];                // +0x08C4
 	mcRaceList HookmanRaces[MaxHookmen];                 // +0x08F0
 	mcRaceList Arcade;                                   // +0x0E9C, the first one is used at the start of the career, a guess
 	mcRaceList OtherRaces;                               // +0x0F20, a guess

@@ -206,7 +206,7 @@ void mcGlow::FileIO(datParser &parser)
 // 0x0051A740
 void mcGlow::DownSample(int left, int top, int right, int bottom, glowSample *sample, int count)
 {
-	memcpy(&Composite, &gfxRenderState::GetComposite(), sizeof(Composite));
+	Composite = gfxRenderState::GetComposite();
 	gfxViewport *viewport = gfxPipeline::m_Viewport;
 	gfxPipeline::SetViewport(gfxPipeline::VP);
 	bool alphaBlend = gfxRenderState::GetAlphaBlend();
@@ -819,7 +819,7 @@ mcGlow::mcGlow()
 	for (int i = 0; i < 5; i++)
 		DownSamples[i] = 0;
 	Camera.Set(M34_IDENTITY);
-	memcpy(&Composite, &M44_IDENTITY, sizeof(Composite));
+	Composite = M44_IDENTITY;
 	UnknownFC = true;
 	Unknown100 = 0;
 	HeadlightGlow = 0;

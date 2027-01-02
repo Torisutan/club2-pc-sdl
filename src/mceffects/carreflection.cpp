@@ -78,7 +78,7 @@ void MakeProjection(float fov, float aspect, float nearClip, float farClip, Matr
 void mcCarReflection::FUN_00511e20()
 {
 	Matrix44 camera;
-	memcpy(&camera, &gfxRenderState::GetCamera(), sizeof(camera));
+	camera = gfxRenderState::GetCamera();
 	Matrix34 car;
 	car.Identity();
 	car.Set(GetPlayer(PLAYERMGR->GetCurrent())->Car->Matrix);
@@ -122,7 +122,7 @@ void mcCarReflection::FUN_00511e20()
 	matrix.Dot(inverse);
 	matrix.Dot(projection);
 	matrix.Dot(bias);
-	memcpy(&ViewTexMatrix, &matrix, sizeof(matrix));
+	ViewTexMatrix = matrix;
 
 	Matrix34 mask;
 	mask.Set(light);
@@ -145,7 +145,7 @@ void mcCarReflection::FUN_00511e20()
 	matrix.Dot(camera);
 	matrix.Dot(inverse);
 	matrix.Dot(bias);
-	memcpy(&HeadlightTexMatrix, &matrix, sizeof(matrix));
+	HeadlightTexMatrix = matrix;
 }
 
 // 0x00512440
@@ -181,7 +181,7 @@ void mcCarReflection::SetDetailMap()
 	rotation.c.Scale(DetailScale);
 	Matrix44 camera;
 	camera.Identity();
-	memcpy(&camera, &gfxRenderState::GetCamera(), sizeof(camera));
+	camera = gfxRenderState::GetCamera();
 	Matrix44 matrix;
 	matrix.Dot(rotation, camera);
 	gfxRenderState::SetTexMatrix(1, matrix);

@@ -322,7 +322,7 @@ void gfxGeometry::AddPs2Packet(int packet, unsigned int fvf, const void *vertice
 				unsigned int color = *(const unsigned int *)GetVertexPart(vertices, indices[i], stride, offset);
 				dest[i] = PackColor5551(GetRed(color), GetGreen(color), GetBlue(color), GetAlpha(color));
 			}
-			p += indexCount + 1 >> 1;
+			p += (indexCount + 1) >> 1;
 		}
 		Ps2Size += 4;
 	}
@@ -346,7 +346,7 @@ void gfxGeometry::AddPs2Packet(int packet, unsigned int fvf, const void *vertice
 				dest[i * 3 + 1] = (normal.y * (127.0f / 128.0f) + 1.0f) * 128.0f;
 				dest[i * 3 + 2] = (normal.z * (127.0f / 128.0f) + 1.0f) * 128.0f;
 			}
-			p += indexCount * 3 + 3 >> 2;
+			p += (indexCount * 3 + 3) >> 2;
 			*p++ = VifOffsetOff;
 			Ps2Size += 40;
 		}
@@ -364,7 +364,7 @@ void gfxGeometry::AddPs2Packet(int packet, unsigned int fvf, const void *vertice
 				dest[i * 3 + 1] = (normal.y * (32767.0f / 32768.0f) + 1.0f) * 32768.0f;
 				dest[i * 3 + 2] = (normal.z * (32767.0f / 32768.0f) + 1.0f) * 32768.0f;
 			}
-			p += indexCount * 3 + 1 >> 1;
+			p += (indexCount * 3 + 1) >> 1;
 			*p++ = VifOffsetOff;
 			Ps2Size += 40;
 		}
@@ -395,9 +395,9 @@ void gfxGeometry::AddPs2Packet(int packet, unsigned int fvf, const void *vertice
 			int fraction = Ps2PositionFraction;
 			int whole = 15 - fraction;
 			*p++ = VifRow;
-			*p++ = 150 - fraction << 23;
-			*p++ = 150 - fraction << 23;
-			*p++ = 150 - fraction << 23;
+			*p++ = (150 - fraction) << 23;
+			*p++ = (150 - fraction) << 23;
+			*p++ = (150 - fraction) << 23;
 			*p++ = 0;
 			*p++ = VifOffsetOn;
 			*p++ = VIF_UNPACK(0x6d004000, destination, indexCount);
@@ -413,7 +413,7 @@ void gfxGeometry::AddPs2Packet(int packet, unsigned int fvf, const void *vertice
 			}
 			p += indexCount * 2;
 			*p++ = VifOffsetOff;
-			float offset = (1 << 23 - fraction) + (1 << whole);
+			float offset = (1 << (23 - fraction)) + (1 << whole);
 			*p++ = 0x68010028;
 			*(float *)p++ = offset - center.x;
 			*(float *)p++ = offset - center.y;

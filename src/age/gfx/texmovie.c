@@ -251,7 +251,7 @@ gfxTextureMovie *gfxGetTextureMovie(gfxTexture **client, const char *name, bool 
 	gfxTexture *frames[128];
 	for (; count < 128; count++) {
 		char frameName[128];
-		sprintf(frameName, "%s-%04d", textureName, step * count + 1);
+		formatf(frameName, sizeof(frameName), "%s-%04d", textureName, step * count + 1);
 		frames[count] = gfxGetTexture(frameName, mipmaps, true);
 		if (!frames[count])
 			break;

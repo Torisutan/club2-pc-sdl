@@ -216,7 +216,7 @@ bool mcUnlocking::CheckRule(const Rule &rule) const
 bool mcUnlocking::IsUnlocked(int type, int id) const
 {
 	bool unlocked = false;
-	Rule wanted = { type, id, 0, 0 };
+	Rule wanted = { type, (unsigned int)id, 0, 0 };
 	std::vector<Rule>::const_iterator end = Rules.end();
 	std::vector<Rule>::const_iterator rule = std::lower_bound(Rules.begin(), end, wanted, RuleLess());
 	if (rule == end || rule->Type != type || rule->Id != id)
@@ -376,7 +376,7 @@ void mcUnlocking::Load(mcProgressManager *progress, const char *name)
 					int type;
 					int id;
 					if (ConvertRuleIdsToNumerical(file.GetCell(row, 0), file.GetCell(row, 1), type, id)) {
-						Rule newRule = { type, id, 0, 0 };
+						Rule newRule = { type, (unsigned int)id, 0, 0 };
 						Rules.push_back(newRule);
 						Rule &rule = Rules.back();
 						// The rest of the line has a type and a name for each condition.

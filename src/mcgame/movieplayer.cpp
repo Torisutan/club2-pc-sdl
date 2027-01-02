@@ -54,9 +54,9 @@ bool mcMoviePlayer::Play(const char *name)
 	const char *path;
 	char file[256];
 	if (datArgParser::Get("moviepath", 0, &path))
-		sprintf(file, "%s/%s", path, name);
+		formatf(file, sizeof(file), "%s/%s", path, name);
 	else
-		sprintf(file, "%svideo/%s", datAssetManager::GetPath(), name);
+		formatf(file, sizeof(file), "%svideo/%s", datAssetManager::GetPath(), name);
 
 	if (Options.Subtitles) {
 		Displayf("has subtitles");

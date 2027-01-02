@@ -19,8 +19,8 @@ static char ScreenShotName[64];
 void gfxPipeline::ForceSetViewport(gfxViewport *viewport)
 {
 	if (m_Viewport) {
-		memcpy(&m_Viewport->Camera, &gfxRenderState::GetCamera(), sizeof(Matrix44));
-		memcpy(&m_Viewport->World, &gfxRenderState::GetWorld(), sizeof(Matrix44));
+		m_Viewport->Camera = gfxRenderState::GetCamera();
+		m_Viewport->World = gfxRenderState::GetWorld();
 	}
 	m_Viewport = viewport;
 	m_Viewport->Flags = ~0U;

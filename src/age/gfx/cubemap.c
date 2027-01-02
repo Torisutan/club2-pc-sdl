@@ -38,7 +38,7 @@ gfxCubeMap::gfxCubeMap()
 void gfxCubeMap::Begin()
 {
 	SavedViewport = gfxPipeline::m_Viewport;
-	memcpy(&SavedCamera, &gfxRenderState::GetCamera(), sizeof(SavedCamera));
+	SavedCamera = gfxRenderState::GetCamera();
 }
 
 // 0x005E9670
