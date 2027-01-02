@@ -47,7 +47,7 @@ public:
 	struct Item {
 		Item() { Key = 0; Cells = 0; Flags = 0; }
 
-		__int64 Key;
+		long long Key;
 		Cell *Cells;
 		int Flags;
 	};
@@ -76,17 +76,17 @@ public:
 	void CreateTexts();
 
 	// List -1 is the one that is being filled.
-	Item *AddItem(__int64 key, int flags);
+	Item *AddItem(long long key, int flags);
 	void SetText(Item *item, int column, const wchar_t *text);
 	void SetTexture(Item *item, int column, gfxTexture *texture);
 	bool SetCursorRow(int row, int list);
-	bool SetCursor(__int64 key, int list);
-	int Find(__int64 key, int list);
+	bool SetCursor(long long key, int list);
+	int Find(long long key, int list);
 
 	bool HasCursor() const { return Cursors[CurrentList].Valid == true && Counts[CurrentList]; }
 	bool IsAtLastRow() const { return Cursors[CurrentList].Row == Counts[CurrentList] - 1; }
 	int GetCursorRow() const { return Cursors[CurrentList].Row; }
-	__int64 GetCursorKey() const { return Cursors[CurrentList].Key; }
+	long long GetCursorKey() const { return Cursors[CurrentList].Key; }
 	bool IsIdle();
 
 	enum { ColorRegular, ColorCursor, ColorMultiplier, ColorCount };
@@ -102,7 +102,7 @@ protected:
 		void Set(const Cursor &cursor);
 
 		bool Valid;
-		__int64 Key;
+		long long Key;
 		int Row;
 	};
 

@@ -18,7 +18,7 @@ public:
 	virtual void HandleHostInfo(netPacket *packet, const netAddress &from);
 	virtual int HandleRequestJoin(netRequestJoinPacket *packet, const netAddress &from);
 	virtual bool HandleWelcome(netWelcomePacket *packet, const netAddress &from);
-	virtual bool RequestJoin(const wchar_t *name, const char *password, unsigned __int64 unknown3, int unknown5);
+	virtual bool RequestJoin(const wchar_t *name, const char *password, unsigned long long unknown3, int unknown5);
 	virtual void PeerJoined(int peer);
 	virtual void PeerLeft(int peer, int reason, const wchar_t *name, bool wasHost);
 	virtual void Update();

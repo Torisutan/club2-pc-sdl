@@ -30,7 +30,7 @@ public:
 	virtual void Reset();                                                                       // +0x04
 	virtual void RemovePeer(int peer);                                                          // +0x08
 	virtual int GetVersion() { return 0x117; }                                                                 // +0x0C
-	virtual void Join(const netAddress &host, const wchar_t *name, unsigned __int64 unknown3, int unknown5, const char *password);
+	virtual void Join(const netAddress &host, const wchar_t *name, unsigned long long unknown3, int unknown5, const char *password);
 	virtual bool SendRel(netPacket *packet, unsigned int mask);                                 // +0x14
 	virtual int GetJoinFlags() { return 0; }                                                    // +0x18, for the welcome packet
 	virtual void PhaseStarted(int phase);                                                       // +0x1C
@@ -43,7 +43,7 @@ public:
 	virtual void AddPeer(int peer, const netAddress &from, const netAddress &address);          // +0x38
 	virtual bool HandleWelcome(netWelcomePacket *packet, const netAddress &from);               // +0x3C
 	virtual bool SendRefusal(const netAddress &address, int reason);                            // +0x40
-	virtual bool RequestJoin(const wchar_t *name, const char *password, unsigned __int64 unknown3, int unknown5);
+	virtual bool RequestJoin(const wchar_t *name, const char *password, unsigned long long unknown3, int unknown5);
 	virtual bool SendAck(int peer, unsigned int sequence);                                      // +0x48
 	virtual void SendNewJoin(int peer);                                                         // +0x4C
 	virtual void PeerJoined(int peer);                                                          // +0x50
@@ -109,7 +109,7 @@ protected:
 	bool HostPhaseGo(int phase);
 	void UpdatePhase();
 	void ProcessAck(unsigned int ack, int peer);
-	unsigned __int64 MakeKey();
+	unsigned long long MakeKey();
 
 	netPeer *Peers;                      // +0x04
 	int MyIndex;                         // +0x08, 0 is the host, -1 if there is no game
@@ -135,7 +135,7 @@ protected:
 	unsigned int PhaseGoTimeout;         // +0x90
 	char Password[32];                   // +0x94
 	int UnknownB4;                       // +0xB4
-	unsigned __int64 Secret;             // +0xB8, for the exchange of the keys (Diffie-Hellman)
+	unsigned long long Secret;           // +0xB8, for the exchange of the keys (Diffie-Hellman)
 };
 
 #endif

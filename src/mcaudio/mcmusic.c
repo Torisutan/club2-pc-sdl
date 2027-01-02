@@ -28,9 +28,6 @@
 #include <string.h>
 
 
-// In memory/allocator.c. core/new.h only has the one for single objects.
-void operator delete[](void *block);
-
 // 0x0052DC70
 void mcMusic::SetGroup(sndVolumeGroup *group)
 {

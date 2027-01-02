@@ -92,7 +92,7 @@ struct netRequestJoinPacket : public netPacket {
 	unsigned int PublicIP;               // +0x84
 	unsigned int LocalIP;                // +0x88
 	unsigned short Port;                 // +0x8C
-	unsigned __int64 Key;                // +0x90
+	unsigned long long Key;              // +0x90
 };
 
 struct netNewJoinPacket : public netPacket {
@@ -111,7 +111,7 @@ struct netNewJoinPacket : public netPacket {
 	unsigned short Port;                 // +0x24
 	wchar_t Name[MaxNameLength];         // +0x26
 	int Unknown68;                       // +0x68
-	unsigned __int64 Key;                // +0x70
+	unsigned long long Key;              // +0x70
 };
 
 struct netWelcomePacket : public netPacket {
@@ -124,7 +124,7 @@ struct netWelcomePacket : public netPacket {
 	wchar_t Name[MaxNameLength];         // +0x26
 	wchar_t HostName[MaxNameLength];     // +0x66
 	int UnknownA8;                       // +0xA8
-	unsigned __int64 Key;                // +0xB0
+	unsigned long long Key;              // +0xB0
 };
 
 struct netQuitPacket : public netPacket {

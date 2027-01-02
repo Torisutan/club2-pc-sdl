@@ -282,7 +282,7 @@ mcFePlayerListMenu::~mcFePlayerListMenu()
 }
 
 // 0x00421F40
-void mcFePlayerListMenu::AddPlayer(__int64 key, const wchar_t *name, int car, bool local, bool valid, int connection, int unused)
+void mcFePlayerListMenu::AddPlayer(long long key, const wchar_t *name, int car, bool local, bool valid, int connection, int unused)
 {
 	int flags = 0;
 	if (!valid)

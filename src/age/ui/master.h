@@ -40,7 +40,7 @@ private:
 
 	std::list<Entry> Entries;            // +0x48
 	std::list<uiRef<uiWidget> > Owned;   // +0x54
-	__int64 LastUpdate;                  // +0x60
+	long long LastUpdate;                // +0x60
 	union {                              // +0x68
 		struct {
 			unsigned int DrawsWidgets : 1;

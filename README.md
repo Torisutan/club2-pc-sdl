@@ -9,7 +9,7 @@ You need your own copy of the game: this repository contains no game data.
 
 ## Status
 
-**Early, nothing to play yet.** The source builds with current MSVC and clang, 32-bit, still on Direct3D 9, Miles and Bink. The decisions, the phases and
+**Early, nothing to play yet.** The source builds with current MSVC, clang and gcc, 32-bit, still on Direct3D 9, Miles and Bink. The decisions, the phases and
 what comes next are in [docs/PLAN.md](docs/PLAN.md).
 
 ## Layout

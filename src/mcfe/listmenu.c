@@ -72,7 +72,7 @@ mcFeHostListMenu::~mcFeHostListMenu()
 }
 
 // 0x004467A0
-void mcFeHostListMenu::AddMatch(__int64 key, bool hasPassword, const wchar_t *name, int city, int type, int hookman, int race, int numPlayers,
+void mcFeHostListMenu::AddMatch(long long key, bool hasPassword, const wchar_t *name, int city, int type, int hookman, int race, int numPlayers,
 	int maxPlayers, int ping, int cars)
 {
 	USES_UNICODE;
@@ -223,7 +223,7 @@ mcFeSavegameSelectListMenu::~mcFeSavegameSelectListMenu()
 }
 
 // 0x00446D10
-void mcFeSavegameSelectListMenu::AddSavegame(__int64 key, const char *name, int city, int progress, int flags)
+void mcFeSavegameSelectListMenu::AddSavegame(long long key, const char *name, int city, int progress, int flags)
 {
 	USES_UNICODE;
 	Item *item = AddItem(key, flags);
@@ -238,7 +238,7 @@ void mcFeSavegameSelectListMenu::AddSavegame(__int64 key, const char *name, int 
 }
 
 // 0x00446E60
-void mcFeSavegameSelectListMenu::AddText(__int64 key, const wchar_t *text, int flags)
+void mcFeSavegameSelectListMenu::AddText(long long key, const wchar_t *text, int flags)
 {
 	Item *item = AddItem(key, flags);
 	SetText(item, 0, text);
@@ -258,7 +258,7 @@ mcFeLanguageSelectListMenu::~mcFeLanguageSelectListMenu()
 }
 
 // 0x00446F20
-void mcFeLanguageSelectListMenu::AddLanguage(__int64 key, const char *name, int flags)
+void mcFeLanguageSelectListMenu::AddLanguage(long long key, const char *name, int flags)
 {
 	USES_UNICODE;
 	Item *item = AddItem(key, flags);

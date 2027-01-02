@@ -33,8 +33,6 @@
 bool CarWeapons;                                         // 0x006993D8
 bool InfiniteNitro;                                      // 0x006993D9
 
-void operator delete[](void *block);
-
 // 0x004D15B0
 mcCar::mcCar()
 {

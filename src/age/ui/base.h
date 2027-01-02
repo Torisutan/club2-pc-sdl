@@ -60,7 +60,7 @@ public:
 	static int NewNumber();                // a different one on each call
 	const char *GetLanguageDirectory();
 	const char *GetLanguage(int &language, int &flagsMask);
-	__int64 GetUpdateCount();
+	long long GetUpdateCount();
 	static float GetTime();
 	void SetDirectory(const char *directory);
 
@@ -85,7 +85,7 @@ private:
 	int FlagsMask;                       // +0xA4
 	datRef<uiLanguageEventData> LanguageData;              // +0xA8
 	uiString Directories[Languages];     // +0xAC, of the pictures of each language
-	__int64 UpdateCount;                 // +0x150
+	long long UpdateCount;               // +0x150
 	int NextId;                          // +0x158
 	bool Initialized;                    // +0x15C
 	bool Loaded;                         // +0x15D

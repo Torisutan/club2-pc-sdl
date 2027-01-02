@@ -399,7 +399,7 @@ public:
 	atArray<mcControlledPed> ControlledPeds;             // +0x74C
 	atArray<mcPreRaceCam> PreRaceCameras;                // +0x754
 	int CameraTransition;                                // +0x75C, for Unknown78
-	unsigned __int64 UnlockedCars;                       // +0x760, before the race
+	unsigned long long UnlockedCars;                     // +0x760, before the race
 	bool BoostUnlocked;                                  // +0x768, the same
 	bool SlipstreamUnlocked;                             // +0x769
 	bool BurnoutUnlocked;                                // +0x76A

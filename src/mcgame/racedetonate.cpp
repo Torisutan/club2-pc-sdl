@@ -444,7 +444,7 @@ void mcRaceDetonate::ResetCarsLocal()
 		racer->SetStartPosition(position);
 		racer->Reset();
 		car->GetSim()->Nitro->Charges = charges;
-		car->Pickups->TakePowerup(powerup, 0, false);
+		car->Pickups->TakePowerup(powerup, 0, 0);
 		racer->SetStartPosition(start);
 		Printf("mcRaceDetonate::ResetCarsLocal %d\n", i);
 		if (i < PLAYERMGR->GetNumPlayers()) {

@@ -24,6 +24,7 @@
 #include "ph/config.h"
 
 #include <math.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <windows.h>
 #undef GetClassName	// it would rename the virtual functions of the classes that follow
@@ -51,6 +52,9 @@ static coreFileMethods LoadingFileMethods;
 // 0x00401010
 int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, char *commandLine, int show)
 {
+	// printf rounds ties away from zero, as the C library of the original.
+	*__local_stdio_printf_options() &= ~_CRT_INTERNAL_PRINTF_STANDARD_ROUNDING;
+
 	static char memory[100000 + 16];
 	static void *alignedMemory = (void *)((int)(memory + 15) & ~15);
 

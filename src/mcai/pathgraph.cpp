@@ -11,8 +11,6 @@
 #include "data/random.h"
 
 
-void operator delete[](void *block);
-
 // With the option pathProb every choice of a way is this one. Our name.
 static float PathProbability = -1.0f;
 

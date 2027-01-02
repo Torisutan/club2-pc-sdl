@@ -38,7 +38,7 @@ public:
 	virtual const char *GetClassName() { return "mcFeHostListMenu"; }
 	virtual bool IsClass(const char *name) { if (!strcmp("mcFeHostListMenu", name)) return true; return mcUiListMenu::IsClass(name); }
 
-	void AddMatch(__int64 key, bool hasPassword, const wchar_t *name, int city, int type, int hookman, int race, int numPlayers, int maxPlayers,
+	void AddMatch(long long key, bool hasPassword, const wchar_t *name, int city, int type, int hookman, int race, int numPlayers, int maxPlayers,
 		int ping, int cars);
 
 private:
@@ -57,8 +57,8 @@ public:
 		return mcUiListMenu::IsClass(name);
 	}
 
-	void AddSavegame(__int64 key, const char *name, int city, int progress, int flags);
-	void AddText(__int64 key, const wchar_t *text, int flags);
+	void AddSavegame(long long key, const char *name, int city, int progress, int flags);
+	void AddText(long long key, const wchar_t *text, int flags);
 };
 
 class mcFeLanguageSelectListMenu : public mcFeListMenu {
@@ -73,7 +73,7 @@ public:
 		return mcUiListMenu::IsClass(name);
 	}
 
-	void AddLanguage(__int64 key, const char *name, int flags);
+	void AddLanguage(long long key, const char *name, int flags);
 };
 
 class mcFeListMenuHeading;

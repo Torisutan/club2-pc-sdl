@@ -32,8 +32,8 @@ public:
 		bool voice, int numPlayers, int maxPlayers);
 
 private:
-	void AddLine(__int64 key, const wchar_t *label, const char *text);
-	void AddLine(__int64 key, const wchar_t *label, const wchar_t *text);
+	void AddLine(long long key, const wchar_t *label, const char *text);
+	void AddLine(long long key, const wchar_t *label, const wchar_t *text);
 };
 
 class mcFeQuickMatchWidgets : public datRefCount {
@@ -58,7 +58,7 @@ mcFeQuickMatchListMenu::~mcFeQuickMatchListMenu()
 }
 
 // 0x0043E190
-void mcFeQuickMatchListMenu::AddLine(__int64 key, const wchar_t *label, const char *text)
+void mcFeQuickMatchListMenu::AddLine(long long key, const wchar_t *label, const char *text)
 {
 	USES_UNICODE;
 	Item *item = AddItem(key, 0);
@@ -67,7 +67,7 @@ void mcFeQuickMatchListMenu::AddLine(__int64 key, const wchar_t *label, const ch
 }
 
 // 0x0043E210
-void mcFeQuickMatchListMenu::AddLine(__int64 key, const wchar_t *label, const wchar_t *text)
+void mcFeQuickMatchListMenu::AddLine(long long key, const wchar_t *label, const wchar_t *text)
 {
 	Item *item = AddItem(key, 0);
 	SetText(item, 0, label);

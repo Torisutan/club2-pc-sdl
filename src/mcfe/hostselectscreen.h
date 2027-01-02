@@ -83,8 +83,8 @@ private:
 	bool ConnectingShown;                // +0xF4
 	bool AnyPassword;                    // +0xF5, a game in the list has one
 	int NatMatch;                        // +0xF8, or -1
-	__int64 BadCarMatch;                 // +0x100, the key of the match that does not allow the car
-	__int64 PasswordMatch;               // +0x108, the key of the match that wants the password
+	long long BadCarMatch;               // +0x100, the key of the match that does not allow the car
+	long long PasswordMatch;             // +0x108, the key of the match that wants the password
 	int SelectedMatch;                   // +0x110, or -1
 	sndControl *AcceptSound;             // +0x114
 };

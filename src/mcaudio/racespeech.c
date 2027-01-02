@@ -19,9 +19,6 @@
 #include <string.h>
 
 
-// In memory/allocator.c. core/new.h only has the one for single objects.
-void operator delete[](void *block);
-
 #define MPH 0.44704f	// in m/s
 
 static const float HeavyTraffic = 0.666f;

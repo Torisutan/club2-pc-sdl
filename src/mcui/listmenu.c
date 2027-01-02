@@ -200,7 +200,7 @@ void mcUiListMenu::SetColor(int which, const Vector4 &color)
 }
 
 // 0x00460A90
-mcUiListMenu::Item *mcUiListMenu::AddItem(__int64 key, int flags)
+mcUiListMenu::Item *mcUiListMenu::AddItem(long long key, int flags)
 {
 	int list = NextList;
 	int row = Counts[list];
@@ -241,7 +241,7 @@ void mcUiListMenu::SetTexture(Item *item, int column, gfxTexture *texture)
 }
 
 // 0x00460C10
-int mcUiListMenu::Find(__int64 key, int list)
+int mcUiListMenu::Find(long long key, int list)
 {
 	int i;
 	for (i = 0; i < Counts[list]; i++) {
@@ -387,7 +387,7 @@ void mcUiListMenu::Cursor::Set(const Cursor &cursor)
 }
 
 // 0x00461550
-bool mcUiListMenu::SetCursor(__int64 key, int list)
+bool mcUiListMenu::SetCursor(long long key, int list)
 {
 	if (list == -1)
 		list = NextList;

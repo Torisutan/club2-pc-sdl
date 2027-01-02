@@ -40,7 +40,7 @@ public:
 	bool IsTwoWheelUnlocked(bool permanently) const;     // 0x0053FD50
 	bool IsSlipstreamUnlocked(bool permanently) const;   // 0x0053FDA0
 	bool IsBurnoutUnlocked(bool permanently) const;      // 0x0053FDF0
-	unsigned __int64 GetUnlockedCars() const;            // 0x0053FED0, a bit for each car
+	unsigned long long GetUnlockedCars() const;          // 0x0053FED0, a bit for each car
 	bool IsGyroUnlocked(bool permanently) const;         // 0x0053FE40
 	bool IsRaceOpen(int city, int race) const;           // 0x0053E9B0, false for the race of a hookman who is not beaten yet
 	bool IsCityOpen(int city, bool career) const;        // 0x0053E960, career: even if all cities are open

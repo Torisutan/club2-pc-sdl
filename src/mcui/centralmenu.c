@@ -20,8 +20,8 @@
 #include "ui/string.h"
 #include "vector/mathutil.h"
 
-#include <algorithm>
 #include <math.h>
+#include <algorithm>
 
 
 

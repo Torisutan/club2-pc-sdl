@@ -11,8 +11,6 @@ class aiPathFind;
 struct aiRoad;
 struct aiShortcut;
 
-void operator delete[](void *block);
-
 // A part of the way of an opponent: a road or a shortcut.
 class aiSteerSegment {
 public:

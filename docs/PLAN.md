@@ -93,9 +93,10 @@ Carried over from the Rayman ports:
 - [x] the single products whose order in retail is another one, physics first (decision 3)
 - [ ] numbers below 1.2e-38, which the x87 rounds later than SSE2 (State): reproduced or accepted, the user decides (decision 3)
 - [x] results of the C library in HUD, menus, drawing, editors and sound rounded where retail rounds them
-- [ ] gcc (x86, MinGW) builds the game and gives the same lines as MSVC and clang
+- [x] gcc (x86, MinGW) builds the game and gives the same lines as MSVC and clang
+- [ ] the import libraries and the data that the build takes from the game are made without the old compiler, whose tools leave
 - [ ] a sweep that loads and runs all three cities at every time of day and weather, once under AddressSanitizer too
-- [ ] proof: scenarios and sweep equal retail in every field, with both compilers
+- [ ] proof: scenarios and sweep equal retail in every field, with the three compilers
 
 ### Phase 2: the OpenGL renderer
 - [ ] inventory of states, vertex formats, texture formats, blend modes and programs actually used (`docs/RENDERER.md`)
@@ -145,8 +146,8 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** Phase 1, gcc.
-- **Modern builds against retail** (MSVC and clang alike, every field of every frame): menu, cruise, battle and checkpoint equal. Motorcycle differs in 11
+- **Next:** Phase 1, import libraries and data without the old compiler.
+- **Modern builds against retail** (MSVC, clang and gcc alike, every field of every frame): menu, cruise, battle and checkpoint equal. Motorcycle differs in 11
   frames from 921 on and police in 38 from 1536 on, each in one body that comes to rest, only in numbers below 1.2e-38 or in the sign of a zero; after that
   they are equal to the end. The registers of the x87 have a wider exponent, so retail rounds such numbers later. SSE2 cannot do that without extra code.
 - **Arithmetic:** the retail code runs the x87 in single precision, so each operation rounds as in SSE2. What differs: the order in which the original
@@ -161,9 +162,12 @@ Carried over from the Rayman ports:
   its shadow memory). `ASAN_OPTIONS=continue_on_error=1` and `COE_LOG_FILE=asan.txt` put the findings into the folder of the run. What is left is open in
   `docs/BUGS.md`. Its heap places objects elsewhere, so its drives need not equal the other builds.
 - **Fixed addresses:** the modern builds link without ASLR, as retail. With it a third of the police runs differed, without it none of 24.
-- **Modern builds:** `cmake --preset msvc` or `clang`, then `cmake --build --preset` the same, with the x86 tools of Visual Studio. `tools/vc7.py` has to run
-  first: it makes the import libraries and the data taken from retail. Both play all six scenarios to the end and give the same lines as each other in
-  every frame.
+- **Modern builds:** `cmake --preset msvc`, `clang` or `gcc`, then `cmake --build --preset` the same; the first two with the x86 tools of Visual Studio, gcc with a
+  32-bit MinGW on the UCRT (16.2 of WinLibs) in the path. `tools/vc7.py` has to run first: it makes the import libraries and the data taken from retail.
+  After that it stops, as the old compiler no longer reads the source; the last commit it compiles is `8281c9a`.
+- **gcc:** takes a read outside an array as proof that it never happens, which turns loops into endless ones. `-Waggressive-loop-optimizations` and
+  `-Warray-bounds` find them. Its C++ headers bring float versions of `sin` and the like, which retail does not use: `CMakeLists.txt` keeps them out, except
+  where `<algorithm>` comes before `<math.h>`.
 - **Reference:** retail's own lines in `build/reference`. The VC7 build of `f40f50b` gives them in all six scenarios, every frame; later ones need not.
   Retail's lines: `tools/regress.py build/retail/mc2.exe --save=build/reference`. If a draft is at fault, `tools/swap.py` names it: our version of a function
   in the retail program. `src/age/vector/sumorder.h` holds the products whose sums need retail's order. 16 drafts still add in another order where

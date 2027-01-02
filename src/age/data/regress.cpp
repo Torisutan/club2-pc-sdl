@@ -10,7 +10,7 @@ const unsigned int FNV_START = 0x811C9DC5;
 int datRegress::State;
 unsigned int datRegress::Frame;
 unsigned int datRegress::NumFrames = 3600;
-unsigned __int64 datRegress::Time;
+unsigned long long datRegress::Time;
 unsigned int datRegress::Hash = FNV_START;
 unsigned int datRegress::PartHash;
 datRegress::Line datRegress::Lines[MaxLines];
@@ -120,7 +120,7 @@ unsigned int datRegress::GetMilliseconds()
 
 void datRegress::Sleep(int milliseconds)
 {
-	Time += (unsigned __int64)milliseconds * TicksPerMillisecond;
+	Time += (unsigned long long)milliseconds * TicksPerMillisecond;
 }
 
 void datRegress::GetKeys(unsigned char *keys)

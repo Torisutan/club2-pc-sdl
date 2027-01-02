@@ -46,7 +46,7 @@ int uiBase::NewNumber()
 }
 
 // 0x0055B930
-__int64 uiBase::GetUpdateCount()
+long long uiBase::GetUpdateCount()
 {
 	return UpdateCount;
 }

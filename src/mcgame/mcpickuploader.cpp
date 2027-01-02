@@ -12,8 +12,6 @@
 #include "ph/level.h"
 
 
-void operator delete[](void *block);
-
 // 0x00662F14
 static const char *KindNames[mcPickUp::NumKinds] = { "Powerup", "Flag", "FlagReturn", "Respawn" };
 

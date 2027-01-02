@@ -298,12 +298,12 @@ int mcUnlocking::GetLastUnlockedCar(bool, bool career) const
 }
 
 // 0x0053FED0
-unsigned __int64 mcUnlocking::GetUnlockedCars() const
+unsigned long long mcUnlocking::GetUnlockedCars() const
 {
-	unsigned __int64 cars = 0;
+	unsigned long long cars = 0;
 	for (int car = 0; car < NUM_CARS; car++)
 		if (IsCarUnlocked(car))
-			cars |= (unsigned __int64)1 << car;
+			cars |= (unsigned long long)1 << car;
 	return cars;
 }
 

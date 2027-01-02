@@ -59,20 +59,20 @@ void sndBankMgr::Destroy()
 // 0x005D4070
 void sndBankMgr::FreeSlot(int slot)
 {
-	UsedSlots &= ~((unsigned __int64)1 << slot);
+	UsedSlots &= ~((unsigned long long)1 << slot);
 }
 
 // 0x005D40A0
 void sndBankMgr::UseSlot(int slot)
 {
-	UsedSlots |= (unsigned __int64)1 << slot;
+	UsedSlots |= (unsigned long long)1 << slot;
 }
 
 // The slot after the last one in use, or -1.
 // 0x005D40D0
 int sndBankMgr::FindSlot()
 {
-	unsigned __int64 slots = UsedSlots & 0x7fffffffffffffff;
+	unsigned long long slots = UsedSlots & 0x7fffffffffffffff;
 	int slot = 0;
 	while (slots) {
 		slots >>= 1;
@@ -190,7 +190,7 @@ sndSound *sndBankMgr::FindSound(const char *name)
 void sndBankMgr::DebugCheckForBankHoles()
 {
 	int hole = 0;
-	unsigned __int64 slots = UsedSlots & 0x7fffffffffffffff;
+	unsigned long long slots = UsedSlots & 0x7fffffffffffffff;
 	while (slots) {
 		if (!(slots & 1)) {
 			int count = Banks.GetSize();

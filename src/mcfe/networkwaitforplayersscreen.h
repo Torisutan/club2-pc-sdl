@@ -28,7 +28,7 @@ public:
 	virtual void GetItemColor(Vector4 &color, int row, int cursorRow, int lastCursorRow, float progress, float pulse);
 
 	// connection is one of the PING_ values of mcFeInternet. The last argument is not used.
-	void AddPlayer(__int64 key, const wchar_t *name, int car, bool local, bool valid, int connection, int unused);
+	void AddPlayer(long long key, const wchar_t *name, int car, bool local, bool valid, int connection, int unused);
 	void Reset();
 	void SendCar(bool now);
 

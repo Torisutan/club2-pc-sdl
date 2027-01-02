@@ -17,7 +17,7 @@ struct mcProgressData {
 	unsigned char Hookman;                               // +0x0F, the player is racing against him
 	unsigned char TimesFinished;                         // +0x10, how often the career was finished
 	int NextCity;                                        // +0x14
-	unsigned __int64 BeatenRaces[NUM_CITIES];            // +0x18, a bit for each race
+	unsigned long long BeatenRaces[NUM_CITIES];          // +0x18, a bit for each race
 	unsigned short BeatenHookmen[NUM_CITIES];            // +0x30, in this career, a bit for each
 };
 

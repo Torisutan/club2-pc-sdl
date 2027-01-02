@@ -209,9 +209,9 @@ void netPeerManager::Host(const wchar_t *name, int maxPeers, int unknown3, int u
 	datRandom random;
 	random.SetSeed(coreGetTime());
 	Secret = random.irand();
-	Secret |= (unsigned __int64)random.irand() << 15;
-	Secret |= (unsigned __int64)random.irand() << 30;
-	Secret |= (unsigned __int64)random.irand() << 45;
+	Secret |= (unsigned long long)random.irand() << 15;
+	Secret |= (unsigned long long)random.irand() << 30;
+	Secret |= (unsigned long long)random.irand() << 45;
 	Secret |= 0x0080000000000000;
 	Secret &= 0x00FFFFFFFFFFFFFF;
 }
@@ -239,15 +239,15 @@ const wchar_t *netPeerManager::GetPeerName(int peer)
 }
 
 // 0x005E3F70
-unsigned __int64 netPeerManager::MakeKey()
+unsigned long long netPeerManager::MakeKey()
 {
-	unsigned __int64 secret;
+	unsigned long long secret;
 	datRandom random;
 	random.SetSeed(coreGetTime());
 	secret = random.irand();
-	secret |= (unsigned __int64)random.irand() << 15;
-	secret |= (unsigned __int64)random.irand() << 30;
-	secret |= (unsigned __int64)random.irand() << 45;
+	secret |= (unsigned long long)random.irand() << 15;
+	secret |= (unsigned long long)random.irand() << 30;
+	secret |= (unsigned long long)random.irand() << 45;
 	secret |= 0x0080000000000000;
 	secret &= 0x00FFFFFFFFFFFFFF;
 	Secret = secret;
@@ -284,7 +284,7 @@ void netPeerManager::SendNewJoin(int peer)
 }
 
 // 0x005E41F0
-void netPeerManager::Join(const netAddress &host, const wchar_t *name, unsigned __int64 unknown3, int unknown5, const char *password)
+void netPeerManager::Join(const netAddress &host, const wchar_t *name, unsigned long long unknown3, int unknown5, const char *password)
 {
 	MyIndex = -1;
 	PeerLimit = MaxPeers;
@@ -593,7 +593,7 @@ int netPeerManager::SendToPeer(netPeer *peer, netPacket *packet)
 	memcpy(plain, packet, packet->Size);
 	int length = (packet->Size - 1 + 7) & ~7;
 	int size = length + 1;
-	unsigned __int64 key = peer->SharedKey;
+	unsigned long long key = peer->SharedKey;
 	DES_CBC_CTX context;
 	DES_CBCInit(&context, (unsigned char *)&key, DesStart, 1);
 	DES_CBCUpdate(&context, encrypted + 1, plain + 1, length);
@@ -851,7 +851,7 @@ bool netPeerManager::Send(netPacket *packet, unsigned int mask)
 }
 
 // 0x005E58F0
-bool netPeerManager::RequestJoin(const wchar_t *name, const char *password, unsigned __int64 unknown3, int unknown5)
+bool netPeerManager::RequestJoin(const wchar_t *name, const char *password, unsigned long long unknown3, int unknown5)
 {
 	netRequestJoinPacket packet;
 	packet.Command = PEER_REQUEST_JOIN;

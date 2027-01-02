@@ -32,9 +32,17 @@ target_include_directories(mc2 PRIVATE src src/age)
 target_compile_definitions(mc2 PRIVATE _CRT_SECURE_NO_WARNINGS _CRT_NONSTDC_NO_WARNINGS _WINSOCK_DEPRECATED_NO_WARNINGS)
 if(CMAKE_CXX_COMPILER_ID STREQUAL Clang)
 	target_compile_options(mc2 PRIVATE -Wno-c++11-narrowing)  # the numbers of the events of age/ui are enumerators above INT_MAX
+elseif(CMAKE_CXX_COMPILER_ID STREQUAL GNU)
+	# Arithmetic in SSE2 as with the other compilers. The code reads floats as integers and the like, which only gcc would use against it.
+	target_compile_options(mc2 PRIVATE -msse2 -mfpmath=sse -ffp-contract=off -fno-strict-aliasing -Wno-narrowing)
+	target_compile_definitions(mc2 PRIVATE _GLIBCXX_INCLUDE_NEXT_C_HEADERS)  # the math.h of C: sin of a float in double precision, not sinf
+	target_compile_definitions(mc2 PRIVATE __USE_MINGW_ANSI_STDIO=0)  # the printf of Windows
 endif()
 target_link_libraries(mc2 PRIVATE ${RETAIL}/lib/mss32.lib ${RETAIL}/lib/binkw32.lib d3d9 dinput8 ${DX9SDK}/Lib/dxguid.lib ws2_32 winmm)
 # The physics orders and hashes objects by address (docs/BUGS.md): without fixed addresses a run does not repeat itself.
-target_link_options(mc2 PRIVATE /DYNAMICBASE:NO)
-target_link_options(mc2 PRIVATE legacy_stdio_float_rounding.obj)  # printf rounds ties away from zero, as the C library of the original
-target_link_options(mc2 PRIVATE /SAFESEH:NO)  # dxguid.lib of the DirectX 9 SDK is older than it
+if(MSVC)
+	target_link_options(mc2 PRIVATE /DYNAMICBASE:NO)
+	target_link_options(mc2 PRIVATE /SAFESEH:NO)  # dxguid.lib of the DirectX 9 SDK is older than it
+else()
+	target_link_options(mc2 PRIVATE -static -Wl,--disable-dynamicbase)
+endif()

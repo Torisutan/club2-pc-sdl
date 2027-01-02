@@ -30,8 +30,6 @@
 #include <string.h>
 
 
-void operator delete[](void *block);
-
 // Engine
 
 // 0x004D4AB0

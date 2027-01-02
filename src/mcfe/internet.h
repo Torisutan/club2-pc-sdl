@@ -65,7 +65,7 @@ public:
 
 	// The games that were found.
 	static int GetNumMatches();
-	static __int64 GetMatchID(int match);
+	static long long GetMatchID(int match);
 	static const wchar_t *GetMatchName(int match);
 	static int GetMatchCity(int match);
 	static int GetMatchType(int match);

@@ -21,8 +21,6 @@
 #include "mclevel/level.h"
 
 
-void operator delete[](void *block);
-
 // 0x00527F50
 void mcPickUpManager::Draw(int player)
 {

@@ -287,7 +287,7 @@ int mcFeHostSelectScreen::GetSelectedMatch()
 {
 	if (mcFeInternet::GetNumMatches() == 0)
 		return -1;
-	__int64 key = Items->List->GetCursorKey();
+	long long key = Items->List->GetCursorKey();
 	for (int i = 0; i < mcFeInternet::GetNumMatches(); i++) {
 		if (mcFeInternet::GetMatchMaxPlayers(i) && key == mcFeInternet::GetMatchID(i))
 			return i;
@@ -357,7 +357,7 @@ void mcFeHostSelectScreen::HandleEvent(const uiRef<uiWidget> &sender, unsigned i
 			} else if (event == uiInputAccept) {
 				if (AcceptsInput() && items->List->HasCursor()) {
 					int match = GetSelectedMatch();
-					unsigned __int64 key = items->List->GetCursorKey();
+					unsigned long long key = items->List->GetCursorKey();
 					Displayf("User selected listIndex %d, matchIndex %d, id is 0x%08X %08X", items->List->GetCursorRow(), match,
 						(unsigned int)(key >> 32), (unsigned int)key);
 					SelectMatch(match);
@@ -372,7 +372,7 @@ void mcFeHostSelectScreen::HandleEvent(const uiRef<uiWidget> &sender, unsigned i
 			break;
 		case StateBadCar:
 			if (event == mcFeMsgBoxClosed) {
-				__int64 key = 0;
+				long long key = 0;
 				if (mcFeInternet::GetNumMatches() > 0) {
 					int match = SelectedMatch;
 					key = mcFeInternet::GetMatchID(match);
@@ -412,7 +412,7 @@ void mcFeHostSelectScreen::HandleEvent(const uiRef<uiWidget> &sender, unsigned i
 		case StatePassword:
 			if (event == mcUiKeyboardAccepted) {
 				if (items->Keyboard->GetText()[0]) {
-					__int64 key = 0;
+					long long key = 0;
 					if (mcFeInternet::GetNumMatches() > 0) {
 						int match = GetSelectedMatch();
 						key = mcFeInternet::GetMatchID(match);

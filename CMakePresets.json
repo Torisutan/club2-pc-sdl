@@ -40,6 +40,14 @@
     "CMAKE_C_FLAGS": "-m32",
     "CMAKE_CXX_FLAGS": "-m32 /EHsc"
    }
+  },
+  {
+   "name": "gcc",
+   "inherits": "base",
+   "cacheVariables": {
+    "CMAKE_C_COMPILER": "gcc",
+    "CMAKE_CXX_COMPILER": "g++"
+   }
   }
  ],
  "buildPresets": [
@@ -54,6 +62,10 @@
   {
    "name": "clang",
    "configurePreset": "clang"
+  },
+  {
+   "name": "gcc",
+   "configurePreset": "gcc"
   }
  ]
 }

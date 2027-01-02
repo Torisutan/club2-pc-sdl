@@ -19,8 +19,6 @@
 #include "ui/text.h"
 
 
-void operator delete[](void *block);
-
 
 class mcFeMemCardWidgets : public datRefCount {
 public:

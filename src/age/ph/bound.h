@@ -187,7 +187,7 @@ struct phEdgeNormal {
 	void SetCosine(float cosine);
 
 	union {
-		unsigned __int64 Bits;
+		unsigned long long Bits;
 		struct {
 			unsigned short X, Y, Z, Cosine;
 		};

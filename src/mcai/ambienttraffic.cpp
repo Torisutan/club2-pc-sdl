@@ -32,8 +32,6 @@
 #include "vehicle/sim.h"
 
 
-void operator delete[](void *block);
-
 inline float Square(float x)
 {
 	return x * x;

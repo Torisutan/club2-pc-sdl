@@ -70,7 +70,7 @@ public:
 private:
 	sndBank *Create(const char *name, int type);
 
-	unsigned __int64 UsedSlots;          // +0x08, one bit for each. The last is for a permanent bank
+	unsigned long long UsedSlots;        // +0x08, one bit for each. The last is for a permanent bank
 	atMap<atString, sndBank *> Banks;    // +0x14
 };
 

@@ -99,26 +99,24 @@ void datStack::LookupAddress(char *buffer, int address)
 // 0x00617810
 void datStack::DoTraceback(int length, StackFrame *frame, FILE *file, const char *separator)
 {
-	while (length--) {
-		__try {
-			int address = frame->ReturnAddress;
-			frame = frame->Previous;
-			if (address < 0)
-				return;
-			char buffer[512];
-			LookupAddress(buffer, address);
-			if (file)
-				fprintf(file, "%s,", buffer, separator);
-			else
-				Displayf("%s", buffer);
-		} __except (EXCEPTION_EXECUTE_HANDLER) {
+	// After a crash the frames can lead anywhere: none outside the stack is read.
+	const NT_TIB *thread = (const NT_TIB *)NtCurrentTeb();
+	while (length-- && frame >= thread->StackLimit && frame + 1 <= thread->StackBase) {
+		int address = frame->ReturnAddress;
+		frame = frame->Previous;
+		if (address < 0)
 			return;
-		}
+		char buffer[512];
+		LookupAddress(buffer, address);
+		if (file)
+			fprintf(file, "%s,", buffer, separator);
+		else
+			Displayf("%s", buffer);
 	}
 }
 
 // 0x00617910
-int datStack::ExceptionFilter(_EXCEPTION_POINTERS *exception)
+long __stdcall datStack::ExceptionFilter(_EXCEPTION_POINTERS *exception)
 {
 	CONTEXT *context = exception->ContextRecord;
 	char buffer[512];
@@ -127,5 +125,6 @@ int datStack::ExceptionFilter(_EXCEPTION_POINTERS *exception)
 		context->Esi, context->Edi, context->Ebp, context->Esp);
 	Displayf("Exception %x at EIP=%s", exception->ExceptionRecord->ExceptionCode, buffer);
 	DoTraceback(16, (StackFrame *)context->Ebp, 0, "\n");
+	Displayf("ExceptMain: Abnormal exit.");
 	return EXCEPTION_EXECUTE_HANDLER;
 }

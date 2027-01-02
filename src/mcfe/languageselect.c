@@ -144,7 +144,7 @@ void mcFeLanguageSelect::UpdatePerimeter()
 			if (!FirstStart)
 				cancel = "BT_back_to_previous_screen";
 			if (items->List->HasCursor()) {
-				__int64 language = items->List->GetCursorKey();
+				long long language = items->List->GetCursorKey();
 				formatf(text, sizeof(text), "BT_ok_to_change_language_%s", LanguageCodes[language]);
 				accept = text;
 			}

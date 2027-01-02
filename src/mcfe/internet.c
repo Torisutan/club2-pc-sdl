@@ -505,7 +505,7 @@ void mcFeInternet::Destroy()
 }
 
 // 0x00419020
-__int64 mcFeInternet::GetMatchID(int match)
+long long mcFeInternet::GetMatchID(int match)
 {
 	return (int)Lobby->Servers[match].Server;
 }

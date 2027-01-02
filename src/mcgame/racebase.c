@@ -874,8 +874,8 @@ void mcRaceBase::ShowUnlockedCars()
 {
 	mcProgressManager *manager = PROGRESSMGR;
 	hudSplashMgr *splash = GetPlayer(CurrentRace.GetPlayer())->GetHud()->GetSplash();
-	unsigned __int64 before = UnlockedCars;
-	unsigned __int64 unlocked = manager->Progress.GetUnlockedCars() ^ before;
+	unsigned long long before = UnlockedCars;
+	unsigned long long unlocked = manager->Progress.GetUnlockedCars() ^ before;
 	int cars[2] = { 0, 0 };
 	int count = 0;
 	if (unlocked) {

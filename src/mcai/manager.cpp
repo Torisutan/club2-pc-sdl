@@ -18,8 +18,6 @@
 #include <string.h>
 
 
-void operator delete[](void *block);
-
 aiOpponentManager *OPPONENTMGR;
 
 aiCopHelicopter *aiCopMgr::Helicopters[MaxHelicopters];

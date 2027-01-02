@@ -494,7 +494,7 @@ void mcNetManager::RemovePeer(int peer)
 }
 
 // 0x00535D90
-void mcNetManager::Join(const netAddress &host, const wchar_t *name, unsigned __int64 unknown3, int unknown5, const char *password)
+void mcNetManager::Join(const netAddress &host, const wchar_t *name, unsigned long long unknown3, int unknown5, const char *password)
 {
 	netPeerManager::Join(host, name, unknown3, unknown5, password);
 }

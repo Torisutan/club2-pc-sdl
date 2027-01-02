@@ -48,7 +48,7 @@ private:
 	static int State;                                    // 0 until the environment is read, then 1 or -1
 	static unsigned int Frame;
 	static unsigned int NumFrames;
-	static unsigned __int64 Time;                        // in ticks
+	static unsigned long long Time;                      // in ticks
 	static unsigned int Hash;                            // of the frame
 	static unsigned int PartHash;
 	static Line Lines[MaxLines];

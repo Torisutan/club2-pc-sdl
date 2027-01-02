@@ -83,7 +83,7 @@ bool mcProgressManager::IsRaceBeaten(int city, int race)
 		return false;
 	if (city >= mcProgressData::NUM_CITIES)
 		return false;
-	return (Data.BeatenRaces[city] & (unsigned __int64)1 << race) != 0;
+	return (Data.BeatenRaces[city] & (unsigned long long)1 << race) != 0;
 }
 
 // 0x0053BC30
@@ -138,7 +138,7 @@ bool mcProgressManager::IsHookmanBeaten(int city, int hookman, bool thisCareer)
 void mcProgressManager::SetHookmanBeaten(int city, int hookman)
 {
 	unsigned short beaten = Data.BeatenHookmen[city];
-	Data.BeatenHookmen[city] |= (unsigned __int64)1 << hookman;
+	Data.BeatenHookmen[city] |= (unsigned long long)1 << hookman;
 	if (Data.BeatenHookmen[city] != beaten) {
 		if (Data.Hookman == hookman)
 			Data.Hookman = mcProgressData::NO_HOOKMAN;
@@ -323,7 +323,7 @@ int mcProgressData::CountBeatenRaces()
 	int count = 0;
 	for (int city = 0; city < NUM_CITIES; city++)
 		for (int race = 0; race < 64; race++)
-			if (BeatenRaces[city] & (unsigned __int64)1 << race && PROGRESSMGR->IsProgressRace(city, race))
+			if (BeatenRaces[city] & (unsigned long long)1 << race && PROGRESSMGR->IsProgressRace(city, race))
 				count++;
 	return count;
 }
@@ -347,12 +347,12 @@ void mcProgressManager::Reset()
 // 0x0053C390
 void mcProgressManager::MarkRaceAsBeaten(int city, int race)
 {
-	unsigned __int64 beaten = Data.BeatenRaces[city];
+	unsigned long long beaten = Data.BeatenRaces[city];
 	if (IsBeatableRace(city, race)) {
-		Data.BeatenRaces[city] |= (unsigned __int64)1 << race;
+		Data.BeatenRaces[city] |= (unsigned long long)1 << race;
 		int follow;
 		if (mcConfig::FindFollowRace(city, race, follow))
-			Data.BeatenRaces[city] |= (unsigned __int64)1 << follow;
+			Data.BeatenRaces[city] |= (unsigned long long)1 << follow;
 		if (Data.BeatenRaces[city] != beaten)
 			Changed = true;
 	} else {

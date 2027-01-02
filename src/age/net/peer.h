@@ -96,8 +96,8 @@ public:
 	netAddress PublicAddress;            // +0x80
 	netAddress LocalAddress;             // +0x90
 	wchar_t Name[MaxNameLength];         // +0xA0
-	unsigned __int64 PublicKey;          // +0xE0
-	unsigned __int64 SharedKey;          // +0xE8, 0 until the keys are exchanged
+	unsigned long long PublicKey;        // +0xE0
+	unsigned long long SharedKey;        // +0xE8, 0 until the keys are exchanged
 };
 
 #endif

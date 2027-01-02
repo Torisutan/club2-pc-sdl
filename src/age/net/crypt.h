@@ -31,9 +31,9 @@ private:
 };
 
 // base to the power of exponent, modulo modulus
-unsigned __int64 PowerModulo(unsigned __int64 base, unsigned __int64 exponent, unsigned __int64 modulus);
+unsigned long long PowerModulo(unsigned long long base, unsigned long long exponent, unsigned long long modulus);
 
-const unsigned __int64 KeyBase = 5;
-const unsigned __int64 KeyModulus = 0x00C8D81E3654C8DF;
+const unsigned long long KeyBase = 5;
+const unsigned long long KeyModulus = 0x00C8D81E3654C8DF;
 
 #endif

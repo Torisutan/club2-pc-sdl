@@ -684,8 +684,9 @@ void *memSmallocator::Allocate(memMemoryAllocator *heap)
 
 void *operator new(unsigned int size) { return malloc(size); }
 void *operator new(unsigned int size, const char *, int) { return malloc(size); }
-void operator delete(void *block) { free(block); }
-void operator delete[](void *block) { free(block); }
+void *operator new[](unsigned int size, const char *, int) { return malloc(size); }
+void operator delete(void *block) noexcept { free(block); }
+void operator delete[](void *block) noexcept { free(block); }
 #else
 // 0x005772D0
 void *operator new(unsigned int size)
@@ -703,8 +704,13 @@ void *operator new(unsigned int size, const char *file, int line)
 	return memMemoryAllocator::GetCurrent()->Allocate(size, false, file, line);
 }
 
+void *operator new[](unsigned int size, const char *file, int line)
+{
+	return operator new(size, file, line);
+}
+
 // 0x00577350
-void operator delete(void *block)
+void operator delete(void *block) noexcept
 {
 	if (block) {
 		if (FreeHook)
@@ -715,7 +721,7 @@ void operator delete(void *block)
 }
 
 // 0x00577380
-void operator delete[](void *block)
+void operator delete[](void *block) noexcept
 {
 	if (block) {
 		if (FreeHook)

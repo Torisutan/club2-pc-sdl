@@ -822,7 +822,7 @@ void mcNetManagerDerived::HandlePickup(mcPickupPacket *packet, int peer)
 }
 
 // 0x00408670
-bool mcNetManagerDerived::RequestJoin(const wchar_t *name, const char *password, unsigned __int64 unknown3, int unknown5)
+bool mcNetManagerDerived::RequestJoin(const wchar_t *name, const char *password, unsigned long long unknown3, int unknown5)
 {
 	mcRequestJoinPacket packet;
 	packet.Version = GetVersion();

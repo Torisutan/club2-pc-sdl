@@ -115,7 +115,7 @@ public:
 	virtual void Reset();
 	virtual void RemovePeer(int peer);
 	virtual int GetVersion();
-	virtual void Join(const netAddress &host, const wchar_t *name, unsigned __int64 unknown3, int unknown5, const char *password);
+	virtual void Join(const netAddress &host, const wchar_t *name, unsigned long long unknown3, int unknown5, const char *password);
 	virtual bool SendRel(netPacket *packet, unsigned int mask);
 	virtual void PhaseStarted(int phase);
 	virtual void PhaseGone(int phase);
