@@ -1754,7 +1754,7 @@ phBoundBox::phBoundBox()
 	phMaterialMgr::GetInstance();
 	Material = phMaterialMgr::Default;
 	Size.Set(1.0f);
-	memcpy(BoxVertices, UnitVertices, sizeof(BoxVertices));
+	memcpy((void *)BoxVertices, UnitVertices, sizeof(BoxVertices));
 	for (int i = 0; i < 6; i++) {
 		BoxPolygons[i].InitQuad(QuadVertices[i][0], QuadVertices[i][1], QuadVertices[i][2], QuadVertices[i][3], BoxVertices);
 		for (int j = 0; j < 4; j++)

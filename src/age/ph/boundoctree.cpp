@@ -392,7 +392,6 @@ bool phBoundOctree::TestImpactSphere(phImpact *impact)
 	}
 	Vector3 center;
 	matrixA.UnTransform3x3(offset, center);
-	float radius = boundB->Radius;
 	FindParts(matrixB, lastMatrixB, boundB, matrixA, center);
 	if (!NumListPolygons)
 		return false;

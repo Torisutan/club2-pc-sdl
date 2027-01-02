@@ -433,7 +433,7 @@ bool CurveToSegment(Vector3 &center, float &radius, const Vector3 &start, const 
 		Vector3 pointCenter;
 		float pointRadius;
 		if (CurveToPoint(pointCenter, pointRadius, end, position, direction)) {
-			if (left == pointRadius > 0.0f)
+			if (left == (pointRadius > 0.0f))
 				return false;
 			Vector3 tangent(-(end.z - pointCenter.z), 0.0f, end.x - pointCenter.x);
 			if (radius < 0.0f)

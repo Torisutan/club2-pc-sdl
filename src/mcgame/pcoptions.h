@@ -37,14 +37,14 @@ public:
 
 private:
 	int Unknown00;                                       // +0x00
-	int ScreenWidth;                                     // +0x44
-	int ScreenHeight;                                    // +0x48
-	int ScreenDepth;                                     // +0x4C
-	int DrawDistance;                                    // +0x50
-	int EnvironmentMapping;                              // +0x54
-	int Reflections;                                     // +0x58
-	int Shadows;                                         // +0x5C
-	int FullScreenEffects;                               // +0x60
+	int ScreenWidth = 0;                                 // +0x44
+	int ScreenHeight = 0;                                // +0x48
+	int ScreenDepth = 0;                                 // +0x4C
+	int DrawDistance = 0;                                // +0x50
+	int EnvironmentMapping = 0;                          // +0x54
+	int Reflections = 0;                                 // +0x58
+	int Shadows = 0;                                     // +0x5C
+	int FullScreenEffects = 0;                           // +0x60
 	int InputDevice;                                     // +0x64
 	int InputDevice2;                                    // +0x68
 	int Language;                                        // +0x6C

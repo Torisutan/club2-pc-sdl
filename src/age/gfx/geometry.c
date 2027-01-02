@@ -103,7 +103,7 @@ void gfxGeometry::DrawSkinned(const Matrix34 *matrices) const
 // 0x005F7950
 static unsigned short PackColor5551(unsigned char red, unsigned char green, unsigned char blue, unsigned char alpha)
 {
-	return (((alpha & ~0x7f) << 1 | blue & ~7) << 5 | green & ~7) << 2 | red >> 3;
+	return (((alpha & ~0x7f) << 1 | (blue & ~7)) << 5 | (green & ~7)) << 2 | red >> 3;
 }
 
 // 0x005F7980
@@ -193,7 +193,7 @@ enum {
 	VifRow = 0x30000000
 };
 
-#define VIF_UNPACK(type, address, count) ((count & 0xff) << 16 | (address) & 0x3ff | (type))
+#define VIF_UNPACK(type, address, count) ((((count) & 0xff) << 16) | ((address) & 0x3ff) | (type))
 
 unsigned char &GetRed(unsigned int &color) { return ((unsigned char *)&color)[2]; }
 
@@ -248,12 +248,12 @@ void gfxGeometry::AddPs2Packet(int packet, unsigned int fvf, const void *vertice
 	*p++ = 0x40404040;
 	*p++ = VifOffsetOff;
 	*p++ = VifCycle3;
-	*p++ = 0x6c010000 | address & 0x3ff;
+	*p++ = 0x6c010000 | (address & 0x3ff);
 	*p++ = (fvf & gfxFvfNormal ? 2 : 0) | (matrixCount ? 4 : 0);
 	int *blendTotal = p++;
 	*p++ = (unsigned short)fvf;
 	*p++ = 0;
-	*p++ = 0x6c010000 | (address + 1) & 0x3ff;
+	*p++ = 0x6c010000 | ((address + 1) & 0x3ff);
 	*p++ = indexCount | 0x8000;
 	int primitive = strip ? 4 : 3;
 	*p++ = primitive << 15 | primitive | 0x30004000;
@@ -459,7 +459,7 @@ void gfxGeometry::AddPs2Packet(int packet, unsigned int fvf, const void *vertice
 		*blendTotal = count;
 	}
 	if (fvf & 0xf) {
-		*p++ = VifContinue | address & 0x3ff;
+		*p++ = VifContinue | (address & 0x3ff);
 		*p++ = VifCall | (sphere ? 14 : 0);
 		Ps2Size += 2;
 		if (sphere)
@@ -726,7 +726,7 @@ gfxGeometry *gfxGeometry::Create(datBaseTokenizer &t, int version, bool noColors
 			if (blendCount == 3) {
 				BlendVertex &v = *(BlendVertex *)(vertices + index * stride);
 				if (v.Weights[0] == 1.0f) {
-					v.Matrices = (matrix << 8 | matrix) << 8 | v.Matrices & 0xff;
+					v.Matrices = (matrix << 8 | matrix) << 8 | (v.Matrices & 0xff);
 					v.Weights[0] = 1.0f - weight;
 				}
 				else {
@@ -771,7 +771,7 @@ gfxGeometry *gfxGeometry::Create(datBaseTokenizer &t, int version, bool noColors
 				count = GetIndex(t, version) - 2;
 
 			unsigned short index = GetIndex(t, version);
-			if (i == 0 && type == StripEven || type != Triangles && i) {
+			if ((i == 0 && type == StripEven) || (type != Triangles && i)) {
 				indices[indexCount++] = index;
 				winding ^= StripOdd | StripEven;
 			}

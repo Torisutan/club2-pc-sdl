@@ -11,10 +11,8 @@ const int PackedBytes = 16;
 
 bool datReplay::Playback;
 static int Bytes[PackedBytes];
-static bool InFrame;
 datMemStream *datReplay::File;
 static int Index;
-static int Remaining;
 int datReplay::FramesRecorded;
 static int FramesPlayed;
 static unsigned int SameMask;
@@ -24,10 +22,8 @@ static unsigned int SameBit;
 void datReplay::Reset()
 {
 	Index = 0;
-	Remaining = 0;
 	File = 0;
 	Playback = false;
-	InFrame = false;
 }
 
 // 0x006145C0
@@ -114,15 +110,12 @@ void datReplay::Close()
 // 0x006147A0
 void datReplay::BeginFrame()
 {
-	InFrame = true;
 	if (File && Playback) {
 		SameMask = File->GetCh() << 8;
 		SameMask += File->GetCh() & 0xFF;
 		for (int i = 0; i < PackedBytes; i++) {
-			if (!(SameMask & 1)) {
+			if (!(SameMask & 1))
 				Bytes[i] = File->GetCh();
-				Remaining--;
-			}
 			SameMask >>= 1;
 		}
 	} else {
@@ -145,7 +138,6 @@ bool datReplay::EndFrame()
 		}
 	}
 	Index = 0;
-	InFrame = false;
 	if (File && Playback && FramesPlayed == FramesRecorded) {
 		Close();
 		return false;
@@ -186,7 +178,6 @@ bool datReplay::BeginPlayback(datMemStream *file)
 		File = 0;
 		return false;
 	}
-	Remaining = File->Size() - sizeof(magic);
 	memset(Bytes, 0, sizeof(Bytes));
 	return true;
 }

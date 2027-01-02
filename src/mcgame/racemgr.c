@@ -124,7 +124,7 @@ bool mcRaceMgr::Load()
 				race->LoadCruiseRace(i, CurrentRace.GetCityName(), CityData[CurrentRace.City].RaceNames[first]);
 			if (second >= 0)
 				race->LoadFollowRace(i, CurrentRace.GetCityName(), CityData[CurrentRace.City].RaceNames[second]);
-			if (i == 0 && (CurrentRace.City == mcRaceConfig::CITY_LA && first >= 0 || CurrentRace.City == mcRaceConfig::CITY_PARIS ||
+			if (i == 0 && ((CurrentRace.City == mcRaceConfig::CITY_LA && first >= 0) || CurrentRace.City == mcRaceConfig::CITY_PARIS ||
 				CurrentRace.City == mcRaceConfig::CITY_TOKYO))
 				Race->LoadStartPositions(CurrentRace.GetCityName());
 		}
@@ -155,7 +155,7 @@ bool mcRaceMgr::Load()
 // 0x0047C3F0
 void mcRaceMgr::UpdatePauseUnpause()
 {
-	if (GAMESTATE->PausedLocally || GAMESTATE->SimulationPaused && PAUSEMENU->ControllerLost)
+	if (GAMESTATE->PausedLocally || (GAMESTATE->SimulationPaused && PAUSEMENU->ControllerLost))
 		return;
 	for (int i = 0; i < CurrentRace.NumPlayers; i++) {
 		if (!NETMGR->IsActive() && i == CurrentRace.GetPlayer()) {

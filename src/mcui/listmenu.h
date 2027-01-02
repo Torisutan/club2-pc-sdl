@@ -10,7 +10,7 @@ class gfxTexture;
 class sndControl;
 class txtFontTex;
 
-enum {
+enum : unsigned int {
 	mcUiListMenuClicked = uiInputEvent | 130100          // comes with a uiItemEventData
 };
 

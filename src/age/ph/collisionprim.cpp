@@ -51,15 +51,15 @@ bool phCollisionPrim::SweptSphereToPoint(const Vector3 &center, const Vector3 &a
 			float back2 = radius2 - side2;
 			float back = back2 > 1e-6f ? sqrtf(back2) : 0.0f;
 			if (Dot132(toEnd, axis) > 0.0f) {
-				float side = end2 - side2;
-				if (side > 1e-6f)
-					back += sqrtf(side);
+				float rest2 = end2 - side2;
+				if (rest2 > 1e-6f)
+					back += sqrtf(rest2);
 			} else {
 				if (end2 > radius2)
 					return false;
-				float side = end2 - side2;
-				if (side > 1e-6f)
-					back -= sqrtf(side);
+				float rest2 = end2 - side2;
+				if (rest2 > 1e-6f)
+					back -= sqrtf(rest2);
 			}
 			if (back > depth) {
 				depth = back;
@@ -327,15 +327,15 @@ bool phCollisionPrim::HotdogToPolygonal(const Vector3 &center, const Vector3 &ax
 		}
 	} else {
 		for (int i = 0; i < numEdges; i++) {
-			int index = useList ? bound->ListEdges[i] : i;
-			const phPolyPair *edge = &bound->Edges[index];
+			int edgeIndex = useList ? bound->ListEdges[i] : i;
+			const phPolyPair *edge = &bound->Edges[edgeIndex];
 			direction.Set(bound->Vertices[edge->GetVertex1()]);
 			edgeVector.Subtract(bound->Vertices[edge->GetVertex2()], direction);
 			offset.Set(center);
 			offset.Add(axis);
 			Vector3 buffer;
-			edgeNormal = bound->GetEdgeNormal(index, buffer);
-			if (SweptSphereToEdge(center, axis, offset, direction, edgeVector, radius, length, edgeNormal, bound->GetEdgeCosine(index), hitDepth,
+			edgeNormal = bound->GetEdgeNormal(edgeIndex, buffer);
+			if (SweptSphereToEdge(center, axis, offset, direction, edgeVector, radius, length, edgeNormal, bound->GetEdgeCosine(edgeIndex), hitDepth,
 				hitPolygonPosition, hitNormal)) {
 				depth = hitDepth;
 				position.Set(hitPolygonPosition);

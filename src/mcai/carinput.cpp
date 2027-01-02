@@ -23,7 +23,6 @@ static float ReverseRadiusScale = 1.1f;
 static float SpeedUpScale = 2.0f;
 static float SlowDownScale = 20.0f;
 static float MaxSteering = 1.0f;
-static float Unknown662998 = 0.95f;
 static float SteeringBackRate = 4.0f;
 static float SteeringRate = 6.0f;
 static float BrakesOnRate = 2.0f;

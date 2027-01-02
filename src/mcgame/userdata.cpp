@@ -15,7 +15,7 @@ static char Folder[datAssetManager::MaxPath];
 static void TakeOver(const char *from)
 {
 	static const char *const Patterns[] = { "options.cfg", "*.sav", "*.red", "*.map" };
-	for (int i = 0; i < SDL_arraysize(Patterns); i++) {
+	for (int i = 0; i < (int)SDL_arraysize(Patterns); i++) {
 		int count;
 		char **names = SDL_GlobDirectory(from, Patterns[i], SDL_GLOB_CASEINSENSITIVE, &count);
 		for (int j = 0; names && j < count; j++) {

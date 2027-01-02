@@ -8,7 +8,7 @@
 
 class txtFontTex;
 
-enum {
+enum : unsigned int {
 	uiDynamicTextSet = uiCommand | 5010,
 	uiTranslatedTextSet = uiCommand | 5020,
 	uiTranslatedTextReload = uiCommand | 6000,

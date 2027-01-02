@@ -1515,7 +1515,7 @@ void mcPauseMenu::Confirm(int action)
 			DoResetRace();
 			return;
 		}
-		// fall through
+		[[fallthrough]];
 	case ACTION_NEXT_RACE:
 	case ACTION_FRONT_END:
 	case ACTION_RACE_EDITOR:

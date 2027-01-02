@@ -125,7 +125,7 @@ static void MakeNickname(const char *name, char *nickname, int size, unsigned in
 	int length = 0;
 	nickname[length++] = 'M';
 	nickname[length++] = 'C';
-	nickname[length++] = 'A' + strlen(name);
+	nickname[length++] = (char)('A' + strlen(name));
 	while ((nickname[length++] = *name++) != 0)
 		;
 	length--;
@@ -150,7 +150,7 @@ int mcFeInternet::Init(const wchar_t *name)
 		LoginState = LOGIN_NONE;
 		return LOGIN_NONE;
 	}
-	if (PublicIP == -1) {
+	if (PublicIP == 0xffffffff) {
 		// A search that finds nothing, only for our own address.
 		LoginState = LOGIN_BUSY;
 		Lobby->StartListing("city=999");

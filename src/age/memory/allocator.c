@@ -530,20 +530,20 @@ void *memMemoryAllocator::Allocate(unsigned int size, bool isArray, const char *
 		} else {
 			block = (char *)((unsigned int)(Heap + HeapOffset + 31) & ~15);
 			HeapOffset += aligned + sizeof(node);
-			node *n = GetNode(block);
-			n->Links = isArray << 1 | 1;
-			n->SetPrev(Last);
-			n->Size = size;
+			node *last = GetNode(block);
+			last->Links = isArray << 1 | 1;
+			last->SetPrev(Last);
+			last->Size = size;
 			if (SourceFile)
-				n->SetSource(SourceFile, SourceLine & ~node::Flags);
+				last->SetSource(SourceFile, SourceLine & ~node::Flags);
 			else
-				n->SetSource(file, line & ~node::Flags);
-			Last = n;
+				last->SetSource(file, line & ~node::Flags);
+			Last = last;
 			if (HeapOffset > HeapSize)
 				Quitf("Heap overrun (%d bytes requested)", size);
 			if (FillAllocations)
-				FillMemory(n->GetData(), size);
-			n->MemoryBucket = CurrentHeap;
+				FillMemory(last->GetData(), size);
+			last->MemoryBucket = CurrentHeap;
 		}
 	} else {
 		block = Heap + HeapOffset;
@@ -686,7 +686,9 @@ void *operator new(unsigned int size) { return malloc(size); }
 void *operator new(unsigned int size, const char *, int) { return malloc(size); }
 void *operator new[](unsigned int size, const char *, int) { return malloc(size); }
 void operator delete(void *block) noexcept { free(block); }
+void operator delete(void *block, unsigned int) noexcept { free(block); }
 void operator delete[](void *block) noexcept { free(block); }
+void operator delete[](void *block, unsigned int) noexcept { free(block); }
 #else
 // 0x005772D0
 void *operator new(unsigned int size)
@@ -729,6 +731,17 @@ void operator delete[](void *block) noexcept
 		else
 			memMemoryAllocator::FindHeap(block)->Free(block, true);
 	}
+}
+
+// gcc gives the size too.
+void operator delete(void *block, unsigned int) noexcept
+{
+	operator delete(block);
+}
+
+void operator delete[](void *block, unsigned int) noexcept
+{
+	operator delete[](block);
 }
 #endif
 

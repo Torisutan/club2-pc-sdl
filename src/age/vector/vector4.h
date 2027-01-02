@@ -12,6 +12,7 @@ public:
 	Vector4() {}
 	Vector4(float X, float Y, float Z, float W) : x(X), y(Y), z(Z), w(W) {}
 	Vector4(const Vector4 &v) : x(v.x), y(v.y), z(v.z), w(v.w) {}
+	Vector4 &operator=(const Vector4 &v) = default;
 
 	void Set(float X, float Y, float Z, float W) { x = X; y = Y; z = Z; w = W; }
 	void Set(const Vector4 &v) { x = v.x; y = v.y; z = v.z; w = v.w; }

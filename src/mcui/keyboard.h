@@ -11,7 +11,7 @@ class gfxTexture;
 class sndControl;
 class txtFontTex;
 
-enum {
+enum : unsigned int {
 	mcUiKeyboardAccepted = uiInputEvent | 141200,
 	mcUiKeyboardCancelled = uiInputEvent | 141201
 };

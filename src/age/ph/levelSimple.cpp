@@ -1103,7 +1103,7 @@ phInst *phLevelSimple::FUN_00589f80()
 		}
 		CullState = STATE_INACTIVE;
 		CullInactive = 0;
-		// fall through
+		[[fallthrough]];
 	case STATE_INACTIVE:
 		if (CullTypes & CULL_INACTIVE) {
 			if (!CullInactive)
@@ -1115,7 +1115,7 @@ phInst *phLevelSimple::FUN_00589f80()
 		}
 		CullState = STATE_FIXED;
 		CullFixed = 0;
-		// fall through
+		[[fallthrough]];
 	case STATE_FIXED:
 		if (CullTypes & CULL_FIXED) {
 			if (!CullFixed)
@@ -1127,7 +1127,7 @@ phInst *phLevelSimple::FUN_00589f80()
 		}
 		CullState = STATE_STATIC;
 		CullStatic = 0;
-		// fall through
+		[[fallthrough]];
 	case STATE_STATIC:
 		if (CullTypes & CULL_STATIC) {
 			if (!CullStatic)
@@ -1139,7 +1139,7 @@ phInst *phLevelSimple::FUN_00589f80()
 		}
 		CullState = STATE_ASLEEP;
 		CullCollider = 0;
-		// fall through
+		[[fallthrough]];
 	case STATE_ASLEEP:
 		if (CullTypes & CULL_ACTIVE) {
 			if (!CullCollider)

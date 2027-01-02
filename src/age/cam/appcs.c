@@ -63,7 +63,7 @@ int camAppCS::DApproach(float &value, float goal, float minimum, float maximum, 
 		minimum = maximum;
 	if (AppAppOn) {
 		rate = Lerp(AppApp, rate, minimum);
-		if (rate < 0.0f && minimum > 0.0f || rate > 0.0f && minimum < 0.0f) {
+		if ((rate < 0.0f && minimum > 0.0f) || (rate > 0.0f && minimum < 0.0f)) {
 			minimum = 0.0f;
 			rate = 0.0f;
 		} else

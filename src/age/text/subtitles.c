@@ -63,7 +63,7 @@ void txtSubtitles::SetBox(int top, int bottom, int left, int right, bool wordWra
 	if (wordWrap)
 		Format->Flags |= txtFormat::WORD_WRAP;
 	if (center)
-		Format->Flags = Format->Flags & ~(txtFormat::LEFT | txtFormat::RIGHT) | txtFormat::CENTER;
+		Format->Flags = (Format->Flags & ~(txtFormat::LEFT | txtFormat::RIGHT)) | txtFormat::CENTER;
 	Format->SetBox(top, bottom, left, right);
 	Format->SetPosition(0, 0);
 }

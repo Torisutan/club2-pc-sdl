@@ -10,7 +10,6 @@ static int State;
 static int Result;
 
 // The parameters of the operation. Nothing in this file sets them.
-static int Unknown0085FB10;
 static int Unknown0085FB18;
 static int Unknown0085FB1C;
 static char FileName[64];
@@ -38,7 +37,6 @@ static void FUN_00604150()
 bool FUN_00604160(const char *name, int *result)
 {
 	*result = NO_CARD;
-	Unknown0085FB10 = 0;
 	return true;
 }
 
@@ -46,7 +44,6 @@ bool FUN_00604160(const char *name, int *result)
 bool FUN_00604160(int file, int *result)
 {
 	*result = NO_CARD;
-	Unknown0085FB10 = 0;
 	return true;
 }
 
@@ -54,7 +51,6 @@ bool FUN_00604160(int file, int *result)
 bool FUN_00604180(const char *name, int, int *result)
 {
 	*result = NO_CARD;
-	Unknown0085FB10 = 0;
 	return true;
 }
 
@@ -62,7 +58,6 @@ bool FUN_00604180(const char *name, int, int *result)
 bool FUN_006041a0(int file, int, int, int *result)
 {
 	*result = NO_CARD;
-	Unknown0085FB10 = 0;
 	return true;
 }
 

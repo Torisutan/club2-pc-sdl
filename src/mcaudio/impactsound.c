@@ -223,10 +223,10 @@ void mcImpactSound::Update()
 		if (Force > minForce) {
 			for (int i = playing + 1; i < NumLevels; i++) {
 				if (Force < Levels[i].MaxForce || i == NumLevels - 1) {
-					float ratio = (Force - minForce) / (Levels[i].MaxForce - minForce);
-					if (ratio > 1.0f)
-						ratio = 1.0f;
-					float volume = (Levels[i].MaxVolume - Levels[i].MinVolume) * ratio + Levels[i].MinVolume;
+					float forceRatio = (Force - minForce) / (Levels[i].MaxForce - minForce);
+					if (forceRatio > 1.0f)
+						forceRatio = 1.0f;
+					float volume = (Levels[i].MaxVolume - Levels[i].MinVolume) * forceRatio + Levels[i].MinVolume;
 					if (!Levels[i].Sound->IsPlaying()) {
 						Levels[i].Sound->SetVolume(volume);
 						Levels[i].Sound->StartImpact(Position, Group, Prop);

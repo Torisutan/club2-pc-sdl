@@ -278,8 +278,8 @@ void FUN_00506da0(const phImpact &impact, const phInst *inst, const Vector3 &vel
 		if (count > 25)
 			count = 25;
 		int num = impact.NumContacts;
-		for (int i = 0; i < num; i++) {
-			position = impact.Contacts[i].PositionA;
+		for (int contact = 0; contact < num; contact++) {
+			position = impact.Contacts[contact].PositionA;
 			Vector4 colorDeath(0.8f, 0.7f, 0.5f, 0.0f);
 			Vector4 colorBirth(0.8f, 0.7f, 0.5f, 1.0f);
 			Vector3 velocityVar(2.0f, 2.0f, 2.0f);
@@ -301,8 +301,8 @@ void FUN_00506da0(const phImpact &impact, const phInst *inst, const Vector3 &vel
 			if (LocalRandom.irand(10) == 0)
 				velocityVar.Set(2.0f, 12.0f, 2.0f);
 			int num = impact.NumContacts;
-			for (int i = 0; i < num; i++) {
-				position = impact.Contacts[i].PositionA;
+			for (int contact = 0; contact < num; contact++) {
+				position = impact.Contacts[contact].PositionA;
 				Vector4 colorDeath(0.8f, 0.7f, 0.5f, 0.0f);
 				Vector4 colorBirth(0.8f, 0.7f, 0.5f, 1.0f);
 				FUN_005052b0(count / num, position - ownVelocity * datTimeManager::GetSeconds() * 2.0f, ownVelocity, velocityVar, colorBirth,

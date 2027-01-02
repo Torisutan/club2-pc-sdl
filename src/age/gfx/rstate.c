@@ -181,18 +181,18 @@ static void SetSampler(int stage, int sampler)
 
 void gfxRenderState::SetTexClamp(int stage, bool u, bool v)
 {
-	SetSampler(stage, StageSamplers[stage] & ~(SamplerClampU | SamplerClampV) | (u ? SamplerClampU : 0) | (v ? SamplerClampV : 0));
+	SetSampler(stage, (StageSamplers[stage] & ~(SamplerClampU | SamplerClampV)) | (u ? SamplerClampU : 0) | (v ? SamplerClampV : 0));
 }
 
 void gfxRenderState::SetTexFilter(int stage, bool smoothMin, bool smoothMag, bool smoothMip)
 {
-	SetSampler(stage, StageSamplers[stage] & ~(SamplerSmoothMin | SamplerSmoothMag | SamplerSmoothMip) | (smoothMin ? SamplerSmoothMin : 0) |
+	SetSampler(stage, (StageSamplers[stage] & ~(SamplerSmoothMin | SamplerSmoothMag | SamplerSmoothMip)) | (smoothMin ? SamplerSmoothMin : 0) |
 		(smoothMag ? SamplerSmoothMag : 0) | (smoothMip ? SamplerSmoothMip : 0));
 }
 
 void gfxRenderState::SetTexSharp(int stage, bool sharp)
 {
-	SetSampler(stage, StageSamplers[stage] & ~SamplerSharp | (sharp ? SamplerSharp : 0));
+	SetSampler(stage, (StageSamplers[stage] & ~SamplerSharp) | (sharp ? SamplerSharp : 0));
 }
 
 void gfxRenderState::CreateSamplers()

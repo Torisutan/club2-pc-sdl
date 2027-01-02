@@ -7,12 +7,6 @@
 #include <string.h>
 
 
-// Statistics that nothing reads. Our names.
-static int NumHits;                      // 0x006CE1EC
-static int NumPolyTests;                 // 0x006CE1F0
-static int NumCellTests;                 // 0x006CE1F4
-static int NumSegmentTests;              // 0x006CE1FC
-
 // 0x005C3490
 phBoundTerrainOctree8::phBoundTerrainOctree8()
 {
@@ -64,7 +58,6 @@ void phBoundTerrainOctree::ClearPolyBits() const
 // 0x005C3F10
 bool phBoundTerrainOctree::TestSegment(const phSegment *segment, phIntersection *intersection, float maxDistance) const
 {
-	NumSegmentTests++;
 	intersection->Distance = maxDistance;
 	Vector3 delta;
 	delta.Subtract(segment->EndPos, segment->StartPos);
@@ -93,7 +86,6 @@ bool phBoundTerrainOctree::TestSegment(const phSegment *segment, phIntersection 
 	phTerrainCell *last = 0;
 	bool isHit = false;
 	do {
-		NumCellTests++;
 		bool isCellHit = false;
 		if (!cell->Children && cell->Polys) {
 			int numPolys = cell->Polys->NumPolys;
@@ -103,20 +95,18 @@ bool phBoundTerrainOctree::TestSegment(const phSegment *segment, phIntersection 
 				Vector3 &max = cell->Polys->Max;
 				bool isMissed = false;
 				for (int axis = 0; axis < 3; axis++) {
-					if ((&segment->StartPos.x)[axis] < min[axis] && (&segment->EndPos.x)[axis] < min[axis] ||
-						(&segment->StartPos.x)[axis] > max[axis] && (&segment->EndPos.x)[axis] > max[axis]) {
+					if (((&segment->StartPos.x)[axis] < min[axis] && (&segment->EndPos.x)[axis] < min[axis]) ||
+						((&segment->StartPos.x)[axis] > max[axis] && (&segment->EndPos.x)[axis] > max[axis])) {
 						isMissed = true;
 						break;
 					}
 				}
 				if (!isMissed) {
 					for (int i = 0; i < numPolys; i++) {
-						NumPolyTests++;
 						int poly = cell->Polys->Polys[i];
 						if (!TestAndSetPolyBit(poly)) {
 							if (Polygons[poly].TestSegmentDirected(Vertices, *segment, intersection, intersection->Distance)) {
 								intersection->Index = poly;
-								NumHits++;
 								isCellHit = true;
 							}
 						} else if (intersection->Index == poly && intersection->Distance <= 1.0f) {

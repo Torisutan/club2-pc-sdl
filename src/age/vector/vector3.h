@@ -32,6 +32,7 @@ public:
 	Vector3() {}
 	Vector3(float X, float Y, float Z) : x(X), y(Y), z(Z) {}
 	Vector3(const Vector3 &v) : x(v.x), y(v.y), z(v.z) {}
+	Vector3 &operator=(const Vector3 &v) = default;
 
 	// Operators: OpenMM2, code/midtown2/vector7/vector3.h (GPL-3.0). % is the cross product.
 	Vector3 operator-() const { return Vector3(-x, -y, -z); }

@@ -8,7 +8,7 @@
 class gfxTexture;
 class uiString;
 
-enum {
+enum : unsigned int {
 	uiImagePlay = uiCommand | 2000,
 	uiImageStarted = uiNotice | 2000,
 	uiImageEnded = uiNotice | 2010,

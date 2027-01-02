@@ -1232,8 +1232,6 @@ bool FUN_00610aa0(const Vector3 &a, const Vector3 &aMoved, const Vector3 &aDir, 
 		float inv = 1.0f / sqrtf(mag2);
 		d0 *= inv;
 		float t = d0 / (d0 - d1 * inv);
-		if (t < 0.0f && t > 1.0f)
-			return false;
 
 		p.Set(b);
 		p.AddScaled(bDir, t);

@@ -32,7 +32,7 @@ static const unsigned char ModifierScanCodes[] = { 0x1D, 0x2A, 0x38, 0xDB, 0x9D,
 // 0 for a key that the game does not know.
 static int GetScanCode(int scanCode)
 {
-	if (scanCode >= 0 && scanCode < SDL_arraysize(ScanCodes))
+	if (scanCode >= 0 && scanCode < (int)SDL_arraysize(ScanCodes))
 		return ScanCodes[scanCode];
 	if (scanCode >= SDL_SCANCODE_LCTRL && scanCode <= SDL_SCANCODE_RGUI)
 		return ModifierScanCodes[scanCode - SDL_SCANCODE_LCTRL];
@@ -51,60 +51,70 @@ int ioKeyboard::GetBufferedText(char *buffer, int size)
 		case KEY_NUMPAD1:
 			if (shift)
 				break;
+			[[fallthrough]];
 		case KEY_1:
 			buffer[length++] = !shift ? '1' : '!';
 			break;
 		case KEY_NUMPAD2:
 			if (shift)
 				break;
+			[[fallthrough]];
 		case KEY_2:
 			buffer[length++] = !shift ? '2' : '@';
 			break;
 		case KEY_NUMPAD3:
 			if (shift)
 				break;
+			[[fallthrough]];
 		case KEY_3:
 			buffer[length++] = !shift ? '3' : '#';
 			break;
 		case KEY_NUMPAD4:
 			if (shift)
 				break;
+			[[fallthrough]];
 		case KEY_4:
 			buffer[length++] = !shift ? '4' : '$';
 			break;
 		case KEY_NUMPAD5:
 			if (shift)
 				break;
+			[[fallthrough]];
 		case KEY_5:
 			buffer[length++] = !shift ? '5' : '%';
 			break;
 		case KEY_NUMPAD6:
 			if (shift)
 				break;
+			[[fallthrough]];
 		case KEY_6:
 			buffer[length++] = !shift ? '6' : '^';
 			break;
 		case KEY_NUMPAD7:
 			if (shift)
 				break;
+			[[fallthrough]];
 		case KEY_7:
 			buffer[length++] = !shift ? '7' : '&';
 			break;
 		case KEY_NUMPAD8:
 			if (shift)
 				break;
+			[[fallthrough]];
 		case KEY_8:
 			buffer[length++] = !shift ? '8' : '*';
 			break;
 		case KEY_NUMPAD9:
 			if (shift)
 				break;
+			[[fallthrough]];
 		case KEY_9:
 			buffer[length++] = !shift ? '9' : '(';
 			break;
 		case KEY_NUMPAD0:
 			if (shift)
 				break;
+			[[fallthrough]];
 		case KEY_0:
 			buffer[length++] = !shift ? '0' : ')';
 			break;

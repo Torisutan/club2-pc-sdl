@@ -208,12 +208,12 @@ void mcPickUpManager::TestOpponent(int opponent)
 				int cell = z * CellsX + x;
 				if (cell >= 0 && cell < NumCells) {
 					for (mcPickUp *pickup = Cells[cell]; pickup; pickup = pickup->Next) {
-						int powerUp = pickup->PowerUp;
-						if (hasPowerUp && powerUp != mcPowerUpMgr::NITRO)
+						int kind = pickup->PowerUp;
+						if (hasPowerUp && kind != mcPowerUpMgr::NITRO)
 							continue;
 						if (lastLap && pickup->OnlyLastLap)
 							continue;
-						if (nitroFull && powerUp == mcPowerUpMgr::NITRO)
+						if (nitroFull && kind == mcPowerUpMgr::NITRO)
 							continue;
 						if (Test(-1, racer, pickup))
 							return;
@@ -254,12 +254,12 @@ void mcPickUpManager::TestPlayer(int player)
 				int cell = z * CellsX + x;
 				if (cell >= 0 && cell < NumCells) {
 					for (mcPickUp *pickup = Cells[cell]; pickup; pickup = pickup->Next) {
-						int powerUp = pickup->PowerUp;
-						if (hasPowerUp && powerUp != mcPowerUpMgr::NITRO)
+						int kind = pickup->PowerUp;
+						if (hasPowerUp && kind != mcPowerUpMgr::NITRO)
 							continue;
 						if (lastLap && pickup->OnlyLastLap)
 							continue;
-						if (nitroFull && powerUp == mcPowerUpMgr::NITRO)
+						if (nitroFull && kind == mcPowerUpMgr::NITRO)
 							continue;
 						if (Test(player, racer, pickup))
 							return;

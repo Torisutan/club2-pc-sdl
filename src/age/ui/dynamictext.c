@@ -78,7 +78,7 @@ void uiDynamicText::GetTextSize(int &width, int &height)
 	format.X = 0;
 	format.Y = 0;
 	format.SetScale(ScaleX, ScaleY);
-	format.Flags = format.Flags & ~(txtFormat::CENTER | txtFormat::RIGHT) | txtFormat::LEFT;
+	format.Flags = (format.Flags & ~(txtFormat::CENTER | txtFormat::RIGHT)) | txtFormat::LEFT;
 	Font->Draw(0.0f, 0.0f, Text, 1.0f, 1.0f, &format, true, 0);
 	width = format.Width;
 	height = format.Height;

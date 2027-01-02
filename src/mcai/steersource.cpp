@@ -480,7 +480,7 @@ void aiSteerSource::AddSpheresFromSrcNodesToDestNodes(int segment, bool skipFirs
 		int length = FindNodePath(to[i], from, numFrom, path, 16);
 		lengths[numFound] = length;
 		if (length > 0) {
-			for (int j = 0; j < (lengths[numFound] + 1) / 2; j++) {
+			for (j = 0; j < (lengths[numFound] + 1) / 2; j++) {
 				unsigned short node = path[j];
 				path[j] = path[length - j];
 				path[length - j] = node;

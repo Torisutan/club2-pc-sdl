@@ -107,8 +107,8 @@ public:
 	datCallback ResetCallback;                           // +0x454
 	datCallback BackCallback;                            // +0x464
 	datCallback UpdateCallback;                          // +0x474
-	char Selected;                                       // +0x484
-	char Player;                                         // +0x485, whose buttons it reads
+	signed char Selected;                                // +0x484
+	signed char Player;                                  // +0x485, whose buttons it reads
 	bool Used;                                           // +0x486, false until the manager has given it to someone
 	bool Active;                                         // +0x487
 	bool Unknown488;                                     // +0x488

@@ -4,7 +4,7 @@
 
 #include "ui/master.h"
 
-enum {
+enum : unsigned int {
 	uiGroupReset = uiCommand | 8010,
 	uiGroupResetAndActivate = uiCommand | 8020
 };

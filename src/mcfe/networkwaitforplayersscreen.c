@@ -1222,7 +1222,7 @@ void mcFeNetworkWaitForPlayersScreen::UpdatePerimeter()
 						teamText = "BT_change_team_membership";
 				}
 			}
-			// fall through
+			[[fallthrough]];
 		case StateSearching:
 		case StateJoining:
 			cancelText = "BT_back_to_previous_screen";
@@ -1311,7 +1311,7 @@ void mcFeNetworkWaitForPlayersScreen::NetworkingPostQuit(int peer, int reason, b
 			Items->ChatHeading->Hide(false);
 			Input->SetActive(true);
 			Input->Reset();
-			// fall through
+			[[fallthrough]];
 		case StateJoining:
 		case StateWaiting:
 			ShowQuitMessage(reason);

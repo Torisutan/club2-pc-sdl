@@ -37,7 +37,7 @@ void hudChat::AddMessage(const char *text, int player)
 	};
 	Vector3 color;
 	// It should be <: there is no color for player 8.
-	if (player <= sizeof(colors) / sizeof(colors[0])) {
+	if ((unsigned int)player <= sizeof(colors) / sizeof(colors[0])) {
 		color = colors[player];
 		color.Scale(1.0f / 255.0f);
 	} else {

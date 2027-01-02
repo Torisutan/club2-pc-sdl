@@ -40,7 +40,7 @@ float crAnimation::GetRange(int value)
 // 0x005DC9F0
 const crAnimFrame &crAnimation::GetFrame(crAnimFrame &buffer, float phase) const
 {
-	if (FrameCount == 1 || phase <= 0.0f || phase >= 1.0f && Flags & FLAG_LOOP)
+	if (FrameCount == 1 || phase <= 0.0f || (phase >= 1.0f && Flags & FLAG_LOOP))
 		return Frames[0];
 	if (phase >= 1.0f)
 		return Frames[FrameCount - 1];

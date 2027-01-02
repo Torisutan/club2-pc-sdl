@@ -135,7 +135,7 @@ void mcBangerManager::Update()
 				banger = (mcBanger *)inst;
 			else if (!isPart)
 				continue;
-			if (position.FlatDist2(inst->Matrix.d) <= distance2 || banger && banger->Model.Type->Far) {
+			if (position.FlatDist2(inst->Matrix.d) <= distance2 || (banger && banger->Model.Type->Far)) {
 				if (isBanger) {
 					banger->Update(addParticles);
 				} else {

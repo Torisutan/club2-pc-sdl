@@ -7,7 +7,7 @@
 #include "ui/string.h"
 #include <vector>
 
-enum {
+enum : unsigned int {
 	uiLanguageSet = uiCommand | 6000,
 	uiLanguageChanged = uiNotice | 6000
 };

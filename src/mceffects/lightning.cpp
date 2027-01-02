@@ -177,13 +177,11 @@ void DrawLightning(const Vector3 &start, const Vector3 &end, const Matrix34 &mat
 
 	Vector4 color;
 	Vector3 branchStart, branchEnd;
-	int points[MaxBranches];
 	Vector3 branchStarts[MaxBranches];
 	Vector4 branchColors[MaxBranches];
 	int i;
 	for (i = 0; i < branches; i++) {
 		int point = (int)LightningRandom.frand(0.0f, (float)(NumPoints - 1));
-		points[i] = point;
 		branchStarts[i] = Points[point];
 		GetPointColor(point, NumPoints, branchColors[i]);
 	}

@@ -13,7 +13,6 @@
 #include <SDL3/SDL_stdinc.h>
 #include <string.h>
 
-
 char phBoundGeometry::Version = 1;
 
 // 0x005AECD0
@@ -64,11 +63,6 @@ void phBoundGeometry::AllocateEdgeNormals()
 	memUseHeap heap(3);
 	EdgeNormals = NEW phEdgeNormal[NumEdges];
 }
-
-// The exe has no optimized code for some functions of this file: they keep every local in the frame and call every inline method.
-// So the original switched the optimizer off around them. The order of their locals in the frame depends on the names of the
-// locals (16 buckets by name, the last declared first within one), so the names here are ours but fit the exe.
-#pragma optimize("", off)
 
 // Removes the polygons without a unit normal, if both flags are on. The second test of DEBUG_REMOVE_POLYGONS is always true.
 // 0x005AEE90
@@ -161,8 +155,6 @@ bool phBoundGeometry::SaveBinary_v110(datBaseTokenizer &tokenizer)
 	}
 	return true;
 }
-
-#pragma optimize("", on)
 
 // 0x005AF670
 phMaterial *phBoundGeometry::GetMaterial(int index, int part) const
@@ -387,8 +379,6 @@ void phBoundGeometry::Init(int numVertices, int numMaterials, int numEdges, int 
 	EdgeNormals = 0;
 }
 
-#pragma optimize("", off)
-
 // The edges of a polygon stand before its material here, but SaveBinary_v110 writes them after it.
 // 0x005B0010
 bool phBoundGeometry::LoadBinary_v110(datBaseTokenizer &tokenizer)
@@ -586,8 +576,6 @@ bool phBoundGeometry::SaveASCII_v110(datBaseTokenizer &tokenizer)
 	return true;
 }
 
-#pragma optimize("", on)
-
 // Returns 1, or a negative number for an error.
 // 0x005B0E60
 int phBoundGeometry::LoadBinary(Stream *stream, const Vector3 *scale)
@@ -701,8 +689,6 @@ void phBoundGeometry::ComputeEdgeNormals()
 	AllocateEdgeNormals();
 	CalculateEdgeNormals();
 }
-
-#pragma optimize("", off)
 
 // 0x005B1510
 void phBoundGeometry::PostLoadCompute()
@@ -1009,8 +995,6 @@ bool phBoundGeometry::Load(datBaseTokenizer &tokenizer, int version)
 	return false;
 }
 
-#pragma optimize("", on)
-
 // 0x005B2D60
 bool phBoundGeometry::LoadOldBinary(const char *name, const Vector3 *scale)
 {
@@ -1025,8 +1009,6 @@ bool phBoundGeometry::LoadOldBinary(const char *name, const Vector3 *scale)
 	}
 	return false;
 }
-
-#pragma optimize("", off)
 
 // 0x005B2DD0
 bool phBoundGeometry::LoadAscii(const char *name, const Vector3 *scale)
@@ -1164,8 +1146,6 @@ bool phBoundGeometry::LoadOldASCII(const char *name, const Vector3 *scale)
 	else
 		return LoadAscii(name, scale);
 }
-
-#pragma optimize("", on)
 
 // 0x005B3B90
 void phBoundGeometry::Copy(const phBound *bound)

@@ -183,7 +183,7 @@ bool phSimulator::BreakInst(phImpact *impact, phInstBreakable *inst)
 		case phBreakResult::LOCAL_PARTS:
 			for (i = 0; i < NumBrokenColliders; i++)
 				BreakInsts[i]->Matrix.Dot(inst->Matrix);
-			// fall through
+			[[fallthrough]];
 		case phBreakResult::PARTS:
 			Level->DisableStatic(Level->Indices[inst->StartLevelIndex]);
 			NumBrokenColliders = result.Count < MaxBrokenColliders ? result.Count : MaxBrokenColliders;

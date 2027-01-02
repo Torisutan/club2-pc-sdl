@@ -11,6 +11,7 @@ class vehBound : public phBoundGeometry {
 public:
 	vehBound();
 	vehBound(const vehBound &bound);
+	vehBound &operator=(const vehBound &bound) = default;
 	virtual ~vehBound();
 
 	static vehBound *Load(const char *name);

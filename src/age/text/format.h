@@ -17,7 +17,7 @@ struct txtFormat {
 
 	void SetPosition(int x, int y) { X = x; Y = y; }
 	void SetBox(int top, int bottom, int left, int right) { Top = top; Bottom = bottom; Left = left; Right = right; }
-	void SetAlign(unsigned int align) { Flags = Flags & ~(CENTER | LEFT | RIGHT) | align; }
+	void SetAlign(unsigned int align) { Flags = (Flags & ~(CENTER | LEFT | RIGHT)) | align; }
 	void SetFixedWidth(bool on) { if (on) Flags |= FIXED_WIDTH; else Flags &= ~FIXED_WIDTH; }
 	void SetWordWrap(bool on) { if (on) Flags |= WORD_WRAP; else Flags &= ~WORD_WRAP; }
 	void SetScale(float x, float y) { ScaleX = x; ScaleY = y; }

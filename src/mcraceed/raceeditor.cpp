@@ -788,7 +788,7 @@ void mcRaceEditor::DrawIcon(const Vector2 &position, int width, int height)
 // 0x0040D8B0
 void mcRaceEditor::DrawMap()
 {
-	if (State == STATE_MAP || State == STATE_MENU && Page == 2 || State == STATE_MENU && Page == 3)
+	if (State == STATE_MAP || (State == STATE_MENU && Page == 2) || (State == STATE_MENU && Page == 3))
 		MapAlpha = MapAlpha < 251 ? MapAlpha + 5 : MapAlpha;
 	else
 		MapAlpha = MapAlpha > 4 ? MapAlpha - 5 : MapAlpha;
@@ -1722,7 +1722,7 @@ void mcRaceEditor::DrawPoints()
 {
 	USES_UNICODE;
 	txtFormat format;
-	if (State == STATE_MENU && Page == 2 || State == STATE_MENU && Page == 3 || State == STATE_MAP)
+	if ((State == STATE_MENU && Page == 2) || (State == STATE_MENU && Page == 3) || State == STATE_MAP)
 		PointAlpha = PointAlpha < 251 ? PointAlpha + 5 : PointAlpha;
 	else
 		PointAlpha = PointAlpha > 4 ? PointAlpha - 5 : PointAlpha;
@@ -1757,7 +1757,7 @@ void mcRaceEditor::DrawPoints()
 	int width, height;
 	for (i = 0; i < NumPoints; i++) {
 		mcRacePoint &point = Points[i];
-		if (point.Placed && NumOpponents > 0 || point.Checkpoint >= 0)
+		if ((point.Placed && NumOpponents > 0) || point.Checkpoint >= 0)
 			continue;
 		gfxRenderState::SetTexture(DotTexture);
 		width = DotTexture->Width;
@@ -1789,18 +1789,18 @@ void mcRaceEditor::DrawPoints()
 		}
 		gfxDrawRect(x, y, x + width, y + height, 0, height, width, 0, color, 0, 0, 0.0f);
 
-		Vector2 position;
-		position = point.ScreenPosition;
-		position.Subtract(MapOffset);
-		position.Scale(512.0f / MapSize);
-		position.Subtract(zoom);
-		if (position.x < size && position.x > 0.0f && position.y < size && position.y > 0.0f) {
+		Vector2 zoomed;
+		zoomed = point.ScreenPosition;
+		zoomed.Subtract(MapOffset);
+		zoomed.Scale(512.0f / MapSize);
+		zoomed.Subtract(zoom);
+		if (zoomed.x < size && zoomed.x > 0.0f && zoomed.y < size && zoomed.y > 0.0f) {
 			int half = (int)(width * (Zoom * (1.0f / 3.0f) + 1.0f)) / 2;
-			int x = (int)(position.x * Zoom) + ZoomLeft;
-			int y = (int)(position.y * Zoom) + ZoomTop;
+			int zoomX = (int)(zoomed.x * Zoom) + ZoomLeft;
+			int zoomY = (int)(zoomed.y * Zoom) + ZoomTop;
 			if (point.DifferentHeight)
-				gfxDrawRect(x - half - 4, y - half - 4, x + half + 4, y + half + 4, 0, height, width, 0, PackColor(155, 155, 155, PointAlpha * 3 / 4), 0, 0, 0.0f);
-			gfxDrawRect(x - half, y - half, x + half, y + half, 0, height, width, 0, color, 0, 0, 0.0f);
+				gfxDrawRect(zoomX - half - 4, zoomY - half - 4, zoomX + half + 4, zoomY + half + 4, 0, height, width, 0, PackColor(155, 155, 155, PointAlpha * 3 / 4), 0, 0, 0.0f);
+			gfxDrawRect(zoomX - half, zoomY - half, zoomX + half, zoomY + half, 0, height, width, 0, color, 0, 0, 0.0f);
 		}
 	}
 
@@ -1819,9 +1819,9 @@ void mcRaceEditor::DrawPoints()
 	position.Subtract(zoom);
 	if (position.x < size && position.x > 0.0f && position.y < size && position.y > 0.0f) {
 		int half = (int)(SelectIconScale * 100.0f) * width / 100;
-		int x = (int)(position.x * Zoom) + ZoomLeft;
-		int y = (int)(position.y * Zoom) + ZoomTop;
-		gfxDrawRect(x - half, y - half, x + half, y + half, 0, height, width, 0, cursorColor, 0, 0, 0.0f);
+		int zoomX = (int)(position.x * Zoom) + ZoomLeft;
+		int zoomY = (int)(position.y * Zoom) + ZoomTop;
+		gfxDrawRect(zoomX - half, zoomY - half, zoomX + half, zoomY + half, 0, height, width, 0, cursorColor, 0, 0, 0.0f);
 	}
 
 	for (i = 0; i < mcRacePoint::GetCount(); i++) {
@@ -1851,12 +1851,12 @@ void mcRaceEditor::DrawPoints()
 			color = PackColor(0, 0, 0, alpha);
 			format.Color = PackColor(255, 252, 0, alpha);
 			if (ShowPointIds) {
-				char text[25];
-				formatf(text, sizeof(text), "Id: %d", point.Intersection);
-				gfxDrawFont(30, 30, text, -1);
+				char info[25];
+				formatf(info, sizeof(info), "Id: %d", point.Intersection);
+				gfxDrawFont(30, 30, info, -1);
 				if (!point.Placed) {
-					formatf(text, sizeof(text), "Rad: %d", (int)RAILNETWORK->GetRoad(point.GetIntersection())->LeftRadius);
-					gfxDrawFont(100, 30, text, -1);
+					formatf(info, sizeof(info), "Rad: %d", (int)RAILNETWORK->GetRoad(point.GetIntersection())->LeftRadius);
+					gfxDrawFont(100, 30, info, -1);
 				}
 			}
 		} else {
@@ -1872,9 +1872,9 @@ void mcRaceEditor::DrawPoints()
 			width = (int)(textureWidth * scale);
 			height = (int)(textureHeight * scale);
 		}
-		int x = (int)point.ScreenPosition.x - width / 2;
-		int y = (int)point.ScreenPosition.y - height / 2;
-		gfxDrawRect(x, y, x + width, y + height, 0, textureHeight, textureWidth, 0, color, 0, 0, 0.0f);
+		int pointX = (int)point.ScreenPosition.x - width / 2;
+		int pointY = (int)point.ScreenPosition.y - height / 2;
+		gfxDrawRect(pointX, pointY, pointX + width, pointY + height, 0, textureHeight, textureWidth, 0, color, 0, 0, 0.0f);
 
 		position = point.ScreenPosition;
 		position.Subtract(MapOffset);
@@ -1884,9 +1884,9 @@ void mcRaceEditor::DrawPoints()
 			float textScale = Zoom * (1.0f / 3.0f) + 1.0f;
 			float iconWidth = (float)textureWidth;
 			int half = (int)(textScale * iconWidth) / 2;
-			int x = (int)(position.x * Zoom) + ZoomLeft;
-			int y = (int)(position.y * Zoom) + ZoomTop;
-			gfxDrawRect(x - half, y - half, x + half, y + half, 0, textureHeight, textureWidth, 0, color, 0, 0, 0.0f);
+			int zoomX = (int)(position.x * Zoom) + ZoomLeft;
+			int zoomY = (int)(position.y * Zoom) + ZoomTop;
+			gfxDrawRect(zoomX - half, zoomY - half, zoomX + half, zoomY + half, 0, textureHeight, textureWidth, 0, color, 0, 0, 0.0f);
 			format.SetPosition(0, 0);
 			int textWidth, textHeight;
 			font->Measure(textWidth, textHeight, text, 1.0f, 1.0f, &format);
@@ -1896,7 +1896,7 @@ void mcRaceEditor::DrawPoints()
 				textScale = (half * 1.4f) * textScale / textWidth;
 				font->Measure(textWidth, textHeight, text, textScale, textScale, &format);
 			}
-			font->Draw(x - textWidth / 2, y - textHeight / 2, text, textScale, textScale, &format, false, 0);
+			font->Draw(zoomX - textWidth / 2, zoomY - textHeight / 2, text, textScale, textScale, &format, false, 0);
 		}
 
 		format.SetPosition(0, 0);
@@ -1905,9 +1905,9 @@ void mcRaceEditor::DrawPoints()
 		else
 			format.Color = PackColor(0, 0, 0, PointAlpha);
 		if (point.Checkpoint >= 10 && (point.Checkpoint != mcRacePoint::GetCount() - 1 || NumLaps != 1))
-			font->Draw(x + 1, y + 2, text, scale, scale, &format, false, 0);
+			font->Draw(pointX + 1, pointY + 2, text, scale, scale, &format, false, 0);
 		else
-			font->Draw(x + 4, y + 2, text, scale, scale, &format, false, 0);
+			font->Draw(pointX + 4, pointY + 2, text, scale, scale, &format, false, 0);
 		if (scale > 0.7f)
 			point.Scale = scale - 0.07f;
 	}
@@ -1926,8 +1926,8 @@ void mcRaceEditor::DrawPoints()
 		mcRaceWay &way = Ways[step];
 		for (i = 0; i < way.NumSteps; i++) {
 			gfxRenderState::SetTexture(DotTexture);
-			int width = DotTexture->Width;
-			int height = DotTexture->Height;
+			int dotWidth = DotTexture->Width;
+			int dotHeight = DotTexture->Height;
 			int node = way.Steps[i].Node;
 			if (node < RAILNETWORK->NumRoads) {
 				const Vector2 &road = RAILNETWORK->GetRoad(node)->Center;
@@ -1935,16 +1935,16 @@ void mcRaceEditor::DrawPoints()
 				int index = FindPoint(position);
 				if (index >= 0) {
 					const Vector2 &screen = Points[index].ScreenPosition;
-					int x = (int)screen.x - width / 2;
-					int y = (int)screen.y - height / 2;
-					gfxDrawRect(x, y, x + width, y + height, 0, height, width, 0, PackColor(255, 253, 0, alpha), 0, 0, 0.0f);
+					int pointX = (int)screen.x - dotWidth / 2;
+					int pointY = (int)screen.y - dotHeight / 2;
+					gfxDrawRect(pointX, pointY, pointX + dotWidth, pointY + dotHeight, 0, dotHeight, dotWidth, 0, PackColor(255, 253, 0, alpha), 0, 0, 0.0f);
 				} else {
-					DrawIcon(position, width, height);
+					DrawIcon(position, dotWidth, dotHeight);
 				}
 			} else {
 				aiShortcut *shortcut = Race->GetPathFindingShortcut(node - RAILNETWORK->NumRoads);
 				for (int l = 0; l < shortcut->NumPoints; l++)
-					DrawIcon(shortcut->Points[l].Position, width, height);
+					DrawIcon(shortcut->Points[l].Position, dotWidth, dotHeight);
 			}
 		}
 		WayTime++;
@@ -2279,12 +2279,9 @@ void mcRaceEditor::FindWays()
 				FindWay(way, 1, &target, current, done);
 			}
 		} else {
-			int targets[MaxCheckpoints];
 			int done[MaxCheckpoints];
-			for (int i = 0; i < mcRacePoint::GetCount() - 1; i++) {
+			for (int i = 0; i < mcRacePoint::GetCount() - 1; i++)
 				done[i] = 0;
-				targets[i] = FUN_0040dfe0(i + 1);
-			}
 			int checkpoint;
 			for (checkpoint = 0; checkpoint < mcRacePoint::GetCount(); checkpoint++) {
 				for (int index = 0; index < NumPoints; index++) {
@@ -2841,7 +2838,7 @@ void mcRaceEditor::SetRandomRace()
 	for (int i = 0; i < count; i++) {
 		int index = irand() % NumPoints;
 		mcRacePoint *point = &Points[index];
-		while (point->Checkpoint != -1 || point->Placed && NumOpponents > 0) {
+		while (point->Checkpoint != -1 || (point->Placed && NumOpponents > 0)) {
 			index = irand() % NumPoints;
 			point = &Points[index];
 		}

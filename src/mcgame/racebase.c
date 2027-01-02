@@ -167,7 +167,7 @@ void mcRaceBase::Init()
 		Triggers.Init();
 		PickUps.Init();
 	}
-	for (int i = 0; i < sizeof(Order); i++)
+	for (int i = 0; i < (int)sizeof(Order); i++)
 		Order[i] = 0;
 	NumOrder = 0;
 	SaveError = 0;
@@ -880,7 +880,8 @@ void mcRaceBase::ShowUnlockedCars()
 	int count = 0;
 	if (unlocked) {
 		for (int i = 0; i < 32; i++) {
-			if (unlocked & (1 << i)) {
+			int bit = 1 << i;
+			if (unlocked & bit) {
 				cars[count] = i;
 				Displayf("won the %s", CarNames[i]);
 				count++;
@@ -972,7 +973,7 @@ void mcRaceBase::FUN_00485540()
 // 0x00485560
 void mcRaceBase::FUN_00485560()
 {
-	if (!Timed || RACESTATE->State != mcRaceState::STATE_RACING && RACESTATE->State != mcRaceState::STATE_FIRST_FINISHED)
+	if (!Timed || (RACESTATE->State != mcRaceState::STATE_RACING && RACESTATE->State != mcRaceState::STATE_FIRST_FINISHED))
 		return;
 	for (int i = 0; i < CurrentRace.NumPlayers; i++) {
 		if (!PLAYERMGR->IsValid(i))
@@ -1383,14 +1384,14 @@ void mcRaceBase::UnknownA4(bool accept)
 		ShowTeam(0, 1);
 		Popup->Disable(0);
 		row = 1;
-		for (int i = 0; i < RACERS->Count; i++) {
-			if (RACERS->Racers[i] && RACERS->Racers[i]->Team == 1 && (!CurrentRace.Unknown159 || PLAYERMGR->IsValid(i))) {
+		for (int racer = 0; racer < RACERS->Count; racer++) {
+			if (RACERS->Racers[racer] && RACERS->Racers[racer]->Team == 1 && (!CurrentRace.Unknown159 || PLAYERMGR->IsValid(racer))) {
 				Popup->SetAlign(row, 0, mcPopup::ALIGN_LEFT);
-				ShowName(i, row);
+				ShowName(racer, row);
 				Popup->SetAlign(row, 1, mcPopup::ALIGN_RIGHT);
 				USES_UNICODE;
-				formatf(ResultText[i], sizeof(ResultText[i]), "%5d", Racers[i]->Drops);
-				Popup->SetItem(UNICODE_COPY(ResultText[i]), row, 1, NullCallback, NullCallback, true, 0);
+				formatf(ResultText[racer], sizeof(ResultText[racer]), "%5d", Racers[racer]->Drops);
+				Popup->SetItem(UNICODE_COPY(ResultText[racer]), row, 1, NullCallback, NullCallback, true, 0);
 				row++;
 				Popup->Disable(row - 1);
 			}
@@ -1398,27 +1399,27 @@ void mcRaceBase::UnknownA4(bool accept)
 		ShowTeam(row, 2);
 		Popup->Disable(row);
 		row++;
-		for (int i = 0; i < RACERS->Count; i++) {
-			if (RACERS->Racers[i] && RACERS->Racers[i]->Team == 2 && (!CurrentRace.Unknown159 || PLAYERMGR->IsValid(i))) {
+		for (int racer = 0; racer < RACERS->Count; racer++) {
+			if (RACERS->Racers[racer] && RACERS->Racers[racer]->Team == 2 && (!CurrentRace.Unknown159 || PLAYERMGR->IsValid(racer))) {
 				Popup->SetAlign(row, 0, mcPopup::ALIGN_LEFT);
-				ShowName(i, row);
+				ShowName(racer, row);
 				Popup->SetAlign(row, 1, mcPopup::ALIGN_RIGHT);
 				USES_UNICODE;
-				formatf(ResultText[i], sizeof(ResultText[i]), "%5d", Racers[i]->Drops);
-				Popup->SetItem(UNICODE_COPY(ResultText[i]), row, 1, NullCallback, NullCallback, true, 0);
+				formatf(ResultText[racer], sizeof(ResultText[racer]), "%5d", Racers[racer]->Drops);
+				Popup->SetItem(UNICODE_COPY(ResultText[racer]), row, 1, NullCallback, NullCallback, true, 0);
 				row++;
 				Popup->Disable(row - 1);
 			}
 		}
 	} else {
-		for (int i = 0; i < RACERS->Count; i++) {
-			if (!CurrentRace.Unknown159 || PLAYERMGR->IsValid(i)) {
+		for (int racer = 0; racer < RACERS->Count; racer++) {
+			if (!CurrentRace.Unknown159 || PLAYERMGR->IsValid(racer)) {
 				Popup->SetAlign(row, 0, mcPopup::ALIGN_LEFT);
-				ShowName(i, row);
+				ShowName(racer, row);
 				Popup->SetAlign(row, 1, mcPopup::ALIGN_RIGHT);
 				USES_UNICODE;
-				formatf(ResultText[i], sizeof(ResultText[i]), "%5d", Racers[i]->Drops);
-				Popup->SetItem(UNICODE_COPY(ResultText[i]), row, 1, NullCallback, NullCallback, true, 0);
+				formatf(ResultText[racer], sizeof(ResultText[racer]), "%5d", Racers[racer]->Drops);
+				Popup->SetItem(UNICODE_COPY(ResultText[racer]), row, 1, NullCallback, NullCallback, true, 0);
 				row++;
 				Popup->Disable(row - 1);
 			}
@@ -2238,7 +2239,7 @@ void mcRaceBase::Reset()
 	ResetPickUps();
 	SetPreRaceCameras();
 	StopSounds();
-	for (int i = 0; i < sizeof(Order); i++)
+	for (int i = 0; i < (int)sizeof(Order); i++)
 		Order[i] = 0;
 	NumOrder = 0;
 	PAUSEMENU->RestoreHuds();

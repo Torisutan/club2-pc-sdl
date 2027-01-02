@@ -77,7 +77,7 @@ private:
 // The words of a command that ends in a name: two numbers, then the text with its zero.
 inline unsigned char sndTextCommandSize(const char *text)
 {
-	return strlen(text) / sizeof(int) + 3;
+	return (unsigned char)(strlen(text) / sizeof(int) + 3);
 }
 
 #endif

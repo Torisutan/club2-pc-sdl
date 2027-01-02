@@ -152,7 +152,6 @@ float aiRouter::FindWayDistance(const aiRail *rail, const Vector3 &position, int
 		unsigned short next = node->FirstRail + i;
 		MaxWayBranches = maxBranches;
 		MaxWayDistance = maxDistance;
-		const aiRailNode *end = RAILNETWORK->GetNode(RAILNETWORK->GetRail(next)->EndNode);
 		BestWayDistance = FLT_MAX;
 		WayDepth = 0;
 		NumWayBranches = 0;

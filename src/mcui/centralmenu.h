@@ -120,6 +120,7 @@ private:
 		SortedLine() {}
 		SortedLine(int index, const Line *item) : Index(index), Item(item) {}
 		SortedLine(const SortedLine &line);
+		SortedLine &operator=(const SortedLine &line) = default;
 
 		int Index;
 		const Line *Item;

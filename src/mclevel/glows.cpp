@@ -1164,20 +1164,20 @@ void mcGlow::DrawGlows()
 		for (int i = 0; i < NumGlows; i++) {
 			const glowInstance &glow = Glows[i];
 			if (glow.Flags & glowInstance::STRIPE) {
-				Vector3 position = glow.Matrix.d;
+				Vector3 stripePosition = glow.Matrix.d;
 				float alpha = glow.Intensity * glow.Intensity * glow.Intensity * glow.Intensity;
 				Vector3 right, up;
 				right.Scale(cameraRight, glow.StripeWidth);
 				up.Scale(cameraUp, glow.StripeHeight * 2.0f);
 				vglBegin(gfxTriangleFan, 6);
 				vglColor(PackColor(glow.StripeColor.x, glow.StripeColor.y, glow.StripeColor.z, alpha * alpha * glow.StripeColor.w));
-				vgl_VERTEX_VCT1(position);
+				vgl_VERTEX_VCT1(stripePosition);
 				vglColor(PackColor(glow.StripeColor.x, glow.StripeColor.y, glow.StripeColor.z, 0.0f));
-				vgl_VERTEX_VCT1(position - right);
-				vgl_VERTEX_VCT1(position + up);
-				vgl_VERTEX_VCT1(position + right);
-				vgl_VERTEX_VCT1(position - up);
-				vgl_VERTEX_VCT1(position - right);
+				vgl_VERTEX_VCT1(stripePosition - right);
+				vgl_VERTEX_VCT1(stripePosition + up);
+				vgl_VERTEX_VCT1(stripePosition + right);
+				vgl_VERTEX_VCT1(stripePosition - up);
+				vgl_VERTEX_VCT1(stripePosition - right);
 				vglEnd();
 			}
 		}

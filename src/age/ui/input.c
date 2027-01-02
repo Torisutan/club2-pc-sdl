@@ -301,7 +301,7 @@ bool uiInput::IsKeyAllowed(int key, const bool *down, int blocks)
 {
 	switch (key) {
 	case Accept:
-		return !(blocks & CancelBlocksAccept && down[Cancel] || blocks & StartBlocksAccept && down[Start]);
+		return !((blocks & CancelBlocksAccept && down[Cancel]) || (blocks & StartBlocksAccept && down[Start]));
 	case Cancel:
 		return !(blocks & CancelBlocksAccept && down[Accept]);
 	case Up:

@@ -5,7 +5,7 @@
 
 #include "ui/visual.h"
 
-enum {
+enum : unsigned int {
 	uiTableDrawn = uiNotice | 11000,     // every cell is in its place
 	uiTableCellHidden = uiNotice | 11010,
 	uiTableCellShown = uiNotice | 11020,

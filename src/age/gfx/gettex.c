@@ -51,13 +51,6 @@ void gfxResetTextureHash()
 	TexHash.Init(101);
 }
 
-// 0x005EECF0
-static inline bool IsDigit(int ch)
-{
-	return ch >= '0' && ch <= '9';
-}
-
-
 extern int CurrentHeap;
 
 extern gfxImage *(*gfxLoadImage)(const char *name, bool mipmaps, bool quiet);

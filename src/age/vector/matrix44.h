@@ -11,6 +11,7 @@ public:
 	Vector4 a, b, c, d;
 
 	Matrix44() {}
+	Matrix44(const Matrix44 &m) = default;
 	Matrix44(float ax, float ay, float az, float aw, float bx, float by, float bz, float bw, float cx, float cy, float cz, float cw,
 		float dx, float dy, float dz, float dw)
 		: a(ax, ay, az, aw), b(bx, by, bz, bw), c(cx, cy, cz, cw), d(dx, dy, dz, dw) {}	// for M44_IDENTITY

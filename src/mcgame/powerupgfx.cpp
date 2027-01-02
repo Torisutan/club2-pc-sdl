@@ -32,7 +32,6 @@ static const char *PowerUpTextureNames[] = {
 static gfxTexture *PowerUpTextures[mcPowerUpMgr::NumPowerUps]; // 0x006C2950
 static gfxTexture *PowerUpScreenTextures[mcPowerUpMgr::NumPowerUps];	// 0x006C298C
 mcPowerUpGfx *PowerUpGfx[mcPowerUpMgr::NumPowerUps];     // 0x006C29C8
-static bool Loaded;                                      // 0x006C2A04
 static gfxTexture *PowerUpBubbleTexture;                 // 0x006C2A08
 static gfxTexture *PowerUpGlowTexture;                   // 0x006C2A0C
 static gfxModel *PowerUpModel;                           // 0x006C2A10
@@ -108,7 +107,6 @@ void LoadPickups()
 		Circle[j].Set(1.0f, 0.0f, 0.0f);
 		Circle[j].RotateY(part * (2.0f * PI));
 	}
-	Loaded = true;
 }
 
 // 0x00528C80
@@ -125,7 +123,6 @@ void FreePickups()
 	gfxReleaseTexture(PowerUpBubbleTexture);
 	gfxReleaseTexture(PowerUpGlowTexture);
 	gfxReleaseModel(PowerUpModel);
-	Loaded = false;
 }
 
 // 0x00528CF0

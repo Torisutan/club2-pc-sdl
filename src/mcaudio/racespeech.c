@@ -912,10 +912,10 @@ void mcRaceSpeech::Update()
 				TrafficLeft = false;
 			}
 			if (!lines) {
-				if (ConditionsLeft && Lines[Opponent][LINE_CONDITIONS].HasPlaylist() && (LocalRandom.irand() & 4) == 1) {
-					lines = &Lines[Opponent][LINE_CONDITIONS];
-					ConditionsLeft = false;
-				} else if (Lines[Opponent][LINE_GENERIC_FOLLOW].HasPlaylist())
+				// A mistake of the original: the lines about the conditions should come with a chance, but it compared (irand() & 4) with 1.
+				if (ConditionsLeft && Lines[Opponent][LINE_CONDITIONS].HasPlaylist())
+					LocalRandom.irand();
+				if (Lines[Opponent][LINE_GENERIC_FOLLOW].HasPlaylist())
 					lines = &Lines[Opponent][LINE_GENERIC_FOLLOW];
 				else if (Lines[Opponent][LINE_GENERIC].HasPlaylist())
 					lines = &Lines[Opponent][LINE_GENERIC];

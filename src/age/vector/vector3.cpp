@@ -22,7 +22,10 @@ void Vector3::Print(const char *caption, bool newLine) const
 // 0x00609930
 bool Vector3::Approach(const Vector3 &goal, float rate, float seconds)
 {
-	return ::Approach(x, goal.x, rate, seconds) & ::Approach(y, goal.y, rate, seconds) & ::Approach(z, goal.z, rate, seconds);
+	bool x0 = ::Approach(x, goal.x, rate, seconds);
+	bool y0 = ::Approach(y, goal.y, rate, seconds);
+	bool z0 = ::Approach(z, goal.z, rate, seconds);
+	return x0 && y0 && z0;
 }
 
 // 0x00609990

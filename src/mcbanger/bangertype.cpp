@@ -115,7 +115,7 @@ void mcBangerType::LoadTune(const char *folder, const char *subFolder)
 			LockPitch |= LOCK_BUMP_PITCH;
 	}
 	tokenizer.CheckToken("}");
-	if (tokenizer.CheckToken("SparkSound") && tokenizer.CheckToken("{") || tokenizer.CheckToken("ParticleSound") && tokenizer.CheckToken("{"))
+	if ((tokenizer.CheckToken("SparkSound") && tokenizer.CheckToken("{")) || (tokenizer.CheckToken("ParticleSound") && tokenizer.CheckToken("{")))
 		ParticleSound->Load(tokenizer);
 	tokenizer.CheckToken("}");
 	stream->Close();

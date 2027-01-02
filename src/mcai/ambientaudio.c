@@ -68,7 +68,7 @@ void aiAmbientVehicleSounds::Update()
 				Skid->Stop();
 			return;
 		}
-		if (ImpactSound || Skid && Skid->sndControl::IsPlaying())
+		if (ImpactSound || (Skid && Skid->sndControl::IsPlaying()))
 			Priority += 1000.0f;
 	}
 

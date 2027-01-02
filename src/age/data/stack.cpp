@@ -53,7 +53,7 @@ void datStack::InitMap()
 			if (strstr(line, "Publics by Value"))
 				inPublics = TRUE;
 			if (inPublics) {
-				int address;
+				unsigned int address;
 				if (!strncmp(line, " 0001:", 6) && sscanf(line, "%*s %s %x", name, &address) == 2) {
 					int symbol = MapSymbolCount;
 					if (pass == 2) {

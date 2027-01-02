@@ -69,13 +69,13 @@ void uiText::UpdateFormat()
 	Format.SetScale(ScaleX, ScaleY);
 	switch (Alignment) {
 	case AlignCenter:
-		Format.Flags = Format.Flags & ~(txtFormat::LEFT | txtFormat::RIGHT) | txtFormat::CENTER;
+		Format.Flags = (Format.Flags & ~(txtFormat::LEFT | txtFormat::RIGHT)) | txtFormat::CENTER;
 		break;
 	case AlignLeft:
-		Format.Flags = Format.Flags & ~(txtFormat::CENTER | txtFormat::RIGHT) | txtFormat::LEFT;
+		Format.Flags = (Format.Flags & ~(txtFormat::CENTER | txtFormat::RIGHT)) | txtFormat::LEFT;
 		break;
 	case AlignRight:
-		Format.Flags = Format.Flags & ~(txtFormat::CENTER | txtFormat::LEFT) | txtFormat::RIGHT;
+		Format.Flags = (Format.Flags & ~(txtFormat::CENTER | txtFormat::LEFT)) | txtFormat::RIGHT;
 		break;
 	}
 }

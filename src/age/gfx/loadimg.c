@@ -185,11 +185,11 @@ gfxImage *gfxLoadTexImage(const char *name, bool mipmaps)
 			int out = 0;
 			for (int i = 0; i < level->Width * level->Height; i++) {
 				unsigned char value = stream->GetCh();
-				unsigned char gray = value & 15 | value << 4;
+				unsigned char gray = (value & 15) | value << 4;
 				level->ImageData[out++] = gray;
 				level->ImageData[out++] = gray;
 				level->ImageData[out++] = gray;
-				level->ImageData[out++] = value >> 4 | value & 0xF0;
+				level->ImageData[out++] = value >> 4 | (value & 0xF0);
 			}
 			levels--;
 			level = level->Next;
@@ -317,7 +317,7 @@ gfxImage *gfxLoadTexImage(const char *name, bool mipmaps)
 				stream->Read(dest, 2);
 				// Red and blue change places.
 				unsigned short pixel = *dest;
-				*dest++ = pixel >> 10 & 31 | (pixel & 31) << 10 | pixel & 0x83E0;
+				*dest++ = (pixel >> 10 & 31) | (pixel & 31) << 10 | (pixel & 0x83E0);
 			}
 			levels--;
 			level = level->Next;

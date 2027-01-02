@@ -87,6 +87,7 @@ void hudMap::Init(int player, hudHud *hud, int anchor)
 		break;
 	default:
 		Warningf("hudMap: no hud map defined for city %s.", CityNames[CurrentRace.City]);
+		[[fallthrough]];
 	case mcRaceConfig::CITY_TOKYO:
 		name = "hud_map_tokyo";
 		break;

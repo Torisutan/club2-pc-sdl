@@ -266,7 +266,7 @@ int aiCopMgr::GetLevel(const aiSighting *sighting)
 void aiCopMgr::ClearPursuits()
 {
 	NumPursuits = 0;
-	memset(Pursuits, 0, sizeof(Pursuits));
+	memset((void *)Pursuits, 0, sizeof(Pursuits));
 }
 
 // 0x004AA5E0

@@ -69,7 +69,7 @@ void datRegress::LoadScript(const char *name)
 			Fail("not understood", text);
 		for (char *key = strtok(keys, ","); key; key = strtok(0, ",")) {
 			int i = 0;
-			while (i < sizeof(::Keys) / sizeof(::Keys[0]) && strcmp(key, ::Keys[i].Name) != 0)
+			while (i < (int)(sizeof(::Keys) / sizeof(::Keys[0])) && strcmp(key, ::Keys[i].Name) != 0)
 				i++;
 			if (i == sizeof(::Keys) / sizeof(::Keys[0]) || line.NumKeys == sizeof(line.Keys))
 				Fail("not a key, or too many", key);

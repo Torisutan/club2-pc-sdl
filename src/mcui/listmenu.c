@@ -544,13 +544,13 @@ void mcUiListMenu::DrawLists(int list, int lastList, int cursorRow, int cursorRo
 			format.Right = Columns[column].Width - 1;
 			switch (Columns[column].AlignmentH) {
 			case mcUiListColumn::AlignCenter:
-				format.Flags = format.Flags & ~(txtFormat::LEFT | txtFormat::RIGHT) | txtFormat::CENTER;
+				format.Flags = (format.Flags & ~(txtFormat::LEFT | txtFormat::RIGHT)) | txtFormat::CENTER;
 				break;
 			case mcUiListColumn::AlignLeft:
-				format.Flags = format.Flags & ~(txtFormat::CENTER | txtFormat::RIGHT) | txtFormat::LEFT;
+				format.Flags = (format.Flags & ~(txtFormat::CENTER | txtFormat::RIGHT)) | txtFormat::LEFT;
 				break;
 			case mcUiListColumn::AlignRight:
-				format.Flags = format.Flags & ~(txtFormat::CENTER | txtFormat::LEFT) | txtFormat::RIGHT;
+				format.Flags = (format.Flags & ~(txtFormat::CENTER | txtFormat::LEFT)) | txtFormat::RIGHT;
 				break;
 			}
 		}
@@ -755,7 +755,7 @@ void mcUiListMenu::Draw()
 		case MovingUp:
 		case MovingDown: {
 			float moved = Min(1.0f, Max(0.0f, (time - AnimationStart) / AnimationLength));
-			if (moved == 1.0f && (UpWanted == true && Animation == MovingUp || DownWanted == true && Animation == MovingDown)) {
+			if (moved == 1.0f && ((UpWanted == true && Animation == MovingUp) || (DownWanted == true && Animation == MovingDown))) {
 				RepeatCount++;
 				Move();
 				moved = Min(1.0f, Max(0.0f, (time - AnimationStart) / AnimationLength));

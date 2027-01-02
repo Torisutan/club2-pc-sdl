@@ -83,7 +83,7 @@ protected:
 	float DistanceVolume;                // +0x5C
 	float DopplerScale;                  // +0x60
 	bool Idle;                           // +0x64, Update does not have to start the sound again
-	char Listener;                       // +0x65, the nearest
+	signed char Listener;                // +0x65, the nearest
 	int Flags;                           // +0x68
 
 	static int ListenerCount;

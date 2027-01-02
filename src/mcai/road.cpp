@@ -302,7 +302,7 @@ void aiRoad::SetFlag(int flag)
 void aiRoad::ClearFlag(int flag)
 {
 	Flags &= ~flag;
-	if (flag == FLAG_CLOSED && !(Flags & FLAG_4) || flag == FLAG_4 && !(Flags & FLAG_CLOSED))
+	if ((flag == FLAG_CLOSED && !(Flags & FLAG_4)) || (flag == FLAG_4 && !(Flags & FLAG_CLOSED)))
 		OpenRails();
 }
 

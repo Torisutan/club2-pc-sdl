@@ -304,9 +304,9 @@ void mcUiKeyboard::MoveCursor(bool vertical, bool forward)
 			MoveRow(step);
 			column = Column;
 			row = Row;
-		} while (GetKey(row, column) == Keys[CurrentKey] || IsTextEmpty() && GetKey(row, column)->Action == mcUiKey::Accept ||
-			!GetKey(row, column) || GetKey(row, column)->Action == mcUiKey::SavedText && !InSavedTexts ||
-			GetKey(row, column)->Action == mcUiKey::Back && !InSavedTexts);
+		} while (GetKey(row, column) == Keys[CurrentKey] || (IsTextEmpty() && GetKey(row, column)->Action == mcUiKey::Accept) ||
+			!GetKey(row, column) || (GetKey(row, column)->Action == mcUiKey::SavedText && !InSavedTexts) ||
+			(GetKey(row, column)->Action == mcUiKey::Back && !InSavedTexts));
 	} else {
 		int step = forward ? 1 : -1;
 		int column, row;
@@ -314,9 +314,9 @@ void mcUiKeyboard::MoveCursor(bool vertical, bool forward)
 			MoveColumn(step);
 			column = Column;
 			row = Row;
-		} while (GetKey(row, column) == Keys[CurrentKey] || IsTextEmpty() && GetKey(row, column)->Action == mcUiKey::Accept ||
-			!GetKey(row, column) || GetKey(row, column)->Action == mcUiKey::SavedText && !InSavedTexts ||
-			GetKey(row, column)->Action == mcUiKey::Back && !InSavedTexts);
+		} while (GetKey(row, column) == Keys[CurrentKey] || (IsTextEmpty() && GetKey(row, column)->Action == mcUiKey::Accept) ||
+			!GetKey(row, column) || (GetKey(row, column)->Action == mcUiKey::SavedText && !InSavedTexts) ||
+			(GetKey(row, column)->Action == mcUiKey::Back && !InSavedTexts));
 	}
 	CurrentKey = Columns * Row + Column;
 	if (GAMESTATE->State != mcGameStateBase::STATE_FRONTEND && GAMESTATE->State != mcGameStateBase::STATE_RACE_EDITOR)
@@ -438,7 +438,7 @@ void mcUiKeyboard::PressKey(mcUiKey *key)
 		PressSavedTextKey(key);
 		return;
 	}
-	if (strlen(Text) == MaxLength && (key->Action == mcUiKey::Character || key->Action == mcUiKey::Space))
+	if ((int)strlen(Text) == MaxLength && (key->Action == mcUiKey::Character || key->Action == mcUiKey::Space))
 		return;
 	const char *text;
 	if (ShiftDown)
@@ -560,7 +560,7 @@ void mcUiKeyboard::Hide(bool atOnce)
 // 0x0044E120
 bool mcUiKeyboard::IsFading()
 {
-	return Visible == true && Alpha < 255.0f || !Visible && Alpha > 10.0f;
+	return (Visible == true && Alpha < 255.0f) || (!Visible && Alpha > 10.0f);
 }
 
 // 0x0044E160
@@ -738,15 +738,15 @@ void mcUiKeyboard::Update()
 					for (int j = 0; j < MaxKeys; j++) {
 						if (Keys[j]) {
 							if (Keys[j]->Text && !Keys[j]->Text[1] && Keys[j]->Text[0] == keys[i]) {
-								bool shiftDown = ShiftDown;
+								bool wasDown = ShiftDown;
 								PressKey(Keys[j]);
-								ShiftDown = shiftDown;
+								ShiftDown = wasDown;
 								break;
 							}
 							if (Keys[j]->ShiftText && !Keys[j]->ShiftText[1] && Keys[j]->ShiftText[0] == keys[i]) {
-								bool shiftDown = ShiftDown;
+								bool wasDown = ShiftDown;
 								PressKey(Keys[j]);
-								ShiftDown = shiftDown;
+								ShiftDown = wasDown;
 								break;
 							}
 						}
@@ -823,9 +823,9 @@ void mcUiKeyboard::Draw()
 	int x = X - KeySpace / 2;
 	int y = Rows * KeySpace + Y;
 	if (MessageTime > 0.0f) {
-		if (blink < 10 || blink > 20 && blink < 30 || blink > 40 && blink < 50)
+		if (blink < 10 || (blink > 20 && blink < 30) || (blink > 40 && blink < 50))
 			color.Set(225.0f, 20.0f, 20.0f, Alpha);
-	} else if (strlen(Text) == MaxLength) {
+	} else if ((int)strlen(Text) == MaxLength) {
 		blink = 0;
 		color.Set(225.0f, 20.0f, 20.0f, Alpha);
 	}

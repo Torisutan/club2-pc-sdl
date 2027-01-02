@@ -219,10 +219,10 @@ bool mcUnlocking::IsUnlocked(int type, int id) const
 	Rule wanted = { type, (unsigned int)id, 0, 0 };
 	std::vector<Rule>::const_iterator end = Rules.end();
 	std::vector<Rule>::const_iterator rule = std::lower_bound(Rules.begin(), end, wanted, RuleLess());
-	if (rule == end || rule->Type != type || rule->Id != id)
+	if (rule == end || rule->Type != type || rule->Id != (unsigned int)id)
 		return true;
 	do {
-		if (rule->Type != type || rule->Id != id)
+		if (rule->Type != type || rule->Id != (unsigned int)id)
 			break;
 		unlocked |= CheckRule(*rule);
 		++rule;

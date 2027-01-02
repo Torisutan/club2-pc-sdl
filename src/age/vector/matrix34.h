@@ -12,6 +12,7 @@ public:
 	Vector3 a, b, c, d;
 
 	Matrix34() {}
+	Matrix34(const Matrix34 &m) = default;
 	Matrix34(float ax, float ay, float az, float bx, float by, float bz, float cx, float cy, float cz, float dx, float dy, float dz)
 		: a(ax, ay, az), b(bx, by, bz), c(cx, cy, cz), d(dx, dy, dz) {}	// for M34_IDENTITY
 	Matrix34 &operator=(const Matrix34 &m) { Set(m); return *this; }

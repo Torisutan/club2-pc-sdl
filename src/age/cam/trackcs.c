@@ -146,7 +146,7 @@ void camTrackCS::UpdateCar()
 	} else
 		Reversing = ReverseOn == -1;
 
-	if (Target->b.y < 0.35f && TrackBreak == 1 || TrackBreak == 2) {
+	if ((Target->b.y < 0.35f && TrackBreak == 1) || TrackBreak == 2) {
 		OnGround = 0;
 		Loose = 1;
 		return;
@@ -370,7 +370,7 @@ void camTrackCS::UpdateTrack()
 		position = LookAtPosition + side * Offset.x - front * Offset.z;
 	}
 	position.y = Offset.y + position.y - LookAbove;
-	if (ApproachOn && (!OnGround && Loose || Loose == 2)) {
+	if (ApproachOn && ((!OnGround && Loose) || Loose == 2)) {
 		Loose = 1;
 		Unknown18C = 1;
 	}

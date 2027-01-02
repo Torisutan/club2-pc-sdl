@@ -892,9 +892,9 @@ void mcFeMainMenu::AddVehicle(int car, const char *name, const char *icon, bool 
 	}
 	{
 		const wchar_t *format = UNICODE_COPY("%s%s");
-		const wchar_t *vehicle = STRINGTABLE.Get(name)->GetText();
-		const wchar_t *prefix = STRINGTABLE.Get("CM_VehiclePrefix_player_1")->GetText();
-		WStringFormat(text, format, prefix, vehicle);
+		const wchar_t *carName = STRINGTABLE.Get(name)->GetText();
+		const wchar_t *carPrefix = STRINGTABLE.Get("CM_VehiclePrefix_player_1")->GetText();
+		WStringFormat(text, format, carPrefix, carName);
 		option = NEW mcUiFlowControl::SelectionOption(0);
 		option->SetValue(car);
 		option->SetText(text, true);
@@ -906,9 +906,9 @@ void mcFeMainMenu::AddVehicle(int car, const char *name, const char *icon, bool 
 	}
 	{
 		const wchar_t *format = UNICODE_COPY("%s%s");
-		const wchar_t *vehicle = STRINGTABLE.Get(name)->GetText();
-		const wchar_t *prefix = STRINGTABLE.Get("CM_VehiclePrefix_player_2")->GetText();
-		WStringFormat(text, format, prefix, vehicle);
+		const wchar_t *carName = STRINGTABLE.Get(name)->GetText();
+		const wchar_t *carPrefix = STRINGTABLE.Get("CM_VehiclePrefix_player_2")->GetText();
+		WStringFormat(text, format, carPrefix, carName);
 		option = NEW mcUiFlowControl::SelectionOption(0);
 		option->SetValue(car);
 		option->SetText(text, true);

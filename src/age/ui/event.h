@@ -5,13 +5,13 @@
 #include "data/refcount.h"
 
 // What the upper bits of an event say about it.
-enum {
+enum : unsigned int {
 	uiInputEvent = 0x40000000,           // sent by a widget
 	uiCommand = 0xA0000000,              // asks a widget to do something
 	uiNotice = 0xC0000000                // tells that a widget has done something
 };
 
-enum {
+enum : unsigned int {
 	uiAnyEvent = 0x80000001,             // a receiver of this one gets every event
 	uiShownOrHidden = 0x8000000A,        // stands for the notices and the commands of these
 	uiShownOrHiddenNotice = 0x8000000B,

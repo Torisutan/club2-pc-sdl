@@ -256,7 +256,7 @@ void mcFeCarStats::Update()
 		ShownNitros = t < 0.5f ? LastNitros : Nitros;
 	}
 
-	if (selection == mcFEHub::SELECTION_CAREER && pictures == PicturesCar && State == STATE_SHOWN || LogoState == LOGO_FADING_OUT) {
+	if ((selection == mcFEHub::SELECTION_CAREER && pictures == PicturesCar && State == STATE_SHOWN) || LogoState == LOGO_FADING_OUT) {
 		if (Current != vehicle) {
 			switch (LogoState) {
 			case LOGO_SHOWN:

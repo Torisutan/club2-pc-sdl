@@ -6,7 +6,7 @@
 #include "ui/string.h"
 #include "ui/widget.h"
 
-enum {
+enum : unsigned int {
 	uiVariableSetInteger = uiCommand | 9000,
 	uiVariableSetString = uiCommand | 9010,
 	uiVariableClear = uiCommand | 9200,

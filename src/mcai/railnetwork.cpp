@@ -192,7 +192,7 @@ bool aiRailNetwork::FindConnection(const aiRoad *from, const aiRoad *to, int *in
 		const aiRail *rail = &Rails[from->Rails[i]];
 		if (rail->Flags & aiRail::FLAG_SIDEWALK)
 			continue;
-		for (int j = 0, count = to->NumRails; j < count; j++) {
+		for (int j = 0, otherCount = to->NumRails; j < otherCount; j++) {
 			const aiRail *other = &Rails[to->Rails[j]];
 			if (rail->EndNode == other->StartNode) {
 				*index = i;

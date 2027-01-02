@@ -39,14 +39,28 @@ add_executable(mc2 WIN32 ${SOURCES} ${RETAIL}/retail_data.cpp)
 target_include_directories(mc2 PRIVATE src src/age)
 target_compile_definitions(mc2 PRIVATE _CRT_SECURE_NO_WARNINGS _CRT_NONSTDC_NO_WARNINGS _WINSOCK_DEPRECATED_NO_WARNINGS)
 set_target_properties(mc2 PROPERTIES COMPILE_WARNING_AS_ERROR ON)  # a newer compiler with new warnings: cmake --compile-no-warning-as-error
+# Warnings that are left off in all compilers: parameters a function does not use, as in many virtual functions and callbacks of AGE; the end of a table that is left
+# to be zero; methods of a base class hidden by others of the same name, as AGE's Init and Load; structs without a name in a union. gcc and MSVC: what
+# they guess about values that are not set, arrays and code that is never reached, wrong in every case here (AddressSanitizer looks instead), and strncpy. clang: members nobody has understood yet.
+# To come: conversions of numbers (/wd4244 /wd4245, -Wconversion), and with 64 bit the casts of functions.
+if(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
+	target_compile_options(mc2 PRIVATE /W4 /permissive- /wd4100 /wd4200 /wd4201 /wd4244 /wd4245 /wd4701 /wd4702)
+else()
+	target_compile_options(mc2 PRIVATE $<IF:$<BOOL:${MSVC}>,/W4,-Wall> -Wextra -Wshadow -Wimplicit-fallthrough
+		-Wno-unused-parameter -Wno-missing-field-initializers -Wno-overloaded-virtual -Wno-cast-function-type)
+	if(CMAKE_CXX_COMPILER_ID STREQUAL GNU)
+		target_compile_options(mc2 PRIVATE -Wno-maybe-uninitialized -Wno-array-bounds -Wno-stringop-truncation)
+	else()
+		target_compile_options(mc2 PRIVATE -Wno-unused-private-field)
+	endif()
+endif()
 if(CMAKE_CXX_COMPILER_ID STREQUAL Clang)
-	target_compile_options(mc2 PRIVATE -Wno-c++11-narrowing)  # the numbers of the events of age/ui are enumerators above INT_MAX
 	if(NOT MSVC)
 		target_compile_options(mc2 PRIVATE -msse2 -mfpmath=sse -ffp-contract=off -fno-strict-aliasing)  # as for gcc
 	endif()
 elseif(CMAKE_CXX_COMPILER_ID STREQUAL GNU)
 	# Arithmetic in SSE2 as with the other compilers. The code reads floats as integers and the like, which only gcc would use against it.
-	target_compile_options(mc2 PRIVATE -msse2 -mfpmath=sse -ffp-contract=off -fno-strict-aliasing -Wno-narrowing
+	target_compile_options(mc2 PRIVATE -msse2 -mfpmath=sse -ffp-contract=off -fno-strict-aliasing
 		-Wno-multichar)  # the marks of file formats, which all three compilers read alike
 	target_compile_definitions(mc2 PRIVATE __USE_MINGW_ANSI_STDIO=0)  # the printf of Windows
 endif()

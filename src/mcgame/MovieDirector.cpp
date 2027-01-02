@@ -552,7 +552,7 @@ void mcMovieDirector::OnRaceReset()
 	FinishCameraOn = false;
 	if (!PLAYERMGR)
 		return;
-	if (NumDirectors > 4 && SpecialCameraAllowed || !MaxSpecialCameras && LocalRandom.frand() > 0.75f)
+	if ((NumDirectors > 4 && SpecialCameraAllowed) || (!MaxSpecialCameras && LocalRandom.frand() > 0.75f))
 		MaxSpecialCameras = 1;
 	else
 		MaxSpecialCameras = 0;
@@ -612,7 +612,7 @@ void mcMovieDirector::ChangeCamera()
 	}
 
 	bool inWater = Car->GetSim()->Fluid->IsActive();
-	if (ChangeNow == 1 || inWater || !SpecialCameraOn && bad) {
+	if (ChangeNow == 1 || inWater || (!SpecialCameraOn && bad)) {
 		if (inWater || over) {
 			Shot.MotionType = mcCameraShot::kRotationOnlyCamMotionType;
 			Shot.Road = 0xffff;

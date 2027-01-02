@@ -1013,8 +1013,8 @@ bool phBoundTerrain::TestImpactSphere(phImpact *impact)
 				Vector3 position, spherePosition, normal;
 				int part;
 				float depth;
-				float radius = boundB->Radius;
-				int type = FUN_0060db90(center, radius, vertices, numVertices, polygon.Normal, spherePosition, position, &part, normal, &depth);
+				float sphereRadius = boundB->Radius;
+				int type = FUN_0060db90(center, sphereRadius, vertices, numVertices, polygon.Normal, spherePosition, position, &part, normal, &depth);
 				if (type == 0) {
 					normal.Negate();
 					part = polygon.GetVertexIndex(part);

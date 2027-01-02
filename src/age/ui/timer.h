@@ -5,7 +5,7 @@
 #include "core/new.h"
 #include "ui/widget.h"
 
-enum {
+enum : unsigned int {
 	uiTimerStart = uiCommand | 4000,
 	uiTimerSetDuration = uiCommand | 4020,
 	uiTimerStarted = uiNotice | 4000,

@@ -286,7 +286,7 @@ int sdlSfx::HandleCommand(unsigned short command, int *parameters)
 	case SFX_PLAY:
 		if (index != -1)
 			break;
-		// fall through
+		[[fallthrough]];
 	case SFX_LOAD:
 		AllocateVoice(number);
 		return 1;

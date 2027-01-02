@@ -76,7 +76,7 @@ void mcPopup::Clear()
 	memset(TextOwned, 0, sizeof(TextOwned));
 	memset(Unknown450, 0xff, sizeof(Unknown450));
 	Kind = KIND_NONE;
-	for (i = 0; i < sizeof(Enabled); i++)
+	for (i = 0; i < (int)sizeof(Enabled); i++)
 		Enabled[i] = 0xff;
 	for (i = 0; i < MaxItems; i++) {
 		for (j = 0; j < MaxColumns; j++) {

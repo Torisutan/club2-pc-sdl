@@ -373,9 +373,9 @@ void Decipher(const unsigned int *v, unsigned int *w, const unsigned int *key)
 {
 	unsigned int y = v[0], z = v[1], sum = 0xC6EF3720, delta = 0x9E3779B9, n = 32;
 	while (n-- > 0) {
-		z -= (y << 4 ^ y >> 5) + y ^ sum + key[sum >> 11 & 3];
+		z -= (((y << 4) ^ (y >> 5)) + y) ^ (sum + key[(sum >> 11) & 3]);
 		sum -= delta;
-		y -= (z << 4 ^ z >> 5) + z ^ sum + key[sum & 3];
+		y -= (((z << 4) ^ (z >> 5)) + z) ^ (sum + key[sum & 3]);
 	}
 	w[0] = y;
 	w[1] = z;
@@ -446,7 +446,7 @@ int zipHandle::Seek(int offset, int whence)
 		default:
 			return -1;
 		}
-		if (target > Entry->Size)
+		if (target > (unsigned int)Entry->Size)
 			target = Entry->Size;
 		if (target < Offset) {
 			Offset = RawOffset = 0;
@@ -509,7 +509,7 @@ static void UnpackSharedName(char *dest, const zipEntry *entry)
 {
 	const unsigned char *name = (const unsigned char *)entry->Name;
 	if ((name[0] & 63) >= FirstPrefixCode) {
-		int prefix = (name[0] & 63) - FirstPrefixCode | name[0] >> 6 << 3 | (name[1] & 7) << 5;
+		int prefix = ((name[0] & 63) - FirstPrefixCode) | ((name[0] >> 6) << 3) | ((name[1] & 7) << 5);
 		UnpackSharedName(dest, entry - 1);
 		UnpackName(dest + prefix, name, 12);
 	} else {

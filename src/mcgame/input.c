@@ -35,7 +35,7 @@ void mcInput::Reset()
 	vehPlayerInput::Reset();
 	ThrottleTime = 0.0f;
 	LastSteering = 0.0f;
-	memset(&State, 0, sizeof(State));
+	memset((void *)&State, 0, sizeof(State));
 	StateValid = false;
 }
 
@@ -484,7 +484,7 @@ mcInput::mcInput(int player, int transmissionMode, int controller)
 	WheelSlipForce = 9000.0f;
 	WheelSpring = 1000.0f;
 	WheelDamper = 8000.0f;
-	memset(&State, 0, sizeof(State));
+	memset((void *)&State, 0, sizeof(State));
 	StateValid = false;
 }
 

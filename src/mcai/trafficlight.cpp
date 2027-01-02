@@ -114,7 +114,7 @@ void aiTrafficLight::SetState(int state)
 	if (state == STATE_OFF)
 		State &= STATE_OFF;
 	else
-		State = State & (STATE_OFF | FLAG_STOP_SIGN) | state;
+		State = (State & (STATE_OFF | FLAG_STOP_SIGN)) | state;
 	for (int i = 0; i < NumNodes; i++)
 		RAILNETWORK->SetWait(Nodes[i], State & STATE_RED || State & STATE_YELLOW);
 }
@@ -163,9 +163,9 @@ void aiTrafficLightType::LoadModels(const char *name)
 		int count = model->GetVertexCount();
 		Vector3 sum;
 		sum.Zero();
-		for (int i = 0; i < count; i++) {
+		for (int j = 0; j < count; j++) {
 			Vector3 vertex;
-			model->GetVertex(vertex, i);
+			model->GetVertex(vertex, j);
 			sum.Add(vertex);
 		}
 		sum.InvScale(count);
@@ -182,9 +182,9 @@ void aiTrafficLightType::LoadModels(const char *name)
 		int count = model->GetVertexCount();
 		Vector3 sum;
 		sum.Zero();
-		for (int i = 0; i < count; i++) {
+		for (int j = 0; j < count; j++) {
 			Vector3 vertex;
-			model->GetVertex(vertex, i);
+			model->GetVertex(vertex, j);
 			sum.Add(vertex);
 		}
 		sum.InvScale(count);
@@ -205,9 +205,9 @@ void aiTrafficLightType::LoadModels(const char *name)
 		int count = model->GetVertexCount();
 		Vector3 sum;
 		sum.Zero();
-		for (int i = 0; i < count; i++) {
+		for (int j = 0; j < count; j++) {
 			Vector3 vertex;
-			model->GetVertex(vertex, i);
+			model->GetVertex(vertex, j);
 			sum.Add(vertex);
 		}
 		sum.InvScale(count);
@@ -225,9 +225,9 @@ void aiTrafficLightType::LoadModels(const char *name)
 		int count = model->GetVertexCount();
 		Vector3 sum;
 		sum.Zero();
-		for (int i = 0; i < count; i++) {
+		for (int j = 0; j < count; j++) {
 			Vector3 vertex;
-			model->GetVertex(vertex, i);
+			model->GetVertex(vertex, j);
 			sum.Add(vertex);
 		}
 		sum.InvScale(count);
@@ -337,7 +337,7 @@ void aiTrafficLight::Draw(int pass)
 		}
 		Distance = TRAFFIC->GetDistanceClass(GetMatrix().d);
 	}
-	if (Distance >= 3 || Banger && Banger->Unknown0F)
+	if (Distance >= 3 || (Banger && Banger->Unknown0F))
 		return;
 
 	aiTrafficLightType *type = (aiTrafficLightType *)Type;

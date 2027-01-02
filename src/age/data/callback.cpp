@@ -14,7 +14,7 @@ datCallbackArray gfxFrameCallbacks(FrameCallbackTable, 16);	// 0x00860618
 // 0x006143A0
 datCallback::datCallback()
 {
-	memset(this, 0, sizeof(*this));
+	memset((void *)this, 0, sizeof(*this));
 }
 
 // 0x006143C0

@@ -6,7 +6,7 @@
 #include "ui/widget.h"
 #include "vector/vector4.h"
 
-enum {
+enum : unsigned int {
 	uiVisualSetPosition = uiCommand | 1000,
 	uiVisualShow = uiCommand | 1020,
 	uiVisualHide = uiCommand | 1021,

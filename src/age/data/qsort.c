@@ -33,7 +33,7 @@
 
 typedef int cmp_t(const void *, const void *);
 
-#define min(a, b) (a) < (b) ? a : b
+#define min(a, b) ((a) < (b) ? (a) : (b))
 
 #define swapcode(TYPE, parmi, parmj, n) {	\
 	long i = (n) / sizeof (TYPE);		\
@@ -46,7 +46,7 @@ typedef int cmp_t(const void *, const void *);
 	} while (--i > 0);			\
 }
 
-#define SWAPINIT(a, es) swaptype = ((char *)a - (char *)0) % sizeof(long) || \
+#define SWAPINIT(a, es) swaptype = (size_t)a % sizeof(long) || \
 	es % sizeof(long) ? 2 : es == sizeof(long)? 0 : 1;
 
 static __inline void swapfunc(char *a, char *b, int n, int swaptype)
@@ -138,11 +138,11 @@ loop:	SWAPINIT(a, es);
 	pn = (char *)a + n * es;
 	r = min(pa - (char *)a, pb - pa);
 	vecswap((char *)a, pb - r, r);
-	r = min(pd - pc, pn - pd - es);
+	r = min((size_t)(pd - pc), pn - pd - es);
 	vecswap(pb, pn - r, r);
-	if ((r = pb - pa) > es)
+	if ((size_t)(r = pb - pa) > es)
 		ageQsort(a, r / es, es, cmp);
-	if ((r = pd - pc) > es) {
+	if ((size_t)(r = pd - pc) > es) {
 		/* Iterate rather than recurse to save stack space */
 		a = pn - r;
 		n = r / es;

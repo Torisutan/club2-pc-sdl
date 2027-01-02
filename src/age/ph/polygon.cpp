@@ -138,16 +138,16 @@ SDL_FORCE_INLINE int DetectQuadDirected(const Vector3 &start, const Vector3 &end
 	if (isQuad) {
 		Vector3 e3;
 		e3.Subtract(v3, v0);
-		Vector3 p;
-		p.Cross(dir, e3);
-		det = e2.Dot(p);
+		Vector3 p3;
+		p3.Cross(dir, e3);
+		det = e2.Dot(p3);
 		if (det < 7.62939453125e-06f)
 			return 4;
 
-		u = d.Dot(p);
+		u = d.Dot(p3);
 		if (!(u < 0.0f || u > det)) {
-			p.Cross(d, e2);
-			float v = p.DotProduct(dir);
+			p3.Cross(d, e2);
+			float v = p3.DotProduct(dir);
 			if (!(v < 0.0f || u + v > det))
 				return 0;
 			return 6;
@@ -205,9 +205,9 @@ SDL_FORCE_INLINE int DetectQuadUndirected(const Vector3 &start, const Vector3 &e
 	if (isQuad) {
 		Vector3 e3;
 		e3.Subtract(v3, v0);
-		Vector3 p;
-		p.Cross(dir, e3);
-		det = e2.Dot(p);
+		Vector3 p3;
+		p3.Cross(dir, e3);
+		det = e2.Dot(p3);
 	if (det > 0.0f) {
 		sign = 1.0f;
 	} else {
@@ -217,10 +217,10 @@ SDL_FORCE_INLINE int DetectQuadUndirected(const Vector3 &start, const Vector3 &e
 		if (det < 7.62939453125e-06f)
 			return 4;
 
-		u = d.Dot(p) * sign;
+		u = d.Dot(p3) * sign;
 		if (!(u < 0.0f || u > det)) {
-			p.Cross(d, e2);
-			float v = p.DotProduct(dir) * sign;
+			p3.Cross(d, e2);
+			float v = p3.DotProduct(dir) * sign;
 			if (!(v < 0.0f || u + v > det))
 				return 0;
 			return 6;

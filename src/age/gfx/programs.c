@@ -419,7 +419,7 @@ void gfxUploadBones(const Vector4 *rows, int count)
 {
 	// All of the block has to be there, also what is not used.
 	static Vector4 block[gfxMaxBones * 3];
-	memcpy(block, rows, count * 3 * sizeof(Vector4));
+	memcpy((void *)block, rows, count * 3 * sizeof(Vector4));
 	int start = BoneBuffer.Write(block, sizeof(block), UniformAlignment);
 	glBindBufferRange(GL_UNIFORM_BUFFER, 1, BoneBuffer.Buffer, start, sizeof(block));
 }

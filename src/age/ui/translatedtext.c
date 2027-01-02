@@ -38,7 +38,7 @@ void uiTranslatedText::GetTextSize(int &width, int &height)
 	format.X = 0;
 	format.Y = 0;
 	format.SetScale(ScaleX, ScaleY);
-	format.Flags = format.Flags & ~(txtFormat::CENTER | txtFormat::RIGHT) | txtFormat::LEFT;
+	format.Flags = (format.Flags & ~(txtFormat::CENTER | txtFormat::RIGHT)) | txtFormat::LEFT;
 	String.Measure(width, height, &format);
 }
 

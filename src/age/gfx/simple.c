@@ -20,14 +20,11 @@ enum { NoHeapCheck, CheckHeapOnce, CheckHeapAlways };
 static bool ReturnTrue() { return true; }
 
 static int ShowFrameTime;
-static int ShowFrameStats;								// not used
 static float DrawTime;									// all times in milliseconds
 static float EndDrawTime;
-static bool Initialized;								// not used
 static float BeginDrawTime;
 static float FrameTime;
 static float UpdateTime;
-static bool ShowFrameTimeBars;							// not used
 static unsigned long long FrameStart;
 static unsigned long long UpdateStart;
 static unsigned long long DrawStart;
@@ -106,20 +103,16 @@ void ageInit(const char *path, bool flat, bool addExtension)
 		ShowFrameTime = 1;
 	else if (datArgParser::Get("miniframetime"))
 		ShowFrameTime = 2;
-	if (datArgParser::Get("barframetime"))
-		ShowFrameTimeBars = true;
 
 	if (datArgParser::Get("addext"))
 		addExtension = true;
 	else if (datArgParser::Get("noaddext"))
 		addExtension = false;
 
-	ShowFrameStats = datArgParser::Get("framestats") ? 1 : 0;
 	if (datArgParser::Get("nowarnings"))
 		datOutput::SetOutputMask(10);
 
 	if (!ASSETP) {
-		Initialized = true;
 		// Each sets ASSETP.
 		if (addExtension)
 			NEW datExtensionAssetManager;

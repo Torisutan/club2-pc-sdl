@@ -4,7 +4,7 @@
 
 #include "mcui/group.h"
 
-enum {
+enum : unsigned int {
 	mcFeMsgBoxAccepted = uiInputEvent | 124700,          // comes at once, with a uiItemEventData
 	mcFeMsgBoxClosed = uiInputEvent | 124710             // comes when the box has faded out
 };

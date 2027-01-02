@@ -194,7 +194,7 @@ void aiRailNetworkTest::PedOnlyRoadNeighborTest()
 			int index = road->Neighbors[j];
 			const aiRoad *neighbor = RAILNETWORK->GetRoad(index);
 			bool isNeighborPedOnly = neighbor->IsPedOnly();
-			if (isPedOnly && !isNeighborPedOnly || !isPedOnly && isNeighborPedOnly)
+			if ((isPedOnly && !isNeighborPedOnly) || (!isPedOnly && isNeighborPedOnly))
 				Errorf("PedOnlyRoadNeighborTest - failed, (%d (%s) -> %d (%s))", i, road->Name, index, neighbor->Name);
 		}
 	}

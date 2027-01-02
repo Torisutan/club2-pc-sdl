@@ -642,7 +642,7 @@ float mcRaceCheckpoint::GetUnorderedDistance(mcRaceProgress *progress)
 		if (!progress->IsPassed(i) && !progress->IsSent(i))
 			left[count++] = i;
 	}
-	if (count == 0 || count == 1 && atLast)
+	if (count == 0 || (count == 1 && atLast))
 		return 0.0f;
 
 	// From each checkpoint to the nearest one that is left.

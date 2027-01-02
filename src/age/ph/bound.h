@@ -160,6 +160,7 @@ public:
 struct phPolyPair {
 	phPolyPair(int vertex1 = 0, int vertex2 = 0) { Vertex1 = vertex1; Vertex2 = vertex2; }
 	phPolyPair(const phPolyPair &pair) { Vertex1 = pair.Vertex1; Vertex2 = pair.Vertex2; }	// not inlined at 0x005AEBA0
+	phPolyPair &operator=(const phPolyPair &pair) = default;
 
 	void Set(const phPolyPair &pair) { Vertex1 = pair.Vertex1; Vertex2 = pair.Vertex2; }	// our name, as is the next
 	void Set(int vertex1, int vertex2) { Vertex1 = vertex1; Vertex2 = vertex2; }

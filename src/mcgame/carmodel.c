@@ -1625,16 +1625,16 @@ void mcCarModel::Draw(int pass)
 				gfxRenderState::SetAlphaBlend(true);
 				gfxRenderState::SetBlendSet(gfxBlendNormal, 128);
 				for (i = 0; i < GetType()->NumCopLights; i++) {
-					if (&CopLights[i] && GetType()->CopLightModels[i]) {
+					if (GetType()->CopLightModels[i]) {
 						matrix.Dot(CopLights[i], *Matrix);
 						GetType()->CopLightModels[i]->Draw(matrix);
 					}
 				}
 				gfxRenderState::SetBlendSet(gfxBlendAdd, 128);
 				for (i = 0; i < GetType()->NumCopLightShells; i++) {
-					Matrix34 matrix = GetType()->CopLightShells[i];
-					matrix.Dot(*Matrix);
-					GetType()->CopLightShellModels[i]->Draw(matrix);
+					Matrix34 shell = GetType()->CopLightShells[i];
+					shell.Dot(*Matrix);
+					GetType()->CopLightShellModels[i]->Draw(shell);
 				}
 				gfxRenderState::SetBlendSet(gfxBlendNormal, 128);
 				Vector4 glow;

@@ -115,7 +115,7 @@ void gfxPipeline::Manage()
 			ioMouse::TurnWheel(event.wheel.integer_y);
 			break;
 		case SDL_EVENT_QUIT:
-			Flags = Flags & ~FLAG_INACTIVE | FLAG_QUIT;
+			Flags = (Flags & ~FLAG_INACTIVE) | FLAG_QUIT;
 			break;
 		}
 	}

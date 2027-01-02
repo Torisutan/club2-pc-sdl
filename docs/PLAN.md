@@ -137,8 +137,9 @@ Carried over from the Rayman ports:
 - [x] 32-bit Linux build with clang and gcc, without warnings about types
 - [x] the scenarios on Linux equal retail
 - [x] no warning of the compilers' default level in our code, and warnings are errors (zlib is left out)
-- [ ] extremely strict warnings as errors, module by module until all of `src` has them: MSVC `/W4 /permissive-` and more, clang `-Weverything` and gcc
-      `-Wall -Wextra -Wpedantic -Wconversion -Wshadow` and more; each warning left off is listed with its reason
+- [x] MSVC `/W4 /permissive-`, clang and gcc `-Wall -Wextra -Wshadow` as errors in all of `src`; what is left off stands with its reason in `CMakeLists.txt`
+- [ ] conversions of numbers as errors, kind by kind: gcc and clang `-Wconversion`, MSVC C4244 and C4245 (about 1600 places)
+- [ ] clang `-Weverything` without what is the style of AGE (C casts, pointers as arrays, 0 for no pointer) or of no use; each with its reason
 - [ ] scenarios, sweep and LAN under AddressSanitizer and UBSan without findings; from then on a gate
 - [ ] names and traces of byte matching (decision 11), module by module
 - [ ] packets the same on every system; everything received is checked; decoders fuzzed
@@ -168,7 +169,7 @@ Carried over from the Rayman ports:
 
 ## State
 
-- **Next:** strict warnings, module by module (Phase 5). Not tried on Linux yet: sound, LAN games, a window on a desktop.
+- **Next:** the conversions of numbers as errors (Phase 5). Not tried on Linux yet: sound, LAN games, a window on a desktop.
 - **Linux, 32 bit** (gcc 15, clang 21, with Mesa in software and without a window): the scenarios and the sweep run to the end with the state of retail. Pictures of the menu and of cruise are those of
   Windows: 8 pixels differ by more than 16 of 255. The launcher `setarch -R` in
   `local.json` keeps addresses the same in each run, on which the order of the physics depends. `GALLIUM_NOOP=true` in its "environment" makes Mesa skip all drawing: a minute instead of an hour, for

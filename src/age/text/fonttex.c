@@ -118,7 +118,7 @@ void txtFontTex::Draw(float x, float y, const wchar_t *text, float scaleX, float
 			unsigned short index = AsciiGlyphs[c];
 			if (Glyphs[index].Code == c) {
 				glyphs[i] = index;
-				for (char j = 0; j < NumTextures; j++)
+				for (signed char j = 0; j < NumTextures; j++)
 					if (index < GlyphEnd[j]) {
 						textures[i] = j;
 						break;
@@ -141,7 +141,7 @@ void txtFontTex::Draw(float x, float y, const wchar_t *text, float scaleX, float
 							break;
 					} else {
 						glyphs[i] = middle;
-						for (char j = 0; j < NumTextures; j++)
+						for (signed char j = 0; j < NumTextures; j++)
 							if (middle < GlyphEnd[j]) {
 								textures[i] = j;
 								break;
@@ -174,7 +174,7 @@ void txtFontTex::Draw(float x, float y, const wchar_t *text, float scaleX, float
 					unsigned short index = AsciiGlyphs[other];
 					if (Glyphs[index].Code == other) {
 						glyphs[i] = index;
-						for (char j = 0; j < NumTextures; j++)
+						for (signed char j = 0; j < NumTextures; j++)
 							if (index < GlyphEnd[j]) {
 								textures[i] = j;
 								break;

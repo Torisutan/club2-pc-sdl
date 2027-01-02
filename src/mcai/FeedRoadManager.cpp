@@ -78,8 +78,8 @@ void FeedRoadManager::Test(const aiRoad *road, bool &isVisible, bool &, bool &, 
 	for (int i = 0; i < NumPlayers; i++) {
 		if (Kind == PEDS && CurrentRace.Unknown159 && i != CurrentRace.Unknown15C)
 			continue;
-		if ((NumTested < MaxTested || OnFreeway[i]) && road->Type == aiRoad::TYPE_FREEWAY ||
-			road->Type != aiRoad::TYPE_FREEWAY && !OnFreeway[i]) {
+		if (((NumTested < MaxTested || OnFreeway[i]) && road->Type == aiRoad::TYPE_FREEWAY) ||
+			(road->Type != aiRoad::TYPE_FREEWAY && !OnFreeway[i])) {
 			isTested = true;
 			if (Views[i].CanFeed(road))
 				isVisible = true;

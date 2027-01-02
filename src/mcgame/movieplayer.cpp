@@ -105,7 +105,6 @@ void mcMoviePlayer::Update()
 	}
 	if (ioPad::GetPad(0).GetChanged() || ioKeyboard::KeyPressed(KEY_ESCAPE) || ioKeyboard::KeyPressed(KEY_SPACE) ||
 		ioKeyboard::KeyPressed(KEY_RETURN)) {
-		mcLayerMgr *layers = mcLayerMgr::Get();
 		if (strncmp(NextRace.MovieName, "rockstar", 8) == 0) {
 			if (Time > 5.0f)
 				Stop();
@@ -117,7 +116,6 @@ void mcMoviePlayer::Update()
 				Stop();
 		} else {
 			bool attract = AttractMode;
-			mcLayer *movie = layers->GetLayer(mcLayerMgr::LAYER_MOVIE);
 			if (attract) {
 				Stop();
 			} else if ((ioPad::GetPad(0).GetPressed() & ioPad::START) || ioKeyboard::KeyPressed(KEY_ESCAPE) ||

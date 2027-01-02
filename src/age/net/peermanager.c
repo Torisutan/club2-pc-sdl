@@ -342,7 +342,7 @@ int netPeerManager::HandleRequestJoin(netRequestJoinPacket *packet, const netAdd
 		SendRefusal(from, QUIT_GAME_CLOSED);
 		return -1;
 	}
-	if (ValidMask == (1 << PeerLimit) - 1) {
+	if (ValidMask == (1u << PeerLimit) - 1) {
 		SendRefusal(from, QUIT_GAME_FULL);
 		return -1;
 	}

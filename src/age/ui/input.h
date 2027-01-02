@@ -4,7 +4,7 @@
 
 #include "ui/widget.h"
 
-enum {
+enum : unsigned int {
 	uiInputAccept = uiNotice | 3000,
 	uiInputCancel = uiNotice | 3001,
 	uiInputUp = uiNotice | 3002,

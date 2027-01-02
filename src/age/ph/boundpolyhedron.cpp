@@ -424,8 +424,8 @@ bool FindSlideEdge(const phEdgeIntersection *intersection, const Vector3 &moveme
 		depth, &isHit);
 	if (isHit) {
 		const phBoundPolygonal *edgeBound = (const phBoundPolygonal *)intersection->EdgeBound;
-		float cosine = edgeBound->GetEdgeCosine(intersection->Edge);
-		if (normal.Dot(intersection->EdgeNormal) < CosineFactor + 0.001f - cosine) {
+		float edgeCosine = edgeBound->GetEdgeCosine(intersection->Edge);
+		if (normal.Dot(intersection->EdgeNormal) < CosineFactor + 0.001f - edgeCosine) {
 			int sideEdge = polygon->Edges[side];
 			Vector3 middle;
 			middle.Add(positionA, positionB);
@@ -1134,8 +1134,8 @@ void phBoundPolygonal::TestBoundPolyPolyUseDot(const phBoundPolygonal *other, co
 	else
 		RewindSegments(useLast, matrix, lastMatrix, &start, &end, vertex, edge);
 	for (int i = NumVertices - 1; i >= 0; i--) {
-		const Vector3 &vertex = Vertices[i];
-		states[i] = IsLess(axis->Dot(vertex), minDot);
+		const Vector3 &corner = Vertices[i];
+		states[i] = IsLess(axis->Dot(corner), minDot);
 		if (!states[i]) {
 			const Vector3 &position = Vertices[i];
 			TransformInOrder<231, 231, 123>(vertices[i], position, end);

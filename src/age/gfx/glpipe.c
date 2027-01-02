@@ -450,7 +450,7 @@ static void ListModes()
 	CurrentMode = -1;
 	while (count--) {                                    // the largest is the first
 		const SDL_DisplayMode &mode = *modes[count];
-		if (mode.w < 640 || mode.h < 480 || ModeCount && Modes[ModeCount - 1].Width == mode.w && Modes[ModeCount - 1].Height == mode.h)
+		if (mode.w < 640 || mode.h < 480 || (ModeCount && Modes[ModeCount - 1].Width == mode.w && Modes[ModeCount - 1].Height == mode.h))
 			continue;
 		if (mode.w == gfxPipeline::m_iWidth && mode.h == gfxPipeline::m_iHeight)
 			CurrentMode = ModeCount;

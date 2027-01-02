@@ -557,7 +557,6 @@ bool aiAmbientTraffic::FindPlace(unsigned short railIndex, float &part, const ai
 			}
 			if (outside) {
 				for (j = 0; j < numPlayers; j++) {
-					Vector2 place(position.x, position.z);
 					if (roads->GetView(j)->Contains(2, place) && IsFree(rail, part, type))
 						return true;
 				}
@@ -979,7 +978,7 @@ void aiAmbientTraffic::CreateVehicles(int count, bool isFirst)
 		roads->FindAll();
 	if (!roads->HasRoads())
 		return;
-	if (count == 0 || NETMGR->IsActive() && NETMGR->GetMyIndex() != 0)
+	if (count == 0 || (NETMGR->IsActive() && NETMGR->GetMyIndex() != 0))
 		return;
 	int done = 0;                                        // the vehicles, or the roads that it tried
 	if (Unknown00662C34) {

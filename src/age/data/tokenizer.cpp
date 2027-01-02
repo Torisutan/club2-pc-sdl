@@ -228,7 +228,7 @@ int datAsciiTokenizer::GetShort()
 int datAsciiTokenizer::GetInt()
 {
 	char token[32];
-	if (GetToken(token, sizeof(token)) && token[0] == '-' || token[0] >= '0' && token[0] <= '9')
+	if ((GetToken(token, sizeof(token)) && token[0] == '-') || (token[0] >= '0' && token[0] <= '9'))
 		return atoi(token);
 	Quitf("%s(%d): Expected integer.", Name, Line);
 	return 0;
@@ -238,7 +238,7 @@ int datAsciiTokenizer::GetInt()
 float datAsciiTokenizer::GetFloat()
 {
 	char token[32];
-	if (GetToken(token, sizeof(token)) && token[0] == '-' || token[0] == '.' || token[0] >= '0' && token[0] <= '9')
+	if ((GetToken(token, sizeof(token)) && token[0] == '-') || token[0] == '.' || (token[0] >= '0' && token[0] <= '9'))
 		return atof(token);
 	Quitf("%s(%d): Expected float.", Name, Line);
 	return 0.0f;

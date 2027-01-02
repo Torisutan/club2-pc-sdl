@@ -18,5 +18,4 @@ aiCarDamage::~aiCarDamage()
 void aiCarDamage::Virtual28(phImpact *impact, phInst *inst)
 {
 	mcCarDamage::Virtual28(impact, inst);
-	Vector3 impulse = impact->GetTotalImpulse(Car);
 }

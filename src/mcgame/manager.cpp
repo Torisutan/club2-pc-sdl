@@ -1161,7 +1161,7 @@ mcNetManager::mcNetManager(unsigned short port, int maxSendBuffers) : netPeerMan
 	StartClock = 0;
 	SendTimer = 0;
 	Ambients = (mcAmbientsPacket *)NEW char[MaxPacketSize];
-	memset(Ambients, 1, MaxPacketSize);
+	memset((void *)Ambients, 1, MaxPacketSize);
 	NumAmbientEvents = 0;
 	GameSpyReady = false;
 	PointsDone = false;

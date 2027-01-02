@@ -673,7 +673,6 @@ void mcGameState::DoEndMovie()
 	if (layers->GetLayer(mcLayerMgr::LAYER_MOVIE)->IsLoaded()) {
 		layers->Unload(mcLayerMgr::LAYER_MOVIE);
 		bool attract = AttractMode;
-		mcLayer *movie = layers->GetLayer(mcLayerMgr::LAYER_MOVIE);
 		if (attract) {
 			Displayf("**********Returning to FE after Attract Mode**********");
 			GAMESTATE->Post(REQUEST_FRONTEND);
