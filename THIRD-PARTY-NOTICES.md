@@ -9,6 +9,7 @@ What is imported into this repository, and under which terms. No game data.
 | [OpenMC2](https://github.com/OpenMC2/OpenMC2) (LRFLEW): parts of one file | `src/mcgame/game.c` | GPL-3.0 |
 | [mc2hook](https://github.com/Dummiesman/mc2hook): names and class layouts, credited in the files | `src/` | MIT, below |
 | zlib 1.1.3, Jean-loup Gailly and Mark Adler | `src/zlib` | zlib licence, in `src/zlib/zlib.h` |
+| [dr_mp3](https://github.com/mackron/dr_libs) 0.7.4, David Reid, after minimp3 | `src/dr_mp3` | public domain or MIT-0, in the file |
 | RSA Data Security, Inc. MD5 Message-Digest Algorithm (derived from it) | `src/age/net/md5c.c` | notice in the file |
 | RSAREF 2.0, DES, RSA Laboratories | `src/age/net/desc.c` | notice in the file |
 | [SDL](https://github.com/libsdl-org/SDL) 3, Sam Lantinga | not in the repository: the build downloads it and links it into the program | zlib licence |

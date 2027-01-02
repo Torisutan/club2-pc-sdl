@@ -5,6 +5,7 @@
 #include "agesnd/system.h"
 #include "core/new.h"
 #include "core/output.h"
+#include "data/pager.h"
 #include "data/stream.h"
 #include "zipfile/zipfile.h"
 
@@ -29,20 +30,6 @@ void milesSystem::GetCaps(int memory, sndCaps *caps)
 	caps->Doppler = false;
 	caps->ListenerCount = 0;
 	Driver = 0;
-}
-
-// 0x005D8B90
-void milesSystem::RemoveZipFile()
-{
-	if (ZipFileCount == 0)
-		return;
-	ZipFileCount--;
-	if (ZipFiles[ZipFileCount]) {
-		delete ZipFiles[ZipFileCount];
-		ZipFiles[ZipFileCount] = 0;
-	}
-	if (ZipFileCount == 0)
-		ZipMethods = 0;
 }
 
 // 0x005D8BE0
@@ -83,9 +70,11 @@ void milesSystem::Quit()
 {
 	int i;
 
+	sndMixer::Lock();
+	milesStream::Quit();	// before SDL ends its sound, which would free the converters
+	sndMixer::Unlock();
 	sndMixer::Quit();
 	dxSong::Quit();
-	milesStream::Quit();
 	milesSfx::Quit();
 	for (i = 0; i < MAX_BANKS; i++)
 		UnLoadBank(i);
@@ -111,12 +100,6 @@ void milesSystem::SetMasterVolume(int left, int right)
 void milesSystem::StopAll()
 {
 	dxSong::StopAll();
-}
-
-// 0x005D8DE0
-void milesSystem::SetStreamVolume(int left, int right)
-{
-	milesStream::SetMasterVolume((left + 5000.0f) * 0.0002f, (right + 5000.0f) * 0.0002f);
 }
 
 // 0x005D8E30
@@ -261,38 +244,9 @@ void milesSystem::SetReverbVolume(int left, int right)
 }
 
 // 0x005D94D0
-unsigned int __stdcall milesSystem::OpenFile(const char *name, unsigned int *handle)
+bool milesSystem::FindFile(const char *name, datPager &pager)
 {
-	*handle = (unsigned int)Stream::Open(name, ZipFileCount > 0 ? ZipMethods : &coreFileStandard, true);
-	if (!*handle && ZipFileCount)
-		*handle = (unsigned int)Stream::Open(name, &coreFileStandard, true);
-	if (*handle)
-		return 1;
-	return 0;
-}
-
-// 0x005D9530
-void __stdcall milesSystem::CloseFile(unsigned int handle)
-{
-	((Stream *)handle)->Close();
-}
-
-// 0x005D9540
-int __stdcall milesSystem::SeekFile(unsigned int handle, int offset, unsigned int type)
-{
-	Stream *stream = (Stream *)handle;
-
-	if (type == AIL_FILE_SEEK_CURRENT)
-		offset += stream->Tell();
-	else if (type == AIL_FILE_SEEK_END)
-		offset += stream->Size();
-	return stream->Seek(offset);
-}
-
-// 0x005D9580
-unsigned int __stdcall milesSystem::ReadFile(unsigned int handle, void *buffer, unsigned int size)
-{
-	return ((Stream *)handle)->Read(buffer, size);
+	return (ZipFileCount > 0 && datPager::FindFile(name, pager, ZipMethods)) || datPager::FindFile(name, pager, &coreFileStandard);
 }
 
 // 0x005D95A0
@@ -305,18 +259,16 @@ void milesSystem::Init()
 		return;
 	CoInitialize(0);
 	AIL_set_redist_directory("audio\\drivers");
-	if (!AIL_quick_startup(1, 0, 44100, 16, 2)) {
+	if (AIL_quick_startup(1, 0, 44100, 16, 2))	// only for the sound of the videos
+		AIL_quick_handles(&Driver, &midi, &dls);
+	else
 		Errorf("milesSystem::Init() Cannot startup miles sound system, error = \"%s\"", AIL_last_error());
-		return;
-	}
-	AIL_quick_handles(&Driver, &midi, &dls);
-	AIL_set_file_callbacks(OpenFile, CloseFile, SeekFile, ReadFile);
 	for (int i = 0; i < MAX_BANKS; i++) {
 		Banks[i].Data = 0;
 		Banks[i].Header = 0;
 		Banks[i].Status = SYSTEM_BANK_FREE;
 	}
-	milesStream::Init(Driver);
+	milesStream::Init();
 	dxSong::Init();
 	milesSfx::Init();
 	Started = true;
@@ -358,9 +310,6 @@ int milesSystem::HandleCommand(unsigned short command, int *parameters)
 		return 1;
 	case SYSTEM_SET_MASTER_VOLUME:
 		SetMasterVolume(parameters[0], parameters[1]);
-		return 1;
-	case SYSTEM_SET_STREAM_VOLUME:
-		SetStreamVolume(parameters[0], parameters[1]);
 		return 1;
 	case SYSTEM_LOAD_BANK:
 		LoadBank((unsigned short)parameters[0], parameters[1], (char *)&parameters[2]);
@@ -409,7 +358,9 @@ int milesSystem::HandleCommands()
 			sndMixer::Unlock();
 			break;
 		case STREAM_COMMAND:
+			sndMixer::Lock();
 			milesStream::HandleCommand(command->Command, command->Parameters);
+			sndMixer::Unlock();
 			break;
 		default:
 			Warningf("AgeSnd Driver Error: unknown command type %d ", command->Type);

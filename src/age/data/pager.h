@@ -18,11 +18,13 @@ public:
 
 	static bool Update();
 	static void CloseFile(SDL_AsyncIO *file);
+	static void Cancel(const datPager &pager);	// nothing is written to what it was to read into any more
 
 	int FirstPage;                                       // +0x00, 0 for a file of its own
 	unsigned int PageCount;                              // +0x04
 	SDL_AsyncIO *Handle;                                        // +0x08
 	char *Name;                                          // +0x0C
+	int Size;                                            // in bytes; retail has only the pages
 
 private:
 	static void FindNearest();

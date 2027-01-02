@@ -62,6 +62,7 @@ bool datPager::FindFile(const char *name, datPager &pager, const coreFileMethods
 			pager.PageCount = (info.Size + PageSize - 1) / PageSize;
 			pager.Handle = (SDL_AsyncIO *)handle;
 			pager.Name = info.Name;
+			pager.Size = info.Size;
 			return true;
 		}
 		Errorf("datPager::FindFind - file '%s' cannot be compressed", name);
@@ -123,6 +124,26 @@ void datPager::CloseFile(SDL_AsyncIO *file)
 		if (!Queue)
 			Queue = SDL_CreateAsyncIOQueue();
 		SDL_CloseAsyncIO(file, false, Queue, 0);
+	}
+}
+
+void datPager::Cancel(const datPager &pager)
+{
+	for (int i = 0; i < MaxRequests; i++) {
+		datPagerRequest &request = Requests[i];
+		if (!request.Dest || request.Pager != &pager)
+			continue;
+		if (request.State == REQUEST_READING) {
+			SDL_AsyncIOOutcome outcome;
+			while (!SDL_WaitAsyncIOResult(Queue, &outcome, -1) || outcome.type != SDL_ASYNCIO_TASK_READ)
+				;	// a file was closed
+			if (pager.FirstPage == 0)
+				CloseFile(pager.Handle);
+		}
+		request.State = REQUEST_DONE;
+		request.Dest = 0;
+		if (CurrentRequest == i)
+			CurrentRequest = -1;
 	}
 }
 

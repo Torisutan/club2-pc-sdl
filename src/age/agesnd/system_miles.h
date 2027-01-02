@@ -13,6 +13,7 @@
 
 struct coreFileMethods;
 struct sndCaps;
+class datPager;
 class zipFile;
 
 // A volume from 0 to 1 in hundredths of a decibel, as DirectSound wants it.
@@ -84,7 +85,7 @@ public:
 	static void Execute(int *commands, int count, sAgeSndStatus *status, bool wait);
 
 	static int SetZipFile(const char *name);
-	static void RemoveZipFile();
+	static bool FindFile(const char *name, datPager &pager);	// first in the archives
 
 	static milesBank Banks[MAX_BANKS];
 	static float MasterVolume;
@@ -98,16 +99,10 @@ private:
 	static int LoadBank(int bank, int type, const char *name);
 	static void UnLoadBank(int bank);
 	static void SetMasterVolume(int left, int right);
-	static void SetStreamVolume(int left, int right);
 	static void SetReverbVolume(int left, int right);
 	static void StopAll();
 	static int HandleCommand(unsigned short command, int *parameters);
 	static int HandleCommands();
-
-	static unsigned int __stdcall OpenFile(const char *name, unsigned int *handle);
-	static void __stdcall CloseFile(unsigned int handle);
-	static int __stdcall SeekFile(unsigned int handle, int offset, unsigned int type);
-	static unsigned int __stdcall ReadFile(unsigned int handle, void *buffer, unsigned int size);
 
 	static sAgeSndStatus *Status;
 	static bool Started;

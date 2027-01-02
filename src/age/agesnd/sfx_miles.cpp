@@ -99,8 +99,8 @@ void milesSfx::SetLevels()
 	float right;
 
 	if (!Positional) {
-		left = powf(0.5f, 0.3f);
-		right = left;
+		left = sndMixerCenter;
+		right = sndMixerCenter;
 	}
 	else {
 		float distance = Position.Mag();
