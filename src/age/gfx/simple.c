@@ -10,7 +10,6 @@
 #include "data/args.h"
 #include "data/asset.h"
 #include "data/timer.h"
-#include "input/input.h"
 #include "memory/allocator.h"
 #include <stdio.h>
 #include <string.h>
@@ -41,7 +40,6 @@ void gfxBeginUpdate()
 {
 	if (HeapCheck)
 		HeapSanityCheck();
-	ioInput::Poll();
 	gfxPipeline::Manage();
 	UpdateStart = Timer::Ticks();
 }

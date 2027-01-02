@@ -4,7 +4,6 @@
 #include "ui/base.h"
 #include "core/output.h"
 #include "input/deadzone.h"
-#include "input/dinput8.h"
 #include "input/input.h"
 #include "input/joystick.h"
 #include "input/keyboard.h"
@@ -270,13 +269,8 @@ void uiInput::ReadStick(int pad, bool *down)
 	}
 
 	const ioPad &state = ioPad::GetPad(pad);
-	bool wheel = false;
 	if (ioJoystick::GetStick(pad).HasDevice()) {
-		DIDEVICEINSTANCEW info;
-		ioJoystick::GetStick(pad).GetDeviceInfo(&info);
-		if (GET_DIDEVICE_TYPE(info.dwDevType) == DI8DEVTYPE_DRIVING)
-			wheel = true;
-		if (state.AreSticksOn() == true && state.IsConnected() && !wheel) {
+		if (state.AreSticksOn() == true && state.IsConnected() && !ioJoystick::GetStick(pad).IsWheel()) {
 			if (state.GetLeftY() < -StickThreshold)
 				down[Up] = true;
 			if (state.GetLeftY() > StickThreshold)
@@ -430,9 +424,7 @@ void uiInput::ReadButtonStrengths(int pad)
 void uiInput::ReadDirectionStrengths(int pad)
 {
 	if (ioJoystick::GetStick(pad).HasDevice()) {
-		DIDEVICEINSTANCEW info;
-		ioJoystick::GetStick(pad).GetDeviceInfo(&info);
-		if (GET_DIDEVICE_TYPE(info.dwDevType) == DI8DEVTYPE_DRIVING) {
+		if (ioJoystick::GetStick(pad).IsWheel()) {
 			Strengths[Left] = 0.0f;
 			Strengths[Right] = 0.0f;
 			Strengths[Up] = 0.0f;

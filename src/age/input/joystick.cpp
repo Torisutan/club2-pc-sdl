@@ -1,167 +1,126 @@
-// Names: see joystick.h. dev and dc are in the exe's messages.
+// Names: see joystick.h.
 #include "joystick.h"
-#include "winpriv.h"
-#include "data/unicode.h"
-#include <stdlib.h>
+#include "core/output.h"
+#include <SDL3/SDL.h>
 #include <string.h>
-#include <wchar.h>
 
 int ioJoystick::StickCount;
 ioJoystick ioJoystick::STICKS[MaxSticks];
 
-// 0x00604970
-void ioJoystick::GetDeviceInfo(DIDEVICEINSTANCEW *info)
-{
-	info->dwSize = sizeof(DIDEVICEINSTANCEW);
-	m_Device->GetDeviceInfo(info);
-}
+// The buttons of a gamepad in our order. The triggers are axes for SDL.
+static const SDL_GamepadButton GamepadButtons[] = {
+	SDL_GAMEPAD_BUTTON_NORTH, SDL_GAMEPAD_BUTTON_EAST, SDL_GAMEPAD_BUTTON_SOUTH, SDL_GAMEPAD_BUTTON_WEST,
+	SDL_GAMEPAD_BUTTON_INVALID, SDL_GAMEPAD_BUTTON_INVALID, SDL_GAMEPAD_BUTTON_LEFT_SHOULDER, SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER,
+	SDL_GAMEPAD_BUTTON_BACK, SDL_GAMEPAD_BUTTON_INVALID, SDL_GAMEPAD_BUTTON_LEFT_STICK, SDL_GAMEPAD_BUTTON_RIGHT_STICK,
+	SDL_GAMEPAD_BUTTON_START
+};
+enum { LEFT_TRIGGER = 4, RIGHT_TRIGGER = 5, TRIGGER_DOWN = 0x2000 };
 
-// 0x00604990
-BOOL CALLBACK ioJoystick::EnumDeviceProc(const DIDEVICEINSTANCEW *instance, void *context)
-{
-	USES_UNICODE;
-	const char *product = ASCII_COPY(instance->tszProductName);
-	const char *name = ASCII_COPY(instance->tszInstanceName);
-
-	const char *type = getenv("JOYSTICK_TYPE");
-	if (type) {
-		STICKS[StickCount].Type = atoi(type);
-	} else if (!strcmp("PSX/USB Pad Adaptor (4-axis, 12-button, POV,effects)", product)) {
-		STICKS[StickCount].Type = TYPE_PSX_USB_ADAPTOR;
-	} else if (!strcmp("USB PSX JOYDAPTER", product) || !strcmp("USB PSX JOYDAPTER", name)) {
-		STICKS[StickCount].Type = TYPE_SMART_JOY_PAD;
-	} else if (!strcmp("DirectPad Pro Controller", product)) {
-		STICKS[StickCount].Type = TYPE_DIRECTPAD_PRO;
-	} else if (!strncmp("Microsoft SideWinder Game Pad Pro", product, 33) || !strncmp("SideWinder Game Pad Pro", name, 23)) {
-		STICKS[StickCount].Type = TYPE_SIDEWINDER;
-	} else if (!strcmp("HID-compliant game controller", product) || !strcmp("USB Human Interface Device", product)) {
-		STICKS[StickCount].Type = TYPE_SMART_JOY_PAD;
-	} else if (!strcmp("MP-8866 Dual USB Joypad", product)) {
-		STICKS[StickCount].Type = TYPE_MP_8866;
-	} else if (!strcmp("Dual USB Force Feedback Joypad (MP-8866)", product)) {
-		STICKS[StickCount].Type = TYPE_MP_8866;
-	} else if (!stricmp("Logitech WingMan Cordless Gamepad USB", product)) {
-		STICKS[StickCount].Type = TYPE_WINGMAN_CORDLESS;
-	} else if (!stricmp("WingMan Cordless Gamepad", product)) {
-		STICKS[StickCount].Type = TYPE_WINGMAN_CORDLESS;
-	} else if (!strcmp("4 axis 16 button joystick", product)) {
-		STICKS[StickCount].Type = TYPE_SMART_JOY_PAD;
-		Errorf("*****");
-		Errorf("***** Do you have a 'smart joy pad' or a 'PS-PC USB XK-PC200x'?");
-		Errorf("***** Add JOYSTICK_TYPE=2 to your environment for 'smart joy pad'");
-		Errorf("***** Add JOYSTICK_TYPE=4 to your environment for 'XK-PC200x'");
-		Errorf("*****");
-	} else if (!strcmp("Interact Gaming Device", product)) {
-		STICKS[StickCount].Type = TYPE_SMART_JOY_PAD;
-	} else {
-		STICKS[StickCount].Type = TYPE_UNKNOWN;
-	}
-
-	STICKS[StickCount++].m_Guid = instance->guidInstance;
-	return DIENUM_CONTINUE;
-}
+// The way a hat is pushed, by the bits that SDL has for up, right, down and left.
+static const short HatAngles[16] = { -1, 0, 9000, 4500, 18000, -1, 13500, -1, 27000, 31500, -1, -1, 22500, -1, -1, -1 };
 
 // 0x00604D10
-bool ioJoystick::IsWheel()
+bool ioJoystick::IsWheel() const
 {
-	if (!m_Device)
-		return false;
-
-	DIDEVICEINSTANCEW info;
-	GetDeviceInfo(&info);
-	return (info.dwDevType & 0xFF) == DI8DEVTYPE_DRIVING;
+	return m_Device && SDL_GetJoystickType(m_Device) == SDL_JOYSTICK_TYPE_WHEEL;
 }
 
-// 0x00604D50
-BOOL CALLBACK ioJoystick::EnumObjectProc(const DIDEVICEOBJECTINSTANCEW *object, void *context)
+const char *ioJoystick::GetName() const
 {
-	return DIENUM_CONTINUE;
+	const char *name = SDL_GetJoystickName(m_Device);
+	return name ? name : "";
 }
 
 // 0x00604D60
-void ioJoystick::Begin()
+void ioJoystick::Begin(unsigned int id)
 {
-	IDirectInputDevice8W *dev = NULL;
-	CHECK(lpDI->CreateDevice(m_Guid,&dev,0));
-	CHECK(dev->QueryInterface(IID_IDirectInputDevice8W,(LPVOID*)&m_Device));
-	dev->Release();
-	CHECK(m_Device->EnumObjects(EnumObjectProc,this,DIDFT_ALL));
-	CHECK(m_Device->SetDataFormat(&c_dfDIJoystick2));
-	m_Device->Acquire();
+	for (int i = 0; i < 8; i++)
+		Axes[i] = 0x8000;
+	for (int i = 0; i < 4; i++)
+		Povs[i] = -1;
 
-	DIDEVCAPS_DX3 dc;
-	memset(&dc, 0, sizeof(dc));
-	dc.dwSize = sizeof(dc);
-	CHECK(m_Device->GetCapabilities((DIDEVCAPS*)&dc));
-	AxisCount = dc.dwAxes;
-	ButtonCount = dc.dwButtons;
-	PovCount = dc.dwPOVs;
-}
-
-// 0x00604EB0
-void ioJoystick::Poll()
-{
-	if (m_Device)
-		m_Device->Poll();
+	if (SDL_IsGamepad(id)) {
+		Gamepad = SDL_OpenGamepad(id);
+		m_Device = SDL_GetGamepadJoystick(Gamepad);
+		AxisCount = 8;
+		ButtonCount = SDL_arraysize(GamepadButtons);
+		PovCount = 1;
+	} else {
+		m_Device = SDL_OpenJoystick(id);
+		AxisCount = SDL_min(SDL_GetNumJoystickAxes(m_Device), 8);
+		ButtonCount = SDL_min(SDL_GetNumJoystickButtons(m_Device), MaxButtons);
+		PovCount = SDL_min(SDL_GetNumJoystickHats(m_Device), 4);
+	}
+	if (!m_Device)
+		Errorf("Cannot open %s: %s", SDL_GetJoystickNameForID(id), SDL_GetError());
 }
 
 // 0x00604ED0
 void ioJoystick::Update()
 {
-	DIJOYSTATE2 state;
+	if (!m_Device)
+		return;
 
-	if (m_Device && m_Device->GetDeviceState(sizeof(state), &state) == DI_OK) {
-		Axes[0] = state.lX;
-		Axes[1] = state.lY;
-		Axes[2] = state.lZ;
-		Axes[3] = state.lRx;
-		Axes[4] = state.lRy;
-		Axes[5] = state.lRz;
-		Axes[6] = state.rglSlider[0];
-		Axes[7] = state.rglSlider[1];
-		Povs[0] = (short)state.rgdwPOV[0];
-		Povs[1] = (short)state.rgdwPOV[1];
-		Povs[2] = (short)state.rgdwPOV[2];
-		Povs[3] = (short)state.rgdwPOV[3];
+	memcpy(LastButtonStates, ButtonStates, sizeof(ButtonStates));
+	if (Gamepad) {
+		Axes[0] = SDL_GetGamepadAxis(Gamepad, SDL_GAMEPAD_AXIS_LEFTX) + 0x8000;
+		Axes[1] = SDL_GetGamepadAxis(Gamepad, SDL_GAMEPAD_AXIS_LEFTY) + 0x8000;
+		Axes[2] = SDL_GetGamepadAxis(Gamepad, SDL_GAMEPAD_AXIS_RIGHTX) + 0x8000;
+		Axes[5] = SDL_GetGamepadAxis(Gamepad, SDL_GAMEPAD_AXIS_RIGHTY) + 0x8000;
+		int left = SDL_GetGamepadAxis(Gamepad, SDL_GAMEPAD_AXIS_LEFT_TRIGGER);
+		int right = SDL_GetGamepadAxis(Gamepad, SDL_GAMEPAD_AXIS_RIGHT_TRIGGER);
+		Axes[6] = 0x8000 - left;
+		Axes[7] = 0x8000 - right;
 
-		unsigned int buttons = 0;
-		unsigned int bit = 1;
-		for (int i = 0; i < 30; i++, bit <<= 1) {
-			if (state.rgbButtons[i] & 0x80)
-				buttons |= bit;
-		}
-		LastButtons = Buttons;
-		Buttons = buttons;
+		for (int i = 0; i < ButtonCount; i++)
+			ButtonStates[i] = SDL_GetGamepadButton(Gamepad, GamepadButtons[i]) ? 0x80 : 0;
+		ButtonStates[LEFT_TRIGGER] = left > TRIGGER_DOWN ? 0x80 : 0;
+		ButtonStates[RIGHT_TRIGGER] = right > TRIGGER_DOWN ? 0x80 : 0;
 
-		memcpy(LastButtonStates, ButtonStates, sizeof(ButtonStates));
-		memcpy(ButtonStates, state.rgbButtons, sizeof(ButtonStates));
+		Povs[0] = HatAngles[(SDL_GetGamepadButton(Gamepad, SDL_GAMEPAD_BUTTON_DPAD_UP) ? SDL_HAT_UP : 0)
+			| (SDL_GetGamepadButton(Gamepad, SDL_GAMEPAD_BUTTON_DPAD_RIGHT) ? SDL_HAT_RIGHT : 0)
+			| (SDL_GetGamepadButton(Gamepad, SDL_GAMEPAD_BUTTON_DPAD_DOWN) ? SDL_HAT_DOWN : 0)
+			| (SDL_GetGamepadButton(Gamepad, SDL_GAMEPAD_BUTTON_DPAD_LEFT) ? SDL_HAT_LEFT : 0)];
+	} else {
+		for (int i = 0; i < AxisCount; i++)
+			Axes[i] = SDL_GetJoystickAxis(m_Device, i) + 0x8000;
+		for (int i = 0; i < ButtonCount; i++)
+			ButtonStates[i] = SDL_GetJoystickButton(m_Device, i) ? 0x80 : 0;
+		for (int i = 0; i < PovCount; i++)
+			Povs[i] = HatAngles[SDL_GetJoystickHat(m_Device, i) & 15];
+	}
+
+	LastButtons = Buttons;
+	Buttons = 0;
+	for (int i = 0; i < ButtonCount; i++) {
+		if (ButtonStates[i])
+			Buttons |= 1u << i;
 	}
 }
 
 // 0x00605020
 void ioJoystick::End()
 {
-	if (m_Device) {
-		m_Device->Unacquire();
-		m_Device->Release();
-		m_Device = NULL;
-	}
+	if (Gamepad)
+		SDL_CloseGamepad(Gamepad);
+	else if (m_Device)
+		SDL_CloseJoystick(m_Device);
+	Gamepad = 0;
+	m_Device = 0;
 }
 
 // 0x00605050
 void ioJoystick::BeginAll()
 {
-	diInit();
-	lpDI->EnumDevices(DI8DEVCLASS_GAMECTRL, EnumDeviceProc, NULL, DIEDFL_ATTACHEDONLY);
-	for (int i = 0; i < StickCount; i++)
-		STICKS[i].Begin();
-}
-
-// 0x006050A0
-void ioJoystick::PollAll()
-{
-	for (int i = 0; i < StickCount; i++)
-		STICKS[i].Poll();
+	if (!SDL_InitSubSystem(SDL_INIT_GAMEPAD)) {
+		Errorf("No joysticks: %s", SDL_GetError());
+		return;
+	}
+	int count;
+	SDL_JoystickID *ids = SDL_GetJoysticks(&count);
+	for (int i = 0; i < count && StickCount < MaxSticks; i++)
+		STICKS[StickCount++].Begin(ids[i]);
+	SDL_free(ids);
 }
 
 // 0x006050D0
@@ -176,4 +135,5 @@ void ioJoystick::EndAll()
 {
 	while (StickCount)
 		STICKS[--StickCount].End();
+	SDL_QuitSubSystem(SDL_INIT_GAMEPAD);
 }

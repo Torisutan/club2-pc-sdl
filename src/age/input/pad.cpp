@@ -33,26 +33,14 @@ static ioPadKey KeyMap[KeyCount] = {
 	{ KEY_UP, ioPad::UP },
 };
 
-// The button of the pad for each button of a joystick, by the type of the joystick. Our name.
-static unsigned int ButtonMaps[][16] = {
-	{ ioPad::TRIANGLE, ioPad::SQUARE, ioPad::CROSS, ioPad::CIRCLE, ioPad::R1, ioPad::R2, ioPad::L1, ioPad::L2,
-	  ioPad::START, ioPad::SELECT, ioPad::R3, ioPad::L3 },	// TYPE_UNKNOWN
-	{ ioPad::TRIANGLE, ioPad::SQUARE, ioPad::CROSS, ioPad::CIRCLE, ioPad::R1, ioPad::R2, ioPad::L1, ioPad::L2,
-	  ioPad::START, ioPad::SELECT, ioPad::R3, ioPad::L3 },	// TYPE_DIRECTPAD_PRO
-	{ ioPad::TRIANGLE, ioPad::CIRCLE, ioPad::CROSS, ioPad::SQUARE, ioPad::L2, ioPad::R2, ioPad::L1, ioPad::R1,
-	  ioPad::SELECT, ioPad::START, ioPad::R3, ioPad::L3, ioPad::UP, ioPad::RIGHT, ioPad::DOWN, ioPad::LEFT },	// TYPE_SMART_JOY_PAD
-	{ ioPad::CROSS, ioPad::CIRCLE, ioPad::R2, ioPad::SQUARE, ioPad::TRIANGLE, ioPad::L2, ioPad::L1, ioPad::R1,
-	  ioPad::START },	// TYPE_SIDEWINDER
-	{ ioPad::TRIANGLE, ioPad::CIRCLE, ioPad::CROSS, ioPad::SQUARE, ioPad::L2, ioPad::R2, ioPad::L1, ioPad::R1,
-	  ioPad::SELECT, ioPad::L3, ioPad::R3, ioPad::START, ioPad::UP, ioPad::RIGHT, ioPad::DOWN, ioPad::LEFT },	// TYPE_XK_PC200X
-	{ ioPad::TRIANGLE, ioPad::CIRCLE, ioPad::CROSS, ioPad::SQUARE, ioPad::L2, ioPad::R2, ioPad::L1, ioPad::R1,
-	  ioPad::START, ioPad::SELECT, ioPad::L3, ioPad::R3, ioPad::UP, ioPad::RIGHT, ioPad::DOWN, ioPad::LEFT },	// TYPE_MP_8866
-	{ ioPad::TRIANGLE, ioPad::CIRCLE, ioPad::CROSS, ioPad::SQUARE, ioPad::L1, ioPad::R1, ioPad::L2, ioPad::R2,
-	  ioPad::START, ioPad::SELECT, ioPad::L3, ioPad::R3, ioPad::UP, ioPad::RIGHT, ioPad::DOWN, ioPad::LEFT },	// TYPE_6
-	{ ioPad::TRIANGLE, ioPad::CIRCLE, ioPad::CROSS, ioPad::SQUARE, ioPad::L2, ioPad::R2, ioPad::L1, ioPad::R1,
-	  ioPad::START, ioPad::SELECT, ioPad::L3, ioPad::R3 },	// TYPE_PSX_USB_ADAPTOR
-	{ ioPad::CROSS, ioPad::SQUARE, ioPad::TRIANGLE, ioPad::CIRCLE, ioPad::R1, ioPad::R2, ioPad::L1, ioPad::L2,
-	  ioPad::START, ioPad::SELECT, ioPad::R3, ioPad::L3 },	// TYPE_WINGMAN_CORDLESS
+// The button of the pad for each button of a joystick, and of a gamepad. Our names.
+static const unsigned int JoystickButtons[16] = {
+	ioPad::TRIANGLE, ioPad::SQUARE, ioPad::CROSS, ioPad::CIRCLE, ioPad::R1, ioPad::R2, ioPad::L1, ioPad::L2,
+	ioPad::START, ioPad::SELECT, ioPad::R3, ioPad::L3
+};
+static const unsigned int GamepadButtons[16] = {
+	ioPad::TRIANGLE, ioPad::CIRCLE, ioPad::CROSS, ioPad::SQUARE, ioPad::L2, ioPad::R2, ioPad::L1, ioPad::R1,
+	ioPad::SELECT, 0, ioPad::L3, ioPad::R3, ioPad::START
 };
 
 ioPad ioPad::PADS[MaxPads];
@@ -95,22 +83,8 @@ void ioPad::Update()
 			LeftY = stick.Axes[1] >> 8;
 
 			if (stick.AxisCount >= 4) {
-				if (stick.Type == ioJoystick::TYPE_6) {
-					RightX = stick.Axes[6] >> 8;
-					RightY = stick.Axes[2] >> 8;
-				} else if (stick.Type == ioJoystick::TYPE_SMART_JOY_PAD || stick.Type == ioJoystick::TYPE_XK_PC200X || stick.Type == ioJoystick::TYPE_MP_8866) {
-					RightX = stick.Axes[2] >> 8;
-					RightY = stick.Axes[5] >> 8;
-				} else if (stick.Type == ioJoystick::TYPE_PSX_USB_ADAPTOR) {
-					RightX = stick.Axes[5] >> 8;
-					RightY = stick.Axes[2] >> 8;
-				} else if (stick.Type == ioJoystick::TYPE_WINGMAN_CORDLESS) {
-					RightX = stick.Axes[5] >> 8;
-					RightY = stick.Axes[6] >> 8;
-				} else {
-					RightX = stick.Axes[2] >> 8;
-					RightY = stick.Axes[3] >> 8;
-				}
+				RightX = stick.Axes[2] >> 8;
+				RightY = stick.Axes[stick.IsGamepad() ? 5 : 3] >> 8;
 			} else if (stick.PovCount) {
 				short pov = stick.Povs[0];
 				RightX = RightY = 0x80;
@@ -124,59 +98,23 @@ void ioPad::Update()
 					RightX = 0;
 			}
 
-			if (stick.PovCount && stick.ButtonCount + 4 < 32) {
-				short pov = stick.Povs[0];
-				if (pov == 0) {
-					Buttons |= 1 << stick.ButtonCount;
-				} else if (pov == 4500) {
-					Buttons |= 1 << stick.ButtonCount;
-					Buttons |= 1 << (stick.ButtonCount + 1);
-				} else if (pov == 9000) {
-					Buttons |= 1 << (stick.ButtonCount + 1);
-				} else if (pov == 13500) {
-					Buttons |= 1 << (stick.ButtonCount + 1);
-					Buttons |= 1 << (stick.ButtonCount + 2);
-				} else if (pov == 18000) {
-					Buttons |= 1 << (stick.ButtonCount + 2);
-				} else if (pov == 22500) {
-					Buttons |= 1 << (stick.ButtonCount + 2);
-					Buttons |= 1 << (stick.ButtonCount + 3);
-				} else if (pov == 27000) {
-					Buttons |= 1 << (stick.ButtonCount + 3);
-				} else if (pov == 31500) {
-					Buttons |= 1 << (stick.ButtonCount + 3);
-					Buttons |= 1 << stick.ButtonCount;
-				}
-			}
-
-			if (stick.Type == ioJoystick::TYPE_MP_8866 || stick.Type == ioJoystick::TYPE_6) {
-				short pov = stick.Povs[0];
-				if (pov != -1) {
-					if (pov < 9000 || pov > 27000)
-						Buttons |= UP;
-					else if (pov > 9000 && pov < 27000)
-						Buttons |= DOWN;
-					if (pov > 0 && pov < 18000)
-						Buttons |= RIGHT;
-					else if (pov > 18000)
-						Buttons |= LEFT;
-				}
-			} else if (stick.AxisCount == 6) {
-				if (stick.Axes[7] < 20000)
-					Buttons |= LEFT;
-				else if (stick.Axes[7] > 40000)
-					Buttons |= RIGHT;
-				if (stick.Axes[6] < 20000)
+			short pov = stick.Povs[0];
+			if (pov != -1) {
+				if (pov < 9000 || pov > 27000)
 					Buttons |= UP;
-				else if (stick.Axes[6] > 40000)
+				else if (pov > 9000 && pov < 27000)
 					Buttons |= DOWN;
+				if (pov > 0 && pov < 18000)
+					Buttons |= RIGHT;
+				else if (pov > 18000)
+					Buttons |= LEFT;
 			}
 		}
 
-		int type = stick.Type;
+		const unsigned int *buttons = stick.IsGamepad() ? GamepadButtons : JoystickButtons;
 		for (int i = 0; i < 16; i++) {
 			if (stick.Buttons & (1 << i))
-				Buttons |= ButtonMaps[type][i];
+				Buttons |= buttons[i];
 		}
 	}
 }

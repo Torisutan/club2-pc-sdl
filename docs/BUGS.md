@@ -17,6 +17,9 @@ What the retail program does wrong by itself. Repaired only where the code or th
 | `aiRailNetwork::GetDistance` (0x004FA0F0) | before the start of a rail it returns the square of the distance, elsewhere the distance | rails that begin ahead of a car count as far away | open |
 | `FUN_00610aa0` (0x00610AA0, two edges that meet) | `t < 0 && t > 1` can never be true, meant is `\|\|` | the test that the edges meet within their length is missing | open |
 | `aiCarInput` (`carinput.cpp`, riding on the rear wheel above 50 m/s) | `fabsf(Steering < 0.075f)`: the bracket stands in the wrong place | any steering to one side (negative) counts as straight ahead | open |
+| `LoadBindings` (0x00468350) | asks whether the third device is a wheel, not the selected one | a wheel gets the preset controls of a joystick, without pedals | open: the pedals of the preset do not fit every wheel, and a brake on a missing axis would hold the car |
+| `ioPad::Update` (0x00603BA0) | takes the ways of the hat for the buttons behind the last one of the joystick, which is right only with twelve | with ten buttons, right on the hat is start and up is R3 | repaired: they are always the directions |
+| `ioJoystick::EnumDeviceProc` (0x00604990) | no limit for the devices | a fifth one is written behind the table of four | repaired |
 | `mcRaceBase::ShowUnlockedCars` (0x004850A0) | room for two cars, no limit | a race that unlocks three writes past the array; not seen with the data of the game | open |
 | `mcRaceBase::ShowUnlockedCars` (0x004850A0) | `1 << 31` is negative and so also stands for the bits above it | none, there are 32 cars | open |
 | `gfxPipeline` (`dx9pipe.c`, start values of the texture stages) | a condition that can never be true | the device keeps its own values | goes with Direct3D 9 |

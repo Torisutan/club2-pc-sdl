@@ -30,13 +30,6 @@ void ioInput::End()
 		ioJoystick::EndAll();
 }
 
-// 0x00604890
-void ioInput::Poll()
-{
-	if (bUseJoystick)
-		ioJoystick::PollAll();
-}
-
 // 0x006048A0
 void ioInput::Update()
 {

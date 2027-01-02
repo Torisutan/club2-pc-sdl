@@ -8,7 +8,6 @@
 #include "data/parser.h"
 #include "data/unicode.h"
 #include "data/stream.h"
-#include "input/dinput8.h"
 #include "input/deadzone.h"
 #include "input/joystick.h"
 #include "input/keyboard.h"
@@ -336,7 +335,7 @@ void SetWheelBindings()
 	Bind(BINDINGS_JOYSTICK, ACTION_PAUSE, ioMapper::JOYSTICK_BUTTON, 12);
 	Bind(BINDINGS_JOYSTICK, ACTION_ANALOG_STEER, ioMapper::JOYSTICK_AXIS, 0);
 	Bind(BINDINGS_JOYSTICK, ACTION_ANALOG_GAS, ioMapper::JOYSTICK_AXIS, 1);
-	Bind(BINDINGS_JOYSTICK, ACTION_ANALOG_BRAKE, ioMapper::JOYSTICK_AXIS, 5);
+	Bind(BINDINGS_JOYSTICK, ACTION_ANALOG_BRAKE, ioMapper::JOYSTICK_AXIS, 2);
 	Bind(BINDINGS_JOYSTICK, ACTION_ANALOG_STEER_UP_DN, ioMapper::JOYSTICK_AXIS, 1);
 	Bind(BINDINGS_JOYSTICK, ACTION_POPUP_ANALOG_LEFT_RIGHT, ioMapper::JOYSTICK_AXIS, 0);
 	Bind(BINDINGS_JOYSTICK, ACTION_POPUP_ANALOG_UP_DOWN, ioMapper::JOYSTICK_AXIS, 1);
@@ -456,9 +455,8 @@ void FindInputDevices()
 	for (int i = 2; i < MaxInputDevices; i++) {
 		int stick = i - 2;
 		if (ioPad::GetPad(stick).IsConnected() && ioJoystick::GetStick(stick).HasDevice()) {
-			DIDEVICEINSTANCEW info;
-			ioJoystick::GetStick(stick).GetDeviceInfo(&info);
-			wcsncpy(InputDevices[i].Name, info.tszProductName, 259);
+			USES_UNICODE;
+			wcsncpy(InputDevices[i].Name, UNICODE_COPY(ioJoystick::GetStick(stick).GetName()), 259);
 			InputDevices[i].Name[259] = 0;
 
 			if (ioJoystick::GetStick(stick).IsWheel()) {
@@ -590,9 +588,8 @@ void GetDeviceName(char *name, int size)
 	} else {
 		switch (InputDevices[device].Type) {
 		case mcInputDevice::JOYSTICK: {
-			DIDEVICEINSTANCEW info;
-			ioJoystick::GetStick(InputDevices[device].Index).GetDeviceInfo(&info);
-			formatf(name, size, "inputdevice_%d", info.dwDevType);
+			const ioJoystick &stick = ioJoystick::GetStick(InputDevices[device].Index);
+			strncpy(name, stick.IsGamepad() ? "gamepad" : stick.IsWheel() ? "wheel" : "joystick", size);
 			break;
 		}
 		case mcInputDevice::KEYBOARD:

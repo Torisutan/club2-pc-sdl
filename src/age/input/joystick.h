@@ -1,75 +1,56 @@
-// Names: ioJoystick in the community list (from Midtown Madness 2); m_Guid and m_Device are in the exe's messages. The other members,
-// GetDeviceInfo and IsWheel have our names.
+// Names: ioJoystick in the community list (from Midtown Madness 2); m_Device is in the exe's messages. The other members and IsWheel
+// have our names.
 #ifndef INPUT_JOYSTICK_H
 #define INPUT_JOYSTICK_H
 
-#include <windows.h>
-#undef GetClassName	// it would rename the virtual functions of the classes that follow
+struct SDL_Gamepad;
+struct SDL_Joystick;
 
-struct IDirectInputDevice8W;
-struct DIDEVICEINSTANCEW;
-struct DIDEVICEOBJECTINSTANCEW;
-
+// A wheel, a joystick or a gamepad. SDL knows which buttons of a gamepad are where, so all of them get the order of those pads of the
+// PlayStation 2 that the controls are made for: triangle, circle, cross, square, L2, R2, L1, R1, select, none, L3, R3, start. Their
+// axes are 0 and 1 for the left stick, 2 and 5 for the right one, 6 and 7 for the triggers, which go from 0 to -1.
 class ioJoystick {
 public:
 	enum { MaxSticks = 4, MaxButtons = 32 };
 
-	// The layout of the buttons and axes. The environment variable JOYSTICK_TYPE can force one.
-	enum {
-		TYPE_UNKNOWN,
-		TYPE_DIRECTPAD_PRO,
-		TYPE_SMART_JOY_PAD,
-		TYPE_SIDEWINDER,
-		TYPE_XK_PC200X,
-		TYPE_MP_8866,
-		TYPE_6,
-		TYPE_PSX_USB_ADAPTOR,
-		TYPE_WINGMAN_CORDLESS
-	};
-
 	static void BeginAll();
-	static void PollAll();
 	static void UpdateAll();
 	static void EndAll();
 
-	void GetDeviceInfo(DIDEVICEINSTANCEW *info);
-	bool IsWheel();
+	bool IsWheel() const;
+	bool IsGamepad() const { return Gamepad != 0; }      // our name
+	const char *GetName() const;                         // our name
 	bool HasDevice() const { return m_Device != 0; }     // our name
 	static ioJoystick &GetStick(int index) { return STICKS[index]; }                // our name
 
 	// Our names. The axes go from -1 to 1.
 	float GetAxis(int axis) const { return (Axes[axis] - 0x8000) * (1 / 32768.0f); }
 	bool IsButtonPressed(int button) const { return ButtonStates[button] && !LastButtonStates[button]; }
-	DWORD GetPovCount() const { return PovCount; }
+	int GetPovCount() const { return PovCount; }
 	int GetPov(int pov) const { return Povs[pov]; }
 
 private:
 	friend class ioPad;
 	friend class ioMapper;
 
-	void Begin();
-	void Poll();
+	void Begin(unsigned int id);
 	void Update();
 	void End();
-
-	static BOOL CALLBACK EnumDeviceProc(const DIDEVICEINSTANCEW *instance, void *context);
-	static BOOL CALLBACK EnumObjectProc(const DIDEVICEOBJECTINSTANCEW *object, void *context);
 
 	static int StickCount;
 	static ioJoystick STICKS[MaxSticks];
 
-	DWORD AxisCount;                            // +0x00
-	DWORD ButtonCount;                          // +0x04
-	DWORD PovCount;                             // +0x08
-	int Axes[8];                                // +0x0C, x, y, z, their rotations and two sliders, 0 to 65535
+	int AxisCount;                              // +0x00
+	int ButtonCount;                            // +0x04
+	int PovCount;                               // +0x08
+	int Axes[8];                                // +0x0C, 0 to 65535, in the middle those that the device does not have
 	unsigned char ButtonStates[MaxButtons];     // +0x2C
 	unsigned char LastButtonStates[MaxButtons]; // +0x4C
 	unsigned int Buttons;                       // +0x6C, a bit for each
 	unsigned int LastButtons;                   // +0x70
 	short Povs[4];                              // +0x74, in hundredths of a degree, -1 in the middle
-	int Type;                                   // +0x7C
-	GUID m_Guid;                                // +0x80
-	IDirectInputDevice8W *m_Device;             // +0x90
+	SDL_Joystick *m_Device;                     // +0x90
+	SDL_Gamepad *Gamepad;                       // the same device, if it is one
 };
 
 #endif

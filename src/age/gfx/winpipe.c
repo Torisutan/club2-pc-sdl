@@ -10,8 +10,8 @@
 #include "input/input.h"
 #include "input/keyboard.h"
 #include "input/mouse.h"
-#include "input/winpriv.h"
 #include <SDL3/SDL.h>
+#include <windows.h>
 
 
 gfxViewport *gfxPipeline::VP;                            // 0x00858378

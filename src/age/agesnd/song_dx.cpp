@@ -4,11 +4,12 @@
 #include "data/unicode.h"
 #include "vector/mathutil.h"
 
+#include <initguid.h>	// the GUIDs of DirectMusic are defined here
 #include <dmusici.h>
 #include <math.h>
 #include <string.h>
 
-#include "input/winpriv.h"
+extern HWND hwndMain;
 
 
 IDirectMusicLoader8 *dxSong::Loader;
