@@ -63,14 +63,10 @@ const gfxTexture *gfxPipeline::m_RenderTarget;			// 0x00859B30
 const gfxTexture *gfxPipeline::m_DepthTarget;			// 0x0085ADD0
 float gfxPixelAspect = 1.0f;							// 0x0067502C
 int gfxPipeline::FrameInterval = 1;						// 0x00675030
-bool gfxHardwareOnly;									// 0x00858710
-int gfxHasPixelShaders;									// 0x0085A9A0
 int gfxFrameCount;										// 0x0085A1CC, our name
 static int CurrentAdapter;
 static D3DGAMMARAMP GammaRamp;							// for the full brightness
-static bool HasHardwareVertices;						// the graphics card does at least a part of the work with vertices
 static int ReadbackScale = 1;
-unsigned int gfxMaxTextures;
 
 extern IDirect3D9 *lpD3D9;								// 0x00858368, name from fireboyd78
 extern datCallbackArray ResetCallbacks;
@@ -995,9 +991,6 @@ static void ListAdapters()
 		if (SUCCEEDED(lpD3D9->GetDeviceCaps(i, D3DDEVTYPE_HAL, &gfxAdapters[count].Caps))) {
 			lpD3D9->GetAdapterIdentifier(count, 0, &gfxAdapters[count].Identifier);
 			gfxListModes(&gfxAdapters[count]);
-			// The GeForce4 MX does vertex shaders only in software.
-			if (gfxAdapters[count].Identifier.DeviceId >= 0x170 && gfxAdapters[count].Identifier.DeviceId <= 0x179)
-				gfxAdapters[count].Caps.VertexShaderVersion = 0;
 			count++;
 		}
 	}
@@ -1027,12 +1020,6 @@ bool gfxSetMode(int mode)
 	return true;
 }
 
-static inline bool CreateDeviceFails(DWORD behavior)
-{
-	return FAILED(lpD3D9->CreateDevice(gfxAdapters[CurrentAdapter].Caps.AdapterOrdinal, D3DDEVTYPE_HAL, hwndMain, behavior,
-		&presentationParameters, &lpD3DDevice));
-}
-
 // 0x005F1320
 bool gfxPipeline::BeginGfx()
 {
@@ -1060,21 +1047,11 @@ bool gfxPipeline::BeginGfx()
 	memset(&presentationParameters, 0, sizeof(presentationParameters));
 	gfxSetPresentationParameters();
 
-	bool failed = true;
-	if (gfxAdapters[CurrentAdapter].Caps.VertexShaderVersion >= D3DVS_VERSION(1, 1) && !datArgParser::Get("mixedmode") &&
-		!datArgParser::Get("nohwtnl")) {
-		if (gfxAdapters[CurrentAdapter].Caps.DevCaps & D3DDEVCAPS_PUREDEVICE)
-			failed = CreateDeviceFails(D3DCREATE_HARDWARE_VERTEXPROCESSING | D3DCREATE_PUREDEVICE);
-		else
-			failed = CreateDeviceFails(D3DCREATE_HARDWARE_VERTEXPROCESSING);
-	}
-	gfxHardwareOnly = !failed;
-	if (failed && !datArgParser::Get("nohwtnl"))
-		failed = CreateDeviceFails(D3DCREATE_MIXED_VERTEXPROCESSING);
-	HasHardwareVertices = !failed;
-	if (failed)
-		failed = CreateDeviceFails(D3DCREATE_SOFTWARE_VERTEXPROCESSING);
-	if (failed) {
+	DWORD behavior = D3DCREATE_HARDWARE_VERTEXPROCESSING;
+	if (gfxAdapters[CurrentAdapter].Caps.DevCaps & D3DDEVCAPS_PUREDEVICE)
+		behavior |= D3DCREATE_PUREDEVICE;
+	if (FAILED(lpD3D9->CreateDevice(gfxAdapters[CurrentAdapter].Caps.AdapterOrdinal, D3DDEVTYPE_HAL, hwndMain, behavior,
+		&presentationParameters, &lpD3DDevice))) {
 		SAFE_RELEASE(lpD3D9);
 		gfxWindowDestroy();
 		return false;
@@ -1083,12 +1060,7 @@ bool gfxPipeline::BeginGfx()
 	lpD3DDevice->GetDepthStencilSurface(&gfxDepthBuffer);
 	InitGammaRamp();
 	ResetStates();
-	bool hasPixelShaders = gfxAdapters[CurrentAdapter].Caps.PixelShaderVersion >= D3DPS_VERSION(1, 1);
-	gfxHasPixelShaders = hasPixelShaders;
-	gfxMaxTextures = gfxAdapters[CurrentAdapter].Caps.MaxSimultaneousTextures;
 	gfxCreateShaders();
-	g_Allow8BitImages = SUCCEEDED(lpD3D9->CheckDeviceFormat(gfxAdapters[CurrentAdapter].Caps.AdapterOrdinal, D3DDEVTYPE_HAL,
-		D3DFMT_X8R8G8B8, 0, D3DRTYPE_TEXTURE, D3DFMT_P8));
 	ioInput::Begin();
 	return true;
 }

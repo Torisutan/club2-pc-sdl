@@ -7,7 +7,6 @@
 #include "gfx/material.h"
 #include "gfx/mipchain.h"
 #include "gfx/pipeline.h"
-#include "gfx/texpal.h"
 #include "gfx/texture.h"
 #include "gfx/viewport.h"
 #include "vector/convert.h"
@@ -141,8 +140,6 @@ void gfxRenderState::SetTexture(int stage, gfxTexture *texture)
 		lpD3DDevice->SetTexture(stage, texture->MipChain->Texture);
 		gfxSetTextureStageState(stage, D3DTSS_COLOROP, D3DTOP_MODULATE);
 		gfxSetTextureStageState(stage, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
-		if (texture->Palette)
-			lpD3DDevice->SetCurrentTexturePalette(texture->Palette->Slot);
 		unsigned int texEnv = texture->TexEnv;
 		gfxSetSamplerState(stage, D3DSAMP_ADDRESSU, (texEnv & 1) << 1 | 1);
 		gfxSetSamplerState(stage, D3DSAMP_ADDRESSV, (texEnv & 0x10000) >> 15 | 1);

@@ -97,7 +97,7 @@ bool binkPlayer::Play(const char *name, bool loop)
 	IDirect3DTexture9 *texture;
 	if (SUCCEEDED(gfxCreateTexture(TextureWidth, TextureHeight, 1, 0, D3DFMT_X8R8G8B8, D3DPOOL_MANAGED, &texture))) {
 		gfxMipChain *mipChain = gfxMipChain::Create(texture, bink->Width, bink->Height, gfxImage::RGB888, 0);
-		Texture = gfxTexture::CreateFromMipChain(mipChain, 0);
+		Texture = gfxTexture::CreateFromMipChain(mipChain);
 		mipChain->Release();
 		Texture->SetTexEnv(Texture->TexEnv | 0x10001);
 		Bink = bink;

@@ -88,8 +88,6 @@ void gfxModel::Draw(const gfxCPVChannel *cpv, gfxShader **shaders, int pass)
 // 0x005F26D0
 void gfxModel::Draw(const Matrix44 *bones, gfxShader **shaders, int pass)
 {
-	if (!gfxHardwareOnly)
-		lpD3DDevice->SetSoftwareVertexProcessing(TRUE);
 	Bind(true);
 	for (int i = 0; i < ShaderCount; i++) {
 		if (!shaders || shaders[i]->Begin(pass)) {
@@ -98,15 +96,11 @@ void gfxModel::Draw(const Matrix44 *bones, gfxShader **shaders, int pass)
 				shaders[i]->End();
 		}
 	}
-	if (!gfxHardwareOnly)
-		lpD3DDevice->SetSoftwareVertexProcessing(FALSE);
 }
 
 // 0x005F2760
 void gfxModel::Draw(const Matrix34 *bones, gfxShader **shaders, int pass)
 {
-	if (!gfxHardwareOnly)
-		lpD3DDevice->SetSoftwareVertexProcessing(TRUE);
 	Bind(true);
 	for (int i = 0; i < ShaderCount; i++) {
 		if (!shaders || shaders[i]->Begin(pass)) {
@@ -115,8 +109,6 @@ void gfxModel::Draw(const Matrix34 *bones, gfxShader **shaders, int pass)
 				shaders[i]->End();
 		}
 	}
-	if (!gfxHardwareOnly)
-		lpD3DDevice->SetSoftwareVertexProcessing(FALSE);
 }
 
 

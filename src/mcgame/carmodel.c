@@ -871,7 +871,7 @@ void mcCarModel::BeginReflection(bool envMap)
 	} else {
 		gfxRenderState::SetZWriteEnable(true);
 		mcCarReflection::Begin(mcCarReflection::MODE_CAR);
-		gfxCubeMap::BeginReflection(true);
+		gfxCubeMap::BeginReflection();
 	}
 	if (envMap && LEVEL->EnvMap)
 		LEVEL->EnvMap->SetTexture(1, UnknownA161);
@@ -1230,7 +1230,7 @@ void mcCarModel::Draw(int pass)
 	Vector3 camera;
 	camera = (const Vector3 &)gfxRenderState::GetCamera().d;
 	float distance2 = (Matrix->d - camera).Length2();
-	if (!IsInView() && pass != 0x100)
+	if (!IsInView())
 		return;
 	if (distance2 > 500.0f * 500.0f)
 		return;
@@ -1763,18 +1763,6 @@ void mcCarModel::Draw(int pass)
 			Exhaust->Draw();
 		break;
 	}
-	case 0x100:                                          // the beams of the headlights
-		if (gfxHasPixelShaders)
-			break;
-		if (!UnknownA161 || isOwn) {
-			Matrix34 matrix(*Matrix);
-			Matrix34 offset;
-			offset.Identity();
-			Headlights[0]->Unknown5C3560();
-			Headlights[0]->Add(matrix, lod);
-		}
-		gfxRenderState::SetWorld(M34_IDENTITY);
-		break;
 	}
 	Timer::Ticks();                                      // the result is not used
 }
@@ -1840,14 +1828,12 @@ void mcCarModel::Init(const char *name, const Matrix34 &matrix, vehCarSim *carSi
 		formatf(buffer, sizeof(buffer), "%s_hlight0_h", name);
 		GetPivot(pivot, name, "hlight0");
 		Headlights[0]->SetOffset(pivot);
-		Headlights[0]->Model = gfxGetModel("model", "vp_shared_headlight", 0, 0x112);
 	}
 	if (PivotExists(name, "hlight1")) {
 		char buffer[64];
 		formatf(buffer, sizeof(buffer), "%s_hlight1_h", name);
 		GetPivot(pivot, name, "hlight1");
 		Headlights[1]->SetOffset(pivot);
-		Headlights[1]->Model = gfxGetModel("model", "vp_shared_headlight", 0, 0x112);
 	}
 	Exhaust = NEW mcExhaust;
 	if (Exhaust) {

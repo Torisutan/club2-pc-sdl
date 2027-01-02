@@ -80,8 +80,6 @@ void asBirthRule::InitSpark(asSparkInfo *spark, fxParticles &particles, int inde
 	RandomVector(spark->Velocity, Velocity, VelocityVar);
 	spark->InvMass = 1.0f / (Mass + RandomSpread(MassVar));
 	spark->Life = Life + RandomSpread(LifeVar);
-	if (useSoftware)
-		spark->Life *= 0.333f;
 	spark->Drag = Drag + RandomSpread(DragVar);
 	spark->Damp = Damp + RandomSpread(DampVar);
 	spark->TexFrameStart = TexFrameStart;

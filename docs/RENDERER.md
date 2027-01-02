@@ -42,13 +42,12 @@ Then alpha test, fog, blending.
 - **Light:** up to four directional lights, no specular, no colour in the vertices: material diffuse × sum of the lights, plus material ambient × ambient.
   Normals are not normalised after the world matrix. The fourth light belongs to the fixed function only.
 
-## The ten programs
+## The nine programs
 
 | Name | Does |
 |---|---|
 | `LitSkinned` | one bone, its index in the colour; three lights plus ambient, times material; fog |
 | `LitSkinned3` | the same with three bones and two weights, the normal by the first bone. Never seen in use |
-| `UnlitSkinned` | one bone, white. Nothing in the source uses it: leaves |
 | `CubeMapFresnel` | three lights, fog; the direction of the reflection in the eye's space for the second texture; the strength of the reflection from the normal: (1 - z), scaled, squared, limited |
 | `Fresnel` (pixel) | texture × colour + strength × reflection, alpha of texture × colour |
 | `FresnelHeadlights` | `CubeMapFresnel` with two more texture coordinates, by two matrices from the eye's space: mask and light of the headlights; the strength is not scaled |
@@ -80,7 +79,7 @@ branch at each place that asks for them.
 Added, or destination - source for shadows (`SetBlendOp`) with one, one. The alpha of the screen is read by 9 and 11 and written alone by the map, the glows and the rear view
 mirror: every target needs alpha, and `SetColorWrite` colour and alpha apart.
 
-- **Depth:** less or equal, greater or equal, always; with and without writing. `mcspotlight.cpp` uses greater or equal with reversed culling.
+- **Depth:** less or equal, greater or equal, always; with and without writing. `mcspotlight.cpp`, the beam of the police helicopter, uses greater or equal with reversed culling.
 - **Culling:** none, clockwise, counterclockwise.
 - **Stencil:** only the shadows of `edgemodel.c`: count up and down with the colours off, then a rectangle where it is at least 1.
 - **Scissor:** set with each viewport, but the test is never switched on.
@@ -94,7 +93,7 @@ mirror: every target needs alpha, and `SetColorWrite` colour and alpha apart.
 | X8R8G8B8 | 166 files with 256 colours without alpha and one in grey, turned into it while loading; films; the cube |
 | A1R5G5B5 | the built-in font, one in each run |
 
-No file has DXT3, 16 bits, or a size that is not a power of two. Six files are empty, 0 × 0. Palettes in hardware are never used: `texpal.c`, `g_Allow8BitImages` and the 8 bit formats leave.
+No file has DXT3, 16 bits, or a size that is not a power of two. Six files are empty, 0 × 0.
 
 - **Sampling:** repeat or clamp for each direction; nearest or linear; mipmaps nearest or linear; no anisotropy. The detail texture has a bias for the mipmaps.
 - **Targets:** the frame (two of the size of the screen, for blending with the frame before, if the effects over the full screen are on), 128, 64 and 32 for the glow,

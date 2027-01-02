@@ -23,11 +23,6 @@ gfxViewport *gfxPipeline::m_Viewport;                    // 0x008583A0
 SDL_Window *gfxWindow;
 HWND hwndMain;
 bool inWindow;
-bool useReference;
-bool useSoftware;
-bool useAgeSoftware;
-bool useBlade;
-bool useSysMem;
 unsigned int gfxPipeline::Flags;
 float gfxPipeline::m_fHeight;
 static const char *windowTitle;
@@ -68,22 +63,6 @@ void gfxPipeline::gfxWindowDestroy()
 // 0x005ED7E0
 void gfxPipeline::SetRes(int width, int height, int depth, int zDepth, bool)
 {
-	if (datArgParser::Get("ref")) {
-		useReference = true;
-		useSoftware = true;
-	}
-	else if (datArgParser::Get("blade") || datArgParser::Get("bladed")) {
-		useBlade = true;
-		useSoftware = true;
-	}
-	else if (datArgParser::Get("swage")) {
-		useAgeSoftware = true;
-		useSoftware = true;
-	}
-	else if (datArgParser::Get("sw"))
-		useSoftware = true;
-	if (datArgParser::Get("sysmem"))
-		useSysMem = true;
 	if (datArgParser::Get("novblank"))
 		FrameInterval = 0;
 	if (datArgParser::Get("window"))
@@ -98,7 +77,6 @@ void gfxPipeline::SetRes(int width, int height, int depth, int zDepth, bool)
 	gfxInitRefreshRate();
 	m_ColorDepth = depth;
 	m_ZDepth = zDepth;
-	useSysMem = useSoftware;
 	m_iWidth = width;
 	m_iHeight = height;
 	m_fWidth = width;

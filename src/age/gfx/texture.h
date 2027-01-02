@@ -5,7 +5,6 @@
 #include "gfx/image.h"
 
 class gfxMipChain;
-class gfxTexturePalette;
 
 // How a texture is drawn. Our names.
 enum {
@@ -24,7 +23,7 @@ public:
 	static gfxTexture *Create(int width, int height, gfxImage::gfxImageFormat type, int mipmaps);
 
 	static gfxTexture *Create(gfxImage *image, bool mipmaps);
-	static gfxTexture *CreateFromMipChain(gfxMipChain *mipChain, gfxTexturePalette *palette);	// 0x005F9FA0, our name
+	static gfxTexture *CreateFromMipChain(gfxMipChain *mipChain);	// 0x005F9FA0, our name
 
 	void AddRef() { RefCount++; }                        // our name
 	int Release()                                        // our name
@@ -40,7 +39,6 @@ public:
 	unsigned short Width;                                // +0x08
 	unsigned short Height;                               // +0x0A
 	unsigned int TexEnv;                                 // +0x0C
-	gfxTexturePalette *Palette;                          // +0x10, our name
 	gfxMipChain *MipChain;                               // +0x14, our name
 	int RefCount;                                        // +0x18
 	gfxTexture *Next;                                    // +0x1C
@@ -56,7 +54,6 @@ private:
 };
 
 gfxTexture *gfxGetTexture(const char *name, bool mipmaps, bool quiet);
-gfxTexture *gfxLoadPalettizedTexture(const char *name, bool mipmaps, bool quiet);	// 0x005EEED0, with a palette file
 void gfxReleaseTexture(gfxTexture *texture);
 
 // A texture to draw on. The flags choose the format. The last parameter is not used. Our names.

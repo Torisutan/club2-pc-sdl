@@ -7,7 +7,7 @@
 
 extern int CurrentHeap;
 
-unsigned char gfxImage::sm_bppByType[] = { 0, 32, 24, 16, 16, 8, 4, 32, 24, 16, 4, 8, 8, 16, 8, 8, 8 };	// 0x00675038
+unsigned char gfxImage::sm_bppByType[] = { 0, 32, 24, 16, 16, 32, 24, 16, 4, 8, 8 };	// 0x00675038
 gfxImage *gfxImage::sm_Font;                             // 0x0085AE78
 int gfxImageHeap = 1;                                    // 0x00675530
 
@@ -20,8 +20,6 @@ extern const unsigned char FontBits[127][8];
 gfxImage::~gfxImage()
 {
 	delete[] ImageData;
-	if (!Next)
-		delete[] PaletteData;
 	if (Next) {
 		Next->Release();
 		Next = 0;
@@ -41,14 +39,8 @@ gfxImage *gfxImage::Create(int width, int height, gfxImageFormat type, int mipma
 	image->ImageData = NEW unsigned char[image->BytesPerRow * height];
 	image->TexEnv = 0;
 
-	image->PaletteData = type == PA4 || type == PA8 ? NEW unsigned char[(type == PA4 ? 16 : 256) * 4] : 0;
-	if (mipmaps && width > 1 && height > 1) {
+	if (mipmaps && width > 1 && height > 1)
 		image->Next = Create(width >> 1, height >> 1, type, mipmaps - 1);
-		if (image->Next && image->PaletteData) {
-			delete[] image->PaletteData;
-			image->PaletteData = image->Next->PaletteData;
-		}
-	}
 	CurrentHeap = heap;
 	return image;
 }
@@ -145,10 +137,6 @@ void gfxImage::Halve()
 // 0x005F43B0
 void gfxImage::GenerateMipmaps()
 {
-	if (Type == PA4 || Type == PA8) {
-		Errorf("gfxImage::GenerateMipmaps - Can't autogenerate palettized texture mipmaps yet.");
-		return;
-	}
 	if (Type == DXT1) {
 		Errorf("gfxImage::GenerateMipmaps - Can't autogenerate comp texture mipmaps yet.");
 		return;
@@ -269,93 +257,6 @@ void gfxImage::Flip()
 			top[j] = bottom[j];
 			bottom[j] = value;
 		}
-	}
-}
-
-// 0x005F4A60
-void gfxImage::Reformat(gfxImageFormat type, bool useAlpha)
-{
-	if (Type == type)
-		return;
-
-	unsigned int count = Width * Height;
-	unsigned char *data = type == RGB888 ? NEW unsigned char[count * 3] : NEW unsigned char[count * 4];
-	unsigned char *source = ImageData;
-	unsigned char *dest = data;
-	if (type == RGB888)
-		BytesPerRow = Width * 3;
-	else
-		BytesPerRow = Width * 4;
-	const unsigned char *color;
-	unsigned char alpha;
-	if (Type == PA4) {
-		count >>= 1;
-		if (type == RGB888) {
-			if (!count) {
-				color = PaletteData + (*source & 15) * 4;
-				alpha = useAlpha ? color[3] : 255;
-				*dest++ = color[0] * alpha / 255;
-				*dest++ = color[1] * alpha / 255;
-				*dest++ = color[2] * alpha / 255;
-			} else do {
-				color = PaletteData + (*source & 15) * 4;
-				alpha = useAlpha ? color[3] : 255;
-				*dest++ = color[0] * alpha / 255;
-				*dest++ = color[1] * alpha / 255;
-				*dest++ = color[2] * alpha / 255;
-				color = PaletteData + (*source++ >> 4) * 4;
-				alpha = useAlpha ? color[3] : 255;
-				*dest++ = color[0] * alpha / 255;
-				*dest++ = color[1] * alpha / 255;
-				*dest++ = color[2] * alpha / 255;
-			} while (--count);
-		} else {
-			if (!count) {
-				color = PaletteData + (*source & 15) * 4;
-				*dest++ = color[0];
-				*dest++ = color[1];
-				*dest++ = color[2];
-				*dest++ = color[3];
-			} else do {
-				color = PaletteData + (*source & 15) * 4;
-				*dest++ = color[0];
-				*dest++ = color[1];
-				*dest++ = color[2];
-				*dest++ = color[3];
-				color = PaletteData + (*source++ >> 4) * 4;
-				*dest++ = color[0];
-				*dest++ = color[1];
-				*dest++ = color[2];
-				*dest++ = color[3];
-			} while (--count);
-		}
-	} else if (Type == PA8) {
-		if (type == RGB888) {
-			do {
-				color = PaletteData + *source++ * 4;
-				alpha = useAlpha ? color[3] : 255;
-				*dest++ = color[0] * alpha / 255;
-				*dest++ = color[1] * alpha / 255;
-				*dest++ = color[2] * alpha / 255;
-			} while (--count);
-		} else {
-			do {
-				color = PaletteData + *source++ * 4;
-				*dest++ = color[0];
-				*dest++ = color[1];
-				*dest++ = color[2];
-				*dest++ = color[3];
-			} while (--count);
-		}
-	}
-	Type = type;
-	delete[] ImageData;
-	ImageData = data;
-	if (Next) {
-		Next->Reformat(type, false);
-	} else {
-		delete[] PaletteData;
-		PaletteData = 0;
 	}
 }
 

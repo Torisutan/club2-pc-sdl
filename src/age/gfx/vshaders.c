@@ -6,7 +6,6 @@
 
 
 // The programs, and what is in the vertices.
-extern const DWORD UnlitSkinnedCode[];					// 0x00675868
 extern const DWORD LitSkinnedCode[];					// 0x00675950
 extern const DWORD LitSkinned3Code[];					// 0x00675B30
 extern const DWORD CubeMapFresnelCode[];				// 0x00675DF0
@@ -42,7 +41,6 @@ IDirect3DVertexDeclaration9 *gfxCpvInstanceDeclaration2;
 IDirect3DVertexDeclaration9 *gfxUnlitSkinnedDeclaration;
 IDirect3DVertexDeclaration9 *gfxLitSkinned3Declaration;
 IDirect3DVertexDeclaration9 *gfxCubeMapFresnelDeclaration;
-IDirect3DVertexShader9 *gfxUnlitSkinnedShader;
 IDirect3DVertexShader9 *gfxLitSkinnedShader;
 IDirect3DVertexShader9 *gfxLitSkinned3Shader;
 IDirect3DVertexShader9 *gfxCubeMapFresnelShader;
@@ -51,10 +49,6 @@ IDirect3DPixelShader9 *gfxFresnelShader;
 // 0x005FC060
 void gfxReleaseShaders()
 {
-	if (gfxUnlitSkinnedShader) {
-		gfxReleaseShader(gfxUnlitSkinnedShader);
-		gfxUnlitSkinnedShader = 0;
-	}
 	if (gfxLitSkinnedShader) {
 		gfxReleaseShader(gfxLitSkinnedShader);
 		gfxLitSkinnedShader = 0;
@@ -114,15 +108,13 @@ void gfxCreateShaders()
 		Displayf("Failed to create LitSkinned3 Vertex Declaration");
 	if (FAILED(gfxCreateVertexDeclaration(CubeMapFresnelElements, &gfxCubeMapFresnelDeclaration)))
 		Displayf("Failed to create CubeMap Fresnel Vertex Declaration");
-	if (FAILED(gfxCreateVertexShader(UnlitSkinnedCode, &gfxUnlitSkinnedShader)))
-		Displayf("Failed to create Unlitskinned Vertex Shader");
 	if (FAILED(gfxCreateVertexShader(LitSkinnedCode, &gfxLitSkinnedShader)))
 		Displayf("Failed to create Litskinned Vertex Shader");
 	if (FAILED(gfxCreateVertexShader(LitSkinned3Code, &gfxLitSkinned3Shader)))
 		Displayf("Failed to create Litskinned3 Vertex Shader");
 	if (FAILED(gfxCreateVertexShader(CubeMapFresnelCode, &gfxCubeMapFresnelShader)))
 		Displayf("Failed to create cubemap fresnel Vertex Shader");
-	if (gfxHasPixelShaders && FAILED(gfxCreatePixelShader(FresnelCode, &gfxFresnelShader)))
+	if (FAILED(gfxCreatePixelShader(FresnelCode, &gfxFresnelShader)))
 		Displayf("Failed to create fresnel Pixel Shader");
 	gfxSetShaderConstants();
 }

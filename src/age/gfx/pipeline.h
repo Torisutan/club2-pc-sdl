@@ -83,9 +83,6 @@ private:
 	static float FadeValue;                              // 0 to 1
 };
 
-// True if there is no hardware for transform and lighting. Name from fireboyd78.
-extern bool useSoftware;
-
 // True if the game is not full screen. Name from fireboyd78.
 extern bool inWindow;
 

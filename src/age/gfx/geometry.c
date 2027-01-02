@@ -620,13 +620,11 @@ void gfxGeometry::Begin(int packetCount, const Vector4 *sphere)
 }
 
 // 0x005F8DF0
-void gfxGeometry::CreateBuffers(bool software, bool dynamic, IDirect3DVertexBuffer9 **vertexBuffer, IDirect3DIndexBuffer9 **indexBuffer,
+void gfxGeometry::CreateBuffers(bool programmed, bool dynamic, IDirect3DVertexBuffer9 **vertexBuffer, IDirect3DIndexBuffer9 **indexBuffer,
 	unsigned short *fvf, unsigned short *stride)
 {
-	DWORD usage = software && !gfxHardwareOnly ? D3DUSAGE_SOFTWAREPROCESSING : 0;
+	DWORD usage = dynamic ? D3DUSAGE_DYNAMIC : 0;
 	D3DPOOL pool = dynamic ? D3DPOOL_DEFAULT : D3DPOOL_MANAGED;
-	if (dynamic)
-		usage |= D3DUSAGE_DYNAMIC;
 	*fvf = CurrentFvf;
 	*stride = gfxGetVertexSize(CurrentFvf);
 
@@ -634,7 +632,7 @@ void gfxGeometry::CreateBuffers(bool software, bool dynamic, IDirect3DVertexBuff
 	gfxCreateIndexBuffer(TotalIndices * sizeof(unsigned short), usage, D3DFMT_INDEX16, pool, indexBuffer);
 	(*indexBuffer)->Lock(0, 0, (void **)&indices, 0);
 	char *vertices;
-	gfxCreateVertexBuffer(TotalVertices * *stride, usage, software ? 0 : CurrentFvf, pool, vertexBuffer);
+	gfxCreateVertexBuffer(TotalVertices * *stride, usage, programmed ? 0 : CurrentFvf, pool, vertexBuffer);
 	gfxModelBufferCount++;
 	(*vertexBuffer)->Lock(0, 0, (void **)&vertices, 0);
 

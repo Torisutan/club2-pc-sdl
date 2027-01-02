@@ -11,7 +11,7 @@ OUT = ROOT / "build/gamedata"
 CFG = json.loads((ROOT / "local.json").read_text())
 EXE_MD5 = "3b1816ce5e468abc138dcfbd88a32fae"
 SHADERS = {"FresnelHeadlightsCode": 0x648658, "ProjectedMaskCode": 0x648970, "ProjectedMaskWindowsCode": 0x648A00, "ProjectedMaskCarCode": 0x648A98,
-           "ProjectedMaskDetailMapCode": 0x648B18, "UnlitSkinnedCode": 0x675868, "LitSkinnedCode": 0x675950, "LitSkinned3Code": 0x675B30,
+           "ProjectedMaskDetailMapCode": 0x648B18, "LitSkinnedCode": 0x675950, "LitSkinned3Code": 0x675B30,
            "CubeMapFresnelCode": 0x675DF0, "FresnelCode": 0x676088}
 FONT = 0x675050
 

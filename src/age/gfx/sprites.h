@@ -6,8 +6,6 @@
 
 // Pictures that always face the camera, for particles.
 struct gfxSprite {
-	enum { Format = 0x62 };                              // D3DFVF_XYZ | D3DFVF_PSIZE | D3DFVF_DIFFUSE
-
 	Vector3 Position;
 	float Size;
 	unsigned int Color;
@@ -20,7 +18,7 @@ struct gfxSpriteFrame {
 };
 
 void gfxBeginSprites();
-// The texture has gridSize * gridSize pictures, 1, 2, 4 or 8. With 0 frames is not used and Direct3D draws them as points.
+// The texture has gridSize * gridSize pictures, 1, 2, 4 or 8.
 void gfxDrawSprites(int gridSize, const gfxSprite *sprites, const gfxSpriteFrame *frames, int count);
 void gfxEndSprites();
 

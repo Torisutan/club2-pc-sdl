@@ -101,7 +101,8 @@ Carried over from the Rayman ports:
 ### Phase 2: the OpenGL renderer
 - [x] inventory of states, vertex formats, texture formats, blend modes and programs actually used (`docs/RENDERER.md`)
 - [x] window through SDL3, with the window messages it replaces; Direct3D and DirectInput use it until they leave
-- [ ] the renderer, on a branch until complete, with the OpenGL context of the window; the ten programs rewritten in GLSL
+- [x] what only old graphics cards needed removed: palettes in hardware, vertices worked out by the processor, other ways to draw without programs
+- [ ] the renderer, on a branch until complete, with the OpenGL context of the window; the nine programs rewritten in GLSL
 - [ ] compared by screenshot with the Phase 1 exe (kept as a binary, never as a switch)
 - [ ] Direct3D 9 deleted in the same merge
 - [ ] proof: scenarios unchanged, screenshots reviewed, frame time no worse than before
@@ -150,6 +151,8 @@ Carried over from the Rayman ports:
 - **Modern builds against retail** (MSVC, clang and gcc alike, every field of every frame): menu, cruise, battle, checkpoint and the sweep equal. Motorcycle differs in 11
   frames from 921 on and police in 38 from 1536 on, each in one body that comes to rest, only in numbers below 1.2e-38 or in the sign of a zero; after that
   they are equal to the end. The registers of the x87 have a wider exponent, so retail rounds such numbers later. SSE2 cannot do that without extra code.
+- **Pictures** (`--shots`): two runs of one program can differ by a few steps of 255 in some pixels (seen in motorcycle and in Los Angeles at dawn), so a difference is
+  judged by repeating both.
 - **Arithmetic:** the retail code runs the x87 in single precision, so each operation rounds as in SSE2. What differs: the order in which the original
   compiler adds and multiplies (the steps of a loop it unrolled can each have their own), quotients by a constant, which it turns into products with the rounded
   reciprocal, results of the C library that it uses before they are rounded (`Unrounded`, `OneMinusCos` in `mathutil.h`), asin, acos and exp of its library

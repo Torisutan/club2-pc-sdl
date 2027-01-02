@@ -264,7 +264,7 @@ void aiAmbientVehicleManager::Begin(int pass)
 		if (LEVEL->EnvMap)
 			LEVEL->EnvMap->SetTexture(1, 0);
 		mcCarReflection::Begin(3);
-		gfxCubeMap::BeginReflection(true);
+		gfxCubeMap::BeginReflection();
 		break;
 	case 0x10:
 		VehicleSavedBlend = gfxRenderState::GetBlendSet();

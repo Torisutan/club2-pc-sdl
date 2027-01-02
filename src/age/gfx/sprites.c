@@ -105,8 +105,6 @@ void gfxBeginSprites()
 		MakeCorners(Corners[CurrentCorners], projection.a.x, projection.b.y);
 	}
 
-	if (!gfxHardwareOnly)
-		lpD3DDevice->SetSoftwareVertexProcessing(TRUE);
 	SavedLighting = gfxRenderState::GetLighting();
 	SavedCull = gfxRenderState::GetCull();
 	gfxRenderState::SetLighting(false);
@@ -116,21 +114,6 @@ void gfxBeginSprites()
 // 0x005FB810
 void gfxDrawSprites(int gridSize, const gfxSprite *sprites, const gfxSpriteFrame *frames, int count)
 {
-	if (!frames) {
-		float size = 0.45f;
-		gfxSetRenderState(D3DRS_POINTSPRITEENABLE, TRUE);
-		gfxSetRenderState(D3DRS_POINTSCALEENABLE, TRUE);
-		gfxSetRenderState(D3DRS_POINTSCALE_A, 0);
-		gfxSetRenderState(D3DRS_POINTSCALE_B, 0);
-		gfxSetRenderState(D3DRS_POINTSCALE_C, *(DWORD *)&size);
-		gfxSetVertexShader(0);
-		lpD3DDevice->SetFVF(gfxSprite::Format);
-		lpD3DDevice->DrawPrimitiveUP(D3DPT_POINTLIST, count, sprites, sizeof(gfxSprite));
-		gfxSetRenderState(D3DRS_POINTSPRITEENABLE, FALSE);
-		gfxSetRenderState(D3DRS_POINTSCALEENABLE, FALSE);
-		return;
-	}
-
 	gfxRenderState::SetClipping(false);
 	gfxSetVertexShader(0);
 	lpD3DDevice->SetFVF(SpriteVertex::Format);
@@ -201,6 +184,4 @@ void gfxEndSprites()
 {
 	gfxRenderState::SetLighting(SavedLighting);
 	gfxRenderState::SetCull(SavedCull);
-	if (!gfxHardwareOnly)
-		lpD3DDevice->SetSoftwareVertexProcessing(FALSE);
 }

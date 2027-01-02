@@ -156,8 +156,6 @@ void mcPlayerFactory::MakeModel()
 	if (GetCar()->GetSim()->IsBike())
 		bike = true;
 	model->Init(Name, car->Sim->GetMatrix(), car->GetSim(), damage, highLods, bike);
-	model->Headlights[0]->ResetLayers();
-	model->Headlights[1]->ResetLayers();
 	mcCarReflection::CarTextures[Player] = model->GetType()->HeadlightTexture;
 	model->Show();
 	if (CurrentRace.Players[Player].Car == CurrentRace.Players[Player].PaintedCar)

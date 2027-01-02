@@ -464,7 +464,7 @@ void mcUiVehicle3d::RenderIcon(int icon, float alpha, bool current)
 		CubeMap->End();
 		gfxRenderState::SetBlendSet(blendSet, 0x80);
 
-		gfxCubeMap::BeginReflection(true);
+		gfxCubeMap::BeginReflection();
 		CubeMap->SetTexture(1);
 		gfxRenderState::SetBlendSet(gfxBlendNormal, 0x80);
 		gfxRenderState::SetAlphaRef(0xff);

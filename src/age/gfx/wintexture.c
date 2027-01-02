@@ -2,7 +2,6 @@
 // map (wintexture.obj). The others are ours.
 #include "gfx/texture.h"
 #include "gfx/mipchain.h"
-#include "gfx/texpal.h"
 #include "core/new.h"
 #include "data/hash.h"
 #include "data/string.h"
@@ -26,38 +25,31 @@ gfxTexture::gfxTexture(gfxMipChain *mipChain)
 	Next = sm_First;
 	MipChain = mipChain;
 	MipChain->AddRef();
-	Palette = 0;
 	Unknown00 = 0;
 	sm_First = this;
 }
 
 // 0x005F9FA0
-gfxTexture *gfxTexture::CreateFromMipChain(gfxMipChain *mipChain, gfxTexturePalette *palette)
+gfxTexture *gfxTexture::CreateFromMipChain(gfxMipChain *mipChain)
 {
 	gfxTexture *texture = NEW gfxTexture(mipChain);
 	texture->Width = mipChain->Width;
 	texture->Height = mipChain->Height;
 	int type = mipChain->Type;
 	unsigned int texEnv;
-	if (type == gfxImage::RGBA8888 || type == gfxImage::RGBA5551 || type == gfxImage::PA4 || type == gfxImage::PA8)
+	if (type == gfxImage::RGBA8888 || type == gfxImage::RGBA5551)
 		texEnv = gfxTexEnvSmooth | gfxTexEnvAlpha;
 	else
 		texEnv = gfxTexEnvSmooth;
 	texture->TexEnv = texEnv;
 	if (mipChain->Mipmaps && gfxUseMipmaps)
 		texture->TexEnv |= gfxTexEnvMipmaps;
-	if (palette) {
-		texture->Palette = palette;
-		palette->AddRef();
-	}
 	return texture;
 }
 
 // 0x005FA030
 void gfxTexture::Load(gfxImage *image)
 {
-	if (Palette)
-		Palette->SetColors((const gfxPaletteColor *)image->PaletteData);
 	MipChain->Load(image);
 }
 
@@ -78,8 +70,6 @@ void gfxTexture::SetName(const char *name)
 // 0x005FA0B0
 gfxTexture::~gfxTexture()
 {
-	if (Palette)
-		Palette->Release();
 	MipChain->Release();
 	if (Name)
 		TexHash.Delete(Name);
@@ -101,16 +91,13 @@ gfxTexture *gfxTexture::Create(int width, int height, gfxImage::gfxImageFormat t
 		texture->Width = width;
 		texture->Height = height;
 		unsigned int texEnv;
-		if (type == gfxImage::RGBA8888 || type == gfxImage::RGBA5551 || type == gfxImage::PA4 || type == gfxImage::PA8 || type == gfxImage::IA44
-			|| type == gfxImage::IA88 || type == gfxImage::A8)
+		if (type == gfxImage::RGBA8888 || type == gfxImage::RGBA5551)
 			texEnv = gfxTexEnvSmooth | gfxTexEnvAlpha;
 		else
 			texEnv = gfxTexEnvSmooth;
 		texture->TexEnv = texEnv;
 		if (mipmaps && gfxUseMipmaps)
 			texture->TexEnv |= gfxTexEnvMipmaps;
-		if (type == gfxImage::PA4 || type == gfxImage::PA8)
-			texture->Palette = gfxTexturePalette::Create(32, type == gfxImage::PA8 ? 256 : 16);
 		mipChain->Release();
 		return texture;
 	}

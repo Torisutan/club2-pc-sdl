@@ -15,7 +15,6 @@
 
 
 static gfxTexture *LastTexture;
-static bool UseShaders;
 static IDirect3DVertexShader9 *VertexShader;
 static float LastPower;
 bool Reflecting;
@@ -187,51 +186,35 @@ void gfxCubeMap::EndReflection()
 }
 
 // 0x005E9BD0
-static void BindModel(int fvf)
+static void BindModel(int)
 {
 	LastTexture = (gfxTexture *)-1;
-	if (UseShaders) {
-		lpD3DDevice->SetVertexDeclaration(gfxCubeMapFresnelDeclaration);
-		lpD3DDevice->SetVertexShaderConstantF(4, &gfxRenderState::GetCompositeTranspose().a.x, 4);
-		Matrix44 modelview;
-		modelview = gfxRenderState::GetModelview();
-		modelview.Transpose();
-		Matrix44 inverse;
-		inverse.FastInverse(gfxRenderState::GetModelview());
-		lpD3DDevice->SetVertexShaderConstantF(17, &modelview.a.x, 3);
-		lpD3DDevice->SetVertexShaderConstantF(20, &inverse.a.x, 3);
-	}
-	else {
-		gfxSetVertexShader(0);
-		lpD3DDevice->SetFVF(fvf);
-	}
+	lpD3DDevice->SetVertexDeclaration(gfxCubeMapFresnelDeclaration);
+	lpD3DDevice->SetVertexShaderConstantF(4, &gfxRenderState::GetCompositeTranspose().a.x, 4);
+	Matrix44 modelview;
+	modelview = gfxRenderState::GetModelview();
+	modelview.Transpose();
+	Matrix44 inverse;
+	inverse.FastInverse(gfxRenderState::GetModelview());
+	lpD3DDevice->SetVertexShaderConstantF(17, &modelview.a.x, 3);
+	lpD3DDevice->SetVertexShaderConstantF(20, &inverse.a.x, 3);
 }
 
 // 0x005E9CD0
 static void BeginShader(gfxMaterial *material, gfxTexture *texture0, gfxTexture *)
 {
 	float power = 1.0f;
-	if (UseShaders) {
-		if (material)
-			power = material->Power;
-		if (power != LastPower) {
-			LastPower = power;
-			Constant.y = ConstantY;
-			Constant.w = ConstantW * power;
-			Constant.z = ConstantZ * power;
-			lpD3DDevice->SetVertexShaderConstantF(16, &Constant.x, 1);
-		}
-		if (!texture0)
-			texture0 = WhiteTexture;
+	if (material)
+		power = material->Power;
+	if (power != LastPower) {
+		LastPower = power;
+		Constant.y = ConstantY;
+		Constant.w = ConstantW * power;
+		Constant.z = ConstantZ * power;
+		lpD3DDevice->SetVertexShaderConstantF(16, &Constant.x, 1);
 	}
-	else {
-		if (material)
-			power = material->Power;
-		if (power != LastPower) {
-			LastPower = power;
-			gfxSetRenderState(D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB((unsigned char)(power * 64.0f), 255, 255, 255));
-		}
-	}
+	if (!texture0)
+		texture0 = WhiteTexture;
 	if (texture0 != LastTexture) {
 		LastTexture = texture0;
 		gfxRenderState::SetTexture(0, texture0);
@@ -289,36 +272,19 @@ void gfxCubeMap::Init(int size, float nearClip, float farClip)
 }
 
 // 0x005E9FB0
-bool gfxCubeMap::BeginReflection(bool useShaders)
+bool gfxCubeMap::BeginReflection()
 {
 	if (Reflecting)
 		return true;
 	Reflecting = true;
-	UseShaders = useShaders;
-	if (UseShaders && !gfxHasPixelShaders)
-		UseShaders = false;
 	gfxModelBindHook = BindModel;
 	gfxBeginShader = BeginShader;
-	if (UseShaders) {
-		gfxSetTextureStageState(0, D3DTSS_TEXCOORDINDEX, 0);
-		gfxSetTextureStageState(1, D3DTSS_TEXCOORDINDEX, 1);
-		gfxSetTextureStageState(1, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_DISABLE);
-		gfxSetVertexShader(VertexShader);
-		gfxSetPixelShader(PixelShader);
-		gfxSetRenderState(D3DRS_SPECULARENABLE, TRUE);
-	}
-	else {
-		gfxSetTextureStageState(0, D3DTSS_TEXCOORDINDEX, 0);
-		gfxSetTextureStageState(1, D3DTSS_TEXCOORDINDEX, D3DTSS_TCI_CAMERASPACEREFLECTIONVECTOR);
-		gfxSetTextureStageState(1, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_COUNT3);
-		gfxSetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_BLENDFACTORALPHA);
-		gfxSetTextureStageState(1, D3DTSS_COLORARG1, D3DTA_TEXTURE);
-		gfxSetTextureStageState(1, D3DTSS_COLORARG2, D3DTA_CURRENT);
-		gfxSetTextureStageState(1, D3DTSS_ALPHAOP, D3DTOP_SELECTARG2);
-		gfxSetTextureStageState(1, D3DTSS_ALPHAARG2, D3DTA_CURRENT);
-		gfxSetTextureStageState(2, D3DTSS_COLOROP, D3DTOP_DISABLE);
-		gfxSetTextureStageState(2, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
-	}
+	gfxSetTextureStageState(0, D3DTSS_TEXCOORDINDEX, 0);
+	gfxSetTextureStageState(1, D3DTSS_TEXCOORDINDEX, 1);
+	gfxSetTextureStageState(1, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_DISABLE);
+	gfxSetVertexShader(VertexShader);
+	gfxSetPixelShader(PixelShader);
+	gfxSetRenderState(D3DRS_SPECULARENABLE, TRUE);
 	LastPower = -1.0f;
 	gfxDisableNextStage = false;
 	return false;

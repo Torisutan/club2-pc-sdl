@@ -16,6 +16,7 @@ behind a setting that is off at first.
 | Debug drawing of the AI | flags that are read and never set: `raceline.cpp`, `steersource.cpp`, `pathfind.cpp`, `statesteer.cpp`, `raceeditor.cpp` | no switch | small |
 | Neon glow | settings for each city, time and weather are loaded; the drawing is gone | `cullable.cpp` switches it off | the effect has to be written |
 | Water that wheels throw up on a wet road | each car has eight sprays, their settings and picture are loaded; nothing moves or draws them | the code for it is gone | the effect has to be written |
+| Beams of the cars' headlights in the air | settings and model are there, and `mcSpotlightBeam` draws them for the police helicopter; the call for cars is in the history (`carmodel.c` in `19e505e`) | only for graphics cards without pixel shaders | small, if the picture is good |
 | City `test2` | level, AI and 58 races are there, its textures are not | not in the menu | unknown whether it loads |
 
 Only names without geometry: qualcomm, testphysics, stunt1 to 3, arena1 to 3, bangertest.

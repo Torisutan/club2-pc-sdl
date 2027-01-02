@@ -71,7 +71,7 @@ public:
 	void End();
 
 	// Makes the buffers for all that was added since the last call.
-	static void CreateBuffers(bool software, bool dynamic, IDirect3DVertexBuffer9 **vertexBuffer, IDirect3DIndexBuffer9 **indexBuffer,
+	static void CreateBuffers(bool programmed, bool dynamic, IDirect3DVertexBuffer9 **vertexBuffer, IDirect3DIndexBuffer9 **indexBuffer,
 		unsigned short *fvf, unsigned short *stride);
 
 	void Draw() const;

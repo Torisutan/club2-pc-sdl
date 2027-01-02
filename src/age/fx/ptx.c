@@ -295,7 +295,7 @@ void fxParticles::Init(int count, int columns, int rows, int vertexCount, const 
 {
 	Sparks = NEW asSparkInfo[count];
 	Positions = NEW asSparkPos[count];
-	MaxSparks = count >> (useSoftware << 1);
+	MaxSparks = count;
 	MeshCard.Init(vertexCount, vertices, 256, columns, rows);
 }
 

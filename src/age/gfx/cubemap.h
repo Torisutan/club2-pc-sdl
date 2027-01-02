@@ -26,9 +26,9 @@ public:
 	// Uses it as the texture of a stage.
 	void SetTexture(int stage);
 
-	// The state of the device for models that reflect it, without shaders if there is no hardware for them.
+	// The state of the device for models that reflect it.
 	// Returns true if that was set already.
-	static bool BeginReflection(bool useShaders);
+	static bool BeginReflection();
 	static void EndReflection();
 
 	// The shaders for that, 0 for those of the engine.
